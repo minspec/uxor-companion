@@ -101,6 +101,6 @@ Mate discovers this package automatically via `extra.ai-mate`:
 - **Resources:** `uxor://catalog`, `uxor://reference/{path}`, `uxor://workflow/{name}`
 - **Skills:** `uxor-setup`, `uxor-build`, `uxor-verify` (installed by Mate as `mate-uxor-*`)
 
-See [OPERATIONS.md](OPERATIONS.md) for the full CLI reference and sync instructions.
+See [OPERATIONS.md](OPERATIONS.md) for the full CLI reference and sync instructions. Companion source and issue tracking live in [`xormania/uxor-companion`](https://github.com/xormania/uxor-companion) (separate from the [UXor kit repository](https://github.com/xormania/uxor)).
 
 MIT licensed.

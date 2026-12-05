@@ -16,7 +16,7 @@ The stable status contexts to require alongside `CodeQL` are:
   `archive-consumer` (`tools/check-package.py --consumer`).
 - `attribution-policy` — the base-controlled full reachable-history and
   pull-request metadata audit.
-- `CodeQL` — static security analysis for `actions` and `python`.
+- `CodeQL` — static security analysis for `actions`, `javascript-typescript`, and `python`.
 
 The attribution workflow is base-controlled: it traverses author, committer,
 message, and parent metadata for the exact proposed head through GitHub's

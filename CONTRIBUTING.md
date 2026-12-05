@@ -16,6 +16,7 @@ follow `type(scope): verb and outcome` with an optional scope and at most 72 cha
 | `README.md`, `OPERATIONS.md`, `INSTRUCTIONS.md`, `LICENSE`, `NOTICE`, `composer.json` | Shipped package documentation, metadata, and legal attribution | Yes |
 | `tools/` | Reference generator, guide generator, archive/consumer verifier, release planner | No |
 | `tests/` | PHPUnit test suite and Python unittest suite | No |
+| `dev/` | Customer workflow Symfony consumer harness and Playwright E2E suite | No |
 | `scripts/` | Repository policy checks (`check_attribution.py`) | No |
 | `docs/` | Repository governance docs (`repository-gates.md`) | No |
 | `.github/`, `.claude/`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `phpunit.xml.dist` | Repository workflows, policies, and test configuration | No |
@@ -39,6 +40,12 @@ Test compatibility with lowest allowed dependency versions before release:
 ```sh
 composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
 composer test
+```
+
+To run the customer workflow Symfony consumer harness and Playwright E2E suite (requires Node.js and Chromium; see [dev/README.md](dev/README.md)):
+
+```sh
+bash dev/check-workflow.sh
 ```
 
 ## Syncing bundled kit references and generated guides

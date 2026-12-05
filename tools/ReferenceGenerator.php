@@ -348,8 +348,120 @@ final class ReferenceGenerator
 
         $content = preg_replace_callback('/(!?)\[([^\]\n]*)\]\(([^\s)]+)\)/', static fn (array $match): string => $match[1].'['.$match[2].']('.$rewrite($match[3], '!' === $match[1]).')', $content);
         $content = preg_replace_callback('/^(\s*\[[^\]\n]+\]:\s*)(\S+)/m', static fn (array $match): string => $match[1].$rewrite($match[2]), $content);
+        $content = $this->rewriteHtmlLinks($content, $rewrite);
 
-        return preg_replace_callback('~https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/[^\s<>\)]+~', static fn (array $match): string => $rewrite($match[0]), $content);
+        return preg_replace_callback('~https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/[^\s<>)"\']+~', static fn (array $match): string => $rewrite($match[0]), $content);
+    }
+
+    /**
+     * Rewrites relative and moving-branch HTML <a href="..."> and <img src="..."> targets outside fenced code blocks
+     * and inline code spans.
+     *
+     * @param callable(string, bool=): string $rewrite
+     */
+    private function rewriteHtmlLinks(string $content, callable $rewrite): string
+    {
+        $segments = self::splitFencedCodeBlocks($content);
+        foreach ($segments as &$segment) {
+            if ($segment['fenced']) {
+                continue;
+            }
+            $rewritten = preg_replace_callback(
+                '/(?<!`)(`+)(?!`)(?:(?!\r?\n\r?\n).)*?(?<!`)\1(?!`)|<(a|img)(?=\s)((?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+)>/is',
+                static function (array $match) use ($rewrite): string {
+                    if (!isset($match[2]) || '' === $match[2]) {
+                        return $match[0];
+                    }
+                    $tag = $match[2];
+                    $isImage = 'img' === strtolower($tag);
+                    $attribute = $isImage ? 'src' : 'href';
+                    $attributes = preg_replace_callback(
+                        '/(?<=\s)([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:(\s*=\s*)(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'=<>`]+)))?/',
+                        static function (array $attrMatch) use ($rewrite, $attribute, $isImage): string {
+                            if (strtolower($attrMatch[1]) !== $attribute || null === $attrMatch[2]) {
+                                return $attrMatch[0];
+                            }
+                            if (null !== $attrMatch[3]) {
+                                return $attrMatch[1].$attrMatch[2].'"'.$rewrite($attrMatch[3], $isImage).'"';
+                            }
+                            if (null !== $attrMatch[4]) {
+                                return $attrMatch[1].$attrMatch[2]."'".$rewrite($attrMatch[4], $isImage)."'";
+                            }
+
+                            return $attrMatch[1].$attrMatch[2].$rewrite((string) $attrMatch[5], $isImage);
+                        },
+                        $match[3],
+                        flags: PREG_UNMATCHED_AS_NULL,
+                    );
+                    if (null === $attributes) {
+                        throw new RuntimeException('Failed to rewrite HTML attributes in bundled reference.');
+                    }
+
+                    return '<'.$tag.$attributes.'>';
+                },
+                $segment['text'],
+            );
+            if (null === $rewritten) {
+                throw new RuntimeException('Failed to rewrite HTML links in bundled reference.');
+            }
+            $segment['text'] = $rewritten;
+        }
+        unset($segment);
+
+        return implode('', array_column($segments, 'text'));
+    }
+
+    /**
+     * Splits Markdown into alternating prose/HTML and fenced code block chunks, preserving exact bytes.
+     *
+     * @return list<array{fenced: bool, text: string}>
+     */
+    private static function splitFencedCodeBlocks(string $content): array
+    {
+        $lines = preg_split('/(?<=\n)/', $content, -1, PREG_SPLIT_NO_EMPTY);
+        if (false === $lines) {
+            return [['fenced' => false, 'text' => $content]];
+        }
+
+        $segments = [];
+        $buffer = '';
+        $fenceChar = null;
+        $fenceLength = 0;
+
+        foreach ($lines as $line) {
+            $trimmedLine = rtrim($line, "\r\n");
+            if (null === $fenceChar) {
+                if (preg_match('/^ {0,3}(`{3,}|~{3,})(.*)$/', $trimmedLine, $match)) {
+                    $marker = $match[1];
+                    $info = $match[2];
+                    if ('`' !== $marker[0] || !str_contains($info, '`')) {
+                        if ('' !== $buffer) {
+                            $segments[] = ['fenced' => false, 'text' => $buffer];
+                            $buffer = '';
+                        }
+                        $fenceChar = $marker[0];
+                        $fenceLength = strlen($marker);
+                        $buffer = $line;
+                        continue;
+                    }
+                }
+                $buffer .= $line;
+            } else {
+                $buffer .= $line;
+                if (preg_match('/^ {0,3}'.preg_quote($fenceChar, '/').'{'.$fenceLength.',}[ \t]*$/', $trimmedLine)) {
+                    $segments[] = ['fenced' => true, 'text' => $buffer];
+                    $buffer = '';
+                    $fenceChar = null;
+                    $fenceLength = 0;
+                }
+            }
+        }
+
+        if ('' !== $buffer) {
+            $segments[] = ['fenced' => null !== $fenceChar, 'text' => $buffer];
+        }
+
+        return $segments;
     }
 
     private static function plain(string $text): string

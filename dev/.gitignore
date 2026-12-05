@@ -9,7 +9,6 @@
 /app/assets/lib/
 /app/assets/styles/uxor.css
 /app/assets/controllers/*
-!/app/assets/controllers/counter_controller.js
 !/app/assets/controllers/customer_saved_controller.js
 /app/src/UXor/
 /app/templates/components/

@@ -30,7 +30,7 @@ final class ReferenceBundleTest extends TestCase
         $this->output = $this->directory.'/bundle';
         $files = [
             'manifest.json' => json_encode(['name' => 'UXor fixture', 'homepage' => ReferenceGenerator::REPOSITORY, 'license' => 'MIT'], JSON_THROW_ON_ERROR),
-            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[LegacyBundle](packages/uxor/resources/uxor/docs/docs/GUIDE.md)\n[LegacyExtra](packages/uxor/resources/uxor/docs/docs/EXTRA.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<https://raw.githubusercontent.com/xormania/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/xormania/uxor/blob/1.0.0/CHANGELOG.md)\n",
+            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[LegacyBundle](packages/uxor/resources/uxor/docs/docs/GUIDE.md)\n[LegacyExtra](packages/uxor/resources/uxor/docs/docs/EXTRA.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<p align=\"center\">\n  <img src=\"icon.svg\" width=\"72\" alt=\"UXor\">\n  <a href=\"tools/example.php#example\">Source HTML</a>\n  <a href=\"INSTALL.md\">Bundled HTML</a>\n  <a href=\"https://example.com/\">External HTML</a>\n  <a href=\"#fixture\">Fragment HTML</a>\n</p>\nInline code `<a href=\"missing.html\">` and `<img src=\"missing.png\">` stay untouched.\n\n```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```\n<https://raw.githubusercontent.com/xormania/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/xormania/uxor/blob/1.0.0/CHANGELOG.md)\n",
             'FOR-AGENTS.md' => "# Agents\n\n[Usage](docs/GUIDE.md)\n[Tools](tools)\n",
             'INSTALL.md' => "# Install\n",
             'docs/GUIDE.md' => "# Guide\n\n[Component](../button/README.md)\n",
@@ -120,6 +120,13 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString('[LegacyExtra]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/docs/EXTRA.md)', $files['docs/README.md']);
         self::assertStringContainsString('[Source]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/tools/example.php#example)', $files['docs/README.md']);
         self::assertStringContainsString('![Logo](https://raw.githubusercontent.com/xormania/uxor/1.4.0/icon.svg)', $files['docs/README.md']);
+        self::assertStringContainsString('<img src="https://raw.githubusercontent.com/xormania/uxor/1.4.0/icon.svg" width="72" alt="UXor">', $files['docs/README.md']);
+        self::assertStringContainsString('<a href="'.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/tools/example.php#example">Source HTML</a>', $files['docs/README.md']);
+        self::assertStringContainsString('<a href="INSTALL.md">Bundled HTML</a>', $files['docs/README.md']);
+        self::assertStringContainsString('<a href="https://example.com/">External HTML</a>', $files['docs/README.md']);
+        self::assertStringContainsString('<a href="#fixture">Fragment HTML</a>', $files['docs/README.md']);
+        self::assertStringContainsString('Inline code `<a href="missing.html">` and `<img src="missing.png">` stay untouched.', $files['docs/README.md']);
+        self::assertStringContainsString("```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```", $files['docs/README.md']);
         self::assertStringContainsString('[Tools]('.ReferenceGenerator::REPOSITORY.'/tree/1.4.0/tools)', $files['docs/FOR-AGENTS.md']);
         self::assertStringContainsString('<https://raw.githubusercontent.com/xormania/uxor/1.4.0/FOR-AGENTS.md>', $files['docs/README.md']);
         // A link to a fixed tag is kept as written.
@@ -129,6 +136,8 @@ final class ReferenceBundleTest extends TestCase
         $tagged = $generator->build($this->source, '2.0.0');
         self::assertStringContainsString('<https://raw.githubusercontent.com/xormania/uxor/2.0.0/FOR-AGENTS.md>', $tagged['docs/README.md']);
         self::assertStringContainsString('/blob/2.0.0/tools/example.php#example', $tagged['docs/README.md']);
+        self::assertStringContainsString('<img src="https://raw.githubusercontent.com/xormania/uxor/2.0.0/icon.svg" width="72" alt="UXor">', $tagged['docs/README.md']);
+        self::assertStringContainsString('<a href="'.ReferenceGenerator::REPOSITORY.'/blob/2.0.0/tools/example.php#example">Source HTML</a>', $tagged['docs/README.md']);
         self::assertSame($index['source']['inputs_sha256'], json_decode($tagged['index.json'], true)['source']['inputs_sha256']);
     }
 
@@ -401,6 +410,14 @@ final class ReferenceBundleTest extends TestCase
         (new ReferenceGenerator())->build($this->source);
     }
 
+    public function testBrokenHtmlLinkIsRejected(): void
+    {
+        file_put_contents($this->source.'/docs/GUIDE.md', "# Guide\n\n<img src=\"../images/gone.png\" alt=\"Gone\">\n");
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('link target is missing');
+        (new ReferenceGenerator())->build($this->source);
+    }
+
     public function testUnversionedAgentInstructionLinksAreRejectedInBundledReferences(): void
     {
         $generator = new ReferenceGenerator();
@@ -467,8 +484,12 @@ final class ReferenceBundleTest extends TestCase
                 $key.' must pin repository links to the release ref',
             );
             preg_match_all('/!?\[[^\]\n]*\]\(([^\s)]+)\)/', $markdown, $matches);
-            foreach ($matches[1] as $target) {
-                if (preg_match('~^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)~', $target)) {
+            $targets = $matches[1];
+            foreach (self::htmlLinkTargets($markdown) as $htmlTarget) {
+                $targets[] = $htmlTarget;
+            }
+            foreach ($targets as $target) {
+                if ('' === $target || preg_match('~^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)~', $target)) {
                     continue;
                 }
                 $relative = preg_split('/[?#]/', $target, 2)[0];
@@ -505,6 +526,59 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString('AbstractDataTable', $workflow['content']);
         self::assertStringNotContainsString('uxorscient', $workflow['content']);
         self::assertStringNotContainsString('packages/uxor/dev', $workflow['content']);
+    }
+
+    /**
+     * Collects HTML <a href="..."> and <img src="..."> targets outside fenced code blocks and inline code spans.
+     *
+     * @return list<string>
+     */
+    private static function htmlLinkTargets(string $markdown): array
+    {
+        $prose = '';
+        $fenceChar = null;
+        $fenceLength = 0;
+        foreach (preg_split('/(?<=\n)/', $markdown, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $line) {
+            $trimmed = rtrim($line, "\r\n");
+            if (null === $fenceChar) {
+                if (preg_match('/^ {0,3}(`{3,}|~{3,})(.*)$/', $trimmed, $match) && ('`' !== $match[1][0] || !str_contains($match[2], '`'))) {
+                    $fenceChar = $match[1][0];
+                    $fenceLength = strlen($match[1]);
+                    continue;
+                }
+                $prose .= $line;
+            } elseif (preg_match('/^ {0,3}'.preg_quote($fenceChar, '/').'{'.$fenceLength.',}[ \t]*$/', $trimmed)) {
+                $fenceChar = null;
+                $fenceLength = 0;
+            }
+        }
+
+        $targets = [];
+        preg_replace_callback(
+            '/(?<!`)(`+)(?!`)(?:(?!\r?\n\r?\n).)*?(?<!`)\1(?!`)|<(a|img)(?=\s)((?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+)>/is',
+            static function (array $match) use (&$targets): string {
+                if (!isset($match[2]) || '' === $match[2]) {
+                    return $match[0];
+                }
+                $attribute = 'img' === strtolower($match[2]) ? 'src' : 'href';
+                preg_match_all(
+                    '/(?<=\s)([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:(\s*=\s*)(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'=<>`]+)))?/',
+                    $match[3],
+                    $attrMatches,
+                    PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL,
+                );
+                foreach ($attrMatches as $attrMatch) {
+                    if (strtolower($attrMatch[1]) === $attribute && null !== $attrMatch[2]) {
+                        $targets[] = (string) ($attrMatch[3] ?? $attrMatch[4] ?? $attrMatch[5] ?? '');
+                    }
+                }
+
+                return $match[0];
+            },
+            $prose,
+        );
+
+        return $targets;
     }
 
     /** The inputs' digest, recomputed from the hashes the index records for each input. */

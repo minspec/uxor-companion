@@ -3,7 +3,7 @@
     "description": "UXor Symfony UX Toolkit companion: bundled component references, wiring checks, workflows, and Mate tools.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/xormania/uxor",
+    "homepage": "https://xormania.github.io/uxor-companion/",
     "support": {
         "issues": "https://github.com/xormania/uxor-companion/issues",
         "source": "https://github.com/xormania/uxor-companion"

@@ -87,8 +87,10 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/composer
-          key: composer-${{ runner.os }}-${{ hashFiles('composer.json', 'dev/app/composer.lock') }}
-          restore-keys: composer-${{ runner.os }}-
+          key: composer-archive-${{ runner.os }}-${{ hashFiles('composer.json') }}
+          restore-keys: |
+            composer-archive-${{ runner.os }}-
+            composer-root-${{ runner.os }}-
 
       - name: Fetch published xormania/uxor release, regenerate references, and verify
         env:
