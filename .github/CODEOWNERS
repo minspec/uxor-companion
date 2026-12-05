@@ -1,0 +1,15 @@
+# The default owners are the current maintainers. Contributors keep their own commit identities.
+# GitHub requires owner approval only where the target branch ruleset enables it.
+* @xormania
+
+# Keep this protected block last: CODEOWNERS uses the last matching rule.
+/.claude/ @xormania
+/.github/ @xormania
+/AGENTS.md @xormania
+/SECURITY.md @xormania
+/docs/repository-gates.md @xormania
+/scripts/check_attribution.py @xormania
+/tests/test_attribution.py @xormania
+/tools/ReferenceGenerator.php @xormania
+/tools/check-package.py @xormania
+/tools/release-plan.sh @xormania

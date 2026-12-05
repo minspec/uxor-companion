@@ -1,0 +1,599 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Xormania\UXor\Tests;
+
+use PHPUnit\Framework\TestCase;
+use RuntimeException;
+use Symfony\Component\Console\Tester\CommandTester;
+use Xormania\UXor\Console\Application;
+use Xormania\UXor\Mate\Capabilities;
+use Xormania\UXor\Operations;
+use Xormania\UXor\ReferenceBundle;
+use Xormania\UXor\Tools\PackageInstallGuide;
+use Xormania\UXor\Tools\ReferenceGenerator;
+
+require_once dirname(__DIR__).'/tools/ReferenceGenerator.php';
+require_once dirname(__DIR__).'/tools/PackageInstallGuide.php';
+
+final class ReferenceBundleTest extends TestCase
+{
+    private string $directory;
+    private string $source;
+    private string $output;
+
+    protected function setUp(): void
+    {
+        $this->directory = sys_get_temp_dir().'/uxor-reference-'.bin2hex(random_bytes(8));
+        $this->source = $this->directory.'/source';
+        $this->output = $this->directory.'/bundle';
+        $files = [
+            'manifest.json' => json_encode(['name' => 'UXor fixture', 'homepage' => ReferenceGenerator::REPOSITORY, 'license' => 'MIT'], JSON_THROW_ON_ERROR),
+            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[LegacyBundle](packages/uxor/resources/uxor/docs/docs/GUIDE.md)\n[LegacyExtra](packages/uxor/resources/uxor/docs/docs/EXTRA.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<https://raw.githubusercontent.com/xormania/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/xormania/uxor/blob/1.0.0/CHANGELOG.md)\n",
+            'FOR-AGENTS.md' => "# Agents\n\n[Usage](docs/GUIDE.md)\n[Tools](tools)\n",
+            'INSTALL.md' => "# Install\n",
+            'docs/GUIDE.md' => "# Guide\n\n[Component](../button/README.md)\n",
+            'docs/EXTRA.md' => "# Extra\n",
+            'docs/RECIPES.md' => "# Recipes\n\n## Basic components\n\n| Install | Description |\n|---|---|\n| [`button`](../button/README.md) | A useful button. |\n",
+            'docs/PROJECT-AGENTS-SNIPPET.md' => "# Project guidance\n",
+            'docs/APPLICATION-TESTING.md' => "# Application tests\n\n[Patterns](https://github.com/xormania/uxor/blob/main/docs/TESTING.md)\n",
+            'LICENSE' => "MIT fixture license\n",
+            'NOTICE' => "Fixture notice\n",
+            'button/manifest.json' => '{"name":"Button","type":"component","dependencies":{"composer":["symfony/ux-twig-component:^3.5"]}}',
+            'button/README.md' => "# Button\n\n[Guide](../docs/GUIDE.md)\n",
+            'button/templates/Button.html.twig' => "<button>{% block content %}{% endblock %}</button>\n",
+            'icon.svg' => "<svg/>\n",
+            'tools/example.php' => "<?php // Example\n",
+            // The latest version heading is the default ref, unreleased entries or not: never a branch.
+            'CHANGELOG.md' => "# Changelog\n\n## [Unreleased]\n\n### Fixed\n\n- A fix.\n\n## [1.4.0] - 2026-01-02\n\n## [1.0.0] - 2025-01-01\n",
+        ];
+        foreach ($files as $path => $content) {
+            if (!is_dir(dirname($this->source.'/'.$path))) {
+                mkdir(dirname($this->source.'/'.$path), 0777, true);
+            }
+            file_put_contents($this->source.'/'.$path, $content);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        if (!is_dir($this->directory)) {
+            return;
+        }
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($this->directory, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST,
+        );
+        foreach ($iterator as $entry) {
+            $entry->isDir() && !$entry->isLink() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
+        }
+        rmdir($this->directory);
+    }
+
+    public function testGenerationIsDeterministicAndRecordsItsInputs(): void
+    {
+        $generator = new ReferenceGenerator();
+        $files = $generator->build($this->source);
+        self::assertSame($files, $generator->build($this->source));
+
+        $index = json_decode($files['index.json'], true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame(2, $index['schema_version']);
+        self::assertEqualsCanonicalizing(['repository', 'ref', 'inputs_sha256', 'manifest_sha256', 'license'], array_keys($index['source']));
+        self::assertSame('1.4.0', $index['source']['ref']);
+        self::assertSame(['button'], array_keys($index['components']));
+        self::assertSame('A useful button.', $index['components']['button']['summary']);
+        self::assertSame('Basic components', $index['components']['button']['category']);
+        self::assertSame(['symfony/ux-twig-component:^3.5'], $index['components']['button']['manifest']['dependencies']['composer']);
+        self::assertSame('button/README.md', $index['components']['button']['documentation']);
+        self::assertSame(ReferenceGenerator::REPOSITORY.'/tree/1.4.0/button', $index['components']['button']['source_url']);
+        self::assertSame(ReferenceGenerator::REPOSITORY.'/blob/1.4.0/README.md', $index['documents']['README.md']['source_url']);
+        self::assertSame(hash_file('sha256', $this->source.'/README.md'), $index['documents']['README.md']['source_sha256']);
+        self::assertSame(hash('sha256', $files['docs/README.md']), $index['documents']['README.md']['sha256']);
+        self::assertSame(self::inputsDigest($index), $index['source']['inputs_sha256']);
+
+        // The inputs' digest is sha256sum's lines for the sorted input paths, hashed again.
+        $lines = '';
+        foreach ([
+            'FOR-AGENTS.md',
+            'INSTALL.md',
+            'LICENSE',
+            'NOTICE',
+            'README.md',
+            'button/README.md',
+            'button/manifest.json',
+            'docs/APPLICATION-TESTING.md',
+            'docs/GUIDE.md',
+            'docs/PROJECT-AGENTS-SNIPPET.md',
+            'docs/RECIPES.md',
+            'manifest.json',
+        ] as $path) {
+            $lines .= hash_file('sha256', $this->source.'/'.$path).'  '.$path."\n";
+        }
+        self::assertSame(hash('sha256', $lines), $index['source']['inputs_sha256']);
+
+        self::assertSame("# Application tests\n\n[Patterns](".ReferenceGenerator::REPOSITORY."/blob/1.4.0/docs/TESTING.md)\n", $files['docs/docs/APPLICATION-TESTING.md']);
+
+        // A copied document stays a relative link; any other file of the repository is linked at the ref.
+        self::assertStringContainsString('[Local](button/README.md)', $files['docs/README.md']);
+        self::assertStringContainsString('[LegacyBundle](docs/GUIDE.md)', $files['docs/README.md']);
+        self::assertStringContainsString('[LegacyExtra]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/docs/EXTRA.md)', $files['docs/README.md']);
+        self::assertStringContainsString('[Source]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/tools/example.php#example)', $files['docs/README.md']);
+        self::assertStringContainsString('![Logo](https://raw.githubusercontent.com/xormania/uxor/1.4.0/icon.svg)', $files['docs/README.md']);
+        self::assertStringContainsString('[Tools]('.ReferenceGenerator::REPOSITORY.'/tree/1.4.0/tools)', $files['docs/FOR-AGENTS.md']);
+        self::assertStringContainsString('<https://raw.githubusercontent.com/xormania/uxor/1.4.0/FOR-AGENTS.md>', $files['docs/README.md']);
+        // A link to a fixed tag is kept as written.
+        self::assertStringContainsString('[Release](https://github.com/xormania/uxor/blob/1.0.0/CHANGELOG.md)', $files['docs/README.md']);
+
+        // An explicit ref pins links that follow a moving branch without changing inputs_sha256.
+        $tagged = $generator->build($this->source, '2.0.0');
+        self::assertStringContainsString('<https://raw.githubusercontent.com/xormania/uxor/2.0.0/FOR-AGENTS.md>', $tagged['docs/README.md']);
+        self::assertStringContainsString('/blob/2.0.0/tools/example.php#example', $tagged['docs/README.md']);
+        self::assertSame($index['source']['inputs_sha256'], json_decode($tagged['index.json'], true)['source']['inputs_sha256']);
+    }
+
+    public function testProvenanceNamesNoCommitAndIgnoresTheCheckoutState(): void
+    {
+        $generator = new ReferenceGenerator();
+        $before = $generator->build($this->source);
+        self::assertArrayNotHasKey('revision', json_decode($before['index.json'], true)['source']);
+
+        // The same inputs in a Git checkout, committed, then edited without a commit.
+        $this->git(['init', '--quiet']);
+        $this->git(['add', '.']);
+        $this->git(['-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', 'commit', '--quiet', '-m', 'Fixture']);
+        $head = $this->git(['rev-parse', 'HEAD']);
+        $after = $generator->build($this->source);
+        self::assertSame($before, $after);
+        foreach ($after as $path => $content) {
+            self::assertStringNotContainsString($head, $content, $path);
+            self::assertStringNotContainsString(substr($head, 0, 7), $content, $path);
+        }
+
+        // A file that is not an input changes nothing; an uncommitted input is read as it is.
+        file_put_contents($this->source.'/tools/example.php', "<?php // Changed\n");
+        file_put_contents($this->source.'/button/templates/Button.html.twig', "<button></button>\n");
+        file_put_contents($this->source.'/unrelated.txt', "untracked\n");
+        self::assertSame($before, $generator->build($this->source));
+
+        file_put_contents($this->source.'/button/README.md', "# Button, changed\n");
+        $changed = $generator->build($this->source);
+        self::assertSame("# Button, changed\n", $changed['docs/button/README.md']);
+        self::assertNotSame(
+            json_decode($before['index.json'], true)['source']['inputs_sha256'],
+            json_decode($changed['index.json'], true)['source']['inputs_sha256'],
+        );
+    }
+
+    public function testCheckReportsStaleFilesWithoutRepairingThem(): void
+    {
+        [$status, , $error] = $this->referenceScript(['--check']);
+        self::assertSame(1, $status);
+        self::assertStringContainsString('missing: index.json', $error);
+
+        [$status, $output, $error] = $this->referenceScript([]);
+        self::assertSame(0, $status, $error);
+        self::assertStringStartsWith('Wrote 11 generated reference files', $output);
+        [$status, $output, $error] = $this->referenceScript(['--check']);
+        self::assertSame(0, $status, $error);
+        self::assertStringStartsWith('Verified 11 generated reference files', $output);
+
+        $index = file_get_contents($this->output.'/index.json');
+        file_put_contents($this->source.'/button/README.md', "# Button, changed\n");
+        file_put_contents($this->output.'/docs/obsolete.md', "# Left over\n");
+        [$status, , $error] = $this->referenceScript(['--check']);
+        self::assertSame(1, $status);
+        self::assertStringContainsString("  changed: docs/button/README.md\n  unexpected: docs/obsolete.md\n  changed: index.json\n", $error);
+        self::assertSame($index, file_get_contents($this->output.'/index.json'));
+        self::assertSame("# Button\n\n[Guide](../docs/GUIDE.md)\n", file_get_contents($this->output.'/docs/button/README.md'));
+        self::assertFileExists($this->output.'/docs/obsolete.md');
+
+        // Regenerating repairs the bundle and removes leftovers; a check at another ref fails.
+        self::assertSame(0, $this->referenceScript([])[0]);
+        self::assertFileDoesNotExist($this->output.'/docs/obsolete.md');
+        self::assertSame(0, $this->referenceScript(['--check'])[0]);
+        self::assertSame(1, $this->referenceScript(['--check', '--ref=1.0.0'])[0]);
+    }
+
+    public function testComposerInstallGuideChangesWhenThePackageRequirementChanges(): void
+    {
+        $template = "# Companion\n\n<!-- package-install:start -->\n<!-- package-install:end -->\n";
+        $package = [
+            'name' => 'xormania/uxor',
+            'type' => 'library',
+            'minimum-stability' => 'beta',
+            'prefer-stable' => true,
+            'require' => ['php' => '>=8.4', 'vendor/experimental' => '^2.0.0-beta1', 'vendor/stable' => '^1.0'],
+            'config' => ['allow-plugins' => ['vendor/example-plugin' => true, 'vendor/dev-plugin' => true]],
+        ];
+        $lock = [
+            'packages' => [
+                ['name' => 'vendor/experimental', 'version' => '2.0.0-beta1'],
+                ['name' => 'vendor/stable', 'version' => '1.0.0'],
+                ['name' => 'vendor/example-plugin', 'version' => '1.0.0', 'type' => 'composer-plugin'],
+            ],
+            'packages-dev' => [
+                ['name' => 'vendor/dev-plugin', 'version' => '1.0.0', 'type' => 'composer-plugin'],
+            ],
+        ];
+
+        $rendered = PackageInstallGuide::render($template, $package, $lock, '1.4.0');
+        self::assertSame(1, substr_count($rendered, 'composer require --dev'));
+        self::assertStringContainsString("composer require --dev 'xormania/uxor:^1.4.0'\n", $rendered);
+        self::assertStringContainsString("composer config minimum-stability 'beta'", $rendered);
+        self::assertStringContainsString('composer config prefer-stable true', $rendered);
+        self::assertStringContainsString("composer config 'allow-plugins.vendor/example-plugin' true", $rendered);
+        self::assertStringNotContainsString('allow-plugins.xormania/uxor', $rendered);
+        self::assertStringNotContainsString('allow-plugins.vendor/dev-plugin', $rendered);
+        self::assertStringNotContainsString('vendor/experimental:', $rendered);
+        self::assertStringNotContainsString('vendor/stable:', $rendered);
+        self::assertStringContainsString('Requires PHP `>=8.4`.', $rendered);
+
+        // Switching to composer-plugin, stable minimum-stability, prefer-stable=false, and composer constraint updates output.
+        $stablePlugin = $package;
+        $stablePlugin['name'] = 'example/renamed';
+        $stablePlugin['type'] = 'composer-plugin';
+        $stablePlugin['minimum-stability'] = 'stable';
+        $stablePlugin['prefer-stable'] = false;
+        $stablePlugin['require']['php'] = '>=8.5';
+        $stablePlugin['require']['composer'] = '^2.8.2';
+        $updated = PackageInstallGuide::render($rendered, $stablePlugin, $lock, '2.0.0');
+        self::assertStringContainsString('Requires PHP `>=8.5` and Composer `^2.8.2`.', $updated);
+        self::assertStringNotContainsString('minimum-stability', $updated);
+        self::assertStringNotContainsString('prefer-stable', $updated);
+        self::assertStringContainsString("composer config 'allow-plugins.example/renamed' true", $updated);
+        self::assertStringContainsString("composer require --dev 'example/renamed:^2.0.0'\n", $updated);
+
+        // Lock-free fallback still discovers allowed plugins declared in require without leaking dev plugins.
+        $noLockPackage = $package;
+        $noLockPackage['require']['vendor/example-plugin'] = '^1.0';
+        $withoutLock = PackageInstallGuide::render($template, $noLockPackage, null, '1.4.0');
+        self::assertStringContainsString("composer config 'allow-plugins.vendor/example-plugin' true", $withoutLock);
+        self::assertStringNotContainsString('allow-plugins.vendor/dev-plugin', $withoutLock);
+
+        // End-to-end check via generate-command-guide.php on a fixture copy.
+        [$fixtureRoot, $script] = $this->copyGuideFixture();
+        $readmePath = $fixtureRoot.'/README.md';
+        $before = file_get_contents($readmePath);
+        self::assertIsString($before);
+        $manifestPath = $fixtureRoot.'/composer.json';
+        $manifest = json_decode((string) file_get_contents($manifestPath), true, 512, JSON_THROW_ON_ERROR);
+        $manifest['name'] = 'example/renamed';
+        $manifest['require']['php'] = '>=8.5';
+        file_put_contents($manifestPath, json_encode($manifest, JSON_THROW_ON_ERROR));
+
+        [$status, , $error] = $this->runProcess([PHP_BINARY, $script, '--check']);
+        self::assertSame(1, $status, $error);
+        self::assertStringContainsString('Stale package install guide', $error);
+        self::assertSame($before, file_get_contents($readmePath), 'check leaves README.md intact');
+
+        [$status, , $error] = $this->runProcess([PHP_BINARY, $script]);
+        self::assertSame(0, $status, $error);
+        $after = (string) file_get_contents($readmePath);
+        self::assertStringContainsString("composer require --dev 'example/renamed:^", $after);
+        self::assertStringContainsString('>=8.5', $after);
+        self::assertStringNotContainsString('xormania/uxor:^', $after);
+        self::assertSame(0, $this->runProcess([PHP_BINARY, $script, '--check'])[0]);
+    }
+
+    public function testInstalledCliAndMateReadBothPackageGuides(): void
+    {
+        $root = dirname(__DIR__);
+        $bundle = $root.'/resources/uxor';
+        $index = json_decode((string) file_get_contents($bundle.'/index.json'), true, 512, JSON_THROW_ON_ERROR);
+        $command = new CommandTester((new Application())->find('reference'));
+        $mate = new Capabilities(Operations::create(), $root);
+
+        foreach (['INSTALL.md', 'FOR-AGENTS.md', 'docs/GUIDE.md', 'docs/APPLICATION-TESTING.md'] as $path) {
+            $segments = explode('/', $path);
+            $resource = 1 === count($segments)
+                ? $mate->reference($segments[0])
+                : $mate->nestedReference($segments[0], $segments[1]);
+            self::assertSame('completed', $resource['status'], $path);
+            self::assertSame($path, $resource['data']['path']);
+            self::assertSame($index['documents'][$path]['sha256'], $resource['data']['sha256']);
+
+            $toolRead = $mate->readReference($path, 0, 512);
+            self::assertSame('completed', $toolRead['status'], $path);
+            self::assertSame($index['documents'][$path]['sha256'], $toolRead['data']['sha256']);
+
+            $offset = 0;
+            $text = '';
+            do {
+                $status = $command->execute(['path' => $path, '--offset' => $offset, '--limit' => 512, '--format' => 'json']);
+                self::assertSame(0, $status, $command->getDisplay());
+                $page = json_decode($command->getDisplay(), true, 512, JSON_THROW_ON_ERROR)['data'];
+                self::assertSame($offset, $page['offset']);
+                self::assertNotSame('', $page['content']);
+                self::assertLessThanOrEqual(512, strlen($page['content']));
+                $text .= $page['content'];
+                $offset = $page['next_offset'];
+                if (null !== $offset) {
+                    self::assertSame(strlen($text), $offset);
+                }
+            } while (null !== $offset);
+            self::assertSame(file_get_contents($bundle.'/docs/'.$path), $text, $path);
+        }
+
+        // Both shipped companion guides live at package root and stay synchronized with generated sections.
+        foreach (['README.md', 'OPERATIONS.md'] as $guide) {
+            self::assertFileExists($root.'/'.$guide);
+            self::assertNotSame('', trim((string) file_get_contents($root.'/'.$guide)));
+        }
+        [$status, , $error] = $this->runProcess([PHP_BINARY, $root.'/tools/generate-command-guide.php', '--check']);
+        self::assertSame(0, $status, $error);
+    }
+
+    public function testTheCommandGuideRejectsDriftAndRestoresTheInstalledCommandDefinition(): void
+    {
+        [$fixtureRoot, $script] = $this->copyGuideFixture();
+        $guide = $fixtureRoot.'/OPERATIONS.md';
+        $current = file_get_contents($guide);
+        self::assertIsString($current);
+
+        $application = new Application();
+        foreach (['catalog', 'component', 'doctor', 'inspect', 'mate', 'reference', 'workflow'] as $name) {
+            self::assertStringContainsString('### `'.$name.'`', $current);
+        }
+        $description = $application->find('doctor')->getDefinition()->getOption('asset-profile')->getDescription();
+        self::assertStringContainsString($description, $current);
+
+        $stale = str_replace($description, 'Stale option description.', $current);
+        self::assertNotSame($current, $stale);
+        file_put_contents($guide, $stale);
+
+        [$status, , $error] = $this->runProcess([PHP_BINARY, $script, '--check']);
+        self::assertSame(1, $status, $error);
+        self::assertStringContainsString('Stale CLI command reference', $error);
+        self::assertSame($stale, file_get_contents($guide));
+
+        [$status, , $error] = $this->runProcess([PHP_BINARY, $script]);
+        self::assertSame(0, $status, $error);
+        self::assertSame($current, file_get_contents($guide));
+        self::assertSame(0, $this->runProcess([PHP_BINARY, $script, '--check'])[0]);
+    }
+
+    public function testNoReleaseInTheChangelogIsAnErrorNeverABranch(): void
+    {
+        file_put_contents($this->source.'/CHANGELOG.md', "# Changelog\n\n## [Unreleased]\n\n- A fix.\n");
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('no `## [X.Y.Z]` heading');
+        (new ReferenceGenerator())->build($this->source);
+    }
+
+    public function testWrongRefIsRejected(): void
+    {
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('--ref');
+        (new ReferenceGenerator())->build($this->source, '../main');
+    }
+
+    public function testSymbolicLinkInputIsRejected(): void
+    {
+        unlink($this->source.'/INSTALL.md');
+        symlink($this->source.'/NOTICE', $this->source.'/INSTALL.md');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('not a regular file');
+        (new ReferenceGenerator())->build($this->source);
+    }
+
+    public function testCatalogDriftIsRejected(): void
+    {
+        file_put_contents($this->source.'/docs/RECIPES.md', "# No components listed\n");
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('catalog and recipe manifest directories do not match');
+        (new ReferenceGenerator())->build($this->source);
+    }
+
+    public function testMissingRecipeDependencyIsRejected(): void
+    {
+        file_put_contents($this->source.'/button/manifest.json', '{"name":"Button","dependencies":{"recipe":["missing"]}}');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('depends on missing recipe');
+        (new ReferenceGenerator())->build($this->source);
+    }
+
+    public function testBrokenLinkIsRejected(): void
+    {
+        file_put_contents($this->source.'/docs/GUIDE.md', "# Guide\n\n[Gone](../tools/gone.php)\n");
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('link target is missing');
+        (new ReferenceGenerator())->build($this->source);
+    }
+
+    public function testUnversionedAgentInstructionLinksAreRejectedInBundledReferences(): void
+    {
+        $generator = new ReferenceGenerator();
+
+        // Repository-only live-site endpoints inside bundle:omit markers are stripped and HEAD links pin to the release ref.
+        file_put_contents(
+            $this->source.'/README.md',
+            "# Fixture\n\n[Contrib](https://github.com/xormania/uxor/blob/HEAD/CONTRIBUTING.md)\n\n"
+            ."<!-- bundle:omit:start -->\nLatest: [llms](https://xormania.github.io/uxor/llms.txt) · [recipes](https://xormania.github.io/uxor/recipes.json)\n<!-- bundle:omit:end -->\n",
+        );
+        $built = $generator->build($this->source);
+        self::assertStringContainsString('[Contrib](https://github.com/xormania/uxor/blob/1.4.0/CONTRIBUTING.md)', $built['docs/README.md']);
+        self::assertStringNotContainsString('llms.txt', $built['docs/README.md']);
+        self::assertStringNotContainsString('recipes.json', $built['docs/README.md']);
+
+        // Unversioned agent-instruction URLs outside bundle:omit must fail bundle generation.
+        foreach (['llms.txt', 'llms-full.txt', 'recipes.json'] as $endpoint) {
+            file_put_contents($this->source.'/README.md', "# Fixture\n\n[Index](https://xormania.github.io/uxor/{$endpoint})\n");
+            try {
+                $generator->build($this->source);
+                self::fail("Expected unversioned {$endpoint} link to be rejected.");
+            } catch (RuntimeException $exception) {
+                self::assertStringContainsString('Unversioned agent-instruction link is forbidden', $exception->getMessage());
+            }
+        }
+    }
+
+    public function testPackagedDocumentsHaveValidHashesAndLocalDestinations(): void
+    {
+        $root = dirname(__DIR__).'/resources/uxor';
+        $index = json_decode((string) file_get_contents($root.'/index.json'), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame(ReferenceGenerator::SCHEMA_VERSION, $index['schema_version']);
+        self::assertArrayNotHasKey('revision', $index['source']);
+        self::assertSame(ReferenceGenerator::REPOSITORY, $index['source']['repository']);
+        self::assertMatchesRegularExpression('/^\d+\.\d+\.\d+$/', $index['source']['ref']);
+        self::assertSame(self::inputsDigest($index), $index['source']['inputs_sha256']);
+        self::assertSame($index['source'], (new ReferenceBundle($root))->metadata());
+        self::assertNotEmpty($index['components']);
+        foreach ($index['components'] as $name => $component) {
+            self::assertArrayHasKey($component['documentation'], $index['documents'], $name);
+            self::assertSame(ReferenceGenerator::REPOSITORY.'/tree/'.$index['source']['ref'].'/'.$name, $component['source_url']);
+            foreach ($component['manifest']['dependencies']['recipe'] ?? [] as $dependency) {
+                self::assertArrayHasKey($dependency, $index['components'], $name.' -> '.$dependency);
+            }
+        }
+        foreach ($index['documents'] as $key => $document) {
+            self::assertSame('docs/'.$key, $document['path']);
+            $path = $root.'/'.$document['path'];
+            self::assertFileExists($path);
+            self::assertSame($document['sha256'], hash_file('sha256', $path), $key);
+            self::assertSame(ReferenceGenerator::REPOSITORY.'/blob/'.$index['source']['ref'].'/'.$key, $document['source_url']);
+            if (!str_ends_with($path, '.md')) {
+                continue;
+            }
+            $markdown = (string) file_get_contents($path);
+            self::assertDoesNotMatchRegularExpression(
+                '~https://xormania\.github\.io/uxor/(?:llms(?:-full)?\.txt|recipes\.json)\b~i',
+                $markdown,
+                $key.' must not advertise unversioned agent-instruction endpoints in the version-pinned bundle',
+            );
+            self::assertDoesNotMatchRegularExpression(
+                '~https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/~',
+                $markdown,
+                $key.' must pin repository links to the release ref',
+            );
+            preg_match_all('/!?\[[^\]\n]*\]\(([^\s)]+)\)/', $markdown, $matches);
+            foreach ($matches[1] as $target) {
+                if (preg_match('~^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)~', $target)) {
+                    continue;
+                }
+                $relative = preg_split('/[?#]/', $target, 2)[0];
+                $resolved = realpath(dirname($path).'/'.rawurldecode($relative));
+                self::assertNotFalse($resolved, $key.' -> '.$target);
+                self::assertStringStartsWith(realpath($root.'/docs').'/', $resolved, $key.' -> '.$target);
+            }
+        }
+    }
+
+    public function testCopiedSkillsCanUseResourcesWithoutEscapingTheirDirectories(): void
+    {
+        foreach (['uxor-setup', 'uxor-build', 'uxor-verify'] as $name) {
+            $content = (string) file_get_contents(dirname(__DIR__).'/skills/'.$name.'/SKILL.md');
+            self::assertStringStartsWith("---\nname: ".$name."\n", $content);
+            self::assertStringContainsString('uxor://reference/', $content);
+            self::assertStringNotContainsString('](../', $content);
+            self::assertStringNotContainsString('packages/uxor/resources/uxor/docs/', $content);
+        }
+    }
+
+    public function testBundledCatalogAndWorkflowLoadCleanlyWithoutMonorepoLeaks(): void
+    {
+        $bundle = new ReferenceBundle();
+        $catalog = $bundle->catalog(query: 'kbd', limit: 10);
+        self::assertGreaterThanOrEqual(1, $catalog['total']);
+        self::assertContains('kbd', array_column($catalog['items'], 'name'));
+
+        $component = $bundle->component('kbd');
+        self::assertSame('kbd/README.md', $component['documentation']);
+        self::assertStringContainsString('Kbd', $bundle->document('kbd/README.md')['content']);
+
+        $workflow = $bundle->workflow('customer-management');
+        self::assertStringContainsString('AbstractDataTable', $workflow['content']);
+        self::assertStringNotContainsString('uxorscient', $workflow['content']);
+        self::assertStringNotContainsString('packages/uxor/dev', $workflow['content']);
+    }
+
+    /** The inputs' digest, recomputed from the hashes the index records for each input. */
+    private static function inputsDigest(array $index): string
+    {
+        $inputs = [
+            'manifest.json' => $index['source']['manifest_sha256'],
+        ];
+        foreach ($index['components'] as $name => $component) {
+            $inputs[$name.'/manifest.json'] = $component['manifest_sha256'];
+        }
+        foreach ($index['documents'] as $path => $document) {
+            $inputs[$path] = $document['source_sha256'];
+        }
+
+        return ReferenceGenerator::inputsDigest($inputs);
+    }
+
+    /** @return array{string, string} fixture root and path to copied generate-command-guide.php */
+    private function copyGuideFixture(): array
+    {
+        $root = dirname(__DIR__);
+        $fixture = $this->directory.'/guide-fixture';
+        mkdir($fixture.'/tools', 0777, true);
+        mkdir($fixture.'/resources/uxor', 0777, true);
+        foreach ([
+            'tools/generate-command-guide.php',
+            'tools/PackageInstallGuide.php',
+            'OPERATIONS.md',
+            'README.md',
+            'CHANGELOG.md',
+            'composer.json',
+            'resources/uxor/index.json',
+        ] as $file) {
+            copy($root.'/'.$file, $fixture.'/'.$file);
+        }
+        if (is_file($root.'/composer.lock')) {
+            copy($root.'/composer.lock', $fixture.'/composer.lock');
+        }
+        symlink($root.'/vendor', $fixture.'/vendor');
+
+        return [$fixture, $fixture.'/tools/generate-command-guide.php'];
+    }
+
+    /**
+     * Runs generate-reference.php on the fixture.
+     *
+     * @param list<string> $arguments
+     *
+     * @return array{int, string, string}
+     */
+    private function referenceScript(array $arguments): array
+    {
+        return $this->runProcess([
+            PHP_BINARY,
+            dirname(__DIR__).'/tools/generate-reference.php',
+            '--source='.$this->source,
+            '--output='.$this->output,
+            ...$arguments,
+        ]);
+    }
+
+    /**
+     * @param list<string> $command
+     *
+     * @return array{int, string, string}
+     */
+    private function runProcess(array $command): array
+    {
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        if (!is_resource($process)) {
+            throw new RuntimeException('Cannot start subprocess: '.$command[0]);
+        }
+        $output = (string) stream_get_contents($pipes[1]);
+        $error = (string) stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+
+        return [proc_close($process), $output, $error];
+    }
+
+    /** @param list<string> $arguments */
+    private function git(array $arguments): string
+    {
+        [$status, $output, $error] = $this->runProcess(['git', '-C', $this->source, ...$arguments]);
+        if (0 !== $status) {
+            throw new RuntimeException('Fixture Git failed: '.$error);
+        }
+
+        return trim($output);
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "name": "xormania/uxor",
+    "description": "UXor Symfony UX Toolkit companion: bundled component references, wiring checks, workflows, and Mate tools.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/xormania/uxor",
+    "support": {
+        "issues": "https://github.com/xormania/uxor-companion/issues",
+        "source": "https://github.com/xormania/uxor-companion"
+    },
+    "authors": [
+        {
+            "name": "xormania"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "symfony/ai-mate": "^1.0.0-BETA1",
+        "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
+        "symfony/console": "^7.4 || ^8.0",
+        "symfony/http-client": "^7.4 || ^8.0",
+        "symfony/ux-toolkit": "^3.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.4",
+        "symfony/filesystem": "^7.4 || ^8.0"
+    },
+    "suggest": {
+        "symfony/ai-symfony-mate-extension": "Inspect Symfony services, routes, and profiler profiles through Mate",
+        "xormania/symfony-dev": "Configurable Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and Symfony debug/profiler tooling"
+    },
+    "autoload": {
+        "psr-4": {
+            "Xormania\\UXor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Xormania\\UXor\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/uxor"
+    ],
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/ai-mate-composer-plugin": true
+        }
+    },
+    "extra": {
+        "ai-mate": {
+            "scan-dirs": [
+                "src/Mate"
+            ],
+            "includes": [
+                "config/services.php"
+            ],
+            "instructions": "INSTRUCTIONS.md",
+            "skills": [
+                "skills"
+            ]
+        }
+    },
+    "scripts": {
+        "docs:check": "@php tools/generate-command-guide.php --check",
+        "docs:generate": "@php tools/generate-command-guide.php",
+        "test": "@php vendor/bin/phpunit -c phpunit.xml.dist"
+    }
+}

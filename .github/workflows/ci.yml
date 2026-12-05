@@ -1,0 +1,167 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  schedule:
+    - cron: '23 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    name: Lint and metadata checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+      SHELLCHECK_VERSION: 0.11.0
+      SHELLCHECK_SHA256: 8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: PHP syntax check
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -l bin/uxor
+          find config src tests tools -name '*.php' -print0 | xargs -0 -r -n1 php -l
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies and verify generated guides
+        run: |
+          composer update --no-interaction --no-progress
+          composer run docs:check
+
+      - name: Install pinned actionlint and ShellCheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin" "$RUNNER_TEMP/downloads"
+          cd "$RUNNER_TEMP/downloads"
+          curl -fsSLo actionlint.tar.gz "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLo shellcheck.tar.xz "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          printf '%s  %s\n' "$ACTIONLINT_SHA256" actionlint.tar.gz "$SHELLCHECK_SHA256" shellcheck.tar.xz | sha256sum --check --strict
+          tar -xzf actionlint.tar.gz -C "$RUNNER_TEMP/bin" actionlint
+          tar -xJf shellcheck.tar.xz -C "$RUNNER_TEMP/bin" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+
+      - name: Lint workflows and shell scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/bin/actionlint" -shellcheck="$RUNNER_TEMP/bin/shellcheck" -pyflakes=
+          "$RUNNER_TEMP/bin/shellcheck" tools/release-plan.sh
+
+      - name: Compile Python tools and run Python unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/check_attribution.py tools/check-package.py tests/test_attribution.py tests/test_package_release_target.py
+          python3 -m unittest discover -s tests -v
+
+      - name: Audit commit and pull request attribution
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_attribution.py \
+            --audit \
+            --head "$HEAD_SHA" \
+            --event-path "$GITHUB_EVENT_PATH"
+
+  test:
+    name: PHP ${{ matrix.php }} (${{ matrix.deps }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4']
+        deps: [highest, lowest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies
+        env:
+          DEPS: ${{ matrix.deps }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$DEPS" = "lowest" ]; then
+            composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+          else
+            composer update --no-interaction --no-progress
+          fi
+
+      - name: Run PHPUnit
+        run: composer test
+
+  archive-consumer:
+    name: Export archive and consumer check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Verify exported archive and consumer installation
+        run: python3 tools/check-package.py --consumer
+
+  checks:
+    name: checks
+    if: always()
+    needs: [lint, test, archive-consumer]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify all required CI jobs passed
+        env:
+          LINT: ${{ needs.lint.result }}
+          TEST: ${{ needs.test.result }}
+          ARCHIVE_CONSUMER: ${{ needs.archive-consumer.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$LINT" = success
+          test "$TEST" = success
+          test "$ARCHIVE_CONSUMER" = success

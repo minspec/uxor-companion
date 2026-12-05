@@ -1,0 +1,156 @@
+name: Sync Kit References
+
+# Resolve the latest published stable release of xormania/uxor from GitHub's Releases API alone.
+# No workflow_dispatch input chooses what is checked out (preventing default-branch cache poisoning);
+# an optional expected_version input is only compared against the published latest release.
+on:
+  workflow_dispatch:
+    inputs:
+      expected_version:
+        description: 'Optional expected xormania/uxor release tag (X.Y.Z); must match the latest published Release'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    name: Resolve latest published kit release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      commit: ${{ steps.release.outputs.commit }}
+    steps:
+      - name: Read latest published xormania/uxor release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(gh api 'repos/xormania/uxor/releases/latest' --jq .tag_name 2>/dev/null || true)
+          if [ -z "$version" ]; then
+            echo '::error::No published xormania/uxor release found.'
+            exit 1
+          fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The latest xormania/uxor release '$version' is not a semantic version X.Y.Z."
+            exit 1
+          fi
+          published=$(gh api "repos/xormania/uxor/releases/tags/$version" \
+            --jq 'select(.draft == false and .prerelease == false) | .tag_name' 2>/dev/null || true)
+          if [ -z "$published" ]; then
+            echo "::error::$version is not a published stable release."
+            exit 1
+          fi
+          commit=$(gh api "repos/xormania/uxor/commits/$version" --jq .sha)
+          if [[ ! "$commit" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]; then
+            echo "::error::$version did not resolve to a commit SHA."
+            exit 1
+          fi
+          printf 'version=%s\ncommit=%s\n' "$version" "$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Compare optional expected version
+        if: inputs.expected_version != ''
+        env:
+          EXPECTED: ${{ inputs.expected_version }}
+          VERSION: ${{ steps.release.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EXPECTED" != "$VERSION" ]; then
+            echo "::error::Expected $EXPECTED, but latest published xormania/uxor release is $VERSION."
+            exit 1
+          fi
+
+  sync-and-verify:
+    name: Sync references from published kit release and verify
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out uxor-companion
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Fetch published xormania/uxor release, regenerate references, and verify
+        env:
+          KIT_REF: ${{ needs.resolve.outputs.version }}
+          KIT_COMMIT: ${{ needs.resolve.outputs.commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          kit_dir="$(mktemp -d)"
+          dest="$(mktemp -d)"
+          trap 'rm -rf "$kit_dir" "$dest"' EXIT
+
+          git -c core.hooksPath=/dev/null clone --quiet --depth 1 --branch "$KIT_REF" \
+            https://github.com/xormania/uxor.git "$kit_dir"
+          actual_commit="$(git -C "$kit_dir" rev-parse HEAD)"
+          if [ "$actual_commit" != "$KIT_COMMIT" ]; then
+            echo "::error::Cloned $KIT_REF at $actual_commit, expected $KIT_COMMIT."
+            exit 1
+          fi
+
+          php tools/generate-reference.php --source="$kit_dir" --ref="$KIT_REF"
+          php tools/generate-reference.php --source="$kit_dir" --ref="$KIT_REF" --check
+
+          composer update --no-interaction --no-progress
+          composer test
+          composer run docs:generate
+          composer run docs:check
+
+          # shellcheck disable=SC2016 # the dollar signs are PHP's
+          php -r '
+            require "vendor/autoload.php";
+            $fs = new Symfony\Component\Filesystem\Filesystem();
+            $factory = new Symfony\UX\Toolkit\Kit\KitFactory(
+              $fs,
+              new Symfony\UX\Toolkit\Kit\KitSynchronizer($fs, new Symfony\UX\Toolkit\Recipe\RecipeSynchronizer()),
+            );
+            $kit = $factory->createKitFromAbsolutePath($argv[1]);
+            $recipe = $kit->getRecipe("kbd");
+            if (null === $recipe) {
+              fwrite(STDERR, "Recipe kbd missing from kit.\n");
+              exit(1);
+            }
+            $installer = new Symfony\UX\Toolkit\Installer\Installer($fs, static fn (): bool => true);
+            $installer->installRecipe($kit, $recipe, $argv[2], true);
+            if (!is_file($argv[2]."/templates/components/Kbd.html.twig")) {
+              fwrite(STDERR, "Expected Kbd.html.twig was not installed.\n");
+              exit(1);
+            }
+            echo "Verified Toolkit recipe installation: kbd\n";
+          ' "$kit_dir" "$dest"
+
+      - name: Verify exported archive and consumer installation with synced references
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- resources/uxor README.md OPERATIONS.md; then
+            git -c user.name='sync-check' -c user.email='sync-check@example.invalid' \
+              commit -q -m 'chore(references): temporary sync verification commit' -- resources/uxor README.md OPERATIONS.md
+          fi
+          python3 tools/check-package.py --consumer
+
+      - name: Summarize reference sync
+        env:
+          KIT_REF: ${{ needs.resolve.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "### Kit reference sync verification (\`$KIT_REF\`)"
+            echo ""
+            echo "Bundled references regenerated from \`xormania/uxor@$KIT_REF\`, verified with PHPUnit, real Toolkit \`kbd\` installation, and \`tools/check-package.py --consumer\`."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,129 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Xormania\UXor;
+
+/**
+ * Per-application UXor companion configuration loaded from composer.json extra.uxor.
+ * All paths are project-relative so custom Symfony layouts never collide with defaults.
+ */
+final readonly class Config
+{
+    public const DEFAULT_KIT_SOURCE = 'https://github.com/xormania/uxor';
+    public const DEFAULT_COMPONENT_PATHS = [
+        'templates/components',
+        'templates/uxor',
+        'src/UXor',
+        'assets/controllers',
+        'assets/lib',
+    ];
+
+    /**
+     * @param list<string> $componentPaths
+     */
+    public function __construct(
+        public string $assetProfile = 'auto',
+        public string $kitSource = self::DEFAULT_KIT_SOURCE,
+        public array $componentPaths = self::DEFAULT_COMPONENT_PATHS,
+        public string $importmap = 'importmap.php',
+        public string $controllersDir = 'assets/controllers',
+        public string $controllersJson = 'assets/controllers.json',
+        public string $stylesDir = 'assets/styles',
+        public string $appStylesheet = 'assets/styles/app.css',
+        public string $bootstrapJs = 'assets/bootstrap.js',
+        public string $console = 'bin/console',
+    ) {
+        if (!in_array($this->assetProfile, ['auto', 'assetmapper', 'custom'], true)) {
+            throw new \InvalidArgumentException('extra.uxor.asset-profile must be auto, assetmapper, or custom.');
+        }
+    }
+
+    public static function fromComposer(array $composer): self
+    {
+        $raw = $composer['extra']['uxor'] ?? [];
+        if (!is_array($raw)) {
+            throw new \InvalidArgumentException('composer.json extra.uxor must be an object.');
+        }
+
+        $assetProfile = self::stringOption($raw, 'asset-profile', 'auto');
+        $kitSource = self::stringOption($raw, 'kit-source', self::DEFAULT_KIT_SOURCE);
+
+        $componentPaths = self::DEFAULT_COMPONENT_PATHS;
+        if (array_key_exists('component-paths', $raw)) {
+            if (!is_array($raw['component-paths']) || !array_is_list($raw['component-paths'])) {
+                throw new \InvalidArgumentException('extra.uxor.component-paths must be a list of project-relative paths.');
+            }
+            $componentPaths = array_map(
+                static function (mixed $path): string {
+                    if (!is_string($path)) {
+                        throw new \InvalidArgumentException('extra.uxor.component-paths entries must be strings.');
+                    }
+
+                    return ProjectPath::relative($path);
+                },
+                $raw['component-paths'],
+            );
+        }
+
+        $paths = $raw['paths'] ?? [];
+        if (!is_array($paths)) {
+            throw new \InvalidArgumentException('extra.uxor.paths must be an object.');
+        }
+
+        return new self(
+            assetProfile: $assetProfile,
+            kitSource: $kitSource,
+            componentPaths: $componentPaths,
+            importmap: self::pathOption($paths, 'importmap', 'importmap.php'),
+            controllersDir: self::pathOption($paths, 'controllers-dir', 'assets/controllers'),
+            controllersJson: self::pathOption($paths, 'controllers-json', 'assets/controllers.json'),
+            stylesDir: self::pathOption($paths, 'styles-dir', 'assets/styles'),
+            appStylesheet: self::pathOption($paths, 'app-stylesheet', 'assets/styles/app.css'),
+            bootstrapJs: self::pathOption($paths, 'bootstrap-js', 'assets/bootstrap.js'),
+            console: self::pathOption($paths, 'console', 'bin/console'),
+        );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'asset_profile' => $this->assetProfile,
+            'kit_source' => $this->kitSource,
+            'component_paths' => $this->componentPaths,
+            'paths' => [
+                'importmap' => $this->importmap,
+                'controllers_dir' => $this->controllersDir,
+                'controllers_json' => $this->controllersJson,
+                'styles_dir' => $this->stylesDir,
+                'app_stylesheet' => $this->appStylesheet,
+                'bootstrap_js' => $this->bootstrapJs,
+                'console' => $this->console,
+            ],
+        ];
+    }
+
+    private static function stringOption(array $raw, string $key, string $default): string
+    {
+        if (!array_key_exists($key, $raw)) {
+            return $default;
+        }
+        if (!is_string($raw[$key]) || '' === trim($raw[$key])) {
+            throw new \InvalidArgumentException(sprintf('extra.uxor.%s must be a non-empty string.', $key));
+        }
+
+        return $raw[$key];
+    }
+
+    private static function pathOption(array $paths, string $key, string $default): string
+    {
+        if (!array_key_exists($key, $paths)) {
+            return $default;
+        }
+        if (!is_string($paths[$key])) {
+            throw new \InvalidArgumentException(sprintf('extra.uxor.paths.%s must be a project-relative path string.', $key));
+        }
+
+        return ProjectPath::relative($paths[$key]);
+    }
+}
