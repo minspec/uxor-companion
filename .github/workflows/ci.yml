@@ -103,7 +103,8 @@ jobs:
           php -l dev/app/bin/console
           php -l dev/app/importmap.php
           php -l dev/check-workflow-runtime.php
-          find config src tests tools dev/app/config dev/app/public dev/app/src -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          php -l website/bin/build
+          find config src tests tools dev/app/config dev/app/public dev/app/src website/src website/tests -name '*.php' -print0 | xargs -0 -r -n1 php -l
 
       - name: Validate composer.json
         run: composer validate --strict
@@ -206,6 +207,42 @@ jobs:
       - name: Run PHPUnit
         run: composer test
 
+  website:
+    name: Static documentation site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache website Composer download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-website-${{ runner.os }}-${{ hashFiles('website/composer.lock') }}
+          restore-keys: composer-website-${{ runner.os }}-
+
+      - name: Validate and build documentation website
+        shell: bash
+        run: |
+          set -euo pipefail
+          composer validate --strict --working-dir=website
+          composer install --working-dir=website --no-interaction --no-progress
+          website/vendor/bin/phpunit -c website/phpunit.xml.dist
+          php website/bin/build \
+            --output="$RUNNER_TEMP/site" \
+            --base-path="/${GITHUB_REPOSITORY#*/}" \
+            --branch=main \
+            --check-links
+
   archive-consumer:
     name: Export archive and consumer check
     needs: changes
@@ -239,7 +276,7 @@ jobs:
   checks:
     name: checks
     if: always()
-    needs: [changes, lint, test, archive-consumer]
+    needs: [changes, lint, test, website, archive-consumer]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -248,6 +285,7 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           LINT: ${{ needs.lint.result }}
           TEST: ${{ needs.test.result }}
+          WEBSITE: ${{ needs.website.result }}
           ARCHIVE_CONSUMER: ${{ needs.archive-consumer.result }}
           ARCHIVE_SELECTED: ${{ needs.changes.outputs.archive_consumer }}
           CLASSIFICATION_REASON: ${{ needs.changes.outputs.reason }}
@@ -266,6 +304,10 @@ jobs:
           fi
           if [ "$TEST" != success ]; then
             echo "::error::test job did not succeed ($TEST)"
+            status=1
+          fi
+          if [ "$WEBSITE" != success ]; then
+            echo "::error::website job did not succeed ($WEBSITE)"
             status=1
           fi
 
@@ -304,6 +346,7 @@ jobs:
             echo "| \`changes\` | always | \`$CHANGES\` |"
             echo "| \`lint\` | always | \`$LINT\` |"
             echo "| \`test\` | always | \`$TEST\` |"
+            echo "| \`website\` | always | \`$WEBSITE\` |"
             echo "| \`archive-consumer\` | \`$archive_selection\` | \`$ARCHIVE_CONSUMER\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 

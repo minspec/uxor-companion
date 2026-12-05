@@ -10,6 +10,8 @@ on:
       - dev/app/composer.lock
       - dev/package.json
       - dev/package-lock.json
+      - website/composer.json
+      - website/composer.lock
       - .github/workflows/audit.yml
   workflow_dispatch:
 
@@ -44,6 +46,9 @@ jobs:
 
       - name: Run composer audit on dev/app lockfile
         run: composer audit --working-dir=dev/app --locked
+
+      - name: Run composer audit on website lockfile
+        run: composer audit --working-dir=website --locked
 
   npm-audit:
     name: npm advisory audit

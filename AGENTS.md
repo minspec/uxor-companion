@@ -34,7 +34,7 @@ python3 tools/check-package.py --consumer
 python3 scripts/check_attribution.py --audit --head HEAD
 ```
 
-For changes affecting the customer workflow consumer harness or workflow recipes, also run `bash dev/check-workflow.sh` (see [dev/README.md](dev/README.md)).
+For changes affecting the customer workflow consumer harness or workflow recipes, also run `bash dev/check-workflow.sh` (see [dev/README.md](dev/README.md)). For documentation website or theme changes, see [website/README.md](website/README.md).
 
 All repository-only files, tests, scripts, docs, and tooling must be listed with `export-ignore` in
 `.gitattributes` and excluded from `git archive HEAD` (verified by `tools/check-package.py`).

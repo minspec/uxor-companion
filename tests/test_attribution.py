@@ -629,10 +629,11 @@ class AttributionTests(unittest.TestCase):
 
         ci = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertIn("scripts/check_attribution.py", ci)
-        self.assertIn("needs: [changes, lint, test, archive-consumer]", ci)
+        self.assertIn("needs: [changes, lint, test, website, archive-consumer]", ci)
         self.assertIn('[ "$CHANGES" != success ]', ci)
         self.assertIn('[ "$LINT" != success ]', ci)
         self.assertIn('[ "$TEST" != success ]', ci)
+        self.assertIn('[ "$WEBSITE" != success ]', ci)
         self.assertIn('[ "$ARCHIVE_CONSUMER" != success ]', ci)
         self.assertIn('[ "$ARCHIVE_CONSUMER" != skipped ]', ci)
 

@@ -9,8 +9,8 @@ The stable status contexts required on `main` are:
 - `checks` (GitHub Actions, app ID `15368`) — `CI`'s stable aggregate gate covering `lint`
   (PHP syntax, `composer validate --strict`, `composer run docs:check`, pinned `actionlint`
   and `ShellCheck`, Python unit tests, and full-history + pull-request attribution audit),
-  `test` (PHP 8.4 highest and `--prefer-lowest --prefer-stable`), and conditional
-  `archive-consumer` (`tools/check-package.py --consumer`).
+  `test` (PHP 8.4 highest and `--prefer-lowest --prefer-stable`), `website` (static docs build
+  and tests), and conditional `archive-consumer` (`tools/check-package.py --consumer`).
 - `CodeQL` — static security analysis for `actions`, `javascript-typescript`, and `python`.
 
 Keep the `checks` context name stable when changing individual job structure. Do not require
