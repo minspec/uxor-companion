@@ -643,10 +643,12 @@ class AttributionTests(unittest.TestCase):
         self.assertNotIn("ref: ${{ github.event.pull_request.head.sha }}", trusted)
 
         ci = (ROOT / ".github/workflows/ci.yml").read_text()
-        self.assertIn("needs: [lint, test, archive-consumer]", ci)
-        self.assertIn('test "$LINT" = success', ci)
-        self.assertIn('test "$TEST" = success', ci)
-        self.assertIn('test "$ARCHIVE_CONSUMER" = success', ci)
+        self.assertIn("needs: [changes, lint, test, archive-consumer]", ci)
+        self.assertIn('[ "$CHANGES" != success ]', ci)
+        self.assertIn('[ "$LINT" != success ]', ci)
+        self.assertIn('[ "$TEST" != success ]', ci)
+        self.assertIn('[ "$ARCHIVE_CONSUMER" != success ]', ci)
+        self.assertIn('[ "$ARCHIVE_CONSUMER" != skipped ]', ci)
 
 
 if __name__ == "__main__":
