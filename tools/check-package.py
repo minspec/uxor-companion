@@ -1,0 +1,575 @@
+#!/usr/bin/env python3
+"""Verify the exported Composer archive of xormania/uxor and optional real consumer installation.
+
+The archive is `git archive HEAD` (or `--revision`), checked against an explicit allowlist and
+denylist kept independent of `.gitattributes` so this script is the oracle for what the export
+rules must produce. With `--consumer`, installs the exported tarball via Composer into a
+throwaway consumer project and exercises both `vendor/bin/uxor` and `vendor/bin/mate`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_NAME = "xormania/uxor"
+UPSTREAM = "https://github.com/xormania/uxor-companion.git"
+RELEASE_NUMBER = r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}"
+COMMIT_SHA = r"(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})"
+
+# Development-only content: no exported path may be inside these directories or be one of these files.
+DEVELOPMENT_DIRECTORIES = (
+    ".agents",
+    ".claude",
+    ".git",
+    ".github",
+    ".phpunit.cache",
+    "dev",
+    "docs",
+    "out",
+    "scripts",
+    "tests",
+    "tools",
+    "var",
+    "vendor",
+)
+DEVELOPMENT_FILES = {
+    ".editorconfig",
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "composer.lock",
+    "phpunit.xml.dist",
+}
+
+# Shipped package payload allowlist: anything outside these root files and directories is refused.
+SHIPPED_DIRECTORIES = ("bin", "config", "resources", "skills", "src")
+ROOT_FILES = {"INSTRUCTIONS.md", "LICENSE", "NOTICE", "OPERATIONS.md", "README.md", "composer.json"}
+ENTRY_DOCUMENTS = ("README.md", "OPERATIONS.md", "INSTRUCTIONS.md")
+REQUIRED_FILES = (
+    "composer.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "INSTRUCTIONS.md",
+    "OPERATIONS.md",
+    "bin/uxor",
+    "config/services.php",
+    "resources/uxor/index.json",
+    "resources/workflows/customer-management.md",
+)
+PACKAGE_INSTRUCTIONS_HEADING = "Building with UXor"
+MATE_TOOLS = (
+    "uxor_catalog",
+    "uxor_component",
+    "uxor_doctor",
+    "uxor_project",
+    "uxor_reference",
+    "uxor_workflow",
+)
+SKILL_NAMES = ("uxor-build", "uxor-setup", "uxor-verify")
+
+
+def composer_command() -> list[str]:
+    """Run Composer; a PHAR or PHP script runs with PHP_BIN when it is set."""
+    executable = os.environ.get("COMPOSER_BIN", "composer")
+    resolved = shutil.which(executable) or executable
+    if executable.endswith(".phar") or is_php_script(Path(resolved)):
+        return [os.environ.get("PHP_BIN", "php"), resolved]
+    return [executable]
+
+
+def is_php_script(path: Path) -> bool:
+    try:
+        with path.open("rb") as script:
+            first_line = script.readline(256)
+    except OSError:
+        return False
+    return first_line.startswith(b"#!") and b"php" in first_line
+
+
+def development_only(path: str) -> bool:
+    if path in DEVELOPMENT_FILES:
+        return True
+    return any(path == directory or path.startswith(directory + "/") for directory in DEVELOPMENT_DIRECTORIES)
+
+
+def source_files(revision: str) -> list[str]:
+    """Committed source files at revision."""
+    listed = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", revision], cwd=ROOT)
+    return [os.fsdecode(path) for path in listed.split(b"\0") if path]
+
+
+def as_list(value) -> list[str]:
+    if value is None:
+        return []
+    return [value] if isinstance(value, str) else list(value)
+
+
+def entry_document_links(markdown: str):
+    """Relative file links from inline Markdown and reference definitions in shipped guides."""
+    destination = r"(?:<([^>]+)>|([^\s)]+))"
+    link = re.compile(r"(?:\]\(\s*|^ {0,3}\[[^\]]+\]:\s*)" + destination)
+    fence = ""
+    for line in markdown.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if marker:
+            run, tail = marker.groups()
+            if not fence:
+                fence = run
+            elif run.startswith(fence) and not tail.strip():
+                fence = ""
+            continue
+        if fence or line.startswith(("    ", "\t")):
+            continue
+        prose = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", line)
+        for match in link.finditer(prose):
+            target = urlsplit(match.group(1) or match.group(2))
+            if target.path and not (target.scheme or target.netloc or target.path.startswith("/")):
+                yield unquote(target.path)
+
+
+def check_archive(archive: Path, revision: str) -> int:
+    """Validate strict allowlist/denylist, required files, links, and Composer/Mate metadata."""
+    with tarfile.open(archive, mode="r:") as package:
+        paths: dict[str, tarfile.TarInfo] = {}
+        for member in package.getmembers():
+            path = PurePosixPath(member.name)
+            if path.is_absolute() or ".." in path.parts:
+                raise RuntimeError(f"Unsafe archive path: {member.name}")
+            normalized = path.as_posix().removeprefix("./")
+            if normalized == ".":
+                continue
+            if member.issym() or member.islnk():
+                raise RuntimeError(f"Package must contain portable regular files: {normalized}")
+            if not (member.isfile() or member.isdir()):
+                raise RuntimeError(f"Package must contain only regular files and directories: {normalized}")
+            if development_only(normalized):
+                raise RuntimeError(f"Development-only content exported: {normalized}")
+            paths[normalized] = member
+
+        for name, entry in paths.items():
+            if not entry.isfile():
+                continue
+            parts = PurePosixPath(name).parts
+            if name in ROOT_FILES or (len(parts) >= 2 and parts[0] in SHIPPED_DIRECTORIES):
+                continue
+            raise RuntimeError(f"Unexpected file exported outside package allowlist: {name}")
+
+        def exported_file(name: str) -> bool:
+            return name in paths and paths[name].isfile()
+
+        def exported_directory(name: str) -> bool:
+            prefix = name.rstrip("/") + "/"
+            return any(path.startswith(prefix) and entry.isfile() for path, entry in paths.items())
+
+        tracked = source_files(revision)
+        shipped_prefixes = tuple(f"{directory}/" for directory in SHIPPED_DIRECTORIES)
+        shipped_tracked = [name for name in tracked if name.startswith(shipped_prefixes)]
+        for required in (*REQUIRED_FILES, *shipped_tracked):
+            if not exported_file(required):
+                raise RuntimeError(f"Required file missing from the archive: {required}")
+
+        for document in ENTRY_DOCUMENTS:
+            content = package.extractfile(paths[document])
+            if content is None:
+                raise RuntimeError(f"Cannot read archived document: {document}")
+            for target in entry_document_links(content.read().decode("utf-8")):
+                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(document), target))
+                if resolved != "." and resolved not in paths:
+                    raise RuntimeError(f"Broken relative link in archived {document}: {target} resolves to {resolved}")
+
+        instructions = package.extractfile(paths["INSTRUCTIONS.md"])
+        if instructions is None or PACKAGE_INSTRUCTIONS_HEADING not in instructions.read().decode("utf-8"):
+            raise RuntimeError("The archive lacks the UXor instructions heading that identifies Mate's installed guidance")
+
+        manifest_file = package.extractfile(paths["composer.json"])
+        if manifest_file is None:
+            raise RuntimeError("Cannot read exported Composer metadata")
+        manifest = json.load(manifest_file)
+        if manifest.get("name") != PACKAGE_NAME:
+            raise RuntimeError(f"Unexpected Composer package identity: {manifest.get('name')!r}")
+
+        executables = as_list(manifest.get("bin"))
+        if not executables:
+            raise RuntimeError("The Composer package declares no executable")
+        for executable in executables:
+            if not exported_file(executable):
+                raise RuntimeError(f"Declared Composer executable missing from the archive: {executable}")
+            if not paths[executable].mode & 0o111:
+                raise RuntimeError(f"Declared Composer executable is not executable in the archive: {executable}")
+
+        namespaces = manifest.get("autoload", {}).get("psr-4", {})
+        if not namespaces:
+            raise RuntimeError("The Composer package declares no PSR-4 autoloading")
+        for namespace_path in namespaces.values():
+            for path in as_list(namespace_path):
+                if not exported_directory(path):
+                    raise RuntimeError(f"Autoload directory missing from the archive: {path}")
+
+        mate = manifest.get("extra", {}).get("ai-mate")
+        if not isinstance(mate, dict):
+            raise RuntimeError("The Composer package declares no Mate extension (extra.ai-mate)")
+        for key in ("scan-dirs", "includes", "instructions", "skills"):
+            declared = as_list(mate.get(key))
+            if not declared:
+                raise RuntimeError(f"The Mate extension declares no {key}")
+            for path in declared:
+                if not (exported_file(path) or exported_directory(path)):
+                    raise RuntimeError(f"Mate extension path ({key}) missing from the archive: {path}")
+
+    return sum(entry.isfile() for entry in paths.values())
+
+
+def execute(arguments: list[str], cwd: Path, *, capture: bool = False, allowed: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
+    result = subprocess.run(
+        arguments,
+        cwd=cwd,
+        text=True,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.PIPE if capture else None,
+        check=False,
+    )
+    if result.returncode not in allowed:
+        detail = (result.stderr or result.stdout or "").strip()
+        raise RuntimeError(f"Command failed ({result.returncode}): {' '.join(arguments)}" + (f"\n{detail}" if detail else ""))
+    return result
+
+
+def operation_result(payload, operation: str):
+    """Find the public operation envelope inside Mate's transport encoding."""
+    if isinstance(payload, str):
+        try:
+            payload = json.loads(payload)
+        except json.JSONDecodeError:
+            return None
+    if isinstance(payload, dict):
+        if payload.get("operation") == operation:
+            return payload
+        children = payload.values()
+    elif isinstance(payload, list):
+        children = payload
+    else:
+        return None
+    for child in children:
+        result = operation_result(child, operation)
+        if result is not None:
+            return result
+    return None
+
+
+def published_commit(version: str) -> str | None:
+    """Resolve a lightweight or annotated release tag, also in a shallow checkout with no tags."""
+    ref = f"refs/tags/{version}"
+    local = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        check=False,
+    )
+    if local.returncode == 0:
+        return local.stdout.strip()
+    lookup = subprocess.run(
+        ["git", "ls-remote", "--tags", UPSTREAM, ref, ref + "^{}"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        check=False,
+    )
+    if lookup.returncode:
+        raise RuntimeError(
+            f"Cannot check whether {version} was released. Fetch the release tag or supply --target-version."
+        )
+    refs = {name: sha for sha, name in (line.split() for line in lookup.stdout.splitlines())}
+    return refs.get(ref + "^{}", refs.get(ref))
+
+
+def release_target(changelog: str, revision: str, requested: str | None) -> str:
+    """Choose the Composer version identity for the archived commit."""
+    heading = re.search(rf"^## \[({RELEASE_NUMBER})\](?: - \d{{4}}-\d{{2}}-\d{{2}})?$", changelog, re.MULTILINE)
+    if not heading:
+        if not re.search(r"^## \[Unreleased\]$", changelog, re.MULTILINE):
+            raise RuntimeError("The candidate's CHANGELOG.md has no release heading")
+        if requested is None:
+            return "dev-candidate"
+        if requested != "dev-candidate" and not re.fullmatch(RELEASE_NUMBER, requested):
+            raise RuntimeError("--target-version must be a release number X.Y.Z or dev-candidate")
+        return requested
+
+    declared = heading[1]
+    if requested is None:
+        released = published_commit(declared)
+        return declared if released is None or released == revision else "dev-candidate"
+
+    if requested != "dev-candidate" and not re.fullmatch(RELEASE_NUMBER, requested):
+        raise RuntimeError("--target-version must be a release number X.Y.Z or dev-candidate")
+    if requested != "dev-candidate":
+        requested_tuple = tuple(map(int, requested.split(".")))
+        declared_tuple = tuple(map(int, declared.split(".")))
+        if requested_tuple < declared_tuple:
+            raise RuntimeError(f"--target-version precedes the checkout's declared version {declared}")
+    return requested
+
+
+def archive_repository(archive: Path, *, version: str | None = None) -> dict:
+    with tarfile.open(archive, mode="r:") as package:
+        exported = package.extractfile("composer.json")
+        if exported is None:
+            raise RuntimeError("Archive Composer metadata cannot be read")
+        dependency = json.load(exported)
+    if version is not None:
+        dependency["version"] = version
+    dependency["dist"] = {
+        "type": "tar",
+        "url": archive.as_uri(),
+        "shasum": hashlib.sha1(archive.read_bytes(), usedforsecurity=False).hexdigest(),
+    }
+    return {"type": "package", "package": dependency}
+
+
+def discard_passed_scenario(*paths: Path) -> None:
+    """Remove completed temporary scenario directories/files without following symlinks."""
+    for path in paths:
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+        elif path.is_dir():
+            shutil.rmtree(path)
+
+
+def check_consumer(archive: Path, temporary: Path, version: str) -> None:
+    """Install the exported archive via Composer into a throwaway consumer and verify CLI + Mate."""
+    php = os.environ.get("PHP_BIN", "php")
+    consumer = temporary / "consumer"
+    consumer.mkdir()
+    (consumer / "assets/styles").mkdir(parents=True)
+    (consumer / "assets/controllers").mkdir(parents=True)
+    (consumer / "assets/styles/app.css").write_text('@import "tailwindcss";\n')
+    (consumer / "importmap.php").write_text("<?php return [];\n")
+    (consumer / "composer.json").write_text(
+        json.dumps(
+            {
+                "name": "example/uxor-consumer",
+                "type": "project",
+                "minimum-stability": "beta",
+                "prefer-stable": True,
+                "repositories": [archive_repository(archive, version=version)],
+                "require": {
+                    "php": ">=8.4",
+                },
+                "require-dev": {
+                    PACKAGE_NAME: version,
+                },
+                "config": {
+                    "allow-plugins": {
+                        "symfony/ai-mate-composer-plugin": True,
+                    },
+                },
+            },
+            indent=4,
+        )
+        + "\n"
+    )
+
+    execute([*composer_command(), "install", "--prefer-dist", "--no-interaction", "--no-progress"], consumer)
+
+    installed = consumer / "vendor" / PACKAGE_NAME
+    if installed.is_symlink() or not installed.is_dir():
+        raise RuntimeError("Composer did not install xormania/uxor as a regular distribution directory")
+    installed_meta = json.loads((consumer / "vendor/composer/installed.json").read_text())["packages"]
+    pkg_meta = next((p for p in installed_meta if p.get("name") == PACKAGE_NAME), None)
+    if pkg_meta is None or pkg_meta.get("installation-source") != "dist":
+        raise RuntimeError("Installed xormania/uxor metadata does not report a dist installation")
+    if pkg_meta.get("dist", {}).get("url") != archive.as_uri():
+        raise RuntimeError("Installed xormania/uxor dist URL does not match the exported archive")
+    for forbidden in (*DEVELOPMENT_DIRECTORIES, *DEVELOPMENT_FILES):
+        if (installed / forbidden).exists():
+            raise RuntimeError(f"Development-only path present in installed package: {forbidden}")
+
+    expected_inputs = json.loads((installed / "resources/uxor/index.json").read_text())["source"]["inputs_sha256"]
+    uxor = [php, "vendor/bin/uxor"]
+
+    # Verify all CLI commands on the installed package.
+    catalog = json.loads(execute([*uxor, "catalog", "--query=kbd", "--format=json"], consumer, capture=True).stdout)
+    if catalog.get("status") != "completed" or not any(item["name"] == "kbd" for item in catalog["data"]["items"]):
+        raise RuntimeError("vendor/bin/uxor catalog did not return the kbd component")
+    if catalog.get("reference", {}).get("uxor", {}).get("inputs_sha256") != expected_inputs:
+        raise RuntimeError("vendor/bin/uxor catalog inputs_sha256 does not match the bundled index")
+
+    component = json.loads(execute([*uxor, "component", "modal", "--format=json"], consumer, capture=True).stdout)
+    if component.get("status") != "completed" or component["data"].get("reference_uri") != "uxor://reference/modal/README.md":
+        raise RuntimeError("vendor/bin/uxor component modal did not return the expected reference URI")
+
+    reference = json.loads(execute([*uxor, "reference", "INSTALL.md", "--limit=512", "--format=json"], consumer, capture=True).stdout)
+    if reference.get("status") != "completed" or not reference["data"].get("content"):
+        raise RuntimeError("vendor/bin/uxor reference INSTALL.md failed")
+
+    workflow = json.loads(execute([*uxor, "workflow", "customer-management", "--limit=64", "--format=json"], consumer, capture=True).stdout)
+    if workflow.get("status") != "completed" or not workflow["data"].get("truncated") or workflow["data"].get("next_offset") != 64:
+        raise RuntimeError("vendor/bin/uxor workflow customer-management did not paginate cleanly")
+
+    inspect = json.loads(execute([*uxor, "inspect", "--project-root=.", "--format=json"], consumer, capture=True).stdout)
+    if (
+        inspect.get("status") != "completed"
+        or inspect["data"].get("root") != str(consumer.resolve())
+        or inspect["data"]["packages"][PACKAGE_NAME]["declared_in"] != "require-dev"
+    ):
+        raise RuntimeError("vendor/bin/uxor inspect did not report the consumer project accurately")
+
+    doctor_run = execute([*uxor, "doctor", "--project-root=.", "--component=modal", "--format=json"], consumer, capture=True, allowed=(2,))
+    doctor = json.loads(doctor_run.stdout)
+    if doctor.get("status") != "incomplete" or doctor["data"].get("selected_component") != "modal":
+        raise RuntimeError("vendor/bin/uxor doctor --component=modal did not report structured findings")
+
+    execute([*uxor, "mate", "--version"], consumer, capture=True)
+
+    # Verify Symfony AI Mate extension, skills, tools, and resources.
+    mate = [php, "vendor/bin/mate"]
+    if not (consumer / "mate/extensions.php").is_file():
+        execute([*mate, "discover", "--no-interaction"], consumer, capture=True)
+
+    extensions_output = execute([*mate, "debug:extensions"], consumer, capture=True).stdout
+    if PACKAGE_NAME not in extensions_output:
+        raise RuntimeError(f"vendor/bin/mate debug:extensions did not list {PACKAGE_NAME}:\n{extensions_output}")
+
+    execute([*mate, "skills:validate"], consumer, capture=True)
+    skills_payload = json.loads(execute([*mate, "skills:list", "--format=json"], consumer, capture=True).stdout)
+    listed_skills = sorted(
+        skill["original_name"]
+        for skill in skills_payload.get("skills", [])
+        if skill.get("package") == PACKAGE_NAME
+    )
+    if listed_skills != sorted(SKILL_NAMES):
+        raise RuntimeError(f"Mate skills:list reported {listed_skills}; expected {sorted(SKILL_NAMES)}")
+
+    tools_payload = json.loads(execute([*mate, "tools:list", "--format=json"], consumer, capture=True).stdout)
+    owned_tools = sorted(
+        name for name, tool in tools_payload.get("tools", {}).items() if tool.get("extension") == PACKAGE_NAME
+    )
+    if owned_tools != sorted(MATE_TOOLS):
+        raise RuntimeError(f"Mate discovered UXor tools {owned_tools}; expected {sorted(MATE_TOOLS)}")
+    for tool_name in MATE_TOOLS:
+        schema = json.loads(execute([*mate, "tools:inspect", tool_name, "--format=json"], consumer, capture=True).stdout)
+        if schema.get("name") != tool_name or not isinstance(schema.get("input_schema"), dict):
+            raise RuntimeError(f"Mate tools:inspect failed for {tool_name}")
+
+    mate_catalog = operation_result(
+        execute([*mate, "tools:call", "uxor_catalog", "--query=kbd", "--limit=1", "--format=json"], consumer, capture=True).stdout,
+        "catalog",
+    )
+    if (
+        mate_catalog is None
+        or mate_catalog.get("status") != "completed"
+        or not any(item["name"] == "kbd" for item in mate_catalog["data"]["items"])
+        or mate_catalog.get("reference", {}).get("uxor", {}).get("inputs_sha256") != expected_inputs
+    ):
+        raise RuntimeError("Mate tools:call uxor_catalog did not return the expected bundled kbd entry")
+
+    mate_project = operation_result(
+        execute([*mate, "tools:call", "uxor_project", "--format=json"], consumer, capture=True).stdout,
+        "inspect",
+    )
+    if mate_project is None or mate_project.get("status") != "completed" or mate_project["data"].get("root") != str(consumer.resolve()):
+        raise RuntimeError("Mate tools:call uxor_project did not inspect the consumer project root")
+
+    mate_ref = operation_result(
+        execute([*mate, "resources:read", "uxor://reference/FOR-AGENTS.md", "--format=json"], consumer, capture=True).stdout,
+        "reference",
+    )
+    if mate_ref is None or mate_ref.get("status") != "completed" or not mate_ref.get("data", {}).get("content"):
+        raise RuntimeError("Mate resources:read uxor://reference/FOR-AGENTS.md failed")
+
+    # Verify --no-dev install leaves zero traces of the dev-only companion package.
+    execute([*composer_command(), "install", "--no-dev", "--no-interaction", "--no-progress"], consumer)
+    if installed.exists():
+        raise RuntimeError("xormania/uxor remained installed after composer install --no-dev")
+
+    print(
+        f"Consumer verified: {PACKAGE_NAME} ({version}) installed cleanly from dist tarball; "
+        f"all CLI commands, {len(MATE_TOOLS)} Mate tools, {len(SKILL_NAMES)} skills, and --no-dev removal passed.",
+        flush=True,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--consumer",
+        action="store_true",
+        help="Install the exported archive tarball into a throwaway consumer project and exercise CLI + Mate",
+    )
+    parser.add_argument(
+        "--print-target",
+        action="store_true",
+        help="Resolve and print the candidate's Composer version for a reproducible run",
+    )
+    parser.add_argument(
+        "--target-version",
+        metavar="VERSION",
+        help="Use an explicit release number or replay a resolved candidate identity (X.Y.Z or dev-candidate)",
+    )
+    parser.add_argument(
+        "--revision",
+        metavar="SHA",
+        help="Archive this full Git commit SHA (40-char SHA-1 or 64-char SHA-256; defaults to HEAD)",
+    )
+    arguments = parser.parse_args(argv)
+    if arguments.target_version is not None and not (arguments.consumer or arguments.print_target):
+        parser.error("--target-version requires --consumer or --print-target")
+    if arguments.revision is not None and not re.fullmatch(COMMIT_SHA, arguments.revision):
+        parser.error("--revision requires a full 40-character SHA-1 or 64-character SHA-256 Git commit SHA")
+
+    revision = execute(
+        ["git", "rev-parse", "--verify", (arguments.revision or "HEAD") + "^{commit}"],
+        ROOT,
+        capture=True,
+    ).stdout.strip()
+
+    target = "dev-candidate"
+    if arguments.consumer or arguments.print_target:
+        changelog = execute(["git", "show", f"{revision}:CHANGELOG.md"], ROOT, capture=True).stdout
+        target = release_target(changelog, revision, arguments.target_version)
+        if arguments.print_target:
+            print(target)
+            return 0
+        print(f"Testing {PACKAGE_NAME} {target} from commit {revision}.", flush=True)
+
+    temporary = Path(tempfile.mkdtemp(prefix="uxor-companion-package-"))
+    try:
+        archive = temporary / "uxor-companion.tar"
+        execute(["git", "archive", "--format=tar", f"--output={archive}", revision], ROOT)
+        count = check_archive(archive, revision)
+        print(f"Package archive verified for {PACKAGE_NAME}: {count} regular files; development files excluded.", flush=True)
+        if arguments.consumer:
+            check_consumer(archive, temporary, target)
+            discard_passed_scenario(temporary / "consumer")
+    except BaseException:
+        print(f"Failed package check retained for inspection: {temporary}", file=sys.stderr)
+        raise
+    else:
+        shutil.rmtree(temporary)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, RuntimeError, subprocess.CalledProcessError, tarfile.TarError) as error:
+        print(f"Package check failed: {error}", file=sys.stderr)
+        sys.exit(1)

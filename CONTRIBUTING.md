@@ -1,0 +1,109 @@
+# Contributing to `xormania/uxor` (`uxor-companion`)
+
+Use feature branches (`type/short-topic`) and pull requests against `main`. Commit and pull request titles
+follow `type(scope): verb and outcome` with an optional scope and at most 72 characters.
+
+## Repository layout
+
+| Path | Responsibility | Shipped in archive |
+| --- | --- | --- |
+| `src/` | Package implementation (`Xormania\UXor\`), CLI (`src/Console/`), and Mate tools (`src/Mate/`) | Yes |
+| `bin/uxor` | Companion CLI executable | Yes |
+| `config/services.php` | Symfony AI Mate container wiring | Yes |
+| `resources/uxor/` | Generated offline catalog, manifests, and kit docs from `xormania/uxor` | Yes |
+| `resources/workflows/` | Package-authored composition workflows (`customer-management.md`) | Yes |
+| `skills/` | Symfony AI Mate skills (`uxor-setup`, `uxor-build`, `uxor-verify`) | Yes |
+| `README.md`, `OPERATIONS.md`, `INSTRUCTIONS.md`, `LICENSE`, `NOTICE`, `composer.json` | Shipped package documentation, metadata, and legal attribution | Yes |
+| `tools/` | Reference generator, guide generator, archive/consumer verifier, release planner | No |
+| `tests/` | PHPUnit test suite and Python unittest suite | No |
+| `scripts/` | Repository policy checks (`check_attribution.py`) | No |
+| `docs/` | Repository governance docs (`repository-gates.md`) | No |
+| `.github/`, `.claude/`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `phpunit.xml.dist` | Repository workflows, policies, and test configuration | No |
+
+## Local setup and validation
+
+Requires PHP `>=8.4`, Composer 2, and Python 3.12+.
+
+```sh
+composer update --no-interaction --no-progress
+composer validate --strict
+composer run docs:check
+composer test
+python3 -m unittest discover -s tests -v
+python3 tools/check-package.py --consumer
+python3 scripts/check_attribution.py --audit --head HEAD
+```
+
+Test compatibility with lowest allowed dependency versions before release:
+
+```sh
+composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+composer test
+```
+
+## Syncing bundled kit references and generated guides
+
+Regenerate `resources/uxor/` from a tagged checkout of `https://github.com/xormania/uxor`:
+
+```sh
+php tools/generate-reference.php --source=/path/to/uxor --ref=0.3.7
+php tools/generate-reference.php --source=/path/to/uxor --ref=0.3.7 --check
+```
+
+`ReferenceGenerator` reads only input file bytes (never Git state or commits), strips repository-only
+`<!-- bundle:omit:start/end -->` sections, rewrites relative links to release-pinned URLs, and rejects
+missing targets, symlinks, unversioned agent endpoints, and moving-branch links.
+
+Regenerate `OPERATIONS.md`'s CLI command reference and `README.md`'s install snippet whenever CLI options,
+`composer.json` requirements, stability/plugin settings, or the release version change:
+
+```sh
+composer run docs:generate
+composer run docs:check
+```
+
+## Archive and consumer verification
+
+`tools/check-package.py` exports `git archive HEAD` and verifies it against an explicit allowlist and
+denylist independent of `.gitattributes`:
+
+- Rejects symlinks, hardlinks, unsafe paths, and any repository-only file or directory.
+- Verifies every tracked file under `bin/`, `config/`, `resources/`, `skills/`, and `src/` is exported,
+  `bin/uxor` is executable, relative links in shipped guides resolve inside the archive, and `composer.json`
+  declares valid `autoload.psr-4`, `bin`, and `extra.ai-mate` entries.
+- With `--consumer`, installs the exported dist tarball via Composer into a throwaway consumer project,
+  exercises every `vendor/bin/uxor` command and Mate discovery/validation/tool call, and confirms
+  `composer install --no-dev` removes the companion cleanly.
+
+## Commit and pull request attribution
+
+Use an accountable person's Git identity or the repository's existing neutral automation identity. Do not
+attribute a commit or pull request to Claude, Codex, Grok, Anthropic, OpenAI, or xAI: omit their
+author/committer identities, attribution trailers, generated-with signatures, and model session links.
+This is a metadata policy, not a ban on using or discussing development tools; ordinary technical
+references to those tools and providers remain allowed. Dependabot and established neutral repository
+automation identities remain allowed.
+
+Validation checks the full history reachable from a proposed head plus the pull request title and body.
+A branch based on superseded history must be rebased; there is no grandfathered range for prohibited
+attribution. Both 40-character SHA-1 and 64-character SHA-256 Git commit hashes are supported.
+
+The `Attribution Policy` workflow runs the default branch's trusted checker and publishes an
+`attribution-policy` check on the proposed head. It queries each proposed commit's author, committer,
+message, and parent metadata through GitHub's authenticated Git commits API, stopping at the fully audited
+local default-branch history. No proposed objects enter the local Git database, and the workflow never
+downloads proposed trees or blobs or checks out or executes proposed code. Repository administrators must
+keep that context required by the `main` ruleset (see [docs/repository-gates.md](docs/repository-gates.md)).
+
+The shared `.claude/settings.json` suppresses default commit and pull-request footers for standard project
+configuration. It is a convenience, not an enforcement boundary; the history audit remains the policy gate.
+
+## Releases
+
+1. Move `CHANGELOG.md` entries under `## [Unreleased]` to a new `## [X.Y.Z]` heading (without a `v` prefix).
+2. Run `composer run docs:generate`, `composer run docs:check`, `composer test`,
+   `python3 tools/check-package.py --consumer --target-version X.Y.Z`, and
+   `tools/release-plan.sh --dry-run --expect X.Y.Z`.
+3. Merge the release pull request into `main`. After `CI` passes on `main`, `.github/workflows/release.yml`
+   runs a read-only consumer check for the release commit, creates the annotated `X.Y.Z` tag, and publishes
+   the GitHub Release with that commit's changelog notes.
