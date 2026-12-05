@@ -54,8 +54,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/composer
-          key: composer-${{ runner.os }}-${{ hashFiles('composer.json', 'dev/app/composer.lock') }}
-          restore-keys: composer-${{ runner.os }}-
+          key: composer-customer-workflow-${{ runner.os }}-${{ hashFiles('composer.json', 'dev/app/composer.lock') }}
+          restore-keys: composer-customer-workflow-${{ runner.os }}-
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
