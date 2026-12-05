@@ -32,7 +32,6 @@ REPO_DOCS_ONLY_PATHS = frozenset(
         "AGENTS.md",
         "CONTRIBUTING.md",
         "SECURITY.md",
-        "CHANGELOG.md",
         "docs/repository-gates.md",
         ".github/pull_request_template.md",
         ".github/CODEOWNERS",
