@@ -16,6 +16,7 @@ follow `type(scope): verb and outcome` with an optional scope and at most 72 cha
 | `README.md`, `OPERATIONS.md`, `INSTRUCTIONS.md`, `LICENSE`, `NOTICE`, `composer.json` | Shipped package documentation, metadata, and legal attribution | Yes |
 | `tools/` | Reference generator, guide generator, archive/consumer verifier, release planner | No |
 | `tests/` | PHPUnit test suite and Python unittest suite | No |
+| `dev/` | Customer workflow Symfony consumer harness and Playwright E2E suite | No |
 | `scripts/` | Repository policy checks (`check_attribution.py`) | No |
 | `docs/` | Repository governance docs (`repository-gates.md`) | No |
 | `.github/`, `.claude/`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `phpunit.xml.dist` | Repository workflows, policies, and test configuration | No |
@@ -39,6 +40,12 @@ Test compatibility with lowest allowed dependency versions before release:
 ```sh
 composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
 composer test
+```
+
+To run the customer workflow Symfony consumer harness and Playwright E2E suite (requires Node.js and Chromium; see [dev/README.md](dev/README.md)):
+
+```sh
+bash dev/check-workflow.sh
 ```
 
 ## Syncing bundled kit references and generated guides
@@ -88,12 +95,10 @@ Validation checks the full history reachable from a proposed head plus the pull 
 A branch based on superseded history must be rebased; there is no grandfathered range for prohibited
 attribution. Both 40-character SHA-1 and 64-character SHA-256 Git commit hashes are supported.
 
-The `Attribution Policy` workflow runs the default branch's trusted checker and publishes an
-`attribution-policy` check on the proposed head. It queries each proposed commit's author, committer,
-message, and parent metadata through GitHub's authenticated Git commits API, stopping at the fully audited
-local default-branch history. No proposed objects enter the local Git database, and the workflow never
-downloads proposed trees or blobs or checks out or executes proposed code. Repository administrators must
-keep that context required by the `main` ruleset (see [docs/repository-gates.md](docs/repository-gates.md)).
+The `CI` workflow runs `scripts/check_attribution.py` unconditionally in `lint` on every pull request
+(`opened`, `synchronize`, `reopened`, `edited`), on pushes to `main`, and on the weekly schedule, feeding
+the required `checks` gate (see [docs/repository-gates.md](docs/repository-gates.md)). `.github/CODEOWNERS`
+protects `scripts/check_attribution.py` and `.github/workflows/ci.yml`.
 
 The shared `.claude/settings.json` suppresses default commit and pull-request footers for standard project
 configuration. It is a convenience, not an enforcement boundary; the history audit remains the policy gate.

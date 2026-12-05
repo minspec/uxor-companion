@@ -7,7 +7,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-/** Per-request nonces and policy follow the UXor demo's AssetMapper/Turbo integration. */
+/** Per-request nonces and policy match UXor's documented AssetMapper/Turbo CSP contract. */
 final class SecurityHeadersListener
 {
     #[AsEventListener(KernelEvents::REQUEST, priority: 256)]

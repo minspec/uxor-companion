@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="72" height="72" alt="UXor">
+  <img src="https://raw.githubusercontent.com/xormania/uxor/0.3.7/icon.svg" width="72" height="72" alt="UXor">
 </p>
 
 <h1 align="center">UXor</h1>
@@ -12,14 +12,14 @@
 <p align="center">
   <a href="https://xormania.github.io/uxor/"><strong>Docs &amp; Recipe Gallery</strong></a> ·
   <a href="https://xormania.github.io/uxor-demo-app/"><strong>Live Demo App</strong></a> ·
-  <a href="packages/uxor/README.md"><strong>Composer Quickstart</strong></a> ·
+  <a href="https://github.com/xormania/uxor/blob/0.3.7/packages/uxor/README.md"><strong>Composer Quickstart</strong></a> ·
   <a href="INSTALL.md"><strong>Direct Toolkit Setup</strong></a> ·
   <a href="https://github.com/xormania/uxor/releases"><strong>Releases</strong></a>
 </p>
 
 <p align="center">
   <a href="https://xormania.github.io/uxor-demo-app/">
-    <img src="docs/images/demo-dashboard.png" width="900" alt="UXor dark-mode demo application on desktop and mobile, showing sidebar navigation, interactive charts, pill tabs, calendar, alerts, and stat cards">
+    <img src="https://raw.githubusercontent.com/xormania/uxor/0.3.7/docs/images/demo-dashboard.png" width="900" alt="UXor dark-mode demo application on desktop and mobile, showing sidebar navigation, interactive charts, pill tabs, calendar, alerts, and stat cards">
   </a>
 </p>
 

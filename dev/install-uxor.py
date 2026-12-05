@@ -140,7 +140,7 @@ def installed_files() -> dict[str, str]:
     return {
         str(path.relative_to(APP)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(paths)
-        if path.is_file() and path.name not in {'counter_controller.js', 'customer_saved_controller.js'}
+        if path.is_file() and path.name != 'customer_saved_controller.js'
     }
 
 

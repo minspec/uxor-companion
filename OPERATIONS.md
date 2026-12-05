@@ -57,7 +57,7 @@ composer run docs:generate
 composer run docs:check
 ```
 
-Validate the exported Composer archive and real consumer install (ensuring repository-only files, `tests/`, `tools/`, `scripts/`, and `docs/` are excluded from dist archives):
+Validate the exported Composer archive and real consumer install (ensuring repository-only files, `dev/`, `tests/`, `tools/`, `scripts/`, and `docs/` are excluded from dist archives):
 
 ```sh
 python3 tools/check-package.py

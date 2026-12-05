@@ -1704,7 +1704,7 @@
         },
         "README.md": {
             "path": "docs/README.md",
-            "sha256": "cd9c7fe9884e93b8d4fe8bc645e11ce8a374276194c87bbe9b1c2357793ff835",
+            "sha256": "ba066fe340c11b4e4eb9adae3bc536a3b65a96d3b6440febf7f52b96cd2bbb6e",
             "source_sha256": "1d1929f6309cbb4a6e343782cf82f5e032f6a6d5d23d5f8b3a7cb110c87a4751",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.7/README.md"
         },
