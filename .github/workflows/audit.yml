@@ -6,6 +6,10 @@ on:
   pull_request:
     paths:
       - composer.json
+      - dev/app/composer.json
+      - dev/app/composer.lock
+      - dev/package.json
+      - dev/package-lock.json
       - .github/workflows/audit.yml
   workflow_dispatch:
 
@@ -31,5 +35,28 @@ jobs:
       - name: Resolve dependency lockfile without executing scripts
         run: composer update --no-interaction --no-progress --no-scripts --no-install
 
-      - name: Run composer audit
+      - name: Run composer audit on root package
         run: composer audit --locked
+
+      - name: Run composer audit on dev/app lockfile
+        run: composer audit --working-dir=dev/app --locked
+
+  npm-audit:
+    name: npm advisory audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+
+      - name: Run npm audit on dev/package-lock.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dev
+          npm audit --package-lock-only

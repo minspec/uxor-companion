@@ -1,0 +1,10 @@
+{
+  "name": "uxor-consumer-checks",
+  "private": true,
+  "scripts": {
+    "test:workflow": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

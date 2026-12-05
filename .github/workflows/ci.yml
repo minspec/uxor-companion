@@ -43,7 +43,10 @@ jobs:
         run: |
           set -euo pipefail
           php -l bin/uxor
-          find config src tests tools -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          php -l dev/app/bin/console
+          php -l dev/app/importmap.php
+          php -l dev/check-workflow-runtime.php
+          find config src tests tools dev/app/config dev/app/public dev/app/src -name '*.php' -print0 | xargs -0 -r -n1 php -l
 
       - name: Validate composer.json
         run: composer validate --strict
@@ -70,13 +73,13 @@ jobs:
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/bin/actionlint" -shellcheck="$RUNNER_TEMP/bin/shellcheck" -pyflakes=
-          "$RUNNER_TEMP/bin/shellcheck" tools/release-plan.sh
+          "$RUNNER_TEMP/bin/shellcheck" tools/release-plan.sh dev/check-workflow.sh
 
       - name: Compile Python tools and run Python unit tests
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile scripts/check_attribution.py tools/check-package.py tests/test_attribution.py tests/test_package_release_target.py
+          python3 -m py_compile scripts/check_attribution.py tools/check-package.py dev/install-uxor.py tests/test_attribution.py tests/test_package_release_target.py
           python3 -m unittest discover -s tests -v
 
       - name: Audit commit and pull request attribution
