@@ -1,22 +1,105 @@
+# Dependency update pull requests targeting `main` every 3 days with a 3-day cooldown.
+# Minor and patch version updates are grouped per ecosystem; major bumps stay as separate
+# individual PRs so breaking changes never poison routine updates. Security updates bypass
+# the cooldown and group per ecosystem.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: main
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '47 8 */3 * *'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
+    groups:
+      actions-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ['*']
+      actions-security:
+        applies-to: security-updates
+        patterns: ['*']
+
   - package-ecosystem: composer
     directory: /
+    target-branch: main
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '47 8 */3 * *'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+    groups:
+      composer-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ['*']
+      composer-security:
+        applies-to: security-updates
+        patterns: ['*']
+
   - package-ecosystem: composer
     directory: /dev/app
+    target-branch: main
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '47 8 */3 * *'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+    groups:
+      consumer-composer-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ['*']
+      consumer-composer-security:
+        applies-to: security-updates
+        patterns: ['*']
+
   - package-ecosystem: composer
     directory: /website
+    target-branch: main
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '47 8 */3 * *'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+    groups:
+      website-composer-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ['*']
+      website-composer-security:
+        applies-to: security-updates
+        patterns: ['*']
+
   - package-ecosystem: npm
     directory: /dev
+    target-branch: main
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '47 8 */3 * *'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+    groups:
+      consumer-npm-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ['*']
+      consumer-npm-security:
+        applies-to: security-updates
+        patterns: ['*']
