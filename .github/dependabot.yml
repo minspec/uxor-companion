@@ -8,3 +8,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: composer
+    directory: /dev/app
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /dev
+    schedule:
+      interval: weekly
