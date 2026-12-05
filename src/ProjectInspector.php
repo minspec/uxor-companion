@@ -139,14 +139,42 @@ final class ProjectInspector
 
     private function collectFiles(string $root, string $relative, array &$files): void
     {
-        $directory = $root.'/'.$relative;
-        if (!is_dir($directory) || is_link($directory) || count($files) > 80) {
+        if (count($files) > 80) {
             return;
         }
-        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
+        $current = $root;
+        foreach (explode('/', $relative) as $segment) {
+            if ('' === $segment) {
+                continue;
+            }
+            $current .= '/'.$segment;
+            if (is_link($current)) {
+                return;
+            }
+        }
+        $directory = $root.'/'.$relative;
+        if (!is_dir($directory)) {
+            return;
+        }
+        $canonicalRoot = rtrim($root, \DIRECTORY_SEPARATOR).\DIRECTORY_SEPARATOR;
+        $canonicalDirectory = realpath($directory);
+        if (false === $canonicalDirectory || !str_starts_with($canonicalDirectory.\DIRECTORY_SEPARATOR, $canonicalRoot)) {
+            return;
+        }
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($canonicalDirectory, \FilesystemIterator::SKIP_DOTS),
+                static fn (\SplFileInfo $entry): bool => !$entry->isLink(),
+            ),
+        );
         foreach ($iterator as $file) {
             if ($file->isFile() && !$file->isLink()) {
-                $files[] = substr($file->getPathname(), strlen($root) + 1);
+                $pathname = $file->getPathname();
+                $canonicalFile = realpath($pathname);
+                if (false === $canonicalFile || !str_starts_with($canonicalFile, $canonicalRoot)) {
+                    continue;
+                }
+                $files[] = substr($canonicalFile, strlen($canonicalRoot));
                 if (count($files) > 80) {
                     break;
                 }

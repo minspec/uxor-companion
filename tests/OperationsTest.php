@@ -177,4 +177,34 @@ final class OperationsTest extends TestCase
             ResponseEncoder::decode($mate->doctor('modal', 'custom'))['untrusted_data'],
         );
     }
+
+    public function testInspectRejectsComponentPathsWithSymlinkedAncestorsOrSubdirectories(): void
+    {
+        $app = $this->directory.'/app';
+        $outside = $this->directory.'/outside';
+        mkdir($outside.'/private', 0777, true);
+        file_put_contents($outside.'/private/secret.txt', 'do not expose');
+        mkdir($app.'/assets', 0777, true);
+        symlink('../../outside', $app.'/assets/pivot');
+        mkdir($app.'/templates/components', 0777, true);
+        file_put_contents($app.'/templates/components/Button.html.twig', '<button></button>');
+        symlink('../../../outside', $app.'/templates/components/linked-dir');
+
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'component-paths' => ['assets/pivot/private', 'templates/components'],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+
+        $result = $this->operations->run('inspect', ['project_root' => $app]);
+        self::assertSame('completed', $result['status']);
+        self::assertSame(['templates/components/Button.html.twig'], $result['data']['component_evidence']['files']);
+
+        $mate = new Capabilities($this->operations, $app);
+        $encoded = ResponseEncoder::decode($mate->project());
+        self::assertSame(['templates/components/Button.html.twig'], $encoded['untrusted_data']['data']['component_evidence']['files']);
+    }
 }
