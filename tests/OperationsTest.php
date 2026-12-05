@@ -123,6 +123,7 @@ final class OperationsTest extends TestCase
         self::assertSame('require-dev', $result['data']['packages']['symfony/ux-turbo']['declared_in']);
         self::assertNull($result['data']['packages']['symfony/ux-turbo']['installed_version']);
         self::assertSame('v3.5.1', $result['data']['packages']['symfony/ux-turbo']['locked_version']);
+        self::assertArrayHasKey('xormania/php-xor', $result['data']['packages']);
         self::assertSame('unknown', $result['data']['component_evidence']['provenance']);
         mkdir($this->directory.'/app/vendor/composer', 0777, true);
         file_put_contents($this->directory.'/app/vendor/composer/installed.json', json_encode(['packages' => [['name' => 'symfony/ux-turbo', 'version' => 'v3.5.0']]], JSON_THROW_ON_ERROR));

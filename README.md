@@ -4,7 +4,7 @@
 
 Symfony UX Toolkit copies selected recipes into your application, where you own and customize them. This package stays strictly in `require-dev` and does **not** mutate application files on `composer install`.
 
-For general Symfony development tooling (Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and Symfony debug/profiler setup), install the separate [`xormania/symfony-dev`](https://github.com/xormania/symfony-dev) package alongside this companion.
+For general Symfony development tooling (Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and Symfony debug/profiler setup), install the separate [`xormania/php-xor`](https://github.com/xormania/php-xor) package alongside this companion.
 
 ## Install
 
