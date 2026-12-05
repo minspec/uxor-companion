@@ -83,6 +83,13 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: Cache Composer download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.json', 'dev/app/composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
       - name: Fetch published xormania/uxor release, regenerate references, and verify
         env:
           KIT_REF: ${{ needs.resolve.outputs.version }}
