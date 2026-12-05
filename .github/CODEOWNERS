@@ -3,6 +3,7 @@
 * @xormania
 
 # Keep this protected block last: CODEOWNERS uses the last matching rule.
+/.agents/ @xormania
 /.claude/ @xormania
 /.github/ @xormania
 /AGENTS.md @xormania
@@ -13,3 +14,4 @@
 /tools/ReferenceGenerator.php @xormania
 /tools/check-package.py @xormania
 /tools/release-plan.sh @xormania
+/website/ @xormania

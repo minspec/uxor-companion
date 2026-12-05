@@ -1,0 +1,137 @@
+{
+    "name": "UXor Companion",
+    "package": "xormania/uxor",
+    "kicker": "UXor Composer Companion",
+    "hero_title": "xormania/uxor",
+    "title": "Offline UXor Catalog, Mate Tools & Diagnostics",
+    "description": "Standalone Composer dev library providing offline UXor recipe search, bundled docs, Symfony AI Mate tools and skills, and component wiring diagnostics.",
+    "hero_lead": "Equip your Symfony application and coding agents with an offline UXor recipe catalog, bundled documentation references, Symfony AI Mate tools and skills, and static wiring diagnostics — with zero runtime lock-in.",
+    "og_image_alt": "xormania/uxor — UXor Composer Companion for Symfony",
+    "repository": "https://github.com/xormania/uxor-companion",
+    "packagist": "https://packagist.org/packages/xormania/uxor",
+    "license_url": "https://opensource.org/licenses/MIT",
+    "runtime_platform": "Symfony / Composer",
+    "programming_languages": ["PHP", "Twig", "Markdown"],
+    "keywords": "xormania/uxor, UXor, Symfony UX Toolkit, Symfony AI Mate, Composer dev package, offline recipe catalog, component wiring diagnostics",
+    "badges": [
+        "PHP 8.4+",
+        "Composer Library",
+        "Zero Runtime Lock-in",
+        "MIT License"
+    ],
+    "product_nav": [
+        { "slug": "overview", "label": "Overview" },
+        { "slug": "operations", "label": "CLI & Operations" },
+        { "slug": "instructions", "label": "Agent Guide" }
+    ],
+    "site_nav": [
+        { "label": "UXor Kit", "url": "https://xormania.github.io/uxor/" }
+    ],
+    "hero_actions": [
+        { "label": "Get started", "slug": "overview" },
+        { "label": "CLI & operations", "slug": "operations", "secondary": true },
+        { "label": "Browse UXor kit", "url": "https://xormania.github.io/uxor/", "secondary": true }
+    ],
+    "install": {
+        "heading": "Install in a Symfony app",
+        "intro": "Add the standalone `xormania/uxor` library as a development dependency. It installs no Composer plugin hooks and modifies no application files.",
+        "command": "composer require --dev xormania/uxor",
+        "followup": "Inspect your project right away with `vendor/bin/uxor inspect --format=json` and `vendor/bin/uxor doctor --format=json`, or expose the Mate tools via `vendor/bin/mate init && vendor/bin/mate discover --composer`."
+    },
+    "at_a_glance": {
+        "heading": "At a glance",
+        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and pairs optionally with [xormania/symfony-dev](https://xormania.github.io/symfony-dev/).",
+        "items": [
+            { "term": "Package", "value": "`xormania/uxor` (`type: library`)" },
+            { "term": "PHP", "value": "PHP 8.4+" },
+            { "term": "CLI", "value": "`vendor/bin/uxor` (`catalog`, `component`, `reference`, `workflow`, `inspect`, `doctor`, `mate`)" },
+            { "term": "Mate tools", "value": "`uxor_catalog`, `uxor_component`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`" },
+            { "term": "Mate skills", "value": "`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`" }
+        ]
+    },
+    "highlights_heading": "What it provides",
+    "highlights_intro": "Everything stays local to your repository in `vendor/` and disappears cleanly with `--no-dev` in production.",
+    "highlights": [
+        {
+            "title": "Offline recipe catalog",
+            "slug": "operations",
+            "description": "Search all 64 UXor components, layouts, dependencies, and install commands locally via `uxor catalog` or `uxor_catalog` without network lookups."
+        },
+        {
+            "title": "Bundled references & workflows",
+            "slug": "customer-workflow",
+            "description": "Read release-pinned UXor documentation and end-to-end Symfony application workflows through `uxor://reference/...` and `uxor://workflow/...`."
+        },
+        {
+            "title": "Static wiring diagnostics",
+            "slug": "operations",
+            "description": "Run `vendor/bin/uxor doctor` or `uxor_doctor` to verify installed UXor templates, Stimulus controllers, Tailwind imports, and Turbo wiring statically."
+        },
+        {
+            "title": "Symfony AI Mate skills",
+            "slug": "instructions",
+            "description": "Ships focused `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` skills that guide coding agents through setup, feature building, and verification."
+        }
+    ],
+    "ecosystem": [
+        {
+            "title": "UXor Toolkit Kit",
+            "url": "https://xormania.github.io/uxor/",
+            "description": "64 Symfony UX Toolkit Twig components, layouts, Tailwind CSS v4 themes, and Stimulus controllers."
+        },
+        {
+            "title": "Symfony Dev",
+            "url": "https://xormania.github.io/symfony-dev/",
+            "description": "Optional generic Symfony dev tooling (Mago, Serena, headless browser diagnostics, and Mate tools)."
+        },
+        {
+            "title": "UXor Demo App",
+            "url": "https://xormania.github.io/uxor-demo-app/",
+            "description": "Live demo application showing UXor recipes working together."
+        }
+    ],
+    "guides": {
+        "overview": {
+            "section": "Getting started",
+            "file": "README.md",
+            "title": "Install & overview",
+            "description": "Install xormania/uxor in a Symfony project, explore the CLI and Mate tools, and see how it pairs with the UXor kit."
+        },
+        "operations": {
+            "section": "Getting started",
+            "file": "OPERATIONS.md",
+            "title": "CLI & operations reference",
+            "description": "Every vendor/bin/uxor command, JSON output shape, Mate tool, resource URI, and trust boundary."
+        },
+        "instructions": {
+            "section": "Getting started",
+            "file": "INSTRUCTIONS.md",
+            "title": "Coding agent instructions",
+            "description": "Workflow guidance for coding agents using UXor Mate tools, bundled references, and companion skills."
+        },
+        "customer-workflow": {
+            "section": "Workflows & skills",
+            "file": "resources/workflows/customer-management.md",
+            "title": "Customer management workflow",
+            "description": "End-to-end walkthrough for building a verified Symfony CRUD feature with UXor recipes."
+        },
+        "skill-setup": {
+            "section": "Workflows & skills",
+            "file": "skills/uxor-setup/SKILL.md",
+            "title": "Setup skill (mate-uxor-setup)",
+            "description": "Install and verify UXor prerequisites, Tailwind CSS v4, AssetMapper, and Stimulus in a Symfony project."
+        },
+        "skill-build": {
+            "section": "Workflows & skills",
+            "file": "skills/uxor-build/SKILL.md",
+            "title": "Build skill (mate-uxor-build)",
+            "description": "Discover recipes from the offline catalog, install components, and wire Twig, forms, and Stimulus cleanly."
+        },
+        "skill-verify": {
+            "section": "Workflows & skills",
+            "file": "skills/uxor-verify/SKILL.md",
+            "title": "Verify skill (mate-uxor-verify)",
+            "description": "Check static component wiring with uxor doctor and verify rendered behavior end to end."
+        }
+    }
+}

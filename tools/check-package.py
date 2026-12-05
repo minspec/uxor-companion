@@ -45,6 +45,7 @@ DEVELOPMENT_DIRECTORIES = (
     "tools",
     "var",
     "vendor",
+    "website",
 )
 DEVELOPMENT_FILES = {
     ".editorconfig",

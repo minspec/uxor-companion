@@ -17,6 +17,7 @@ follow `type(scope): verb and outcome` with an optional scope and at most 72 cha
 | `tools/` | Reference generator, guide generator, archive/consumer verifier, release planner | No |
 | `tests/` | PHPUnit test suite and Python unittest suite | No |
 | `dev/` | Customer workflow Symfony consumer harness and Playwright E2E suite | No |
+| `website/` | Static GitHub Pages documentation generator, shared theme, and SEO/AEO exports | No |
 | `scripts/` | Repository policy checks (`check_attribution.py`) | No |
 | `docs/` | Repository governance docs (`repository-gates.md`) | No |
 | `.github/`, `.claude/`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `phpunit.xml.dist` | Repository workflows, policies, and test configuration | No |
@@ -110,5 +111,6 @@ configuration. It is a convenience, not an enforcement boundary; the history aud
    `python3 tools/check-package.py --consumer --target-version X.Y.Z`, and
    `tools/release-plan.sh --dry-run --expect X.Y.Z`.
 3. Merge the release pull request into `main`. After `CI` passes on `main`, `.github/workflows/release.yml`
-   runs a read-only consumer check for the release commit, creates the annotated `X.Y.Z` tag, and publishes
-   the GitHub Release with that commit's changelog notes.
+   runs a read-only consumer check for the release commit, creates the annotated `X.Y.Z` tag, publishes
+   the GitHub Release with that commit's changelog notes, and calls `.github/workflows/pages.yml` to deploy
+   the documentation website for that release.

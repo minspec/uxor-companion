@@ -22,6 +22,6 @@ Include a minimal reproduction when possible; omit credentials and private appli
   traversal and symlinks escaping the shipped bundle directory.
 - `Config` and `ProjectPath` restrict configured paths under `extra.uxor` to project-relative paths inside
   the selected application root without following symbolic links.
-- Repository tests, `dev/`, scripts, docs, and maintainer tools are excluded from exported Composer archives via
+- Repository tests, `dev/`, `website/`, scripts, docs, and maintainer tools are excluded from exported Composer archives via
   `.gitattributes` and verified by `tools/check-package.py`.
 - Report workflow, archive, or release-automation vulnerabilities through the same private channel.
