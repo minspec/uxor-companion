@@ -20,16 +20,17 @@
         "MIT License"
     ],
     "product_nav": [
-        { "slug": "overview", "label": "Overview" },
-        { "slug": "operations", "label": "CLI & Operations" },
-        { "slug": "instructions", "label": "Agent Guide" }
+        { "slug": "install", "label": "Install" },
+        { "slug": "docs", "label": "Docs" },
+        { "slug": "instructions", "label": "Agent Guide" },
+        { "slug": "changelog", "label": "Changelog" }
     ],
     "site_nav": [
         { "label": "UXor Kit", "url": "https://xormania.github.io/uxor/" }
     ],
     "hero_actions": [
-        { "label": "Get started", "slug": "overview" },
-        { "label": "CLI & operations", "slug": "operations", "secondary": true },
+        { "label": "Get started", "slug": "install" },
+        { "label": "CLI & operations", "slug": "docs", "secondary": true },
         { "label": "Browse UXor kit", "url": "https://xormania.github.io/uxor/", "secondary": true }
     ],
     "install": {
@@ -54,7 +55,7 @@
     "highlights": [
         {
             "title": "Offline recipe catalog",
-            "slug": "operations",
+            "slug": "docs",
             "description": "Search all 64 UXor components, layouts, dependencies, and install commands locally via `uxor catalog` or `uxor_catalog` without network lookups."
         },
         {
@@ -64,7 +65,7 @@
         },
         {
             "title": "Static wiring diagnostics",
-            "slug": "operations",
+            "slug": "docs",
             "description": "Run `vendor/bin/uxor doctor` or `uxor_doctor` to verify installed UXor templates, Stimulus controllers, Tailwind imports, and Turbo wiring statically."
         },
         {
@@ -91,13 +92,13 @@
         }
     ],
     "guides": {
-        "overview": {
+        "install": {
             "section": "Getting started",
             "file": "README.md",
             "title": "Install & overview",
             "description": "Install xormania/uxor in a Symfony project, explore the CLI and Mate tools, and see how it pairs with the UXor kit."
         },
-        "operations": {
+        "docs": {
             "section": "Getting started",
             "file": "OPERATIONS.md",
             "title": "CLI & operations reference",
@@ -108,6 +109,12 @@
             "file": "INSTRUCTIONS.md",
             "title": "Coding agent instructions",
             "description": "Workflow guidance for coding agents using UXor Mate tools, bundled references, and companion skills."
+        },
+        "changelog": {
+            "section": "Reference",
+            "file": "CHANGELOG.md",
+            "title": "Changelog",
+            "description": "Release history and notable changes for xormania/uxor (uxor-companion)."
         },
         "customer-workflow": {
             "section": "Workflows & skills",
