@@ -1,12 +1,12 @@
-# Dependency update pull requests targeting `main` every 3 days with a 3-day cooldown.
-# Minor and patch version updates are grouped per ecosystem; major bumps stay as separate
-# individual PRs so breaking changes never poison routine updates. Security updates bypass
-# the cooldown and group per ecosystem.
+# Dependency update pull requests targeting the default branch (`main`) every 3 days with a 3-day cooldown.
+# `target-branch` is intentionally omitted so Dependabot applies this configuration (including security groups)
+# to both version updates and security updates. Minor and patch version updates are grouped per ecosystem;
+# major bumps stay as separate individual PRs so breaking changes never poison routine updates. Security
+# updates bypass the cooldown and group per ecosystem.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    target-branch: main
     schedule:
       interval: cron
       cronjob: '47 8 */3 * *'
@@ -26,7 +26,6 @@ updates:
 
   - package-ecosystem: composer
     directory: /
-    target-branch: main
     schedule:
       interval: cron
       cronjob: '47 8 */3 * *'
@@ -46,7 +45,6 @@ updates:
 
   - package-ecosystem: composer
     directory: /dev/app
-    target-branch: main
     schedule:
       interval: cron
       cronjob: '47 8 */3 * *'
@@ -66,7 +64,6 @@ updates:
 
   - package-ecosystem: composer
     directory: /website
-    target-branch: main
     schedule:
       interval: cron
       cronjob: '47 8 */3 * *'
@@ -86,7 +83,6 @@ updates:
 
   - package-ecosystem: npm
     directory: /dev
-    target-branch: main
     schedule:
       interval: cron
       cronjob: '47 8 */3 * *'
