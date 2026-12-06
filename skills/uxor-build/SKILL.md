@@ -20,7 +20,7 @@ Follow the application's instructions and authorized task. Preserve its customiz
 5. Implement application-owned controllers, forms, validation, routing and templates. Keep UXor recipes owned
    and customizable by the application.
 6. Run `uxor_doctor` for static wiring checks, then use `mate-uxor-verify` to verify the served interaction.
-   If `xormania/symfony-dev` is installed, use `mate-symfony-dev-build` for Mago/Serena source analysis and
+   If `xormania/php-xor` is installed, use `mate-php-xor-build` for Mago/Serena source analysis and
    compiled Symfony container queries.
 
 ## References

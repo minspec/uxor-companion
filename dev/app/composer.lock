@@ -5927,7 +5927,7 @@
             },
             "suggest": {
                 "symfony/ai-symfony-mate-extension": "Inspect Symfony services, routes, and profiler profiles through Mate",
-                "xormania/symfony-dev": "Configurable Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and Symfony debug/profiler tooling"
+                "xormania/php-xor": "Configurable Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and Symfony debug/profiler tooling"
             },
             "bin": [
                 "bin/uxor"

@@ -28,6 +28,6 @@ and customized components.
 ## References
 
 - `uxor://reference/FOR-AGENTS.md`, `uxor://reference/INSTALL.md`, `uxor://reference/<recipe>/README.md`
-- If `xormania/symfony-dev` is installed, use `mate-symfony-dev-setup` for Mago, Serena, browser diagnostics
+- If `xormania/php-xor` is installed, use `mate-php-xor-setup` for Mago, Serena, browser diagnostics
   and Symfony profiler configuration.
 - Report the selected application/runtime, changes made, checks actually run and unresolved steps.

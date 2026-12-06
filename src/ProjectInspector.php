@@ -18,7 +18,7 @@ final class ProjectInspector
         'symfony/ai-mate',
         'symfony/ai-symfony-mate-extension',
         'xormania/uxor',
-        'xormania/symfony-dev',
+        'xormania/php-xor',
     ];
 
     public function inspect(string $directory): array

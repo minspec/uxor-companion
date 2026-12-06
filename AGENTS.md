@@ -19,7 +19,7 @@ govern a consuming Symfony application's own work.
   its bundled references (`resources/uxor/`), workflows, Mate skills, verification harness (`dev/`), and static
   documentation site (`website/`).
 - The Symfony UX Toolkit recipes live in `xormania/uxor` (`https://github.com/xormania/uxor`). Generic Symfony
-  developer tooling (Mago, Serena, headless browser diagnostics) lives in `xormania/symfony-dev`.
+  developer tooling (Mago, Serena, headless browser diagnostics) lives in `xormania/php-xor`.
 - `xormania/uxor` is a pure library (`type: library`): never add Composer plugin hooks, never mutate consuming
   application files on install, and never boot consuming application PHP during `inspect` or `doctor`.
 - Never hand-edit generated files under `resources/uxor/` or generated doc blocks in `OPERATIONS.md` and

@@ -40,7 +40,7 @@
     },
     "at_a_glance": {
         "heading": "At a glance",
-        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and pairs optionally with [xormania/symfony-dev](https://xormania.github.io/symfony-dev/).",
+        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and pairs optionally with [xormania/php-xor](https://xormania.github.io/php-xor/).",
         "items": [
             { "term": "Package", "value": "`xormania/uxor` (`type: library`)" },
             { "term": "PHP", "value": "PHP 8.4+" },
@@ -80,9 +80,9 @@
             "description": "64 Symfony UX Toolkit Twig components, layouts, Tailwind CSS v4 themes, and Stimulus controllers."
         },
         {
-            "title": "Symfony Dev",
-            "url": "https://xormania.github.io/symfony-dev/",
-            "description": "Optional generic Symfony dev tooling (Mago, Serena, headless browser diagnostics, and Mate tools)."
+            "title": "php-xor",
+            "url": "https://xormania.github.io/php-xor/",
+            "description": "Optional generic PHP and Symfony dev tooling (Mago, Serena, headless browser diagnostics, and Mate tools)."
         },
         {
             "title": "UXor Demo App",

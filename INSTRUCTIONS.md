@@ -21,10 +21,10 @@ guidance, not application source provenance.
 - Toolkit's `bin/console ux:install` remains the component installation path. Keep runtime UI dependencies
   in `require` and `xormania/uxor` in `require-dev`.
 
-## Optional Symfony dev tooling
+## Optional php-xor tooling
 
-If `xormania/symfony-dev` is also installed in the application, use its Mate tools (`symfony_dev_*`) and
-skills (`mate-symfony-dev-*`) for Mago/Serena source navigation, compiled Symfony wiring, headless browser
+If `xormania/php-xor` is also installed in the application, use its Mate tools (`php_xor_*`) and
+skills (`mate-php-xor-*`) for Mago/Serena source navigation, compiled Symfony wiring, headless browser
 diagnostics, and Symfony profiler inspection.
 
 ## References
