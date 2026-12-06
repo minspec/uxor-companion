@@ -22,7 +22,8 @@
     "product_nav": [
         { "slug": "install", "label": "Install" },
         { "slug": "docs", "label": "Docs" },
-        { "slug": "instructions", "label": "Agent Guide" }
+        { "slug": "instructions", "label": "Agent Guide" },
+        { "slug": "changelog", "label": "Changelog" }
     ],
     "site_nav": [
         { "label": "UXor Kit", "url": "https://xormania.github.io/uxor/" }
@@ -108,6 +109,12 @@
             "file": "INSTRUCTIONS.md",
             "title": "Coding agent instructions",
             "description": "Workflow guidance for coding agents using UXor Mate tools, bundled references, and companion skills."
+        },
+        "changelog": {
+            "section": "Reference",
+            "file": "CHANGELOG.md",
+            "title": "Changelog",
+            "description": "Release history and notable changes for xormania/uxor (uxor-companion)."
         },
         "customer-workflow": {
             "section": "Workflows & skills",
