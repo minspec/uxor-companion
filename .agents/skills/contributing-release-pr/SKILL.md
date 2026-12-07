@@ -12,8 +12,8 @@ untouched; the release PR writes the `## [X.Y.Z]` section once right before merg
 ## Procedure
 
 1. **Confirm the target version (`X.Y.Z`) with the maintainer.** Never invent a version number or tag format
-   (bare `X.Y.Z`, no `v` prefix). Packagist `xormania/uxor` already holds pre-split tags `0.3.0`-`0.3.7`, so
-   releases from this repository must be `>= 0.3.8`.
+   (bare `X.Y.Z`, no `v` prefix). Standalone releases from this repository use independent versioning
+   (starting at `0.1.0`).
 2. **Confirm bundled kit references are synced** (`contributing-sync-kit`) to the target published `xormania/uxor`
    kit release before drafting the final release commit.
 3. **Create or update the release branch off `main`:**
