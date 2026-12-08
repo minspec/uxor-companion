@@ -78,7 +78,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertSame($files, $generator->build($this->source));
 
         $index = json_decode($files['index.json'], true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame(2, $index['schema_version']);
+        self::assertSame(3, $index['schema_version']);
         self::assertEqualsCanonicalizing(['repository', 'ref', 'inputs_sha256', 'manifest_sha256', 'license'], array_keys($index['source']));
         self::assertSame('1.4.0', $index['source']['ref']);
         self::assertSame(['button'], array_keys($index['components']));
@@ -522,6 +522,34 @@ final class ReferenceBundleTest extends TestCase
         self::assertSame('kbd/README.md', $component['documentation']);
         self::assertStringContainsString('Kbd', $bundle->document('kbd/README.md')['content']);
 
+        // Schema v3 offline expanded API reference & rich block/primitive metadata.
+        $blocks = $bundle->catalog(type: 'block', limit: 50);
+        self::assertGreaterThanOrEqual(24, $blocks['total']);
+        self::assertContains('resource-index', array_column($blocks['items'], 'name'));
+        self::assertContains('billing-overview', array_column($blocks['items'], 'name'));
+
+        $interactive = $bundle->catalog(interactive: true, limit: 50);
+        self::assertContains('command-palette', array_column($interactive['items'], 'name'));
+        self::assertNotContains('kbd', array_column($interactive['items'], 'name'));
+
+        $resourceIndex = $bundle->component('resource-index');
+        self::assertSame('block', $resourceIndex['type']);
+        self::assertSame('ResourceIndex', $resourceIndex['twig_components'][0]['name']);
+        self::assertNotEmpty($resourceIndex['twig_components'][0]['props']);
+        self::assertNotEmpty($resourceIndex['twig_components'][0]['blocks']);
+        self::assertContains('empty-state', $resourceIndex['resolved_dependencies']['recipes']);
+
+        $readme = $bundle->document('resource-index/README.md')['content'];
+        self::assertStringNotContainsString('::: api-reference', $readme);
+        self::assertStringNotContainsString('::: installation', $readme);
+        self::assertStringContainsString('### `<twig:ResourceIndex>`', $readme);
+        self::assertStringContainsString('php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:', $readme);
+
+        $workflows = $bundle->workflows();
+        self::assertGreaterThanOrEqual(6, count($workflows));
+        self::assertContains('crud-resource-screens', array_column($workflows, 'name'));
+        self::assertContains('app-shell-dashboard', array_column($workflows, 'name'));
+
         $workflow = $bundle->workflow('customer-management');
         self::assertStringContainsString('AbstractDataTable', $workflow['content']);
         self::assertStringNotContainsString('uxorscient', $workflow['content']);
@@ -589,6 +617,9 @@ final class ReferenceBundleTest extends TestCase
         ];
         foreach ($index['components'] as $name => $component) {
             $inputs[$name.'/manifest.json'] = $component['manifest_sha256'];
+            foreach ($component['source_files_sha256'] ?? [] as $filePath => $fileSha) {
+                $inputs[$filePath] = $fileSha;
+            }
         }
         foreach ($index['documents'] as $path => $document) {
             $inputs[$path] = $document['source_sha256'];

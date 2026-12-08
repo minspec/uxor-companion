@@ -18,9 +18,12 @@ For this example, install the [button](../button/README.md) and [input](../input
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install navbar --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=navbar#recipes). To install `navbar` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component navbar --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -55,3 +58,21 @@ For this example, install the [mobile-nav](../mobile-nav/README.md) recipe.
     <twig:block name="brand">…</twig:block>
 </twig:Navbar>
 ```
+
+## API Reference
+
+### `<twig:Navbar>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sidebarId` | `string\|null` | `null` | The id of the `Sidebar` the menu button opens on small screens; no button without it. |
+| `menuLabel` | `string` | `'Open menu'` | The accessible name of the menu button. |
+| `navLabel` | `string` | `'Site'` | The accessible name of the navigation in the `nav` block. |
+
+| Block | Description |
+| --- | --- |
+| `nav` | The site's navigation, typically a `NavMenu`, shown from Tailwind's `md` breakpoint up (render it in a `MobileNav` for small screens). |
+| `search` | A search form or other central content; below Tailwind's `sm` breakpoint, a row of its own under the brand and actions. |
+| `menu` | The menu button of small screens holding the app's navigation, typically a `MobileNav` (in place of `sidebarId`). |
+| `brand` | The brand: logo and product name, usually a link home. |
+| `actions` | Actions on the right: notifications, theme toggle, user menu. |

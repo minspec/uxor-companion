@@ -1,0 +1,53 @@
+# Password Input
+
+A password field with an accessible show/hide toggle, optional live strength meter, and automatic masking before Turbo caches the page.
+
+```twig {"preview":true}
+<div class="w-full max-w-sm space-y-4">
+    <div class="space-y-1.5">
+        <twig:Label for="preview-current-password">Current password</twig:Label>
+        <twig:PasswordInput id="preview-current-password" name="current_password" placeholder="Enter your password" />
+    </div>
+    <div class="space-y-1.5">
+        <twig:Label for="preview-new-password">New password</twig:Label>
+        <twig:PasswordInput id="preview-new-password" name="new_password" autocomplete="new-password" placeholder="Create a strong password" :showStrength="true" />
+    </div>
+</div>
+```
+
+## Installation
+
+```bash
+php bin/console ux:install password-input --kit=https://github.com/xormania/uxor:0.3.9
+```
+
+- **Recipes installed automatically:** `attributes`, `input`
+- **Composer packages:** `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+
+## Usage
+
+```twig
+<twig:FormField for="new_password" label="New password" help="Use at least 12 characters with mixed case, digits, and a symbol.">
+    <twig:PasswordInput id="new_password" name="new_password" autocomplete="new-password" :showStrength="true" :required="true" />
+</twig:FormField>
+```
+
+- **Turbo cache safety:** `uxor-password-input` forces the input back to `type="password"` on `turbo:before-cache` and `disconnect()` so a revealed password never enters a cached snapshot.
+- **Strict CSP:** the strength meter toggles four semantic Tailwind bars via `data-level` (`0`–`4`) with zero inline `style` attributes.
+
+## API Reference
+
+### `<twig:PasswordInput>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _required_ | Unique id for the `<input>`, matching its `<label for="…">`. |
+| `name` | `string\|null` | `null` | The form field name attribute. |
+| `value` | `string\|null` | `null` | The initial value (normally omitted for passwords). |
+| `placeholder` | `string\|null` | `null` | Placeholder text shown when empty. |
+| `autocomplete` | `string` | `'current-password'` | HTML `autocomplete` token (`current-password`, `new-password`, `off`). |
+| `showLabel` | `string` | `'Show password'` | Accessible label of the toggle button while the password is hidden. |
+| `hideLabel` | `string` | `'Hide password'` | Accessible label of the toggle button while the password is visible. |
+| `showStrength` | `boolean` | `false` | Whether to render a live 4-segment strength indicator below the field. |
+| `disabled` | `boolean` | `false` | Whether the field and toggle are disabled. |
+| `required` | `boolean` | `false` | Whether the field is required. |

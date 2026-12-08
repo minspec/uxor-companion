@@ -14,10 +14,12 @@ guidance, not application source provenance.
 
 - Run UXor, Composer, Symfony Console and Mate in the application's actual PHP environment.
 - Select `--project-root` explicitly across applications or worktrees.
-- Search `uxor_catalog` first; `uxor://catalog` is only the initial page. Use `uxor_reference` and
-  `uxor_workflow` with continuation offsets for bounded reads.
-- Use `uxor_project` and `uxor_doctor` for read-only static inspection of UXor runtime dependencies and
-  documented (or `extra.uxor`-configured) asset/controller wiring. Static checks never prove runtime behavior.
+- Search `uxor_catalog` first (filter by `type=block`, `interactive`, or `capability`); `uxor://catalog` is only the
+  initial page. Use `uxor_plan` to compute exact transitive `ux:install`, Composer, importmap, CSS, and icon commands
+  for one or more recipes. Use `uxor_reference` and `uxor_workflow` with continuation offsets for bounded reads.
+- Use `uxor_project` and `uxor_doctor` (including `allInstalled: true`) for read-only static inspection of UXor
+  runtime dependencies and documented (or `extra.uxor`-configured) asset/controller/PHP wiring. Static checks never
+  prove runtime behavior.
 - Toolkit's `bin/console ux:install` remains the component installation path. Keep runtime UI dependencies
   in `require` and `xormania/uxor` in `require-dev`.
 
@@ -29,7 +31,8 @@ diagnostics, and Symfony profiler inspection.
 
 ## References
 
-- Catalog and guides: `uxor_catalog`, `uxor_component`, `uxor_reference`, `uxor://reference/INSTALL.md`,
-  `uxor://reference/docs/GUIDE.md`, `uxor://reference/docs/APPLICATION-TESTING.md`
-- End-to-end composition guide: `uxor://workflow/customer-management`
+- Catalog, planning, and guides: `uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`,
+  `uxor://reference/INSTALL.md`, `uxor://reference/docs/GUIDE.md`, `uxor://reference/docs/APPLICATION-TESTING.md`
+- End-to-end composition workflows: `uxor://workflows` (`crud-resource-screens`, `app-shell-dashboard`,
+  `auth-and-verification`, `settings-and-team`, `rich-forms`, `customer-management`)
 - Full CLI and `extra.uxor` reference: `vendor/xormania/uxor/OPERATIONS.md`

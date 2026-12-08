@@ -10,7 +10,10 @@ final class ProjectDoctor
     {
     }
 
-    public function findings(array $project, ?array $component = null, string $assetProfile = ''): array
+    /**
+     * @param list<array<string, mixed>> $components Zero, one, or multiple resolved component entries to check.
+     */
+    public function findings(array $project, ?array $component = null, string $assetProfile = '', array $components = []): array
     {
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         $paths = $project['config']['paths'] ?? [
@@ -58,17 +61,34 @@ final class ProjectDoctor
                 'suggested_action' => $present ? null : 'Read uxor://reference/INSTALL.md or configure extra.uxor.paths for this application.',
             ];
         }
-        if (null !== $component) {
-            return [...$findings, ...$this->wiring->findings($project, $component, $effectiveProfile)];
+
+        $targets = [] !== $components ? $components : (null !== $component ? [$component] : []);
+        if ([] !== $targets) {
+            foreach ($targets as $target) {
+                $findings = [...$findings, ...$this->wiring->findings($project, $target, $effectiveProfile)];
+            }
+
+            return $findings;
         }
+
         $findings[] = [
             'check' => 'component_wiring',
             'subject' => 'installed UXor components',
             'status' => 'unknown',
             'evidence' => ['files_sampled' => count($project['component_evidence']['files']), 'application_executed' => false],
-            'suggested_action' => 'Select a component with --component for documented static wiring checks, read its README, then verify the actual application workflow.',
+            'suggested_action' => 'Select a component with --component (or pass --all-installed) for documented static wiring checks, read its README, then verify the actual application workflow.',
         ];
 
         return $findings;
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $allComponents
+     *
+     * @return list<string>
+     */
+    public function detectInstalledRecipes(array $project, array $allComponents): array
+    {
+        return $this->wiring->detectInstalledRecipes($project, $allComponents);
     }
 }

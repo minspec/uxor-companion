@@ -14,9 +14,12 @@ stored Markdown will be printed. CommonMark with strikethrough; raw HTML, images
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install markdown-editor --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=markdown-editor#recipes). To install `markdown-editor` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component markdown-editor --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `form-theme`
+- **Composer packages:** `league/commonmark:^2.8`, `symfony/form`, `symfony/html-sanitizer`, `symfony/ux-icons`, `symfony/ux-live-component:^3.5`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Then run the `composer require` command `ux:install` prints: `league/commonmark`, `symfony/html-sanitizer` and
 `symfony/ux-live-component` (the preview is a Live Component).
@@ -41,10 +44,10 @@ $builder->add('body', MarkdownType::class, [
 - `getData()` gives the Markdown with Windows line breaks made `\n`, or `null` when blank, so `NotBlank` works.
 - `max_bytes` (default 100000, at most 1000000) and `max_chars` (default 20000) limit the Markdown: longer input is a
   field error, and the content stays as typed.
-- Print stored Markdown with the `flowbite_markdown_html` filter, the same rendering as the preview. Never with `|raw`:
+- Print stored Markdown with the `uxor_markdown_html` filter, the same rendering as the preview. Never with `|raw`:
 
   ```twig
-  <div class="space-y-2">{{ post.body|flowbite_markdown_html }}</div>
+  <div class="space-y-2">{{ post.body|uxor_markdown_html }}</div>
   ```
 
 Outside a form, `<twig:MarkdownEditor id="…" name="…" />` submits its Markdown under `name`; render it with
@@ -98,7 +101,7 @@ deeper than 20 levels and more than 500 emphasis markers on a line are kept as t
 ## Security
 
 - The server renders: CommonMark strips raw HTML and refuses unsafe links, and a sanitizer keeps only the table above.
-  The preview and `flowbite_markdown_html` use the same `MarkdownRenderer`.
+  The preview and `uxor_markdown_html` use the same `MarkdownRenderer`.
 
 ## Examples
 
@@ -130,3 +133,9 @@ deeper than 20 levels and more than 500 emphasis markers on a line are kept as t
     <p id="terms" tabindex="-1" class="hidden target:block">Terms of sale: prices include taxes and orders may be returned within 30 days.</p>
 </div>
 ```
+
+## API Reference
+
+### `<twig:MarkdownEditor>`
+
+No declared props or blocks (`templates/components/MarkdownEditor.html.twig`).

@@ -1,0 +1,74 @@
+# User Menu
+
+An application shell account menu: avatar trigger, identity header, navigation links, and a CSRF-protected POST sign-out form inside a keyboard-navigable dropdown.
+
+```twig {"preview":true}
+<div class="flex min-h-72 w-full items-start justify-end pt-2">
+    <twig:UserMenu
+        id="preview-user-menu"
+        name="Bonnie Green"
+        email="bonnie@example.com"
+        :open="true"
+        :items="[
+            {label: 'Profile', href: '#'},
+            {label: 'Account settings', href: '#'},
+            {label: 'Billing', href: '#'}
+        ]"
+        logoutAction="#"
+        logoutToken="preview-only"
+    />
+</div>
+```
+
+## Installation
+
+```bash
+php bin/console ux:install user-menu --kit=https://github.com/xormania/uxor:0.3.9
+```
+
+- **Recipes installed automatically:** `attributes`, `avatar`, `button`, `dropdown`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+
+## Usage
+
+Place `UserMenu` in your `Navbar` actions slot (for example in `layouts/app.html.twig`). Pass `logoutAction` and `logoutToken` so sign-out runs through a native POST request with `data-turbo="false"` and `data-turbo-prefetch="false"`.
+
+```twig
+<twig:UserMenu
+    id="app-user-menu"
+    :name="app.user.name"
+    :email="app.user.email"
+    :items="[
+        {label: 'Profile', href: path('app_settings_profile')},
+        {label: 'Settings', href: path('app_settings')}
+    ]"
+    :logoutAction="logout_path()"
+    :logoutToken="csrf_token('logout')"
+/>
+```
+
+Add custom grouped items (including items with icons) through the default `content` block using `<twig:Dropdown:Group>` and `<twig:Dropdown:Item>`.
+
+`items[].href` keeps relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`. `logoutAction` accepts relative or `http(s)` URLs only; omitting `logoutAction` or `logoutToken` omits the sign-out form.
+
+## API Reference
+
+### `<twig:UserMenu>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _required_ | Unique id for the dropdown menu; pass a stable id inside Live Components or Turbo Frames. |
+| `name` | `string` | _required_ | Display name of the signed-in user; also used for avatar initials when `avatarSrc` is omitted. |
+| `email` | `string\|null` | `null` | Optional email address or secondary line shown in the menu header. |
+| `avatarSrc` | `string\|null` | `null` | Optional avatar image URL; guarded by `Avatar:Image` (relative or HTTP(S) only). |
+| `placement` | `'bottom'\|'top'\|'left'\|'right'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'\|'left-start'\|'left-end'\|'right-start'\|'right-end'` | `'bottom-end'` | Placement of the dropdown relative to the trigger. |
+| `open` | `boolean` | `false` | Whether the menu renders open initially. |
+| `items` | `array` | `[]` | Navigation menu items: `[{label, href}]`. Each `href` keeps relative, http(s), mailto or tel URLs, else `#`. |
+| `logoutAction` | `string\|null` | `null` | Same-origin POST logout route (relative or HTTP(S) only); requires `logoutToken` to render the sign-out form. |
+| `logoutToken` | `string\|null` | `null` | CSRF token for the logout POST form. |
+| `logoutTokenName` | `string` | `'_csrf_token'` | Hidden CSRF input name submitted in the logout POST form. |
+| `logoutLabel` | `string` | `'Sign out'` | Label of the sign-out submit item. |
+
+| Block | Description |
+| --- | --- |
+| `content` | Optional extra `Dropdown:Group` sections rendered between `items` and the sign-out form. |

@@ -8,9 +8,12 @@ A button switching between the light and dark themes, remembered in `localStorag
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install theme-toggle --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=theme-toggle#recipes). To install `theme-toggle` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component theme-toggle --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -37,3 +40,17 @@ for example `<script nonce="{{ csp_nonce('script') }}">` with NelmioSecurityBund
 README).
 
 Turbo Drive keeps the `<html>` element between visits, so the theme persists across navigations; the controller reconnects on every page and keeps `aria-pressed` in sync.
+
+## API Reference
+
+### `<twig:ThemeToggle>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `'Toggle dark mode'` | The accessible name of the button. |
+| `storageKey` | `string` | `'theme'` | The localStorage key the choice is saved under, the same as in the no-flash snippet. |
+
+| Block | Description |
+| --- | --- |
+| `light_icon` | The icon shown in the light theme, a moon by default. |
+| `dark_icon` | The icon shown in the dark theme, a sun by default. |

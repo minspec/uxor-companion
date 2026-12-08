@@ -17,9 +17,12 @@ An account settings card with connection forms, identity summaries and explicit 
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install connected-accounts --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=connected-accounts#recipes). To install `connected-accounts` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component connected-accounts --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `card`, `alert`, `button`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -92,4 +95,20 @@ Pass safe, human-readable text through `feedback`. `feedbackVariant` accepts `da
 </div>
 ```
 
-`readOnly="true"` disables all connection actions with `readOnlyReason`. The static previews have placeholder actions and tokens; they illustrate the forms and cannot change account data. The application's functional demo uses the installed integration and real POST routes with a mock external provider.
+`readOnly="true"` disables all connection actions with `readOnlyReason`. The static previews have placeholder actions and tokens; they illustrate the forms and cannot change account data. Your application's OAuth tests should exercise the installed integration and real POST routes with a mock external provider.
+
+## API Reference
+
+### `<twig:ConnectedAccounts>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `accounts` | `array` | `[]` | The provider account rows and their connection actions (see the README). |
+| `title` | `string` | `'Connected accounts'` | The settings card's `h2`. |
+| `description` | `string` | `'Manage the accounts you can use to sign in.'` | The explanation below the title. |
+| `idPrefix` | `string` | `'connected-accounts'` | The prefix of the unavailable-action descriptions; give each instance on a page its own prefix. |
+| `returnTo` | `string\|null` | `null` | The app-local settings destination submitted by both connection forms. |
+| `readOnly` | `boolean` | `false` | Whether all connection actions are unavailable, useful for a read-only account or a preview. |
+| `readOnlyReason` | `string` | `'Account connections cannot be changed here.'` | The reason shown when the whole card is read-only. |
+| `feedback` | `string\|null` | `null` | A safe, human-readable message about the last connection action. |
+| `feedbackVariant` | `'danger'\|'warning'\|'success'` | `'danger'` | The style of the connection feedback. |

@@ -80,6 +80,7 @@ MATE_TOOLS = (
     "uxor_catalog",
     "uxor_component",
     "uxor_doctor",
+    "uxor_plan",
     "uxor_project",
     "uxor_reference",
     "uxor_workflow",

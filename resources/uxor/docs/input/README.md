@@ -50,9 +50,12 @@ For this example, install the [button](../button/README.md) and [label](../label
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install input --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=input#recipes). To install `input` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component input --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -85,7 +88,7 @@ For this example, install the [label](../label/README.md) recipe.
 <div class="grid w-full max-w-sm items-center gap-1.5">
     <twig:Label for="text" variant="invalid">Your name</twig:Label>
     <twig:Input type="text" id="text" aria-invalid="true" placeholder="Error input" />
-    <p class="text-sm text-fg-danger-strong"><span class="font-medium">Oh, snapp!</span> Some error message.</p>
+    <p class="text-sm text-fg-danger-strong"><span class="font-medium">Invalid input:</span> Some error message.</p>
 </div>
 ```
 
@@ -109,8 +112,8 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 ```twig {"preview":true}
 <div class="relative inline-flex">
     <twig:Input type="text" id="text" placeholder="Search..." class="rounded-e-none" />
-    <twig:Button type="button" size="sm" class="rounded-s-0">
-        <twig:ux:icon name="flowbite:search-outline" class="size-4 me-1" aria-hidden="true" />
+    <twig:Button type="button" size="sm" class="rounded-s-none">
+        <twig:ux:icon name="lucide:search" class="size-4 me-1" aria-hidden="true" />
         Search
     </twig:Button>
 </div>
@@ -118,4 +121,6 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 ## API Reference
 
-::: api-reference
+### `<twig:Input>`
+
+No declared props or blocks (`templates/components/Input.html.twig`).

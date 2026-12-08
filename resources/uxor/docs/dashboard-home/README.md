@@ -10,9 +10,12 @@ A dashboard home: page header, key figures, two cards and a table of recent orde
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install dashboard-home --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=dashboard-home#recipes). To install `dashboard-home` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component dashboard-home --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `layouts`, `page-header`, `stat-card`, `card`, `progress`, `table`, `badge`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -60,3 +63,20 @@ For example:
     <twig:block name="actions"><twig:Button as="a" href="{{ path('app_report') }}">Download report</twig:Button></twig:block>
 </twig:DashboardHome>
 ```
+
+## API Reference
+
+### `<twig:DashboardHome>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `'Dashboard'` | The page title, the page's `h1`. |
+| `description` | `string\|null` | `'An overview of the last 30 days.'` | A line under the title. |
+| `stats` | `array<int,array<string,string>>` | `[{label: 'Revenue', value: ',250', trend: 'up', change: '12%', period: 'vs last month'}, {label: 'Orders', value: '1,284', trend: 'up', change: '4.1%', period: 'vs last month'}, {label: 'Refunds', value: ',920', trend: 'down', change: '3.4%', period: 'vs last month'}]` | The key figures: `{label, value, trend: 'up'\|'down'\|null, change, period}`. |
+| `channels` | `array<int,array<string,string\|int>>` | `[{label: 'Online store', value: 64}, {label: 'Marketplaces', value: 23}, {label: 'Retail', value: 13}]` | The bars of the "Sales by channel" card: `{label, value}` with a value from 0 to 100. |
+| `activity` | `array<int,array<string,string>>` | `[{text: 'Order #1042 shipped to Lyon', time: '2 h ago'}, {text: 'New customer: Ada Lovelace', time: '5 h ago'}, {text: 'Refund issued for order #1031', time: 'Yesterday'}]` | The "Recent activity" entries: `{text, time}`. |
+| `orders` | `array<int,array<string,string>>` | `[{id: '#1042', customer: 'Bonnie Green', status: 'paid', total: '0.00'}, {id: '#1041', customer: 'Jese Leos', status: 'pending', total: '.50'}, {id: '#1040', customer: 'Thomas Lean', status: 'paid', total: ',200.00'}, {id: '#1039', customer: 'Lana Byrd', status: 'refunded', total: '.00'}]` | The "Recent orders" table rows: `{id, customer, status: 'paid'\|'pending'\|'refunded', total}`. |
+
+| Block | Description |
+| --- | --- |
+| `actions` | Buttons on the right of the page header. |

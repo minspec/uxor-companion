@@ -12,9 +12,12 @@ A provider sign-in link that starts the application's OAuth flow with a full bro
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install oauth-provider-button --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=oauth-provider-button#recipes). To install `oauth-provider-button` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component oauth-provider-button --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`
+- **Composer packages:** `symfony/asset`, `symfony/asset-mapper`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -45,4 +48,15 @@ For providers other than Google, `label` replaces the full button text. For anot
 </div>
 ```
 
-The preview links are placeholders. The application's OAuth demo must exercise its real start route, callback and Symfony session against a mock of the external provider.
+The preview links are placeholders. An application's OAuth integration should exercise its real start route, callback and Symfony session against a mock of the external provider.
+
+## API Reference
+
+### `<twig:OAuthProviderButton>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `provider` | `'google'\|'facebook'\|'github'\|'custom'` | _required_ | The provider whose display name supplies the default label; other keys use `providerLabel`. |
+| `href` | `string` | _required_ | The application's provider start route. A URL other than relative or http(s) renders `#`. |
+| `label` | `string\|null` | `null` | The complete label for other providers; Google uses the pre-approved `Sign in with Google` artwork. |
+| `providerLabel` | `string\|null` | `null` | The display name for a provider without a built-in name. |

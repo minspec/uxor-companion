@@ -1,0 +1,47 @@
+# Attributes
+
+Shared Twig filters (`uxor_safe_attributes` and `uxor_safe_url`) enforcing UXor's HTML attribute and URL policy across all Twig component recipes.
+
+## Installation
+
+```bash
+php bin/console ux:install attributes --kit=https://github.com/xormania/uxor:0.3.9
+```
+
+- **Composer packages:** `symfony/ux-twig-component:^3.5`
+
+## Usage
+
+Component recipes install this recipe automatically as a dependency. It copies `src/UXor/Attributes/SafeAttributesExtension.php` (namespace `App\UXor\Attributes`), which Symfony's default `services.yaml` auto-registers as a Twig extension with no manual configuration.
+
+### `uxor_safe_attributes`
+
+Filters a `ComponentAttributes` bag or plain attribute array before rendering:
+
+```twig
+{%- set attributes = attributes|uxor_safe_attributes -%}
+```
+
+- Drops any attribute whose normalized name (ignoring leading ASCII whitespace/control bytes and case) starts with `on` (inline event handlers) or equals `srcset` or `ping`.
+- Optionally accepts a list of additional exact attribute names or `prefix*` patterns to drop:
+
+```twig
+{%- set attributes = attributes|uxor_safe_attributes(['as', 'href', 'target', 'data-turbo', 'data-turbo-*']) -%}
+```
+
+- Runs string `href` and `formaction` attribute values through the `link` URL policy (replacing unsafe schemes with `#`) and string `src` values through the `http` URL policy (dropping unsafe schemes as `null`). Boolean and `null` values stay unchanged.
+
+### `uxor_safe_url`
+
+Validates a URL prop the way browsers parse schemes (stripping ASCII tabs and newlines and trimming leading control/space bytes):
+
+```twig
+{%- set _href = href|uxor_safe_url -%}
+{%- set _src = src|uxor_safe_url('http', null) -%}
+```
+
+- `'link'` (default): allows relative URLs plus `http:`, `https:`, `mailto:`, and `tel:`; falls back to `'#'`.
+- `'http'`: allows relative URLs plus `http:` and `https:`; pass a second argument (such as `null` or `'#'`) to choose the fallback.
+- A `null` input returns `null`.
+
+Props and attribute names remain trusted input from application code; these filters provide defense-in-depth for forwarded attributes and link/image props.

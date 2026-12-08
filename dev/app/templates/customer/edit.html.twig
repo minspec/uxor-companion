@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 {% block stylesheets %}<link rel="stylesheet" href="{{ asset('styles/workflow.css') }}">{% endblock %}
-{% form_theme form 'form/flowbite_layout.html.twig' %}
+{% form_theme form 'form/uxor_layout.html.twig' %}
 {% block title %}Edit {{ customer.name }}{% endblock %}
 {% block body %}
 {% if app.request.headers.get('Turbo-Frame') == 'customer-editor' %}

@@ -6,12 +6,13 @@ All operation commands support `--format=text|json`.
 
 | Command | Purpose |
 |---|---|
-| `uxor catalog [--query=...] [--category=...] [--limit=10] [--offset=0]` | Search bundled UXor recipes with pagination. |
-| `uxor component <name>` | Inspect one recipe's manifest, dependencies, and reference URI. |
-| `uxor reference <path> [--offset=0] [--limit=12000]` | Read a bounded page of a bundled kit document (e.g. `INSTALL.md`, `modal/README.md`). |
-| `uxor workflow <name> [--offset=0] [--limit=12000]` | Read a bundled UXor composition workflow (`customer-management`). |
+| `uxor catalog [--query=...] [--category=...] [--type=component\|block] [--interactive=true\|false] [--capability=...] [--limit=10] [--offset=0]` | Search bundled UXor components and page blocks with pagination and structured filters. |
+| `uxor component <name>` | Inspect one recipe's parsed Twig props/blocks, controllers, transitive dependencies, and reference URI. |
+| `uxor plan <recipes...> [--project-root=DIR] [--asset-profile=...]` | Resolve transitive dependencies and compute exact read-only `ux:install`, Composer, importmap, CSS, and icon commands. |
+| `uxor reference <path> [--offset=0] [--limit=12000]` | Read a bounded page of a bundled kit document (with offline expanded installation and API reference tables). |
+| `uxor workflow <name> [--offset=0] [--limit=12000]` | Read a bundled UXor composition workflow (`app-shell-dashboard`, `auth-and-verification`, `crud-resource-screens`, `customer-management`, `rich-forms`, `settings-and-team`). |
 | `uxor inspect [--project-root=DIR]` | Inspect Composer metadata, `extra.uxor` configuration, and local UXor files without booting application PHP. |
-| `uxor doctor [--project-root=DIR] [--component=NAME] [--asset-profile=auto\|assetmapper\|custom]` | Check UXor runtime dependency placement and static asset/controller wiring. |
+| `uxor doctor [--project-root=DIR] [--component=NAME \| --all-installed] [--asset-profile=auto\|assetmapper\|custom]` | Check UXor runtime dependency placement and data-driven static asset/controller/PHP wiring. |
 | `uxor mate <args...>` | Forward a command to the application's installed Symfony AI Mate CLI. |
 
 Exit codes: `0` completed, `1` failed/invalid input, `2` incomplete (`doctor` found failures or runtime unknowns).
@@ -73,28 +74,32 @@ To complete a lookup, give `component` or `workflow` a name, or give `reference`
 
 ### `catalog`
 
-Find UXor component references.
+Find UXor component and block references.
 
 - `[--format FORMAT]` — text or json
-- `[--query QUERY]` — Component name or intent
+- `[--query QUERY]` — Component/block name, Twig tag, or intent
 - `[--category CATEGORY]` — Exact category filter
+- `[--type TYPE]` — Recipe type filter: component or block
+- `[--interactive INTERACTIVE]` — Filter Stimulus-interactive recipes: true or false
+- `[--capability CAPABILITY]` — Capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets)
 - `[--limit LIMIT]` — Result limit (1–50)
 - `[--offset OFFSET]` — Result offset
 
 ### `component`
 
-Describe one component reference.
+Describe one component or block reference.
 
-- `[<name>]` — Exact component name
+- `[<name>]` — Exact component or block name
 - `[--format FORMAT]` — text or json
 
 ### `doctor`
 
-Check UXor runtime dependencies, selected component wiring and runtime unknowns.
+Check UXor runtime dependencies, component wiring and runtime unknowns.
 
 - `[--format FORMAT]` — text or json
 - `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 - `[--component COMPONENT]` — Installed component to check against its reference requirements
+- `[--all-installed]` — Heuristically detect all installed UXor recipes and check wiring for each
 - `[--asset-profile ASSET-PROFILE]` — auto, assetmapper, or custom (defaults to extra.uxor.asset-profile)
 
 ### `inspect`
@@ -110,6 +115,15 @@ Run the installed Symfony AI Mate in the consuming application.
 
 - `[<arguments>...]` — Mate command and its arguments or options
 
+### `plan`
+
+Resolve transitive dependencies and exact install commands for requested UXor recipes/blocks.
+
+- `[<recipes>...]` — One or more UXor recipe or block names to plan
+- `[--format FORMAT]` — text or json
+- `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
+- `[--asset-profile ASSET-PROFILE]` — auto, assetmapper, or custom (defaults to extra.uxor.asset-profile)
+
 ### `reference`
 
 Read a packaged UXor document.
@@ -123,7 +137,7 @@ Read a packaged UXor document.
 
 Read a practical UXor-authored application workflow.
 
-- `[<name>]` — Known workflow name: customer-management
+- `[<name>]` — Workflow name (e.g. customer-management, crud-resource-screens, app-shell-dashboard)
 - `[--format FORMAT]` — text or json
 - `[--offset OFFSET]` — Byte offset
 - `[--limit LIMIT]` — Byte limit (1–24000)

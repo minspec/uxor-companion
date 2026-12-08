@@ -17,7 +17,7 @@ final class Application extends BaseApplication
         parent::__construct('UXor');
         $this->addCommand(new MateCommand());
         $operations ??= Operations::create();
-        foreach (['catalog', 'component', 'reference', 'workflow', 'inspect', 'doctor'] as $name) {
+        foreach (['catalog', 'component', 'reference', 'workflow', 'inspect', 'plan', 'doctor'] as $name) {
             $this->addCommand(new OperationCommand($operations, $name));
         }
     }

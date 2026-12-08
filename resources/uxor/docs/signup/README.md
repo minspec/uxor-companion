@@ -10,13 +10,16 @@ A registration card rendering a Symfony form through the form theme.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install signup --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=signup#recipes). To install `signup` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component signup --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `card`, `button`, `form-theme`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`, `symfony/validator`
 
 ## Usage
 
-`SignupForm` applies the form theme (`form/flowbite_layout.html.twig`, from the `form-theme` recipe) to its own form, so you do not need a `twig.form_themes` setting. It renders every field of the form, in order.
+`SignupForm` applies the form theme (`form/uxor_layout.html.twig`, from the `form-theme` recipe) to its own form, so you do not need a `twig.form_themes` setting. It renders every field of the form, in order.
 
 ```php
 // src/Form/RegistrationType.php
@@ -62,3 +65,14 @@ The page below extends the `layouts` recipe's `auth.html.twig` (`ux:install layo
     <twig:SignupForm :form="form" loginHref="{{ path('app_login') }}" />
 {% endblock %}
 ```
+
+## API Reference
+
+### `<twig:SignupForm>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `Symfony\Component\Form\FormView` | _required_ | The registration form; every field renders through the form theme. |
+| `title` | `string` | `'Create an account'` | The card title, the page's `h1`. |
+| `submitLabel` | `string` | `'Create account'` | The label of the submit button. |
+| `loginHref` | `string\|null` | `null` | The link to the login page. A URL other than relative, http(s), mailto or tel renders `#`. |

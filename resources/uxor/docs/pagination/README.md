@@ -26,9 +26,12 @@ Use the Tailwind CSS pagination element to indicate a series of content across v
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install pagination --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=pagination#recipes). To install `pagination` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component pagination --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -91,4 +94,43 @@ The following pagination component example shows how you can use [SVG icons](htt
 
 ## API Reference
 
-::: api-reference
+### `<twig:Pagination>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The pagination structure, typically a `Pagination:Content`. |
+
+### `<twig:Pagination:Content>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The pagination items, typically multiple `Pagination:Item` components. |
+
+### `<twig:Pagination:Item>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The pagination item content, typically a `Pagination:Link`. |
+
+### `<twig:Pagination:Link>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `false` | Whether this is the current page. |
+| `href` | `string` | `'#'` | The page link; a URL other than relative, http(s), mailto or tel renders `#`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The page number or navigation icon. |
+
+### `<twig:Pagination:Next>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asIcon` | `boolean` | `false` | Whether to render only the chevron icon instead of the text label. |
+
+### `<twig:Pagination:Previous>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asIcon` | `boolean` | `false` | Whether to render only the chevron icon instead of the text label. |

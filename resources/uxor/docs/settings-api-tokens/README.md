@@ -1,0 +1,86 @@
+# Settings API Tokens
+
+An API token management settings card with token generation, a one-time secret reveal box with `CopyButton`, active token table, and `ConfirmDialog` CSRF revocation.
+
+```twig {"preview":true}
+<div class="w-full max-w-3xl">
+    <twig:ApiTokens
+        createdToken="ux_live_example_9f8a7b6c5d4e3f2a1b0c"
+        createAction="#"
+        createToken="preview-only"
+        :tokens="[
+            {name: 'CI deploy runner', prefix: 'ux_live_4k9m…', scopes: ['deploy', 'read'], lastUsed: '14 minutes ago', expiresAt: 'Jun 12, 2026', revokeAction: '#', revokeToken: 'preview-only'},
+            {name: 'Local staging sync', prefix: 'ux_live_8p2q…', scopes: ['read'], lastUsed: '3 days ago', expiresAt: 'Never', revokeAction: '#', revokeToken: 'preview-only'}
+        ]"
+    />
+</div>
+```
+
+## Installation
+
+```bash
+php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania/uxor:0.3.9
+```
+
+- **Recipes installed automatically:** `attributes`, `alert`, `badge`, `button`, `card`, `confirm-dialog`, `copy-button`, `empty-state`, `input`, `label`, `select`, `table`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+
+## Usage
+
+Drops into `layouts/settings.html.twig`. Flash the plaintext token once after generation and pass it via `createdToken` (never store plaintext tokens in your database—store only a secure hash and short display prefix).
+
+```twig
+{% extends 'layouts/settings.html.twig' %}
+
+{% block title %}API tokens{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block settings_content %}
+    <twig:ApiTokens
+        :createdToken="app.flashes('api_token_created')|first"
+        :createAction="path('app_api_tokens_create')"
+        :createToken="csrf_token('api-tokens-create')"
+        :tokens="tokens"
+    />
+{% endblock %}
+```
+
+## Examples
+
+### Empty token list
+
+When `tokens` is empty, `ApiTokens` displays `EmptyState` below the create form.
+
+```twig {"preview":true}
+<div class="w-full max-w-2xl">
+    <twig:ApiTokens
+        idPrefix="api-tokens-empty"
+        createAction="#"
+        createToken="preview-only"
+        :tokens="[]"
+    />
+</div>
+```
+
+## API Reference
+
+### `<twig:ApiTokens>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `idPrefix` | `string` | `'api-tokens'` | Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions. |
+| `title` | `string` | `'API tokens'` | The card title rendered as an `h2`. |
+| `description` | `string` | `'Generate personal tokens to authenticate CLI tools and automated integrations.'` | Supporting explanation under the title. |
+| `createdToken` | `string\|null` | `null` | Optional newly-created plaintext token shown once with a `CopyButton` immediately after generation. |
+| `createdTokenTitle` | `string` | `'Copy your new token now'` | Heading shown above `createdToken` when present. |
+| `createdTokenDescription` | `string` | `'Store this secret in your password manager or CI vault. It will not be shown again.'` | Warning shown alongside `createdToken` explaining it is shown once. |
+| `tokens` | `array` | `[]` | Active tokens: `[{name, prefix?, scopes?, lastUsed?, expiresAt?, revokeAction?, revokeToken?}]`. |
+| `expirations` | `array` | `[{value: '30d', label: '30 days'}, {value: '90d', label: '90 days'}, {value: '365d', label: '1 year'}, {value: 'never', label: 'No expiration'}]` | Expiration choices for the create form: `[{value, label}]`. |
+| `createAction` | `string\|null` | `null` | Same-origin POST route creating a new token (relative or HTTP(S) only); requires `createToken`. |
+| `createToken` | `string\|null` | `null` | CSRF token submitted with the create POST form. |
+| `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in create and revoke POST forms. |
+| `createLabel` | `string` | `'Generate token'` | Label of the create submit button. |
+| `readOnly` | `boolean` | `false` | Disables token creation and revocation across the card. |
+| `feedback` | `string\|null` | `null` | Optional safe feedback message shown in an `Alert` at the top of the card. |
+| `feedbackVariant` | `'success'\|'danger'\|'warning'\|'info'` | `'success'` | Visual style of the feedback alert. |
+| `emptyTitle` | `string` | `'No active API tokens'` | Headline shown when `tokens` is empty. |
+| `emptyDescription` | `string` | `'Generate a token above to authenticate requests against the API.'` | Supporting line shown when `tokens` is empty. |

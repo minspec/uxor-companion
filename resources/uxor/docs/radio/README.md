@@ -18,9 +18,12 @@ A themed radio button. Give the buttons in a group the same `name` so the user c
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install radio --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=radio#recipes). To install `radio` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component radio --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -62,7 +65,7 @@ For this example, install the [label](../label/README.md) recipe and run `compos
     <div class="flex items-center mb-4">
         <twig:Label for="default" class="flex justify-between space-x-2.5 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
             <div class="p-4">
-                <twig:ux:icon name="flowbite:server-outline" class="w-7 h-7 text-body mb-1.5" aria-hidden="true" />
+                <twig:ux:icon name="lucide:server" class="w-7 h-7 text-body mb-1.5" aria-hidden="true" />
                 <p class="select-none w-full text-sm font-medium text-heading">16GB unified memory</p>
                 <p class="select-none text-sm text-body">Seamlessly handle multitasking, large apps.</p>
             </div>
@@ -73,7 +76,7 @@ For this example, install the [label](../label/README.md) recipe and run `compos
     <div class="flex items-center mb-4">
         <twig:Label for="checked" class="flex justify-between space-x-2.5 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
             <div class="p-4">
-                <twig:ux:icon name="flowbite:database-outline" class="w-7 h-7 text-body mb-1.5" aria-hidden="true" />
+                <twig:ux:icon name="lucide:database" class="w-7 h-7 text-body mb-1.5" aria-hidden="true" />
                 <p class="select-none w-full text-sm font-medium text-heading">1TB SSD storage</p>
                 <p class="select-none text-sm text-body">Get ultra-fast storage with 1TB of SSD space</p>
             </div>
@@ -85,4 +88,6 @@ For this example, install the [label](../label/README.md) recipe and run `compos
 
 ## API Reference
 
-::: api-reference
+### `<twig:Radio>`
+
+No declared props or blocks (`templates/components/Radio.html.twig`).

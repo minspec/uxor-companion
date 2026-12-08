@@ -36,9 +36,12 @@ For this example, install the [navbar](../navbar/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install nav-menu --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=nav-menu#recipes). To install `nav-menu` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component nav-menu --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `navigation`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -134,3 +137,39 @@ For this example, install the [mobile-nav](../mobile-nav/README.md) and [navbar]
 Marking the current link, giving the links their rendered `aria-current` back on disconnect and telling a link this
 tab follows are the `navigation` recipe's module (`assets/lib/uxor-navigation.js`), which `ux:install
 nav-menu` installs with it.
+
+## API Reference
+
+### `<twig:NavMenu>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `'nav-menu'` | The prefix of the submenus' ids (`<id>-<submenu name>`): give each NavMenu of a page its own, and the same menu rendered twice (in the navbar and in a drawer) two of them. |
+| `orientation` | `'horizontal'\|'vertical'` | `'horizontal'` | How the menu lays out: `horizontal`, a bar whose submenus open over the page under their button; `vertical`, a list whose submenus open in place, for a drawer. Any other value renders `horizontal`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The menu: `NavMenu:Link`s and `NavMenu:Submenu`s, nested as deep as needed. |
+
+### `<twig:NavMenu:Link>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | _required_ | The link. A URL other than relative, http(s), mailto or tel renders `#`. |
+| `route` | `string\|null` | `null` | A route name: the link is the current page when it is the current route (`app.current_route`). |
+| `active` | `boolean\|null` | `null` | Forces the current-page state; when null, `route` or the controller (on the current URL) decide. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The link's label. |
+
+### `<twig:NavMenu:Submenu>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | _required_ | The button's label. |
+| `name` | `string\|null` | `null` | The name in the submenu's id (`<parent id>-<name>`, lower-cased, spaces as `-`), unique among its siblings; defaults to the label. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The submenu's items: `NavMenu:Link`s and nested `NavMenu:Submenu`s. |

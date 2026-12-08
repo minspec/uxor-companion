@@ -10,7 +10,7 @@ The triggers in these examples use the [button](../button/README.md) recipe. Ins
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown button
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
 
@@ -28,9 +28,12 @@ The triggers in these examples use the [button](../button/README.md) recipe. Ins
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install dropdown --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=dropdown#recipes). To install `dropdown` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component dropdown --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `floating`, `turbo`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -48,7 +51,7 @@ The triggers in these examples use the [button](../button/README.md) recipe. Ins
     <twig:Dropdown:Trigger>
         <twig:Button {{ ...dropdown_trigger_attrs }}>
             Dropdown
-            <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+            <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
         </twig:Button>
     </twig:Dropdown:Trigger>
 
@@ -88,7 +91,7 @@ The triggers in these examples use the [button](../button/README.md) recipe. Ins
 The menu opens on its `placement` side, `offsetDistance` pixels from the trigger, flips to the other side when it does
 not fit there (a `left` or `right` menu with room on neither side, as on a phone, opens below the trigger, or above
 it, rather than pushing the page sideways), and shifts along the trigger to stay in the viewport; while open it follows the trigger on scroll and
-resize, and the final placement is in `data-popper-placement`. The placing is the
+resize, and the final placement is in `data-placement`. The placing is the
 `floating` recipe's module (`assets/lib/uxor-floating.js`), which `ux:install dropdown` installs with it:
 `popover` and `tooltip` place their content with the same module.
 
@@ -125,7 +128,7 @@ Clicking or tapping the trigger toggles the menu immediately.
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown button
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
 
@@ -152,7 +155,7 @@ In this example we add 500 milliseconds instead of the default 300.
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown button
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
 
@@ -178,7 +181,7 @@ You can use multiple `Dropdown:Group`, the `Dropdown:Content` add a divider betw
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown button
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
 
@@ -209,14 +212,14 @@ For this example, install the [avatar](../avatar/README.md) and [badge](../badge
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown button
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
 
         <twig:Dropdown:Content>
             <twig:Dropdown:Header class="flex items-center space-x-1.5">
                 <twig:Avatar>
-                    <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Bonnie image" />
+                    <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Bonnie image" />
                     <twig:Avatar:Fallback>BG</twig:Avatar:Fallback>
                 </twig:Avatar>
                 <div class="text-sm">
@@ -227,21 +230,21 @@ For this example, install the [avatar](../avatar/README.md) and [badge](../badge
             </twig:Dropdown:Header>
             <twig:Dropdown:Group>
                 <twig:Dropdown:Item href="#">
-                    <twig:ux:icon name="flowbite:user-outline" class="size-4 me-2" aria-hidden="true" />
+                    <twig:ux:icon name="lucide:user" class="size-4 me-2" aria-hidden="true" />
                     Dashboard
                 </twig:Dropdown:Item>
                 <twig:Dropdown:Item href="#">
-                    <twig:ux:icon name="flowbite:adjustments-horizontal-outline" class="size-4 me-2" aria-hidden="true" />
+                    <twig:ux:icon name="lucide:sliders-horizontal" class="size-4 me-2" aria-hidden="true" />
                     Settings
                 </twig:Dropdown:Item>
                 <twig:Dropdown:Item href="#">
-                    <twig:ux:icon name="flowbite:lock-outline" class="size-4 me-2" aria-hidden="true" />
+                    <twig:ux:icon name="lucide:lock" class="size-4 me-2" aria-hidden="true" />
                     Privacy
                 </twig:Dropdown:Item>
             </twig:Dropdown:Group>
             <twig:Dropdown:Group>
                 <twig:Dropdown:Item class="text-fg-danger" href="#">
-                    <twig:ux:icon name="flowbite:arrow-left-to-bracket-outline" class="size-4 me-2" aria-hidden="true" />
+                    <twig:ux:icon name="lucide:log-in" class="size-4 me-2" aria-hidden="true" />
                     Sign out
                 </twig:Dropdown:Item>
             </twig:Dropdown:Group>
@@ -260,7 +263,7 @@ Use this example to enable multi-level dropdown menus by adding stacked elements
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown button
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
 
@@ -297,7 +300,7 @@ Use the menu icon trigger element on components such as cards as an alternative 
         <twig:Dropdown id="icon-vt">
             <twig:Dropdown:Trigger>
                 <twig:Button variant="ghost" size="icon" aria-label="More actions" {{ ...dropdown_trigger_attrs }}>
-                    <twig:ux:icon name="flowbite:dots-vertical-outline" class="size-6" aria-hidden="true"/>
+                    <twig:ux:icon name="lucide:ellipsis-vertical" class="size-6" aria-hidden="true"/>
                 </twig:Button>
             </twig:Dropdown:Trigger>
 
@@ -322,7 +325,7 @@ Use the menu icon trigger element on components such as cards as an alternative 
         <twig:Dropdown id="icon-hz">
             <twig:Dropdown:Trigger>
                 <twig:Button variant="ghost" size="icon" aria-label="More actions" {{ ...dropdown_trigger_attrs }}>
-                    <twig:ux:icon name="flowbite:dots-horizontal-outline" class="size-6" aria-hidden="true"/>
+                    <twig:ux:icon name="lucide:ellipsis" class="size-6" aria-hidden="true"/>
                 </twig:Button>
             </twig:Dropdown:Trigger>
 
@@ -358,7 +361,7 @@ By default the positioning is set to the bottom side of the button.
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown top
-                <twig:ux:icon name="flowbite:chevron-up-outline" class="size-6" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-up" class="size-6" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
         <twig:Dropdown:Content>
@@ -374,7 +377,7 @@ By default the positioning is set to the bottom side of the button.
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown right
-                <twig:ux:icon name="flowbite:chevron-right-outline" class="size-6" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-right" class="size-6" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
         <twig:Dropdown:Content>
@@ -390,7 +393,7 @@ By default the positioning is set to the bottom side of the button.
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
                 Dropdown bottom
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-6" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-6" aria-hidden="true" />
             </twig:Button>
         </twig:Dropdown:Trigger>
         <twig:Dropdown:Content>
@@ -405,7 +408,7 @@ By default the positioning is set to the bottom side of the button.
     <twig:Dropdown id="placement-left" placement="left">
         <twig:Dropdown:Trigger>
             <twig:Button {{ ...dropdown_trigger_attrs }}>
-                <twig:ux:icon name="flowbite:chevron-left-outline" class="size-6" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-left" class="size-6" aria-hidden="true" />
                 Dropdown left
             </twig:Button>
         </twig:Dropdown:Trigger>
@@ -422,4 +425,72 @@ By default the positioning is set to the bottom side of the button.
 
 ## API Reference
 
-::: api-reference
+### `<twig:Dropdown>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _required_ | Unique identifier for generating internal IDs. |
+| `open` | `boolean` | `false` | Whether the dropdown is open on initial render. |
+| `placement` | `'bottom'\|'top'\|'left'\|'right'\|'left-start'\|'left-end'\|'right-start'\|'right-end'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'` | `'bottom'` | The dropdown placement relative to the trigger. |
+| `triggerType` | `'click'\|'hover'` | `'click'` | The dropdown trigger type. |
+| `delay` | `int` | `300` | The dropdown delay. |
+| `offsetDistance` | `int` | `10` | The dropdown content offset. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The dropdown structure (Dropdown:Trigger and Dropdown:Content). |
+
+### `<twig:Dropdown:Content>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The dropdown menu content, typically includes `Dropdown:Group`, `Dropdown:Header`. |
+
+### `<twig:Dropdown:Group>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The list of `Dropdown:Item` elements. |
+
+### `<twig:Dropdown:Header>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The header content (e.g., user name, email). |
+
+### `<twig:Dropdown:Item>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `'a'\|'button'` | `'a'` | The item tag; any other value renders an `a`. |
+| `href` | `string\|null` | `null` | The link when `as="a"`; a URL other than relative, http(s), mailto or tel renders `#`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The item label. |
+
+### `<twig:Dropdown:Sub>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _required_ | Unique identifier for generating internal IDs. |
+| `placement` | `'bottom'\|'top'\|'left'\|'right'\|'left-start'\|'left-end'\|'right-start'\|'right-end'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'` | `'right-start'` | The dropdown placement relative to the trigger. |
+| `triggerType` | `'click'\|'hover'` | `'click'` | The dropdown trigger type. |
+| `delay` | `int` | `300` | The dropdown delay. |
+| `offsetDistance` | `int` | `10` | The dropdown content offset. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The dropdown structure (Dropdown:SubTrigger and Dropdown:Content). |
+
+### `<twig:Dropdown:SubTrigger>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The trigger label that toggles the sub dropdown when clicked. |
+
+### `<twig:Dropdown:Trigger>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The trigger element (e.g., a `Button`) that toggles the dropdown when clicked. |

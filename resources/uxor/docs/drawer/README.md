@@ -25,9 +25,12 @@ A panel sliding over one side of the page, for navigation, filters or details, a
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install drawer --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=drawer#recipes). To install `drawer` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component drawer --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`, `dialog`, `turbo`
+- **Composer packages:** `symfony/ux-icons`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -52,5 +55,60 @@ Opening a drawer slides the panel a short distance from its placement edge over 
 In a Live Component, an open drawer stays open across a re-render. A re-render that replaces the drawer's container (a wrapper whose id changes) moves the `<dialog>` to a new controller: the old one disconnects without an error, and the new one starts as its `open` value says, closed by default, its triggers collapsed and the page not left inert.
 
 Whether a `turbo:before-cache` leaves the drawer open (a frame visit promoted to history, a `data-turbo-permanent`
-element) is answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), which `ux:install drawer`
-installs with it.
+element) is answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), and the entrance/exit transition
+helpers live in the `dialog` recipe's module (`assets/lib/uxor-dialog.js`), both installed with `ux:install drawer`.
+
+## API Reference
+
+### `<twig:Drawer>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _required_ | Unique identifier used to generate the drawer's ids. |
+| `open` | `boolean` | `false` | Whether the drawer is open on initial render. |
+| `modal` | `boolean` | `true` | Whether the drawer is modal (page inert, focus trapped, backdrop) or sits beside the page. |
+| `placement` | `'left'\|'right'\|'top'\|'bottom'` | `'left'` | The side of the viewport the drawer is docked to. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The drawer structure: `Drawer:Trigger` and `Drawer:Content`. |
+
+### `<twig:Drawer:Body>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The drawer's main content. |
+
+### `<twig:Drawer:Close>`
+
+| Block | Description |
+| --- | --- |
+| `content` | An element (e.g., a `Button`) that closes the drawer; spread `drawer_close_attrs` on it. |
+
+### `<twig:Drawer:Content>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` | Whether to display the close button in the top-right corner. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The drawer content, typically `Drawer:Header` and `Drawer:Body`. |
+
+### `<twig:Drawer:Header>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The header, typically a `Drawer:Title`. |
+
+### `<twig:Drawer:Title>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The title of the drawer, which names the dialog. |
+
+### `<twig:Drawer:Trigger>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The element (e.g., a `Button`) that opens the drawer; spread `drawer_trigger_attrs` on it. |

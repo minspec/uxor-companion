@@ -73,32 +73,33 @@ All project paths and defaults are configurable in your application's `composer.
 
 ## Use with Symfony UX Toolkit
 
-1. Search the catalog and inspect a recipe:
+1. Search the catalog (filter by `type=block`, `interactive`, or `capability`), plan installs, and inspect a recipe:
    ```sh
-   vendor/bin/uxor catalog --query=modal --format=json
-   vendor/bin/uxor component modal --format=json
-   vendor/bin/uxor reference modal/README.md --format=json
+   vendor/bin/uxor catalog --type=block --format=json
+   vendor/bin/uxor plan resource-index form-page danger-zone --format=json
+   vendor/bin/uxor component resource-index --format=json
+   vendor/bin/uxor reference resource-index/README.md --format=json
    ```
 2. Install recipes directly into your application using your chosen kit release:
    ```sh
-   php bin/console ux:install modal --kit=https://github.com/xormania/uxor:<version>
+   php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:<version>
    ```
 3. Inspect your application's UXor wiring statically (never boots application code):
    ```sh
    vendor/bin/uxor inspect --format=json
-   vendor/bin/uxor doctor --component=modal --format=json
+   vendor/bin/uxor doctor --all-installed --format=json
    ```
-4. Read the end-to-end CRUD workflow guide:
+4. Read any bundled composition workflow guide (`crud-resource-screens`, `app-shell-dashboard`, `auth-and-verification`, `settings-and-team`, `rich-forms`, `customer-management`):
    ```sh
-   vendor/bin/uxor workflow customer-management --format=json
+   vendor/bin/uxor workflow crud-resource-screens --format=json
    ```
 
 ## Mate tools, resources, and skills
 
 Mate discovers this package automatically via `extra.ai-mate`:
 
-- **Tools:** `uxor_catalog`, `uxor_component`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`
-- **Resources:** `uxor://catalog`, `uxor://reference/{path}`, `uxor://workflow/{name}`
+- **Tools:** `uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`
+- **Resources:** `uxor://catalog`, `uxor://workflows`, `uxor://reference/{path}`, `uxor://workflow/{name}`
 - **Skills:** `uxor-setup`, `uxor-build`, `uxor-verify` (installed by Mate as `mate-uxor-*`)
 
 See [OPERATIONS.md](OPERATIONS.md) for the full CLI reference and sync instructions. Companion source and issue tracking live in [`xormania/uxor-companion`](https://github.com/xormania/uxor-companion) (separate from the [UXor kit repository](https://github.com/xormania/uxor)).

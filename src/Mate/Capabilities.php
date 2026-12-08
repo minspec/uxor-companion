@@ -16,15 +16,30 @@ final class Capabilities
     {
     }
 
-    /** @param string $query Component intent/name filter; empty lists the catalog. */
-    #[MateTool('uxor_catalog', description: 'Find a bounded set of UXor components and documentation references.')]
-    public function catalog(string $query = '', string $category = '', int $limit = 10, int $offset = 0): array
-    {
-        return $this->operations->run('catalog', compact('query', 'category', 'limit', 'offset'));
+    /**
+     * @param string    $query       Component/block name, Twig tag, or intent filter; empty lists the catalog.
+     * @param string    $category    Exact category filter (e.g. Blocks, Basic components, Forms).
+     * @param int       $limit       Page size (1-50).
+     * @param int       $offset      Pagination offset.
+     * @param string    $type        Optional recipe type filter: component or block.
+     * @param bool|null $interactive Optional filter for Stimulus-powered interactive recipes.
+     * @param string    $capability  Optional capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets).
+     */
+    #[MateTool('uxor_catalog', description: 'Find a bounded set of UXor components and page blocks with type, interactivity, and capability filters.')]
+    public function catalog(
+        string $query = '',
+        string $category = '',
+        int $limit = 10,
+        int $offset = 0,
+        string $type = '',
+        ?bool $interactive = null,
+        string $capability = '',
+    ): array {
+        return $this->operations->run('catalog', compact('query', 'category', 'limit', 'offset', 'type', 'interactive', 'capability'));
     }
 
-    /** @param string $name Exact component name from uxor_catalog. */
-    #[MateTool('uxor_component', description: 'Inspect one UXor reference component, dependencies and documentation URI.')]
+    /** @param string $name Exact component or block name from uxor_catalog. */
+    #[MateTool('uxor_component', description: 'Inspect one UXor component or block: parsed Twig props/blocks, controllers, transitive dependencies, and documentation URI.')]
     public function component(string $name): array
     {
         return $this->operations->run('component', compact('name'));
@@ -37,16 +52,32 @@ final class Capabilities
     }
 
     /**
-     * @param string $component Optional exact installed component name from the catalog.
+     * @param string $recipes      Comma- or space-separated UXor recipe/block names to plan (e.g. "resource-index,form-page,danger-zone").
      * @param string $assetProfile auto, assetmapper, or custom (defaults to extra.uxor.asset-profile).
      */
-    #[MateTool('uxor_doctor', description: 'Check UXor runtime dependency placement and selected-component static asset/controller wiring, with explicit runtime unknowns.')]
-    public function doctor(string $component = '', string $assetProfile = ''): string
+    #[MateTool('uxor_plan', description: 'Resolve transitive dependencies and compute exact read-only ux:install, Composer, importmap, CSS, and icon commands for requested UXor recipes/blocks.')]
+    public function plan(string $recipes, string $assetProfile = ''): string
+    {
+        return ResponseEncoder::encodeUntrusted($this->operations->run('plan', [
+            'project_root' => $this->projectRoot,
+            'recipes' => $recipes,
+            'asset_profile' => $assetProfile,
+        ]));
+    }
+
+    /**
+     * @param string $component    Optional exact installed component name from the catalog.
+     * @param string $assetProfile auto, assetmapper, or custom (defaults to extra.uxor.asset-profile).
+     * @param bool   $allInstalled When true, heuristically detect all installed UXor recipes and check wiring for each.
+     */
+    #[MateTool('uxor_doctor', description: 'Check UXor runtime dependency placement and static asset/controller/PHP wiring for one component or all installed recipes.')]
+    public function doctor(string $component = '', string $assetProfile = '', bool $allInstalled = false): string
     {
         return ResponseEncoder::encodeUntrusted($this->operations->run('doctor', [
             'project_root' => $this->projectRoot,
             'component' => $component,
             'asset_profile' => $assetProfile,
+            'all_installed' => $allInstalled,
         ]));
     }
 
@@ -54,6 +85,12 @@ final class Capabilities
     public function catalogResource(): array
     {
         return $this->catalog();
+    }
+
+    #[MateResource('uxor://workflows', name: 'UXor workflows', mimeType: 'application/json')]
+    public function workflowsResource(): array
+    {
+        return $this->operations->run('workflows');
     }
 
     /** @param string $path Exact indexed reference path, e.g. INSTALL.md or modal/README.md. */
@@ -82,7 +119,7 @@ final class Capabilities
         return $this->operations->run('reference', compact('path', 'offset', 'limit'));
     }
 
-    /** @param string $name Known workflow name: customer-management. */
+    /** @param string $name Workflow name (see uxor://workflows; e.g. crud-resource-screens, app-shell-dashboard, customer-management). */
     #[MateTool('uxor_workflow', description: 'Read a practical UXor-authored application workflow with bounded pages and continuation offsets.')]
     public function workflow(string $name, int $offset = 0, int $limit = 12000): array
     {

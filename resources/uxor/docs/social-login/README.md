@@ -14,9 +14,12 @@ A provider login or registration card with authentication feedback and optional 
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install social-login --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=social-login#recipes). To install `social-login` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component social-login --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `card`, `alert`, `oauth-provider-button`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -38,7 +41,7 @@ The `providers` prop is a list of rows prepared by the application:
 ]" alternativeHref="{{ path('app_register') }}" />
 ```
 
-Render the block in the application's authentication layout. The OAuth integration configures the clients, validates callbacks, resolves local users and creates the Symfony session. The block receives only presentation data. The static previews use placeholder links; the application's functional demo exercises the installed authentication integration with mock providers.
+Render the block in the application's authentication layout. The OAuth integration configures the clients, validates callbacks, resolves local users and creates the Symfony session. The block receives only presentation data. The static previews use placeholder links; your application's OAuth tests should exercise the installed authentication integration with mock providers.
 
 ## Registration
 
@@ -71,7 +74,7 @@ The application translates cancellation, rejected callbacks and account conflict
 The content slot renders below the provider choices, after a separator. Give it the actual Symfony password form rather than nesting another authentication card. An empty provider list hides both the provider list and separator, so the same block can present password-only sign-in.
 
 ```twig
-{% form_theme form 'form/flowbite_layout.html.twig' %}
+{% form_theme form 'form/uxor_layout.html.twig' %}
 <twig:SocialLogin :providers="providers">
     {{ form_start(form) }}
         {{ form_row(form._username) }}
@@ -90,3 +93,23 @@ Install `form-theme` and `button` when the slot uses them. The password form kee
     </twig:SocialLogin>
 </div>
 ```
+
+## API Reference
+
+### `<twig:SocialLogin>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `providers` | `array` | `[]` | The provider rows: `provider`, `href`, and optional `label` and `providerLabel` (see the README). |
+| `mode` | `'login'\|'signup'` | `'login'` | Whether the default copy describes signing in or creating an account. |
+| `title` | `string\|null` | `null` | The card's `h1`; without it, the mode's default title. |
+| `description` | `string\|null` | `null` | The line below the title; without it, the mode's default explanation. |
+| `feedback` | `string\|null` | `null` | A safe, human-readable authentication message; never pass a provider's raw error response. |
+| `feedbackVariant` | `'danger'\|'warning'\|'success'` | `'danger'` | The style of the authentication feedback. |
+| `separatorLabel` | `string` | `'Or use your email'` | The label between providers and optional password-form content. |
+| `alternativeHref` | `string\|null` | `null` | The registration or sign-in page linked below the card. A URL other than relative or http(s) renders `#`. |
+| `alternativeLabel` | `string\|null` | `null` | The bottom link's label; without it, the mode's default text. |
+
+| Block | Description |
+| --- | --- |
+| `content` | An optional password form or other application-specific authentication content, rendered after the providers. |

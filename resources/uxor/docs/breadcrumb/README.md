@@ -5,7 +5,7 @@ A trail of links showing where the current page sits in the site hierarchy.
 ```twig {"preview":true}
 <twig:Breadcrumb>
     <twig:Breadcrumb:Item href="#">
-        <twig:ux:icon name="flowbite:home-solid" class="size-4" aria-hidden="true" />
+        <twig:ux:icon name="lucide:house" class="size-4" aria-hidden="true" />
         Home
     </twig:Breadcrumb:Item>
     <twig:Breadcrumb:Item href="#">Projects</twig:Breadcrumb:Item>
@@ -15,9 +15,12 @@ A trail of links showing where the current page sits in the site hierarchy.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install breadcrumb --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=breadcrumb#recipes). To install `breadcrumb` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component breadcrumb --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -29,3 +32,25 @@ A trail of links showing where the current page sits in the site hierarchy.
 ```
 
 An item without `href` is the current page (`aria-current="page"`). Separators are drawn by the items, so the trail can wrap.
+
+## API Reference
+
+### `<twig:Breadcrumb>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `'Breadcrumb'` | The accessible name of the navigation landmark. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The trail, one `Breadcrumb:Item` per level, the current page last. |
+
+### `<twig:Breadcrumb:Item>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string\|null` | `null` | The link of the level; without one the item is the current page. A URL other than relative, http(s), mailto or tel renders `#`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The label of the level, optionally with a leading icon. |
