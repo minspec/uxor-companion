@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "ca0c9a705fda6a1a870cc587c8b089bc255eab66f8aee20d829901b2ddfd327f",
+        "inputs_sha256": "d2e6faedd4f9c9ba844c9b6948b72f9a3b7d0d156f400a0e1bac53afa88a7091",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -8845,7 +8845,7 @@
                 "templates/components/ApiTokens.html.twig"
             ],
             "source_files_sha256": {
-                "settings-api-tokens/templates/components/ApiTokens.html.twig": "a6dee67577356167a7623c3da5cf633821c95a22329b18d896ea582665403d08"
+                "settings-api-tokens/templates/components/ApiTokens.html.twig": "b35ce9cee34629c3d49c0ec54ceb636031d830e88e0e94817cc2f867647acbdf"
             },
             "interaction": {
                 "controllers": [],
@@ -12284,8 +12284,8 @@
         },
         "settings-api-tokens/README.md": {
             "path": "docs/settings-api-tokens/README.md",
-            "sha256": "d7df2ff79b3938b10cec9ebe1d4eee4f125f8c273e54e7bd25af0009923681f9",
-            "source_sha256": "a827554c52aaf032c6ea5860212bc8f85e2f8498b224b72dd887bd45919eeae6",
+            "sha256": "b9171164bcfcff47931fa1447e495dd7e191c622b55c4416d98f9a2158169e15",
+            "source_sha256": "1d5c7edcbd386b4ea3024116d207bad5b56f33f58a5ab0634420ce5e6536972c",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-api-tokens/README.md"
         },
         "settings-notifications/README.md": {
