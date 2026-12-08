@@ -100,10 +100,11 @@ content is the options, and every other attribute goes to the `<select>`. Give i
 - `multiple`: several values.
 - `options`: [Tom Select settings](https://tom-select.js.org/docs/), such as `{create: true}` (values the user types)
   or `{maxItems: 3}`.
-- `url` and `minCharacters`: search on the server; the URL answers with UX Autocomplete's JSON
+- `url`, `minCharacters` and `loadingText`: search on the server; the URL answers with UX Autocomplete's JSON
   (`{"results": [{"value": …, "text": …}]}`), and the content holds the selected options only. While a remote search is
-  pending, `uxor-autocomplete-sync` pairs the dropdown spinner with a `Searching…` status label (override it with
-  `data-uxor-autocomplete-sync-loading-text-value`); under `prefers-reduced-motion`, the spinner stays static.
+  pending, `uxor-autocomplete-sync` pairs the dropdown spinner with a status label (`loadingText`, defaulting to
+  `Searching…`; in Symfony forms, override via `data-uxor-autocomplete-sync-loading-text-value`); under
+  `prefers-reduced-motion`, the spinner stays static.
 
 ### Reset
 
@@ -155,6 +156,7 @@ Tom Select, so the field shows one, in the Tab order as before.
 | `minCharacters` | `int\|null` | `null` | The number of characters typed before a remote search starts. |
 | `options` | `array` | `[]` | Tom Select settings, e.g. `{create: true}` to let users add their own values (tags), `{maxItems: 3}`. |
 | `multiple` | `boolean` | `false` | Whether several values can be chosen. |
+| `loadingText` | `string` | `'Searching…'` | Status text paired with the dropdown spinner while remote results load. |
 
 | Block | Description |
 | --- | --- |

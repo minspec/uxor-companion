@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "9210958a417c043cf89dad950f8f92491db155602e86a54c2a7f823196533ad8",
+        "inputs_sha256": "8715e3ec9fc11997d69278d9fcfec3afee02fe90595706aa9549b918322eaede",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -440,6 +440,13 @@
                             "description": "Whether several values can be chosen.",
                             "required": false,
                             "default": "false"
+                        },
+                        {
+                            "name": "loadingText",
+                            "type": "string",
+                            "description": "Status text paired with the dropdown spinner while remote results load.",
+                            "required": false,
+                            "default": "'Searching…'"
                         }
                     ],
                     "blocks": [
@@ -458,7 +465,7 @@
             "source_files_sha256": {
                 "autocomplete/assets/controllers/uxor_autocomplete_sync_controller.js": "c32a1cec124b7cdee41631859c0c8872833ab5c7efdbb2c1d31ff2088284d608",
                 "autocomplete/assets/styles/uxor-autocomplete.css": "eed671e69b9e53c3c28aaf7e027cb2161558b6cfa857151efbac8ebd7e658fad",
-                "autocomplete/templates/components/Autocomplete.html.twig": "3ca9e8acb0cb0d3509bebda22b2dc254900b5bc433b9b2730d8cd44046c0493f"
+                "autocomplete/templates/components/Autocomplete.html.twig": "869531baab1a2d4b47340f62cf3914f8be5f2a601acded2d598a66dff252ea8b"
             },
             "interaction": {
                 "controllers": [
@@ -2927,6 +2934,13 @@
                             "description": "The table's accessible name, also shown as its caption.",
                             "required": false,
                             "default": "null"
+                        },
+                        {
+                            "name": "pendingText",
+                            "type": "string",
+                            "description": "Local status text revealed while a frame request exceeds `--uxor-loading-delay`.",
+                            "required": false,
+                            "default": "'Updating results…'"
                         }
                     ],
                     "blocks": [
@@ -2955,7 +2969,7 @@
                 "data-table/src/UXor/DataTable/Filter.php": "e1f6878ddc64f273f85a872773a2e24d9d941774867231c83a178aba82d169fc",
                 "data-table/src/UXor/DataTable/TableQuery.php": "b14b3a552341b2e0156bd3de8a62b77e11f4c6127550f52b2e3cf8cf35216f72",
                 "data-table/src/UXor/DataTable/TableResult.php": "52d01c4be969d11d64adcabc45310defd3b465fd962b7cad752cb268adb4eaf5",
-                "data-table/templates/components/DataTable.html.twig": "8c1e9108f6a9eee418584a4f2a234d501ac5a9c845b2c58b033e8b59c2d66c3a"
+                "data-table/templates/components/DataTable.html.twig": "d73ef116552eab3547ce2346a7604a0c5a8e852a94676fe2bc7bce676686edab"
             },
             "interaction": {
                 "controllers": [
@@ -3066,9 +3080,9 @@
                 "templates/components/DataTableLive.html.twig"
             ],
             "source_files_sha256": {
-                "data-table-live/assets/controllers/uxor_data_table_live_controller.js": "03dcf02fc2e9dfd6ef71cc6b16fc16b2941d3251479e44046e7f8dc1bf089680",
-                "data-table-live/src/UXor/DataTableLive/AbstractLiveDataTable.php": "5d22ceed1862ccdc97c1bf259c6b3499e3240df002f5635b0d3289e88ac238be",
-                "data-table-live/templates/components/DataTableLive.html.twig": "ba6e23420b75406980fed586fc1cff3bf5cd5d3b10e75a7637cff01943534267"
+                "data-table-live/assets/controllers/uxor_data_table_live_controller.js": "b0e3915c4abfc49aabf42b333da584b40f4092281ad344cf4fc71b224282c532",
+                "data-table-live/src/UXor/DataTableLive/AbstractLiveDataTable.php": "36a3b5b82cf4c085c7717d869625b8086765ba7e80ffb5055a35327492a5524d",
+                "data-table-live/templates/components/DataTableLive.html.twig": "5a129c2454a3c1bd01fbbcbc597ae7b78f947ed6e4157945fd2b9f55e4dbab39"
             },
             "interaction": {
                 "controllers": [
@@ -5625,12 +5639,12 @@
                 "templates/form/uxor_markdown_widget.html.twig"
             ],
             "source_files_sha256": {
-                "markdown-editor/assets/controllers/uxor_markdown_editor_controller.js": "db3ee074314989b407759ba7781397338100aa9d838ca08e126e4b37cf24d327",
-                "markdown-editor/src/UXor/MarkdownEditor/MarkdownEditor.php": "6d3c8c6a383520b1fb22e44a829a914b8a7b1fabdf9c20956d962cfcd716d62b",
+                "markdown-editor/assets/controllers/uxor_markdown_editor_controller.js": "5645ecd66a4b6723f28e89bd5709081e046c2706754f6a8a207fa7d356699d4b",
+                "markdown-editor/src/UXor/MarkdownEditor/MarkdownEditor.php": "5af9a3df8d5baf6ff8aba3d13ae3c84b5903955a1f966d6e3d019be7a3396e9d",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownExtension.php": "b9e9747574c89eb2769b675d3475931d254b1cb99cf7acf1cc50a96b23005b16",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownRenderer.php": "f2048875f3d810ec3b3e089785e887389bbed3ad60c7a4c78da89e36ea4a5aa0",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownType.php": "a0fb644c66f8aa8603ef6454bc084460b97cdc9adb39eaa1e30155d3429d6d81",
-                "markdown-editor/templates/components/MarkdownEditor.html.twig": "0d6d13de0e88c92cc9437e52c093e5c2b27de8090ff2024a6c52076283d4fd9c",
+                "markdown-editor/templates/components/MarkdownEditor.html.twig": "9dea24db06c7814e960abb203beff193f91dbf7ae3f4914c1045a07c5b349440",
                 "markdown-editor/templates/form/uxor_markdown_widget.html.twig": "47d111a7b34df97464a88b0464a5a62e954afc406342032feb9bf6f667f72309"
             },
             "interaction": {
@@ -10930,7 +10944,7 @@
                 "assets/styles/uxor.css"
             ],
             "source_files_sha256": {
-                "theme/assets/styles/uxor.css": "2d7de05cc222ad3b844c1188e865c3ac8d9b0e83cf3789ad4988240bde46fd89"
+                "theme/assets/styles/uxor.css": "a2a405a247d6db73cfe126962146f722fb80e55f3d6a37b212a46afc27870f99"
             },
             "interaction": {
                 "controllers": [],
@@ -11407,7 +11421,7 @@
                 "assets/lib/uxor-turbo.js"
             ],
             "source_files_sha256": {
-                "turbo/assets/controllers/uxor_change_cue_controller.js": "1edb6171f2a180ff860a10d88c1287463e303839a211e914c6185e6fb415a1c1",
+                "turbo/assets/controllers/uxor_change_cue_controller.js": "1f274786190b51700779577af9e44b860a22f8de446239d8cf381a800933973e",
                 "turbo/assets/lib/uxor-turbo.js": "3bf19417f4ce65de287b0e6d14d590a30891b135ddf3f6e4ad43d1d633dc6e2e"
             },
             "interaction": {
@@ -11855,8 +11869,8 @@
         },
         "autocomplete/README.md": {
             "path": "docs/autocomplete/README.md",
-            "sha256": "b3f6feb12f4b97d14d428966d205782bed3150f0902658945f3c236a2e46995c",
-            "source_sha256": "02846bfb34f0e89132111b72bfbd237497b66ecc9141e4caf442250a233a5632",
+            "sha256": "fae4ce24b04b2a1aff2e0e97a5527a265dbc791a6e9d4c767eac75a7bdea944c",
+            "source_sha256": "553c438faf9c3fbc51f5d9616ffa37380cea06ccc0f29b09a7bf243f49594b33",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/autocomplete/README.md"
         },
         "avatar/README.md": {
@@ -11957,14 +11971,14 @@
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "ac7e4364bfee3c2a83ca402555c9fe3c6fab5bbd3abc395eff84fc530d9f1f07",
-            "source_sha256": "84148b7b57f966b074db304fb0ac3cec78eef5f5ff8da1a6d80e2203cc7dddba",
+            "sha256": "5286529d96541af9ec9d6760d66c0771fa00b3772bc9727e2063a201e90ea549",
+            "source_sha256": "7e0ae4500d105f67c7231d8d5a16678a8d13bb1de8c345952c6343b5dd9f3834",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table-live/README.md"
         },
         "data-table/README.md": {
             "path": "docs/data-table/README.md",
-            "sha256": "d5975a5b6c45be256966d2dd3538aaa6a62f363d89be9fd0d0fb9e549971c63f",
-            "source_sha256": "336b4c91ad4f843f9eb44dab08a67433f4fae082051d50934efd49268729b5f7",
+            "sha256": "ce4311bed403f234abcd44357a7f48c29b6ffe69696746b5f1b37c864f90f800",
+            "source_sha256": "9bd89c5620e4867394809e8f157903d439bc464f519813c7e23c759cf80d06b4",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table/README.md"
         },
         "date-picker/README.md": {
@@ -12107,8 +12121,8 @@
         },
         "markdown-editor/README.md": {
             "path": "docs/markdown-editor/README.md",
-            "sha256": "b0da815bfafdc5e2210a1bc651930a323eae2e7a2fa0a9439b3984522c1c30c3",
-            "source_sha256": "6080157ce9eb1f74835fce60f8de7fa07bb8931865100ef93aa9569590167925",
+            "sha256": "21edb23301721c2bf55c05da69dc52c46acd463724484bf1c36684e618b761fd",
+            "source_sha256": "d4ae742db22b629efd69ad11401ecd2ad7aebb44148c8ebb1315e4919332a108",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/markdown-editor/README.md"
         },
         "mobile-nav/README.md": {
@@ -12353,8 +12367,8 @@
         },
         "theme/README.md": {
             "path": "docs/theme/README.md",
-            "sha256": "d166ad701743c26ef23becc38bcd27cf4fea76cbb4fc784ec24a818ed6168f07",
-            "source_sha256": "a4b235db8f2425961a5c2175d5ead46c0913688458292ef6e5cb5482e27b270e",
+            "sha256": "7786b12f3aab3af8a70b2caa22812f978efaf8c23bcc81243b97d6ead09efa80",
+            "source_sha256": "accb454807ea9244751f7fac094b4d21c4e4a4efc5e925d87a60457df8d9b469",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/theme/README.md"
         },
         "toast/README.md": {
