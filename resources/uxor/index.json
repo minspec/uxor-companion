@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "dc281f19143386c8f0c5fd716de9b2f6658441378a94c1ed7db621cdd99fa61e",
+        "inputs_sha256": "9210958a417c043cf89dad950f8f92491db155602e86a54c2a7f823196533ad8",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -456,8 +456,8 @@
                 "templates/components/Autocomplete.html.twig"
             ],
             "source_files_sha256": {
-                "autocomplete/assets/controllers/uxor_autocomplete_sync_controller.js": "aa1c6da76e84e9582822630fd47a0c1d5f749c1b3887b3fc60fad1a7dc8ca558",
-                "autocomplete/assets/styles/uxor-autocomplete.css": "73a8def680ff3c3c3ad3f5b49b3d06253bdae8caa2a2c5202601e4bbf57b2fac",
+                "autocomplete/assets/controllers/uxor_autocomplete_sync_controller.js": "c32a1cec124b7cdee41631859c0c8872833ab5c7efdbb2c1d31ff2088284d608",
+                "autocomplete/assets/styles/uxor-autocomplete.css": "eed671e69b9e53c3c28aaf7e027cb2161558b6cfa857151efbac8ebd7e658fad",
                 "autocomplete/templates/components/Autocomplete.html.twig": "3ca9e8acb0cb0d3509bebda22b2dc254900b5bc433b9b2730d8cd44046c0493f"
             },
             "interaction": {
@@ -2805,8 +2805,8 @@
                         },
                         {
                             "name": "orders",
-                            "type": "array<int,array<string,string>>",
-                            "description": "The \"Recent orders\" table rows: `{id, customer, status: 'paid'|'pending'|'refunded', total}`.",
+                            "type": "array<int,array<string,string|int|bool>>",
+                            "description": "The \"Recent orders\" table rows: `{id, customer, status: 'paid'|'pending'|'refunded', total, revision?, changed?}`.",
                             "required": false,
                             "default": "[{id: '#1042', customer: 'Bonnie Green', status: 'paid', total: '$320.00'}, {id: '#1041', customer: 'Jese Leos', status: 'pending', total: '$84.50'}, {id: '#1040', customer: 'Thomas Lean', status: 'paid', total: '$1,200.00'}, {id: '#1039', customer: 'Lana Byrd', status: 'refunded', total: '$45.00'}]"
                         }
@@ -2823,7 +2823,7 @@
                 "templates/components/DashboardHome.html.twig"
             ],
             "source_files_sha256": {
-                "dashboard-home/templates/components/DashboardHome.html.twig": "e182f6e310f39866a023d9df766387c15849fa31eb72583d2194bab59e3ac0c3"
+                "dashboard-home/templates/components/DashboardHome.html.twig": "42563b239a80eaf46b1b58b40956d9b7a6a88625eaec6e9e175b5e7fe5fdbd17"
             },
             "interaction": {
                 "controllers": [],
@@ -2955,7 +2955,7 @@
                 "data-table/src/UXor/DataTable/Filter.php": "e1f6878ddc64f273f85a872773a2e24d9d941774867231c83a178aba82d169fc",
                 "data-table/src/UXor/DataTable/TableQuery.php": "b14b3a552341b2e0156bd3de8a62b77e11f4c6127550f52b2e3cf8cf35216f72",
                 "data-table/src/UXor/DataTable/TableResult.php": "52d01c4be969d11d64adcabc45310defd3b465fd962b7cad752cb268adb4eaf5",
-                "data-table/templates/components/DataTable.html.twig": "0094a7e6969c3476edb0dd3f26aee27c56eaa7ed16a0c894e5a20c1b007706bf"
+                "data-table/templates/components/DataTable.html.twig": "8c1e9108f6a9eee418584a4f2a234d501ac5a9c845b2c58b033e8b59c2d66c3a"
             },
             "interaction": {
                 "controllers": [
@@ -3066,9 +3066,9 @@
                 "templates/components/DataTableLive.html.twig"
             ],
             "source_files_sha256": {
-                "data-table-live/assets/controllers/uxor_data_table_live_controller.js": "0748b192cef854ace3dd5157d186e479bb6b5f08664e84d0e61c693d283779a2",
+                "data-table-live/assets/controllers/uxor_data_table_live_controller.js": "03dcf02fc2e9dfd6ef71cc6b16fc16b2941d3251479e44046e7f8dc1bf089680",
                 "data-table-live/src/UXor/DataTableLive/AbstractLiveDataTable.php": "5d22ceed1862ccdc97c1bf259c6b3499e3240df002f5635b0d3289e88ac238be",
-                "data-table-live/templates/components/DataTableLive.html.twig": "9692a816dce365b022b6956af9f1cf8ad83de97586444d5818a7523c7016ab9e"
+                "data-table-live/templates/components/DataTableLive.html.twig": "ba6e23420b75406980fed586fc1cff3bf5cd5d3b10e75a7637cff01943534267"
             },
             "interaction": {
                 "controllers": [
@@ -5630,7 +5630,7 @@
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownExtension.php": "b9e9747574c89eb2769b675d3475931d254b1cb99cf7acf1cc50a96b23005b16",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownRenderer.php": "f2048875f3d810ec3b3e089785e887389bbed3ad60c7a4c78da89e36ea4a5aa0",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownType.php": "a0fb644c66f8aa8603ef6454bc084460b97cdc9adb39eaa1e30155d3429d6d81",
-                "markdown-editor/templates/components/MarkdownEditor.html.twig": "439c23463fce9ca13a898438b47c904c5bfd7635b68755fba5382f2083be7e25",
+                "markdown-editor/templates/components/MarkdownEditor.html.twig": "0d6d13de0e88c92cc9437e52c093e5c2b27de8090ff2024a6c52076283d4fd9c",
                 "markdown-editor/templates/form/uxor_markdown_widget.html.twig": "47d111a7b34df97464a88b0464a5a62e954afc406342032feb9bf6f667f72309"
             },
             "interaction": {
@@ -9787,7 +9787,7 @@
                 "templates/components/Skeleton.html.twig"
             ],
             "source_files_sha256": {
-                "skeleton/templates/components/Skeleton.html.twig": "f40ddaae6657f8e2f396ae5b166c9f08a14f5e8265d4a39bce422bf12856f974"
+                "skeleton/templates/components/Skeleton.html.twig": "78a1f19be368dbf8722bbb6840a1bbceceb08ed3168ac16406dcdb2d0579564d"
             },
             "interaction": {
                 "controllers": [],
@@ -9991,7 +9991,7 @@
                 "templates/components/Spinner.html.twig"
             ],
             "source_files_sha256": {
-                "spinner/templates/components/Spinner.html.twig": "31ad748047635f37e95f54c738278aa7c8e87baa84f74df99d9c3edadadadb35"
+                "spinner/templates/components/Spinner.html.twig": "b9f66e0566fb9cc84d9b5560cf01e36b1a13be98f0c5e70ebbe1acd51a8da68e"
             },
             "interaction": {
                 "controllers": [],
@@ -10930,7 +10930,7 @@
                 "assets/styles/uxor.css"
             ],
             "source_files_sha256": {
-                "theme/assets/styles/uxor.css": "6722b920ce4b9c58e0ca234072abbbc0c6698b574574abb2afd2b439eecd0218"
+                "theme/assets/styles/uxor.css": "2d7de05cc222ad3b844c1188e865c3ac8d9b0e83cf3789ad4988240bde46fd89"
             },
             "interaction": {
                 "controllers": [],
@@ -11399,21 +11399,28 @@
             "summary": "What the recipes ask about Turbo's copies of a page, one JavaScript module: whether a turbo:before-cache leaves the page on screen (a frame visit promoted to history) or an element is moved into the next page (data-turbo-permanent), and whether a controller connects in a cached copy.",
             "category": "Shared code",
             "type": "component",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install turbo --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [],
             "files": [
+                "assets/controllers/uxor_change_cue_controller.js",
                 "assets/lib/uxor-turbo.js"
             ],
             "source_files_sha256": {
+                "turbo/assets/controllers/uxor_change_cue_controller.js": "1edb6171f2a180ff860a10d88c1287463e303839a211e914c6185e6fb415a1c1",
                 "turbo/assets/lib/uxor-turbo.js": "3bf19417f4ce65de287b0e6d14d590a30891b135ddf3f6e4ad43d1d633dc6e2e"
             },
             "interaction": {
-                "controllers": [],
-                "controller_files": [],
+                "controllers": [
+                    "uxor-change-cue"
+                ],
+                "controller_files": [
+                    "assets/controllers/uxor_change_cue_controller.js"
+                ],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -11848,8 +11855,8 @@
         },
         "autocomplete/README.md": {
             "path": "docs/autocomplete/README.md",
-            "sha256": "f5d7bafce1ae9e3a079b4c7275dfcc51c0e8c537e2c6512b2b715a574d7ed8d4",
-            "source_sha256": "2b571de4255e4dffe5418c8736274072a549f8378e1aa5af4a69353f77954a53",
+            "sha256": "b3f6feb12f4b97d14d428966d205782bed3150f0902658945f3c236a2e46995c",
+            "source_sha256": "02846bfb34f0e89132111b72bfbd237497b66ecc9141e4caf442250a233a5632",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/autocomplete/README.md"
         },
         "avatar/README.md": {
@@ -11944,20 +11951,20 @@
         },
         "dashboard-home/README.md": {
             "path": "docs/dashboard-home/README.md",
-            "sha256": "a83d31b210989b3277b435a6a48c58cd869b80010206ef39cab3018dfcd9d09b",
-            "source_sha256": "c9e503277e72fdd9b4ae5c872b3f0976c6cd9cc44cbce1b632e884213bb678f7",
+            "sha256": "78eac0c2438f86aebc857c15ccfcba26bec71198da67a087fd35f217c9f79ded",
+            "source_sha256": "490f8ebad16f9e02fd47305b2540b1041f42006dc46d47c02f39df7364319a22",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/dashboard-home/README.md"
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "99fd9524fc977ab94e2a4d77aa4e0b97a81294ae6d40e72ed7e9ddcb22f2ddba",
-            "source_sha256": "7c10bcea3bb57c024cf17ffdcec2b5ff658244e559254a5a76387452047af5d1",
+            "sha256": "ac7e4364bfee3c2a83ca402555c9fe3c6fab5bbd3abc395eff84fc530d9f1f07",
+            "source_sha256": "84148b7b57f966b074db304fb0ac3cec78eef5f5ff8da1a6d80e2203cc7dddba",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table-live/README.md"
         },
         "data-table/README.md": {
             "path": "docs/data-table/README.md",
-            "sha256": "e33f056d426e0bc8951a984f3a12c925079ed6129cc5d3a7c271512e008f286b",
-            "source_sha256": "43e10fa5c886f909fbe5ad2a42c64f53ed2e9b9101d186e46edba12ecf622e2f",
+            "sha256": "d5975a5b6c45be256966d2dd3538aaa6a62f363d89be9fd0d0fb9e549971c63f",
+            "source_sha256": "336b4c91ad4f843f9eb44dab08a67433f4fae082051d50934efd49268729b5f7",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table/README.md"
         },
         "date-picker/README.md": {
@@ -12100,8 +12107,8 @@
         },
         "markdown-editor/README.md": {
             "path": "docs/markdown-editor/README.md",
-            "sha256": "7191d58efab98d34752dd9b22ffd4aa33b905ecc58a631c5853d22a458128e03",
-            "source_sha256": "e14460c01875786c1083c8a144c6766e2123fcc41d8b559ddbf329b71c52a92b",
+            "sha256": "b0da815bfafdc5e2210a1bc651930a323eae2e7a2fa0a9439b3984522c1c30c3",
+            "source_sha256": "6080157ce9eb1f74835fce60f8de7fa07bb8931865100ef93aa9569590167925",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/markdown-editor/README.md"
         },
         "mobile-nav/README.md": {
@@ -12286,8 +12293,8 @@
         },
         "skeleton/README.md": {
             "path": "docs/skeleton/README.md",
-            "sha256": "11ddae78633479976955c0856a007d8e117e42e25b85b6b31e1b9296aa6ddc9a",
-            "source_sha256": "9eea33ec4cb06f4ced86d255926c0f341a87dcb06f2198d4074d77d3be58903e",
+            "sha256": "1e5e46afbb3419065180bd1c43986c3d808f46793762bf8d16de2e1eee7e4dbe",
+            "source_sha256": "49af4843af5b9e775f313c59a6d1d8502488b555fa389a4699acbb09c22e3673",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/skeleton/README.md"
         },
         "social-login/README.md": {
@@ -12298,8 +12305,8 @@
         },
         "spinner/README.md": {
             "path": "docs/spinner/README.md",
-            "sha256": "aed2b9149ff51f235b472968d7f5d2dbd751936d9b6d491820ea17e5c79df76b",
-            "source_sha256": "82bf0b21e7db1acb522d62eeee243a382ec89dadfd0c406c7b9fe991c002f704",
+            "sha256": "e1c01928237a977a1739c844a15aabe5de528df94772920b458b041fe81ff42b",
+            "source_sha256": "a95a5f81a0f5ebdd443f7f235b3dfe576d06b52b95b538b332d0050d3566bcfb",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/spinner/README.md"
         },
         "stat-card/README.md": {
@@ -12346,8 +12353,8 @@
         },
         "theme/README.md": {
             "path": "docs/theme/README.md",
-            "sha256": "d7496b325e4b6a94a4bb1493374dd10ab1812b5111f6d674b840fd30d3fc46aa",
-            "source_sha256": "c6c4341b9c744f21fca00371983a27a7225ce8140a957b40ec6dac386e46008d",
+            "sha256": "d166ad701743c26ef23becc38bcd27cf4fea76cbb4fc784ec24a818ed6168f07",
+            "source_sha256": "a4b235db8f2425961a5c2175d5ead46c0913688458292ef6e5cb5482e27b270e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/theme/README.md"
         },
         "toast/README.md": {
@@ -12370,8 +12377,8 @@
         },
         "turbo/README.md": {
             "path": "docs/turbo/README.md",
-            "sha256": "4dc047dc0c720d7ffdb4ca8b6f77eeeecdefb3b76aef0359502bc3f464726117",
-            "source_sha256": "df5dd89cd0b8dbee40565423a565d312bc593730cf86abc8c31f4fa7e59cc610",
+            "sha256": "742f3251f63e5559571026cb4c515a21ce51081a33693baf1636639217d8e0b0",
+            "source_sha256": "99afbd3d26d64700e9ff4f8b150f9dffbdbddd4dbe436e93037b9ca2b93bcd5a",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/turbo/README.md"
         },
         "user-menu/README.md": {
