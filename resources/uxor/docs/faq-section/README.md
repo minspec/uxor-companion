@@ -27,7 +27,7 @@ php bin/console ux:install faq-section --kit=https://github.com/xormania/uxor:0.
 
 ## Usage
 
-Pass `items` as `{question, answer, open?}` entries. Set `multiple="true"` to allow several answers to remain expanded at once, or `variant="flush"` for a borderless divider style. `contactHref` keeps relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`.
+Pass `items` as `{question, answer, open?}` entries. Set `:multiple="true"` to allow several answers to remain expanded at once, or `variant="flush"` for a borderless divider style. `contactHref` keeps relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`.
 
 ```twig
 <twig:FaqSection
@@ -43,7 +43,7 @@ Pass `items` as `{question, answer, open?}` entries. Set `multiple="true"` to al
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | `'faq-section'` | Unique prefix passed to the inner `Accordion` for trigger and panel ids. |
+| `idPrefix` | `string` | _required_ | Unique prefix passed to the inner `Accordion` for trigger and panel ids. |
 | `title` | `string` | `'Frequently asked questions'` | Section heading rendered as an `h2`. |
 | `description` | `string\|null` | `null` | Supporting line under the heading. |
 | `items` | `array` | `[]` | Question and answer items: `[{question, answer, open?}]`. |

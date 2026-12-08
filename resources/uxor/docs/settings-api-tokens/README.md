@@ -22,14 +22,14 @@ An API token management settings card with token generation, a one-time secret r
 php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania/uxor:0.3.9
 ```
 
-- **Recipes installed automatically:** `attributes`, `alert`, `badge`, `button`, `card`, `confirm-dialog`, `copy-button`, `empty-state`, `input`, `label`, `select`, `table`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Recipes installed automatically:** `attributes`, `alert`, `badge`, `button`, `card`, `confirm-dialog`, `copy-button`, `empty-state`, `input`, `label`, `select`, `table`, `turbo`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
 Drops into `layouts/settings.html.twig`. Store only a secure hash and short display prefix of each token in your database. Immediately after generating a token, place the plaintext secret in a dedicated single-use session attribute (not Symfony's generic flash bag), pop it in the controller before rendering, and pass it as a dedicated `createdToken` variable. `layouts/base.html.twig` renders its `toasts` block before `body` and drains `app.flashes`, so putting a token into generic flashes would display it in a toast and leave `createdToken` empty.
 
-`ApiTokens` marks the reveal box `data-turbo-temporary` so Turbo Drive removes both the visible token and `CopyButton`'s data attribute before caching a page snapshot. When rendering a newly created token, also send `Cache-Control: no-store`.
+`ApiTokens` wires `data-controller="uxor-ephemeral"` (from the `turbo` recipe) onto the one-time reveal box and points `CopyButton` at the `<code>` element via `:target` so the secret is never duplicated into a data attribute. On normal Turbo Drive visits, `uxor-ephemeral` removes the box before caching; on promoted Turbo Frame visits (`data-turbo-action="advance"`), it leaves the live box on screen while removing it when Back restores the cached snapshot. When rendering a newly created token, also send HTTP `Cache-Control: no-store` and `<meta name="turbo-cache-control" content="no-cache">` in the page `<head>`.
 
 ```php
 // src/Controller/ApiTokensController.php
@@ -55,6 +55,12 @@ public function index(Request $request): Response
 {# templates/settings/api_tokens.html.twig #}
 {% extends 'layouts/settings.html.twig' %}
 
+{% block head %}
+    {{ parent() }}
+    {% if createdToken %}
+        <meta name="turbo-cache-control" content="no-cache">
+    {% endif %}
+{% endblock %}
 {% block title %}API tokens{% endblock %}
 {% block page_title %}Settings{% endblock %}
 {% block settings_content %}
@@ -90,7 +96,7 @@ When `tokens` is empty, `ApiTokens` displays `EmptyState` below the create form.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | `'api-tokens'` | Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions. |
+| `idPrefix` | `string` | _required_ | Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions. |
 | `title` | `string` | `'API tokens'` | The card title rendered as an `h2`. |
 | `description` | `string` | `'Generate personal tokens to authenticate CLI tools and automated integrations.'` | Supporting explanation under the title. |
 | `createdToken` | `string\|null` | `null` | Optional newly-created plaintext token shown once with a `CopyButton` immediately after generation. |
@@ -103,7 +109,8 @@ When `tokens` is empty, `ApiTokens` displays `EmptyState` below the create form.
 | `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in create and revoke POST forms. |
 | `createLabel` | `string` | `'Generate token'` | Label of the create submit button. |
 | `readOnly` | `boolean` | `false` | Disables token creation and revocation across the card. |
+| `readOnlyReason` | `string` | `'API tokens cannot be changed here.'` | Explanation referenced via `aria-describedby` when mutations are unavailable. |
 | `feedback` | `string\|null` | `null` | Optional safe feedback message shown in an `Alert` at the top of the card. |
-| `feedbackVariant` | `'success'\|'danger'\|'warning'\|'info'` | `'success'` | Visual style of the feedback alert. |
+| `feedbackVariant` | `'brand'\|'success'\|'danger'\|'warning'` | `'success'` | Visual style of the feedback alert. |
 | `emptyTitle` | `string` | `'No active API tokens'` | Headline shown when `tokens` is empty. |
 | `emptyDescription` | `string` | `'Generate a token above to authenticate requests against the API.'` | Supporting line shown when `tokens` is empty. |

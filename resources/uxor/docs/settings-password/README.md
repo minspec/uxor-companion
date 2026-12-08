@@ -22,7 +22,7 @@ php bin/console ux:install settings-password --kit=https://github.com/xormania/u
 
 ## Usage
 
-Matches [`settings-profile`](../settings-profile/README.md) and [`connected-accounts`](../connected-accounts/README.md) inside `layouts/settings.html.twig`. `SettingsPassword` applies `form/uxor_layout.html.twig` directly to `form`.
+Matches [`settings-profile`](../settings-profile/README.md) and [`connected-accounts`](../connected-accounts/README.md) inside `layouts/settings.html.twig`. `SettingsPassword` applies `form/uxor_layout.html.twig` directly to `form`. Pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
 
 ```twig
 {% extends 'layouts/settings.html.twig' %}
@@ -32,7 +32,7 @@ Matches [`settings-profile`](../settings-profile/README.md) and [`connected-acco
 {% block settings_content %}
     <twig:SettingsPassword
         :form="form"
-        :feedback="app.flashes('password_updated')|first"
+        :feedback="feedback"
     />
 {% endblock %}
 ```
@@ -49,4 +49,4 @@ Matches [`settings-profile`](../settings-profile/README.md) and [`connected-acco
 | `helperNote` | `string\|null` | `null` | Optional guidance displayed above the submit button. |
 | `submitLabel` | `string` | `'Update password'` | Label of the submit button. |
 | `feedback` | `string\|null` | `null` | Optional safe feedback message shown in an `Alert` above the form. |
-| `feedbackVariant` | `'success'\|'danger'\|'warning'\|'info'` | `'success'` | Visual style of the feedback alert. |
+| `feedbackVariant` | `'brand'\|'success'\|'danger'\|'warning'` | `'success'` | Visual style of the feedback alert. |

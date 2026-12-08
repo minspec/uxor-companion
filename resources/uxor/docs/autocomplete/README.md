@@ -22,7 +22,7 @@ php bin/console ux:install autocomplete --kit=https://github.com/xormania/uxor:0
 ```
 
 - **Recipes installed automatically:** `select`, `form-theme`
-- **Composer packages:** `symfony/ux-autocomplete:^3.5`
+- **Composer packages:** `symfony/ux-autocomplete:^3.5`, `symfony/ux-twig-component:^3.5`
 
 Then:
 

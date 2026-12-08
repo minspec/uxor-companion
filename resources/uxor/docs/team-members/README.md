@@ -26,11 +26,11 @@ php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `avatar`, `badge`, `button`, `card`, `confirm-dialog`, `input`, `label`, `select`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal, invitation cancellation) uses a native CSRF-protected POST form whose action must be relative or `http(s)`. Missing actions or tokens, `cannotRemove`, or `readOnly="true"` disable the action without rendering a form or token.
+Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal, invitation cancellation) uses a native CSRF-protected POST form whose action must be relative or `http(s)`. Missing actions or tokens, `cannotRemove`, or `:readOnly="true"` disable the action without rendering a form or token.
 
 ```twig
 <twig:TeamMembers
@@ -49,7 +49,7 @@ Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal,
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | `'team-members'` | Unique id prefix for inputs, confirmation dialogs, and disabled-reason descriptions. |
+| `idPrefix` | `string` | _required_ | Unique id prefix for inputs, confirmation dialogs, and disabled-reason descriptions. |
 | `title` | `string` | `'Team members'` | The card title rendered as an `h2`. |
 | `description` | `string` | `'Invite collaborators and manage workspace roles.'` | Supporting explanation under the title. |
 | `members` | `array` | `[]` | Active members: `[{name, email, role, roleVariant?, avatarSrc?, removeAction?, removeToken?, cannotRemove?, cannotRemoveReason?}]`. |
@@ -62,4 +62,4 @@ Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal,
 | `readOnly` | `boolean` | `false` | Disables all mutations across the card without rendering mutation forms. |
 | `readOnlyReason` | `string` | `'Team membership cannot be changed here.'` | Explanation referenced via `aria-describedby` when mutations are unavailable. |
 | `feedback` | `string\|null` | `null` | Optional safe feedback message shown in an `Alert` at the top of the card. |
-| `feedbackVariant` | `'success'\|'danger'\|'warning'\|'info'` | `'success'` | Visual style of the feedback alert. |
+| `feedbackVariant` | `'brand'\|'success'\|'danger'\|'warning'` | `'success'` | Visual style of the feedback alert. |

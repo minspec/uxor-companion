@@ -23,11 +23,11 @@ php bin/console ux:install verify-email --kit=https://github.com/xormania/uxor:0
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `button`, `card`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-Render inside `layouts/auth.html.twig` after registration or when an unverified user visits a protected route. Both resending and signing out submit native POST forms with CSRF tokens.
+Render inside `layouts/auth.html.twig` after registration or when an unverified user visits a protected route. Both resending and signing out submit native POST forms with CSRF tokens, and the logout hidden input carries `data-controller="csrf-protection"` so Symfony 7.4/8.x stateless `logout` tokens work out of the box. Pass `path('app_logout')` rather than `logout_path()` (which appends `?_csrf_token=...` to the URL), and pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
 
 ```twig
 {% extends 'layouts/auth.html.twig' %}
@@ -36,12 +36,12 @@ Render inside `layouts/auth.html.twig` after registration or when an unverified 
 {% block content %}
     <twig:VerifyEmail
         :email="app.user.email"
-        :feedback="app.flashes('verify_email_info')|first"
+        :feedback="feedback"
         :resendAction="path('app_verify_email_resend')"
         :resendToken="csrf_token('verify-email-resend')"
         :resendDisabled="resendCooldownActive"
         resendDisabledReason="Wait 60 seconds before requesting another email."
-        :logoutAction="logout_path()"
+        :logoutAction="path('app_logout')"
         :logoutToken="csrf_token('logout')"
     />
 {% endblock %}
@@ -55,12 +55,12 @@ Render inside `layouts/auth.html.twig` after registration or when an unverified 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | `'verify-email'` | Unique id prefix for disabled-reason descriptions when multiple instances exist. |
+| `idPrefix` | `string` | _required_ | Unique id prefix for disabled-reason descriptions when multiple instances exist. |
 | `title` | `string` | `'Check your inbox'` | The card title rendered as the page's `h1`. |
 | `email` | `string\|null` | `null` | The email address the verification link was sent to. |
 | `description` | `string` | `'Click the verification link we sent to finish activating your account.'` | Instructions shown below the title. |
 | `feedback` | `string\|null` | `null` | Optional safe feedback message (for example after resending or rate-limiting). |
-| `feedbackVariant` | `'success'\|'info'\|'warning'\|'danger'` | `'success'` | Visual style of the feedback alert. |
+| `feedbackVariant` | `'brand'\|'success'\|'warning'\|'danger'` | `'success'` | Visual style of the feedback alert. |
 | `resendAction` | `string\|null` | `null` | Same-origin POST route to resend the verification email (relative or HTTP(S) only); requires `resendToken`. |
 | `resendToken` | `string\|null` | `null` | CSRF token for the resend POST form. |
 | `resendTokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in the resend POST form. |

@@ -16,7 +16,7 @@ A one-click clipboard button with visual check feedback, screen-reader live anno
 php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.3.9
 ```
 
-- **Recipes installed automatically:** `attributes`, `button`
+- **Recipes installed automatically:** `attributes`, `button`, `turbo`
 - **Composer packages:** `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
@@ -29,8 +29,8 @@ php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.
 <twig:CopyButton target="#webhook-secret" :iconOnly="true" label="Copy secret" />
 ```
 
-- **Accessible feedback:** copies via `navigator.clipboard.writeText()`, swaps the copy icon for a check icon, and writes `copiedLabel` into a visually hidden `aria-live="polite"` status element.
-- **Turbo:** resets back to the resting state on `turbo:before-cache` so cached snapshots never show stale "Copied" feedback.
+- **Accessible feedback:** copies via `navigator.clipboard.writeText()` (with a modal-safe fallback), swaps the copy icon and label for `copiedLabel` while preserving custom block content, and writes `copiedLabel` into a visually hidden `aria-live="polite"` status element.
+- **Turbo:** resets back to the resting state on `turbo:before-cache` (leaving promoted-frame and permanent elements undisturbed while on screen) and clears stale cached `"Copied"` state on `connect()`.
 
 ## API Reference
 
@@ -45,6 +45,7 @@ php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.
 | `variant` | `'brand'\|'secondary'\|'tertiary'\|'success'\|'danger'\|'warning'\|'dark'\|'ghost'\|'outline'\|'outline-brand'\|'outline-success'\|'outline-danger'\|'outline-warning'` | `'outline'` | The Button visual style variant. |
 | `size` | `'default'\|'xs'\|'sm'\|'lg'\|'xl'\|'icon'\|'icon-xs'\|'icon-sm'` | `'sm'` | The Button size. |
 | `iconOnly` | `boolean` | `false` | Whether to render only the icon (keeping an accessible name). |
+| `disabled` | `boolean` | `false` | Whether the copy button is disabled. |
 | `resetDelay` | `int` | `2000` | Milliseconds before the button resets to its default state. |
 
 | Block | Description |

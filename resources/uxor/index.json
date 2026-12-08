@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "d2e6faedd4f9c9ba844c9b6948b72f9a3b7d0d156f400a0e1bac53afa88a7091",
+        "inputs_sha256": "58741db4666c796bb5a40a162f436ff6c24fc260e9a294eb58f3f4731eccf385",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -47,6 +47,13 @@
                             "type": "string",
                             "description": "Prefix for generated trigger and panel ids; pass a unique prefix when rendering several accordions with overlapping values.",
                             "required": true
+                        },
+                        {
+                            "name": "headingLevel",
+                            "type": "'h2'|'h3'|'h4'|'h5'|'h6'",
+                            "description": "Heading tag wrapping each accordion trigger so sections match the surrounding document outline.",
+                            "required": false,
+                            "default": "'h3'"
                         }
                     ],
                     "blocks": [
@@ -112,11 +119,11 @@
                 "templates/components/Accordion/Trigger.html.twig"
             ],
             "source_files_sha256": {
-                "accordion/assets/controllers/uxor_accordion_controller.js": "08dc0a9e3fd7d0f357ce5223680c2c518013c5a48b4920fec2a9191201b00326",
-                "accordion/templates/components/Accordion.html.twig": "fa5f8e7b2639c4e6fc038da8243209095cc27574e48de7be984cb5998966e7c2",
+                "accordion/assets/controllers/uxor_accordion_controller.js": "898b06872f2a4aba6c9daeabcfc9505e96055b8d1d69cbe7065f96790b398b49",
+                "accordion/templates/components/Accordion.html.twig": "110d0be9e19d52183ba2bc39cc6a49e5377b96ab58e53a35863fb55bc0aa1188",
                 "accordion/templates/components/Accordion/Content.html.twig": "9201a140c851587a58c06d39eb5dc2f52f3f76cb13cf0d3e423d0cd174083089",
-                "accordion/templates/components/Accordion/Item.html.twig": "ea4ffb7f5706ce72daef560434d059fe0553e30a5a1868222a1392063885c9d3",
-                "accordion/templates/components/Accordion/Trigger.html.twig": "9552ab96e02e96569615bcf4752e68fedbc27ac020afed4f2ca18257ba82b68a"
+                "accordion/templates/components/Accordion/Item.html.twig": "c14c1825addf896685d1d4fe24b2644d2d7c8982acd6ab80367e548b5b91c2e7",
+                "accordion/templates/components/Accordion/Trigger.html.twig": "c6d6de6e8d5a2345a1c67ce360cd98414e43ee41fce7ffbe866665886b0ab0ac"
             },
             "interaction": {
                 "controllers": [
@@ -339,7 +346,7 @@
                 "src/UXor/Attributes/SafeAttributesExtension.php"
             ],
             "source_files_sha256": {
-                "attributes/src/UXor/Attributes/SafeAttributesExtension.php": "3ea4dce0e641ec660f06a687c14c4bc19a0b6aa4973687c57a7d564c437f4656"
+                "attributes/src/UXor/Attributes/SafeAttributesExtension.php": "00f7f3ebc2cd3e939711b44b7f6012528c00cde9ad080dc93afbcbdb7ecee607"
             },
             "interaction": {
                 "controllers": [],
@@ -522,11 +529,12 @@
                         "form-theme"
                     ],
                     "composer": [
-                        "symfony/ux-autocomplete:^3.5"
+                        "symfony/ux-autocomplete:^3.5",
+                        "symfony/ux-twig-component:^3.5"
                     ]
                 }
             },
-            "manifest_sha256": "c1a5a0b3f3607f6ba07413d5f49bc4a1aa7562fbc400ecd99c29209e854f52d4",
+            "manifest_sha256": "ca81a241f5f95a485fc4305bd44a18a97825f9ed6ad7911ce75b01a187d8fc28",
             "documentation": "autocomplete/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/autocomplete"
         },
@@ -944,7 +952,7 @@
                 "templates/components/BillingOverview.html.twig"
             ],
             "source_files_sha256": {
-                "billing-overview/templates/components/BillingOverview.html.twig": "2f161c1b5d9d4c62037a13205b65199bf2b175a10e1f19222e1ec7579b2a4140"
+                "billing-overview/templates/components/BillingOverview.html.twig": "d6196dd4e697759025b409d7597366be0b71d09468faa8fad63899099d69bdb6"
             },
             "interaction": {
                 "controllers": [],
@@ -967,6 +975,7 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
+                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -994,12 +1003,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "33f89313eec29bda03452d74fcf32de83393b0dc55f3ecf5958bf1dd94d1fa1a",
+            "manifest_sha256": "944b3ca4f387e4ca52031fff15f0a74825864e4cc94f060e95e89d143328acdf",
             "documentation": "billing-overview/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/billing-overview"
         },
@@ -2023,6 +2033,13 @@
                             "type": "string",
                             "description": "Visible heading for this group of commands.",
                             "required": true
+                        },
+                        {
+                            "name": "id",
+                            "type": "string|null",
+                            "description": "Optional stable id for the group heading (`aria-labelledby`).",
+                            "required": false,
+                            "default": "null"
                         }
                     ],
                     "blocks": [
@@ -2080,10 +2097,10 @@
                 "templates/components/CommandPalette/Item.html.twig"
             ],
             "source_files_sha256": {
-                "command-palette/assets/controllers/uxor_command_palette_controller.js": "8d3ad5bdadcd9e6d9386bab32ef1ec2a60eb5bbe522d2cf7d076b57ee784f4c8",
-                "command-palette/templates/components/CommandPalette.html.twig": "095d88a4907cae7c284998875286a2aef1309257e4ab59a707a29fda38d1753a",
-                "command-palette/templates/components/CommandPalette/Group.html.twig": "03a8d307fd30b60bebbc7c0cc01a4774db2dc70284e59bdfd93a27a9575306fd",
-                "command-palette/templates/components/CommandPalette/Item.html.twig": "c1a504e8f8b49d1c3ff366d570699c825819e6a68e1d33cdfa81f01a51771a12"
+                "command-palette/assets/controllers/uxor_command_palette_controller.js": "16a619754606db89873ee0fe53004ae0e9bd756a50f493ec4323402469b5568f",
+                "command-palette/templates/components/CommandPalette.html.twig": "e4d714ad648896271e78249b517342a5ce5b4d12e6e7786065b36645a624b375",
+                "command-palette/templates/components/CommandPalette/Group.html.twig": "0915a944dde49f99f90be25928422636392195eb7d8993ac167d4888ea3000e1",
+                "command-palette/templates/components/CommandPalette/Item.html.twig": "980f667698668e8571686cde2be742cba5a38b2944c066771da7f61e579c734f"
             },
             "interaction": {
                 "controllers": [
@@ -2233,8 +2250,8 @@
                 "templates/components/ConfirmDialog.html.twig"
             ],
             "source_files_sha256": {
-                "confirm-dialog/assets/controllers/uxor_confirm_dialog_controller.js": "cc9394f8ad6c4f67809655604f4a1161f086016488d01090feaa71ad433461fb",
-                "confirm-dialog/templates/components/ConfirmDialog.html.twig": "58955048f3f3ed4f67f3d5b6d5edaada41a37fce34a0c5e23f866189d22f301a"
+                "confirm-dialog/assets/controllers/uxor_confirm_dialog_controller.js": "af26e3058af606d62022198dc6f8e55b3bad91343c539fac33c5a90451af4f5e",
+                "confirm-dialog/templates/components/ConfirmDialog.html.twig": "fb0ceb0d6f61b0a1071ddd68bdfcf4f73fa3d566f803d03d313b4c6bc99d707c"
             },
             "interaction": {
                 "controllers": [
@@ -2495,6 +2512,13 @@
                             "default": "false"
                         },
                         {
+                            "name": "disabled",
+                            "type": "boolean",
+                            "description": "Whether the copy button is disabled.",
+                            "required": false,
+                            "default": "false"
+                        },
+                        {
                             "name": "resetDelay",
                             "type": "int",
                             "description": "Milliseconds before the button resets to its default state.",
@@ -2515,8 +2539,8 @@
                 "templates/components/CopyButton.html.twig"
             ],
             "source_files_sha256": {
-                "copy-button/assets/controllers/uxor_copy_button_controller.js": "f6473af8e0b464f6c205a9ef7ff0925626f4fac91de6a8e1c490cfcceb47f21d",
-                "copy-button/templates/components/CopyButton.html.twig": "7f8399c45eb998889485dea53ae4d27cf2fccfe099c3a02fd36c602e8b9f4dd7"
+                "copy-button/assets/controllers/uxor_copy_button_controller.js": "bfe405755e679e9c610b7237541a03ac1197fe9c36824f53df1ec2d3b19dc572",
+                "copy-button/templates/components/CopyButton.html.twig": "e1272a1ab9562fbbdaeeb97dc81a4dedd91739bfb3844365aa7c2000d09109e0"
             },
             "interaction": {
                 "controllers": [
@@ -2529,13 +2553,15 @@
                 "php_classes": [],
                 "capabilities": [
                     "icons",
-                    "interactive"
+                    "interactive",
+                    "turbo"
                 ]
             },
             "resolved_dependencies": {
                 "recipes": [
                     "attributes",
-                    "button"
+                    "button",
+                    "turbo"
                 ],
                 "composer": [
                     "symfony/ux-icons:^2.20",
@@ -2560,7 +2586,8 @@
                 "dependencies": {
                     "recipe": [
                         "attributes",
-                        "button"
+                        "button",
+                        "turbo"
                     ],
                     "composer": [
                         "symfony/ux-icons:^2.20",
@@ -2569,7 +2596,7 @@
                     ]
                 }
             },
-            "manifest_sha256": "58be478e94105a28abbea785f330e84703a6abf813c583678d2039e4eaee534e",
+            "manifest_sha256": "e758331fd8cd56f060be21efd425d4a44975a80c0b75a0d3b61bfb7486b77de0",
             "documentation": "copy-button/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/copy-button"
         },
@@ -2708,7 +2735,7 @@
                 "templates/components/DangerZone.html.twig"
             ],
             "source_files_sha256": {
-                "danger-zone/templates/components/DangerZone.html.twig": "c436f1bcb97c18020a8c0a5c865e9306087e8699d927199982e0f91bdc01e741"
+                "danger-zone/templates/components/DangerZone.html.twig": "e7d2ec6b07e595dc6c2d0676aeb06de8a21c17e5a82789d277bdd0750bc68425"
             },
             "interaction": {
                 "controllers": [],
@@ -2755,12 +2782,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "a6522b043e951da18bf5ee7a4ba4b46afd4d14a00e05494752bb43b320a2eab3",
+            "manifest_sha256": "b1a977c94e84b5986765eed9346365c276af0b5414488fbbf6c393eab518ac61",
             "documentation": "danger-zone/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/danger-zone"
         },
@@ -3147,7 +3175,11 @@
                 "dependencies": {
                     "recipe": [
                         "attributes",
+                        "button",
                         "data-table",
+                        "empty-state",
+                        "pagination",
+                        "table",
                         "turbo"
                     ],
                     "composer": [
@@ -3159,7 +3191,7 @@
                     ]
                 }
             },
-            "manifest_sha256": "a47ddf2900036fd3d59db968827b8d9ef86ec9a013aa3c9c269cec56363edaa3",
+            "manifest_sha256": "88038c4df289fc69a807455852eb60330a8a8f70c6bb454ae858df27d50bee60",
             "documentation": "data-table-live/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/data-table-live"
         },
@@ -3397,17 +3429,21 @@
                 "assets/lib/uxor-dialog.js"
             ],
             "source_files_sha256": {
-                "dialog/assets/lib/uxor-dialog.js": "16a8d74af1b31db3a3596eea38fcd915566a96b8920c53335b8e1caa006a7fc2"
+                "dialog/assets/lib/uxor-dialog.js": "f915eead051024220cdee8733dc42e91a6f30b3e726fea11f377ee9a02673ffb"
             },
             "interaction": {
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
-                "capabilities": []
+                "capabilities": [
+                    "turbo"
+                ]
             },
             "resolved_dependencies": {
-                "recipes": [],
+                "recipes": [
+                    "turbo"
+                ],
                 "composer": [],
                 "importmap": []
             },
@@ -3423,9 +3459,14 @@
                 "name": "Dialog",
                 "copy-files": {
                     "assets/": "assets/"
+                },
+                "dependencies": {
+                    "recipe": [
+                        "turbo"
+                    ]
                 }
             },
-            "manifest_sha256": "44cabdd7ae8fe6a8d540fb9cf6d95c413d2902a7308da02dd41cd81b0fa0b59f",
+            "manifest_sha256": "7e66c11b0860804a39c0ccecdbd80b2c79c8cc2408c09409bcea385b95da41e5",
             "documentation": "dialog/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/dialog"
         },
@@ -3561,11 +3602,11 @@
                 "templates/components/Drawer/Trigger.html.twig"
             ],
             "source_files_sha256": {
-                "drawer/assets/controllers/uxor_drawer_controller.js": "85254283f0ddb5730565869c36600db8dd5745d66761635656ee8fb7f51d8c6b",
+                "drawer/assets/controllers/uxor_drawer_controller.js": "ca2b910af1640d56886acdb1c0903956b9f987d2a03c3cb1ef8be212db23047a",
                 "drawer/templates/components/Drawer.html.twig": "3ff3dd2d685e059c8cdb41b32769540d70b444f250d5069c3eaf5130006b83f2",
                 "drawer/templates/components/Drawer/Body.html.twig": "95ede741f31502dccaad1c738b3578443205bacc38fc6673985f3c4b01b0e2eb",
                 "drawer/templates/components/Drawer/Close.html.twig": "a43efd667ebb97faed6a51f63941dd573697b081cefa911297bf4816fc7031f4",
-                "drawer/templates/components/Drawer/Content.html.twig": "14e2ede5455b0083c616d83985effd86047388fad3349f7d76a5e4adcfcd69ee",
+                "drawer/templates/components/Drawer/Content.html.twig": "29fefe0382893f97f9dfb04ee09b315f411a155fe4015b6e789c7a112b48a2d8",
                 "drawer/templates/components/Drawer/Header.html.twig": "0da2258a580e6b8fb4fe1b35aebb91758d98c1bab5f0cfe184d55c9025e12078",
                 "drawer/templates/components/Drawer/Title.html.twig": "aac9e3afdd34c3eb77d4e82303fef26718650c97618f16615643b39018845270",
                 "drawer/templates/components/Drawer/Trigger.html.twig": "e1c3190ced91d80e59aed6cb5653e571505b85bf3e9d662fef04dc9ae7db648e"
@@ -3832,7 +3873,7 @@
                 "templates/components/Dropdown/Trigger.html.twig"
             ],
             "source_files_sha256": {
-                "dropdown/assets/controllers/uxor_dropdown_controller.js": "5b6cd4c17f99f1fe8dc68a7e044d90864315f54ff6eba827991bd893e2c5ad7c",
+                "dropdown/assets/controllers/uxor_dropdown_controller.js": "64f2c94ec7cf40142ccd7a50097fbb02202e3a13f7bca95c4cee86cc4c9d1606",
                 "dropdown/templates/components/Dropdown.html.twig": "f126ee921083e2178c4a9e9b2caa13958c0dbabae8af6c7ed9679134f394231c",
                 "dropdown/templates/components/Dropdown/Content.html.twig": "a1a4f2866c55a41921f20ea44177cbde58f9129cf4108e924157c3278d4dfeb6",
                 "dropdown/templates/components/Dropdown/Group.html.twig": "8b283cef79fea220e44727e0b5dc8c01d24526fbdc5eee7058536380c97bb7be",
@@ -4405,8 +4446,7 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique prefix passed to the inner `Accordion` for trigger and panel ids.",
-                            "required": false,
-                            "default": "'faq-section'"
+                            "required": true
                         },
                         {
                             "name": "title",
@@ -4479,7 +4519,7 @@
                 "templates/components/FaqSection.html.twig"
             ],
             "source_files_sha256": {
-                "faq-section/templates/components/FaqSection.html.twig": "078e9d9312875561792d20439e08bf63481e1cc3ad1bed2c700d3bf86be925c4"
+                "faq-section/templates/components/FaqSection.html.twig": "3aa1d786ff4e8a78109e80a8b2efc3f14ba10bb6e368e2c48a8b961885fa2249"
             },
             "interaction": {
                 "controllers": [],
@@ -4912,7 +4952,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'danger'|'warning'|'success'|'info'",
+                            "type": "'brand'|'danger'|'warning'|'success'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'danger'"
@@ -4942,7 +4982,7 @@
                 "templates/components/FormPage.html.twig"
             ],
             "source_files_sha256": {
-                "form-page/templates/components/FormPage.html.twig": "734fb50375a7750db5ce60a9e59abbb9aa63292b0814de62fa74aafdc3b35802"
+                "form-page/templates/components/FormPage.html.twig": "7852677bbee21a6ab52d6fef1f9a5739602a8228fb9f63d967fd45263e4c00e9"
             },
             "interaction": {
                 "controllers": [],
@@ -5081,11 +5121,12 @@
                         "button"
                     ],
                     "composer": [
-                        "symfony/form"
+                        "symfony/form",
+                        "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "1ff021e1de52316a364c2b5691d58b77efdef9fb4520c0ecd057e6b02008cdac",
+            "manifest_sha256": "954ff1b8460600bddd4c09996ea7ab4ffb2403c8ff76398db7ff0de385d803fe",
             "documentation": "form-theme/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/form-theme"
         },
@@ -5995,11 +6036,11 @@
                 "templates/components/Modal/Trigger.html.twig"
             ],
             "source_files_sha256": {
-                "modal/assets/controllers/uxor_modal_controller.js": "eb6d24e18d0f9ee4920c9d5224d042300e113875821a1d76039274b18c6a24b6",
+                "modal/assets/controllers/uxor_modal_controller.js": "ed023df1410d8940408fba10afb958b42010470abf246a6480600ea7d9ad5ad3",
                 "modal/templates/components/Modal.html.twig": "3c21806e009f2bcd4ee65cbfdf203cc0a2a6f575917723c6d4c834624a0989d1",
                 "modal/templates/components/Modal/Body.html.twig": "23eefddb4a381d7fbb6a040f7a41b9a13e68ef0a867be7b911be7f88287b8e59",
                 "modal/templates/components/Modal/Close.html.twig": "c9a8374b97b3350f0860f6886250f80d9b295e2a7903f1d4f688c88b30fbd04c",
-                "modal/templates/components/Modal/Content.html.twig": "75c6fe7136b6eb3c825fd2000ed7e410c65b89a2c93f5e22716c259d627254b7",
+                "modal/templates/components/Modal/Content.html.twig": "5b4a4754e226d0dabf34d6b0858a373d55cf5299aaa2055ed121a5dd986caf0b",
                 "modal/templates/components/Modal/Footer.html.twig": "e5b0d699a6881f6518897b45a012994b913325f5b2364b37ff2b27b3f97e1081",
                 "modal/templates/components/Modal/Header.html.twig": "c7c6e5591e8097e1d87d6b4fc1fd0b9faea329254ef0f20d393e931712267278",
                 "modal/templates/components/Modal/Title.html.twig": "5af1c6ebe072f2ab37e83d6e86f0e1d200f963db0faff64b5d5bc8894ad70f18",
@@ -6614,7 +6655,7 @@
                 "templates/components/NotificationCenter.html.twig"
             ],
             "source_files_sha256": {
-                "notification-center/templates/components/NotificationCenter.html.twig": "25e1584347a022a4b4ff51032c5fecbf734d87e43859b318268aa632e322fe33"
+                "notification-center/templates/components/NotificationCenter.html.twig": "4be9f43e5f04949875887629750b7b35d1f74a809f882a7636cdfe7515c8cbd9"
             },
             "interaction": {
                 "controllers": [],
@@ -6639,6 +6680,7 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
+                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -6665,12 +6707,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "ec5ac1ca77e705bb6b476b33ac233cb3d8adf86f3d4bcb5a950e17dcd25e5713",
+            "manifest_sha256": "2e6e8b8b202aaa80edf221852b6a0d692ac8f932cb8d174559cea7cf7efecaa6",
             "documentation": "notification-center/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/notification-center"
         },
@@ -6987,7 +7030,7 @@
                 "templates/components/OnboardingChecklist.html.twig"
             ],
             "source_files_sha256": {
-                "onboarding-checklist/templates/components/OnboardingChecklist.html.twig": "4e05bbca65745c43c5c9f4bae3cca5cbbaef6c3a7a8ae39401931f64e0a40400"
+                "onboarding-checklist/templates/components/OnboardingChecklist.html.twig": "202980d0ae2ed86c5c6e02e6a90a7ba5215a0878ac4eb85e735d2a29d018c5e0"
             },
             "interaction": {
                 "controllers": [],
@@ -7358,6 +7401,13 @@
                             "default": "false"
                         },
                         {
+                            "name": "strengthLabels",
+                            "type": "array",
+                            "description": "Five localized strength labels for levels 0–4 (`['', 'Weak', 'Fair', 'Good', 'Strong']`).",
+                            "required": false,
+                            "default": "['', 'Weak', 'Fair', 'Good', 'Strong']"
+                        },
+                        {
                             "name": "disabled",
                             "type": "boolean",
                             "description": "Whether the field and toggle are disabled.",
@@ -7380,8 +7430,8 @@
                 "templates/components/PasswordInput.html.twig"
             ],
             "source_files_sha256": {
-                "password-input/assets/controllers/uxor_password_input_controller.js": "9dd20c28e0420bd1bd6c6eace75a63dc0963e483856be1368b34806943de1c0d",
-                "password-input/templates/components/PasswordInput.html.twig": "b8804a02b646a2aa8f9c1ad1c79e327b330b7c830df1e837bcb674c03a44f182"
+                "password-input/assets/controllers/uxor_password_input_controller.js": "c33433e0b50bdc2a1187dbb26cd3e1102ee6358ef7f98640fd5a8286760c1288",
+                "password-input/templates/components/PasswordInput.html.twig": "8b0c247e9c940d231916444cc138ebf6fab71699e2177e1ad1e55d4c39163be8"
             },
             "interaction": {
                 "controllers": [
@@ -7638,7 +7688,7 @@
                 "templates/components/PricingTable.html.twig"
             ],
             "source_files_sha256": {
-                "pricing-table/templates/components/PricingTable.html.twig": "fc03ffd1e7096c7db9758f7cd6291c6eb6560243f3e1555b578059e3c0007b21"
+                "pricing-table/templates/components/PricingTable.html.twig": "d09f543e14d5a3b936f30b3f190253d98d131b8c00a5ff35b9ab9bdba35f07ce"
             },
             "interaction": {
                 "controllers": [],
@@ -7884,9 +7934,10 @@
                     "props": [
                         {
                             "name": "form",
-                            "type": "Symfony\\Component\\Form\\FormView",
-                            "description": "The password reset form rendered through the `form-theme` recipe.",
-                            "required": true
+                            "type": "Symfony\\Component\\Form\\FormView|null",
+                            "description": "The password reset form rendered through the `form-theme` recipe; optional when `invalidToken` is true.",
+                            "required": false,
+                            "default": "null"
                         },
                         {
                             "name": "title",
@@ -7946,7 +7997,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'danger'|'warning'|'success'|'info'",
+                            "type": "'brand'|'danger'|'warning'|'success'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'danger'"
@@ -7973,7 +8024,7 @@
                 "templates/components/ResetPasswordForm.html.twig"
             ],
             "source_files_sha256": {
-                "reset-password/templates/components/ResetPasswordForm.html.twig": "3f73294a41d6b7688cf7e68915165302425fec7a1276db7f4cbac8929522aa0d"
+                "reset-password/templates/components/ResetPasswordForm.html.twig": "1d85be961e3005871589a9e63c3c46252e0df7cac7b0d66522029d0b59975d9e"
             },
             "interaction": {
                 "controllers": [],
@@ -8130,7 +8181,7 @@
                 "templates/components/ResourceDetail.html.twig"
             ],
             "source_files_sha256": {
-                "resource-detail/templates/components/ResourceDetail.html.twig": "f6ba880d95fc38eb2f42f1552843ac43cf999aedb7d1e7f4bb52a25f6022b452"
+                "resource-detail/templates/components/ResourceDetail.html.twig": "d4ebaa78fe723a337cf133b85486a0dbbb6026cd4180f9ffa776ae3ebab258db"
             },
             "interaction": {
                 "controllers": [],
@@ -8152,6 +8203,7 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
+                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -8178,12 +8230,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "785b7517b617f75045b8088de96c3ba7547306fc4953dc385fc4523c9dadfd96",
+            "manifest_sha256": "0b55923aefd97366b20611a95279df97ea0a2de8b089756971b839ab5a74ec0d",
             "documentation": "resource-detail/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/resource-detail"
         },
@@ -8311,7 +8364,7 @@
                 "templates/components/ResourceIndex.html.twig"
             ],
             "source_files_sha256": {
-                "resource-index/templates/components/ResourceIndex.html.twig": "501a1d667249509d16d89b1924db1409e68eaeb8c9d02b2fefc981a10ad72e84"
+                "resource-index/templates/components/ResourceIndex.html.twig": "fa3f3adf92a62542e2333e39acb1239674cf66d95c8043db2cc7009514ebfd3d"
             },
             "interaction": {
                 "controllers": [],
@@ -8334,6 +8387,7 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
+                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -8361,12 +8415,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "924ccfc6ede5c1bfba51368df77b622038e4b4b60e7f3c99a6968f56ddcc8cf2",
+            "manifest_sha256": "f0217ed974fac9f5c45303c3b095043e5e30eec99a04b4479cb338d950187535",
             "documentation": "resource-index/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/resource-index"
         },
@@ -8579,9 +8634,9 @@
                 "templates/components/SegmentedControl/Item.html.twig"
             ],
             "source_files_sha256": {
-                "segmented-control/assets/controllers/uxor_segmented_control_controller.js": "50337c3bfc0283c3a92b0bef6164fdc60358c0fcd2b0ed7277c5d4a6d3f88e85",
-                "segmented-control/templates/components/SegmentedControl.html.twig": "0ce1944c345cada27ca5441e7ecfce2dc2cce2eb45ca909b803f77519af73e7b",
-                "segmented-control/templates/components/SegmentedControl/Item.html.twig": "3f7b5690ec85dcb4a80c6f3a9c21d891bced25ec3845091972d9f81f36731fbb"
+                "segmented-control/assets/controllers/uxor_segmented_control_controller.js": "079496fe0fa83cc3092c880303d3a3cb312e17f0d527b0c10e85f1aa60877e67",
+                "segmented-control/templates/components/SegmentedControl.html.twig": "20d85bf6321663fc52fc27ae0f83a32b7f656d8c84e78be4837cd88b95f39390",
+                "segmented-control/templates/components/SegmentedControl/Item.html.twig": "691d58b0b67ce2ed24f90908c12fb6f0ee1743bab047f9bd8ec414afc21f4e6b"
             },
             "interaction": {
                 "controllers": [
@@ -8722,8 +8777,7 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions.",
-                            "required": false,
-                            "default": "'api-tokens'"
+                            "required": true
                         },
                         {
                             "name": "title",
@@ -8810,6 +8864,13 @@
                             "default": "false"
                         },
                         {
+                            "name": "readOnlyReason",
+                            "type": "string",
+                            "description": "Explanation referenced via `aria-describedby` when mutations are unavailable.",
+                            "required": false,
+                            "default": "'API tokens cannot be changed here.'"
+                        },
+                        {
                             "name": "feedback",
                             "type": "string|null",
                             "description": "Optional safe feedback message shown in an `Alert` at the top of the card.",
@@ -8818,7 +8879,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'success'|'danger'|'warning'|'info'",
+                            "type": "'brand'|'success'|'danger'|'warning'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'success'"
@@ -8845,7 +8906,7 @@
                 "templates/components/ApiTokens.html.twig"
             ],
             "source_files_sha256": {
-                "settings-api-tokens/templates/components/ApiTokens.html.twig": "b35ce9cee34629c3d49c0ec54ceb636031d830e88e0e94817cc2f867647acbdf"
+                "settings-api-tokens/templates/components/ApiTokens.html.twig": "1466b743137ecf4c59a44f0cc8aac7fc99dc92d75646348c815f786418a3179b"
             },
             "interaction": {
                 "controllers": [],
@@ -8905,16 +8966,18 @@
                         "input",
                         "label",
                         "select",
-                        "table"
+                        "table",
+                        "turbo"
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "4cb090c904987843bb6b85f83498dffeb51c535a0401826a41b27bccad7e0681",
+            "manifest_sha256": "d5e6b719120eb1919436a039fd544b24b06590281c2b0da4a567286e2f5426ae",
             "documentation": "settings-api-tokens/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/settings-api-tokens"
         },
@@ -8933,8 +8996,7 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for inputs and disabled-reason descriptions.",
-                            "required": false,
-                            "default": "'settings-notifications'"
+                            "required": true
                         },
                         {
                             "name": "title",
@@ -9008,7 +9070,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'success'|'danger'|'warning'|'info'",
+                            "type": "'brand'|'success'|'danger'|'warning'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'success'"
@@ -9021,7 +9083,7 @@
                 "templates/components/SettingsNotifications.html.twig"
             ],
             "source_files_sha256": {
-                "settings-notifications/templates/components/SettingsNotifications.html.twig": "607466899342d5bca81faf32e2fa9266b85c36e101e0584e47456a79320cbc1d"
+                "settings-notifications/templates/components/SettingsNotifications.html.twig": "b48399636b5fc887ae2e22669686e70d07ee69ca568bbafb51303b389fa5f28c"
             },
             "interaction": {
                 "controllers": [],
@@ -9128,7 +9190,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'success'|'danger'|'warning'|'info'",
+                            "type": "'brand'|'success'|'danger'|'warning'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'success'"
@@ -9141,7 +9203,7 @@
                 "templates/components/SettingsPassword.html.twig"
             ],
             "source_files_sha256": {
-                "settings-password/templates/components/SettingsPassword.html.twig": "be0f0f2e8284a242e7f43574dacb5c8837e8c4fbfb8a87e5da283c7414d21e3b"
+                "settings-password/templates/components/SettingsPassword.html.twig": "915cd71e575c08d0994fb8ae07e80575169a64a177b8fbe15b16fd3b57448283"
             },
             "interaction": {
                 "controllers": [],
@@ -10295,10 +10357,10 @@
                 "templates/components/Stepper/Step.html.twig"
             ],
             "source_files_sha256": {
-                "stepper/assets/controllers/uxor_stepper_controller.js": "6d273d9c6385f42fd09ae76dcbd6b5d996f0afaafdffc5851a16f74a726da16a",
-                "stepper/templates/components/Stepper.html.twig": "2ae818b68b1499ae5b7686e5982fd1f64db9872e0300a98d6fde29b5af230829",
+                "stepper/assets/controllers/uxor_stepper_controller.js": "197334b7a698c29d26394e8e70c949e04042621d8922ca327ed226be819b5a0d",
+                "stepper/templates/components/Stepper.html.twig": "1f00de070bb03a09041e1d9e623ec8d0e488efc4921f2f57dea3eed68f237d84",
                 "stepper/templates/components/Stepper/Panel.html.twig": "6946145fc581e172f806a40d5f734625803e481d1db313d94b59d03ae9f9e068",
-                "stepper/templates/components/Stepper/Step.html.twig": "c9f56055cd97b129b121bd259efe9e015c9f230d361f5da2e2f4ba9abb8a8db5"
+                "stepper/templates/components/Stepper/Step.html.twig": "7e59f97b629e85687f0313679a0ae0540776d4a187399643956b8b8ed4b77694"
             },
             "interaction": {
                 "controllers": [
@@ -10705,8 +10767,7 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for inputs, confirmation dialogs, and disabled-reason descriptions.",
-                            "required": false,
-                            "default": "'team-members'"
+                            "required": true
                         },
                         {
                             "name": "title",
@@ -10794,7 +10855,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'success'|'danger'|'warning'|'info'",
+                            "type": "'brand'|'success'|'danger'|'warning'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'success'"
@@ -10807,7 +10868,7 @@
                 "templates/components/TeamMembers.html.twig"
             ],
             "source_files_sha256": {
-                "team-members/templates/components/TeamMembers.html.twig": "473b0bd11dc420f0d32cef80952b7c8fd3ff7c543e38e386184b5ea3dd3fe74b"
+                "team-members/templates/components/TeamMembers.html.twig": "8fd94e88b46faedd2ad1f6dce7328f64969ab8d9e419dc5caf94ad4c281f7be1"
             },
             "interaction": {
                 "controllers": [],
@@ -10867,12 +10928,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "326aa0be8adcb53050aeebed79d1202a61aba533a4b62a97e158017fff02c349",
+            "manifest_sha256": "ea19531d4d96841fcca01d6a1470348c5a0f84fb9b1e4aeea5c25d63e4c2b156",
             "documentation": "team-members/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/team-members"
         },
@@ -11198,7 +11260,7 @@
                 "templates/components/ToastRegion.html.twig"
             ],
             "source_files_sha256": {
-                "toast/assets/controllers/uxor_toast_controller.js": "ebb91cf83aef596ee24c8dbb204b8914a7e64e209b02a4a1d1529a3f17453b44",
+                "toast/assets/controllers/uxor_toast_controller.js": "d201ae08bcbcdcaa90a4eb0f5bf14b37665115e1285a3791d75ec968dfb346e1",
                 "toast/templates/components/Toast.html.twig": "b277ae80db9cd8c5802bf4004e457095b8d985279e38c8fecc83aa05c6eef5b0",
                 "toast/templates/components/Toast/Stream.html.twig": "a69ee3d26645af475378906ab0786b0a630f2262eb090b6163394fe8914b53be",
                 "toast/templates/components/ToastRegion.html.twig": "8d30d2966d351025e73d3e1b21cb4c027c562d53861a8566e8f41cec8e5d1763"
@@ -11284,7 +11346,7 @@
                 "templates/components/Toggle.html.twig"
             ],
             "source_files_sha256": {
-                "toggle/templates/components/Toggle.html.twig": "0b616f7bbb94019e6219041e25dc8fac92ab96924120332b7d243ea28022cbeb"
+                "toggle/templates/components/Toggle.html.twig": "e0cb192cc650bf6e3c66e623badac9c1012c67a2747e82b812c101fa4de81dae"
             },
             "interaction": {
                 "controllers": [],
@@ -11373,7 +11435,7 @@
                 "templates/components/Tooltip.html.twig"
             ],
             "source_files_sha256": {
-                "tooltip/assets/controllers/uxor_tooltip_controller.js": "d1261a5fb785ab18ce133a255f3cef16fc73e2b967825e24e6829a28e49f6742",
+                "tooltip/assets/controllers/uxor_tooltip_controller.js": "2a611a123dd04450b24680f3a5fba10559d81ffca235b5c7fee8cb131b9967ec",
                 "tooltip/templates/components/Tooltip.html.twig": "36241434353df3b9fb9ccb4c75d03b451027cc0ffddf79d18aaf5aae438aab63"
             },
             "interaction": {
@@ -11435,20 +11497,24 @@
             "twig_components": [],
             "files": [
                 "assets/controllers/uxor_change_cue_controller.js",
+                "assets/controllers/uxor_ephemeral_controller.js",
                 "assets/lib/uxor-pending.js",
                 "assets/lib/uxor-turbo.js"
             ],
             "source_files_sha256": {
-                "turbo/assets/controllers/uxor_change_cue_controller.js": "6d56016ba7f5a7c241221b20e8ac2babe5f9aa61b4fdf853ba899ebfbfdb737b",
-                "turbo/assets/lib/uxor-pending.js": "598dcf1d5d5c53178fca8154226f4ed8ae06f7fa4b020fef7259b7297e73967a",
+                "turbo/assets/controllers/uxor_change_cue_controller.js": "08754c2f09b69e789afd57d04c945a5b1afaf882d16731285b4746402cff1816",
+                "turbo/assets/controllers/uxor_ephemeral_controller.js": "628c3f84d70161278b172d5a3c60284b103f601cef272ad431f22e4fc9c3e62b",
+                "turbo/assets/lib/uxor-pending.js": "aa700c8b670c1b21a2023d0c79dc9422e3257c75b35aa37d27b30bdf1991967f",
                 "turbo/assets/lib/uxor-turbo.js": "3bf19417f4ce65de287b0e6d14d590a30891b135ddf3f6e4ad43d1d633dc6e2e"
             },
             "interaction": {
                 "controllers": [
-                    "uxor-change-cue"
+                    "uxor-change-cue",
+                    "uxor-ephemeral"
                 ],
                 "controller_files": [
-                    "assets/controllers/uxor_change_cue_controller.js"
+                    "assets/controllers/uxor_change_cue_controller.js",
+                    "assets/controllers/uxor_ephemeral_controller.js"
                 ],
                 "stylesheets": [],
                 "php_classes": [],
@@ -11581,7 +11647,7 @@
                 "templates/components/UserMenu.html.twig"
             ],
             "source_files_sha256": {
-                "user-menu/templates/components/UserMenu.html.twig": "77e25d23c1810d67520204aec9986f8c29e7b74ddc5e25e9072d4fd67834f7e8"
+                "user-menu/templates/components/UserMenu.html.twig": "829d063c76bf580d2d88c690f3a8496eafa1daf11f956e403350444813d7befb"
             },
             "interaction": {
                 "controllers": [],
@@ -11604,6 +11670,7 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
+                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -11628,12 +11695,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "bb66c75d2738e91078fcdc209ee2d10f59d40ded04700edb69193cae326a37c6",
+            "manifest_sha256": "89dfd82ab0ee526c8ffe99937f4f3d745255caf596cdece86bad58b874a53d93",
             "documentation": "user-menu/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/user-menu"
         },
@@ -11652,8 +11720,7 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for disabled-reason descriptions when multiple instances exist.",
-                            "required": false,
-                            "default": "'verify-email'"
+                            "required": true
                         },
                         {
                             "name": "title",
@@ -11685,7 +11752,7 @@
                         },
                         {
                             "name": "feedbackVariant",
-                            "type": "'success'|'info'|'warning'|'danger'",
+                            "type": "'brand'|'success'|'warning'|'danger'",
                             "description": "Visual style of the feedback alert.",
                             "required": false,
                             "default": "'success'"
@@ -11782,7 +11849,7 @@
                 "templates/components/VerifyEmail.html.twig"
             ],
             "source_files_sha256": {
-                "verify-email/templates/components/VerifyEmail.html.twig": "c1023a6cfcbacdb03ca87015c6b959c0844080ef579a6b5578db8806c917c750"
+                "verify-email/templates/components/VerifyEmail.html.twig": "931a7ee33448e118f0335a0add9709b84477f053b666ce3f5c5722f76832ac6b"
             },
             "interaction": {
                 "controllers": [],
@@ -11803,6 +11870,7 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
+                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -11827,12 +11895,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
+                        "symfony/ux-icons:^2.20",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "22c9b39738bab3421d525dadecb9f40ec7030500e4d2f0f3ab55b1cfc820ea20",
+            "manifest_sha256": "52b54d97a6e7d6f6276a58fed234f79a76f876f15163b4bcb8b901c4387f3398",
             "documentation": "verify-email/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/verify-email"
         }
@@ -11870,8 +11939,8 @@
         },
         "accordion/README.md": {
             "path": "docs/accordion/README.md",
-            "sha256": "a9234509f6295269e91faa74482e6f94f357a69891ef4783a37bf496e323eaa2",
-            "source_sha256": "a3f9ac9a6acb0bf6e5b0c7144547ce3bea7a97dc3a0bf40d3ff17be6cafee752",
+            "sha256": "42579c81b9b7d504898466909ff5664fb6c3ce84f7751356079c0417d21153c2",
+            "source_sha256": "e68a776ebb6afd9625b1419394c4211794e471d04d68dfde9f62b684d04c13e9",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/accordion/README.md"
         },
         "alert/README.md": {
@@ -11882,13 +11951,13 @@
         },
         "attributes/README.md": {
             "path": "docs/attributes/README.md",
-            "sha256": "2799ab5c0acc3322d70432b808e322128c3fbdb79c306d1b5c1ac8964a864c9e",
-            "source_sha256": "5611b7c6323070bdf99a7c3e6c22c5d641581877c6dd69b14f91ccfe3128cffa",
+            "sha256": "f34a6c47655641217ed65c9095f449f3f965c440ec9e0970148260e0fbddd927",
+            "source_sha256": "234605c038a47d59de02dcba04eea797c0d4f4e555038bf6aed0a06dc6c9e1ab",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/attributes/README.md"
         },
         "autocomplete/README.md": {
             "path": "docs/autocomplete/README.md",
-            "sha256": "fae4ce24b04b2a1aff2e0e97a5527a265dbc791a6e9d4c767eac75a7bdea944c",
+            "sha256": "8a36007166f29a7f6920c5356e6906cfa9aa591d75282350c80f66a8ec9983b6",
             "source_sha256": "553c438faf9c3fbc51f5d9616ffa37380cea06ccc0f29b09a7bf243f49594b33",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/autocomplete/README.md"
         },
@@ -11906,7 +11975,7 @@
         },
         "billing-overview/README.md": {
             "path": "docs/billing-overview/README.md",
-            "sha256": "fbe1bee8327795d35bac467cba4ef22f65d962a3fa2baaee69c274ba04d325ca",
+            "sha256": "5f559363bb5b600368572f951e628a59f18e69cd8f99f021fdf18952a8c52db4",
             "source_sha256": "568464b8db8d7417624375fabc890917b74236c14fff784b0a825e480a2b780e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/billing-overview/README.md"
         },
@@ -11954,14 +12023,14 @@
         },
         "command-palette/README.md": {
             "path": "docs/command-palette/README.md",
-            "sha256": "8546f97fc903e52ac1f8edc131dc610f89ca15c12c1975cb9dbd858867d1eda1",
-            "source_sha256": "2312e05bbb35742459d63011ba3661740e56ea25b03d413520a0f1bafd50132b",
+            "sha256": "5e45faebb34c4d6e8e4b2e35a03cd880e520c62f4ded09607f69c9bdf4ccad0b",
+            "source_sha256": "e47d4e045362c5e1a6864f8b3cf614a23752956a76f7f3fb9ed8e779e8c3c0bc",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/command-palette/README.md"
         },
         "confirm-dialog/README.md": {
             "path": "docs/confirm-dialog/README.md",
-            "sha256": "f8bc6d4387070e6753810462679d608a31f3cf99d20793dd578bcf5085a50e4d",
-            "source_sha256": "77e0b1e474260a7a36f12b252b23f070fb1c0d5f7172ea7973cc564fec9b59b7",
+            "sha256": "538584ae98075ee6f2ddae7950665ee63c4c76ea616c2e822f6b1364b5b02a80",
+            "source_sha256": "75f77123bd6cb819b9da4d78d57318e32caa9fa9be50e673a4b141d4c8c759a0",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/confirm-dialog/README.md"
         },
         "connected-accounts/README.md": {
@@ -11972,14 +12041,14 @@
         },
         "copy-button/README.md": {
             "path": "docs/copy-button/README.md",
-            "sha256": "6c17163469e36288c9b84a734e48f5ad891d148cb58d11fcb521acaeb828a282",
-            "source_sha256": "2125c4742cafe997d378fb7f42e32db3253d67f2370bdb6b5bfe8d5f5573d0e2",
+            "sha256": "e79f434b456417713df2e53f9feac7f4da0150062ef26003d9e9e052aab270d7",
+            "source_sha256": "152ef581021a63442b53a400d825da929bcc98a8bb235d6cb8f64dc9626de115",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/copy-button/README.md"
         },
         "danger-zone/README.md": {
             "path": "docs/danger-zone/README.md",
-            "sha256": "daa7cb2f48010c8fe5a067309b1ef1b342ddc50abbdb8177f3030fcc53223c34",
-            "source_sha256": "f50055789ffecb37d0f5104491fdcc9a555451fa1b3ee96297675bad9271497b",
+            "sha256": "e58dfad73519c302a547ad557bb3951a3bbdef09ba55ad3d59477c519b7972b5",
+            "source_sha256": "b07fe930b10a0acb6653fae02994100046980f7a820ddf4ef2b347497d85e559",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/danger-zone/README.md"
         },
         "dashboard-home/README.md": {
@@ -11990,7 +12059,7 @@
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "8abc4e0c3808b4cdb46591e4b66d437e99243b9626b565b1998ebdd58f518530",
+            "sha256": "8f66bf465557990217c0395c68c80470b1737e6ab1f7def0619b1563159db497",
             "source_sha256": "e4daa5341a57fd32c2a9f29461fd48e24fda254b5b1335f49e90b42530ad5f6e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table-live/README.md"
         },
@@ -12008,8 +12077,8 @@
         },
         "dialog/README.md": {
             "path": "docs/dialog/README.md",
-            "sha256": "e82b7ca8b59806cb414e1bb93b68fba190289893b2a40eb5363e917198219d07",
-            "source_sha256": "efab2af50ff2731356fef9710bb1a4389b89f2c84859060d0ed5b12769f03b58",
+            "sha256": "641723c3851802a0839c7d4832fe053dc2da6b35cfb811e7884f5a33e5b3c979",
+            "source_sha256": "7f78f5e1ce63280148dceca1fff292f3402b94ce699071f43386167e14f0d2cd",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/dialog/README.md"
         },
         "docs/APPLICATION-TESTING.md": {
@@ -12068,8 +12137,8 @@
         },
         "faq-section/README.md": {
             "path": "docs/faq-section/README.md",
-            "sha256": "490447ca177162d6205b0e873429db87d30d660c6280a463a4e548575af81e59",
-            "source_sha256": "e39291f2b5e8504e786865b012e12109396ea38513a31fa623aa7a5ebd0c4666",
+            "sha256": "a8935c4d4075ecf7727178e5d9276bfb9fae7294583c23b8b3209f2f9d20c2c4",
+            "source_sha256": "d5e833728a484415d58b0bf70110c42822fcf5ad7310099e2dde570b3b9a4ab7",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/faq-section/README.md"
         },
         "floating/README.md": {
@@ -12092,13 +12161,13 @@
         },
         "form-page/README.md": {
             "path": "docs/form-page/README.md",
-            "sha256": "18bf64c760b38ec2b9dd8815d43e971939f78dde1c5395bd1a2282f1269d24e9",
-            "source_sha256": "1b5dc33cffc1c67ce48a1b528653db7e879e18b668e7baaa962f805d2e382200",
+            "sha256": "6b7ba808059b0f40a028bd5d60fd42f05564d28759c341feba7f9379ab441783",
+            "source_sha256": "24cb13cf994d8595133cdcc87dff1e8732265835c7f9251cdbdb761d5e968b01",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/form-page/README.md"
         },
         "form-theme/README.md": {
             "path": "docs/form-theme/README.md",
-            "sha256": "3127c5e770e3c593efec5d5f98de54059722bacd8f11acd227b7b5cdd8ac32c5",
+            "sha256": "7c0f6d568e6e4b01fc15fcb46422b8acb55c9d50cdc370d7e36238ed7ad147e6",
             "source_sha256": "2c572d0128b7884d0be35332548c26eaaad872e943271a5db0d31cfbda1dc9ff",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/form-theme/README.md"
         },
@@ -12182,8 +12251,8 @@
         },
         "notification-center/README.md": {
             "path": "docs/notification-center/README.md",
-            "sha256": "5ba89270f19700db82a4116cb7cb2d3ad1ba374202ed887cefaa4b628247a5df",
-            "source_sha256": "ac60de6418f3ce2d79c2eeef2755057621d727e616e46f5f07c494758d7aca8b",
+            "sha256": "ac2cb6af0f7502d5baaed7d4ca8ee0c1e6cb02f2df8eb55fd2665bf29c4d3a32",
+            "source_sha256": "81e148c6f343ea4c150c8505086cee2f432d45ca1deb3dc9faa96d9b44ebc5ff",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/notification-center/README.md"
         },
         "oauth-provider-button/README.md": {
@@ -12218,8 +12287,8 @@
         },
         "password-input/README.md": {
             "path": "docs/password-input/README.md",
-            "sha256": "ced512c6cf62c4e2a1893922a7e240a9de775b9fe0aba5fcabd67bc9826a3ff9",
-            "source_sha256": "0af466ddf0667e5c33348d53899826f347023e90d46a12dba63a3b6ca14fc14b",
+            "sha256": "fa23029101c99398e0beb3583bafe260d0b4369fc8c4345db5f90502944150be",
+            "source_sha256": "d36cb15f81adcf94128a925c8c23aaf874b0ed1b26fd68a9c776fa7aae305a3b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/password-input/README.md"
         },
         "popover/README.md": {
@@ -12248,20 +12317,20 @@
         },
         "reset-password/README.md": {
             "path": "docs/reset-password/README.md",
-            "sha256": "cf78ea4a8981372ce182dea858fd8231e761579f9c77bc1a8a54be68e5c3c694",
-            "source_sha256": "a61e7a89980dbf868111f8461132dad90c39d2cc62c0b8299ee5ae6d20a5e6f9",
+            "sha256": "5eb39654c8af3bc405371a885ab11ce62a510ce4d418c48985800e03859463b8",
+            "source_sha256": "fc802a36c5eb030091c7e460aa28097355b02c70f2d7d03b0b5233160edd9ced",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/reset-password/README.md"
         },
         "resource-detail/README.md": {
             "path": "docs/resource-detail/README.md",
-            "sha256": "a71cd56d7edb4d87cd49e991fc54137f0a6bb3da956c43fa316f8bc12040b785",
-            "source_sha256": "db02ccfbd66dab66990525ed7c9d15e532c654038e40d2a26dc7283153c5f365",
+            "sha256": "680757c057a2df2a3778e411b2ed092971ac4c3be64fb025c050b54adfdf9aa3",
+            "source_sha256": "3f848bb8a429de09b17cb2a47c34a130188d3243acb624469e6ac5e17cd7386d",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/resource-detail/README.md"
         },
         "resource-index/README.md": {
             "path": "docs/resource-index/README.md",
-            "sha256": "04ac4573da70c476320c4e0f149d5b9413ed758ba7dddb06a12e6314e59c6da3",
-            "source_sha256": "88b1b10aa7be5ac0988916620b0cdd3d5f94ef2485c5141d8fdb8141fb320e36",
+            "sha256": "174fd5a9db65529714020365a598fdb0985ad5e3e302261c81a51f4474e57073",
+            "source_sha256": "d3a29a8decc36f78b88f635adb5c6e440c5a35269fe51e958eb6e65328991201",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/resource-index/README.md"
         },
         "section-nav/README.md": {
@@ -12272,8 +12341,8 @@
         },
         "segmented-control/README.md": {
             "path": "docs/segmented-control/README.md",
-            "sha256": "26c49a7697ebfaa01460ebe8422a58ce500c4d1473a962bfa1ffcc0a01a22afc",
-            "source_sha256": "e938ed4c0999b9725145a2d18963a996e83957853969173c97de401ad7b19417",
+            "sha256": "e673c971b79e590a6088f22dfd339e9c2e7b8ead5df491c29b7f423bf385507d",
+            "source_sha256": "b5973d762f61d8e5cbce2fb37099d07dba8682f625d0a447f9626e04c5d71ed1",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/segmented-control/README.md"
         },
         "select/README.md": {
@@ -12284,20 +12353,20 @@
         },
         "settings-api-tokens/README.md": {
             "path": "docs/settings-api-tokens/README.md",
-            "sha256": "b9171164bcfcff47931fa1447e495dd7e191c622b55c4416d98f9a2158169e15",
-            "source_sha256": "1d5c7edcbd386b4ea3024116d207bad5b56f33f58a5ab0634420ce5e6536972c",
+            "sha256": "a8b4261d10f20f34e2bf878b73474fa2596235cf90f74b845947156f4e8fdad0",
+            "source_sha256": "8516fc80ba6dbdf6a6c00a092c4443296e61487761d9cbc3f5bd9ddc7d334c01",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-api-tokens/README.md"
         },
         "settings-notifications/README.md": {
             "path": "docs/settings-notifications/README.md",
-            "sha256": "ac6eaea25374a8a8df3fe3730ab03383f085d84f964ce8135cdb5fa6926ff085",
-            "source_sha256": "1417aed757c472ad6b7b6945c7f374673e72f407958e5eaf5885697666067397",
+            "sha256": "1cd29cf75793d236121c1f9eabe25fb446c93225187025055508451a1acb28be",
+            "source_sha256": "8c1ee347d2e55c1389c15ffc68cd2df8b95203d249b5de5f961923f8d0c49523",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-notifications/README.md"
         },
         "settings-password/README.md": {
             "path": "docs/settings-password/README.md",
-            "sha256": "9a741706235583f9b827826d65e92d76c9d0023b1ddcacb4b08f4304df61c717",
-            "source_sha256": "6f3586fe09998b79f5ca7ca46d981e97b5b3d99b63df111320879c3491375e80",
+            "sha256": "d5fb1f8182fa38913e90c62166c3006ec2ec7e32f7e75bd34d1f16e328a868d4",
+            "source_sha256": "e6f5758e383d4214c86f552dd927ba9a073f88b74484283a5b87ba8c0d7ebb45",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-password/README.md"
         },
         "settings-profile/README.md": {
@@ -12350,8 +12419,8 @@
         },
         "stepper/README.md": {
             "path": "docs/stepper/README.md",
-            "sha256": "6a4623d3254c1eaa9c785d3d321ac7a2c2b1444a7093b303d80f68735dc22c60",
-            "source_sha256": "23105f2d6dcf79fb0f54bc7466f2f23cc7e4df9c7969f838e7e130b157547697",
+            "sha256": "f2d320fe7c59e552007e5bdc236e27b7aeccd97c6beb722607b95fe6184edc88",
+            "source_sha256": "7099985e24f0906b2b1c4e1d0e68c0eb5baeff08799e583f218ccb2a24c957ac",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/stepper/README.md"
         },
         "table/README.md": {
@@ -12368,8 +12437,8 @@
         },
         "team-members/README.md": {
             "path": "docs/team-members/README.md",
-            "sha256": "ce960c93795229aa8b8ff00edec09fc39361f4e5cf3a33b64ecedd8942dd5666",
-            "source_sha256": "0e0648f23734be313069b6cf8be22646b8baab483ce3d344491bac43c77a3f4b",
+            "sha256": "974df4eb39376aad864909ac8476edf2994e8d5c454fa341a3cd70a2c56cb292",
+            "source_sha256": "a1b9653b76cb5eda7e04c94169f0e0ed0f9fe4418bb1e17265a3204f32c23902",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/team-members/README.md"
         },
         "textarea/README.md": {
@@ -12398,8 +12467,8 @@
         },
         "toggle/README.md": {
             "path": "docs/toggle/README.md",
-            "sha256": "7675f6cce812e61e1b019f3aa076de4c995d580772d342c24c815878a2236154",
-            "source_sha256": "04bb25a3bbe41e92f3f7aa7e328b267c700fdc532c8f4c0d4259614a940595c4",
+            "sha256": "f6cc544aebf4d9173f955b83ef7dfdd15600bfb0bd485b9074ff1d775302a6b8",
+            "source_sha256": "bbe09800d81d192cd5cd660063103a62305d39a46a95385633fc2b846788ea1f",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/toggle/README.md"
         },
         "tooltip/README.md": {
@@ -12410,20 +12479,20 @@
         },
         "turbo/README.md": {
             "path": "docs/turbo/README.md",
-            "sha256": "ad73fa977922d5078c83776f30eecda1ddeb9906e8d03a0e641a5c809fdde978",
-            "source_sha256": "04efb82b1c7556483d8cad6bd0fe79dc2dba498e85652259d83c65665cea8b07",
+            "sha256": "595b51ab9d38ef4be2c058c6330fc36c84db68c64d403122ec9c28eff6d94113",
+            "source_sha256": "c55c1910e39e4073066b0695c76920d5646de33647130b19e64f771c1cd4cf2a",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/turbo/README.md"
         },
         "user-menu/README.md": {
             "path": "docs/user-menu/README.md",
-            "sha256": "d106bc99ccb096598368ea0029ad0c91cac3efb98fa076a6e8326fe8b12fc734",
-            "source_sha256": "db2a176ea6f16250140e6a7f4cf1505825ff5f8b1230df3961b785cacf94c43f",
+            "sha256": "0989f3c5588faa0c833bd1a150d7888fbfa7ed1e05830f1d7fdaec3876e829c4",
+            "source_sha256": "9ccdcbd9cfdea15e39c8d64fd7206fac857d9bec6e313b190ced79490e4bae92",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/user-menu/README.md"
         },
         "verify-email/README.md": {
             "path": "docs/verify-email/README.md",
-            "sha256": "949f9b3eb876852c91e68b1947844ddbb28ae87d7302670a3ac7a40611a96900",
-            "source_sha256": "b5db18a117d754b041702af124a7046b881716c5c00b7aa28665498ef75872fa",
+            "sha256": "60bbc555fc490c786ccaa1ccc65dcfa0500b50a3032cc7bf26e4e15e6449218f",
+            "source_sha256": "f5fb76826424d58968dd1b5b9aedfcdca0dc465d979c207b65255079170f3e9f",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/verify-email/README.md"
         }
     }

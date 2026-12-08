@@ -32,8 +32,8 @@ php bin/console ux:install password-input --kit=https://github.com/xormania/uxor
 </twig:FormField>
 ```
 
-- **Turbo cache safety:** `uxor-password-input` forces the input back to `type="password"` on `turbo:before-cache` (leaving promoted-frame and permanent elements undisturbed while they stay on screen) and `disconnect()`, and clears any revealed password restored from a cached snapshot on `connect()`.
-- **Strict CSP:** the strength meter toggles four semantic Tailwind bars via `data-level` (`0`–`4`) with zero inline `style` attributes.
+- **Form & Turbo safety:** `uxor-password-input` re-masks the field on form `submit` (preventing browsers from saving revealed passwords in autofill history), resets visibility and strength on `form.reset()`, forces the input back to `type="password"` on `turbo:before-cache` (leaving promoted-frame and permanent elements undisturbed while they stay on screen), and clears any revealed password restored from a cached snapshot on `connect()`.
+- **Accessibility & Strict CSP:** the visibility toggle swaps `aria-label` without stealing focus from the button; the optional strength meter links via `aria-describedby`, supports localized `strengthLabels`, and toggles four semantic Tailwind bars via `data-level` (`0`–`4`) with zero inline `style` attributes.
 
 ## API Reference
 
@@ -49,5 +49,6 @@ php bin/console ux:install password-input --kit=https://github.com/xormania/uxor
 | `showLabel` | `string` | `'Show password'` | Accessible label of the toggle button while the password is hidden. |
 | `hideLabel` | `string` | `'Hide password'` | Accessible label of the toggle button while the password is visible. |
 | `showStrength` | `boolean` | `false` | Whether to render a live 4-segment strength indicator below the field. |
+| `strengthLabels` | `array` | `['', 'Weak', 'Fair', 'Good', 'Strong']` | Five localized strength labels for levels 0–4 (`['', 'Weak', 'Fair', 'Good', 'Strong']`). |
 | `disabled` | `boolean` | `false` | Whether the field and toggle are disabled. |
 | `required` | `boolean` | `false` | Whether the field is required. |

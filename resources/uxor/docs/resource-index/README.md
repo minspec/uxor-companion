@@ -41,12 +41,12 @@ For this example, install the [segmented-control](../segmented-control/README.md
                     <twig:Table:Row>
                         <twig:Table:Cell class="font-medium text-heading">Atlas API</twig:Table:Cell>
                         <twig:Table:Cell>Bonnie Green</twig:Table:Cell>
-                        <twig:Table:Cell><twig:Badge variant="success" size="sm">Active</twig:Badge></twig:Table:Cell>
+                        <twig:Table:Cell><twig:Badge variant="success">Active</twig:Badge></twig:Table:Cell>
                     </twig:Table:Row>
                     <twig:Table:Row>
                         <twig:Table:Cell class="font-medium text-heading">Northwind Portal</twig:Table:Cell>
                         <twig:Table:Cell>Jese Leos</twig:Table:Cell>
-                        <twig:Table:Cell><twig:Badge variant="warning" size="sm">In review</twig:Badge></twig:Table:Cell>
+                        <twig:Table:Cell><twig:Badge variant="warning">In review</twig:Badge></twig:Table:Cell>
                     </twig:Table:Row>
                 </twig:Table:Body>
             </twig:Table>
@@ -62,7 +62,7 @@ php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor
 ```
 
 - **Recipes installed automatically:** `attributes`, `breadcrumb`, `page-header`, `badge`, `button`, `card`, `empty-state`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -94,7 +94,7 @@ php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor
 
 ### Empty collection
 
-Pass `empty="true"` to swap the collection slot for an `EmptyState` card automatically reusing `createLabel` and `createHref` (or overriding them with `emptyActionLabel`, `emptyActionHref`, or the `emptyActions` block).
+Pass `:empty="true"` to swap the collection slot for an `EmptyState` card automatically reusing `createLabel` and `createHref` (or overriding them with `emptyActionLabel`, `emptyActionHref`, or the `emptyActions` block).
 
 ```twig {"preview":true}
 <div class="w-full">

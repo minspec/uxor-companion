@@ -26,11 +26,11 @@ php bin/console ux:install notification-center --kit=https://github.com/xormania
 ```
 
 - **Recipes installed automatically:** `attributes`, `badge`, `button`, `empty-state`, `indicator`, `popover`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-Place `NotificationCenter` in your `Navbar` actions slot alongside `UserMenu`. When `unreadCount` is omitted, unread items are counted from `items` entries with `unread: true`.
+Place `NotificationCenter` in your `Navbar` actions slot alongside `UserMenu`. When `unreadCount` is omitted or non-numeric, unread items are counted from `items` entries with `unread: true`, and each unread row pairs its visual dot with screen-reader `(Unread)` text.
 
 ```twig
 <twig:NotificationCenter

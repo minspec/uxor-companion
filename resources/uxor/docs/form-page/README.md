@@ -27,7 +27,7 @@ php bin/console ux:install form-page --kit=https://github.com/xormania/uxor:0.3.
 
 ## Usage
 
-`FormPage` applies `form/uxor_layout.html.twig` directly to `form`, so it works even if `twig.form_themes` is not configured globally. By default it renders every field via `form_widget(form)`; override the `fields` block when you want a multi-column grid or grouped sections.
+`FormPage` renders its own `PageHeader` (`h1`), so leave a layout's `page_title` block empty when extending `layouts/app.html.twig`. It applies `form/uxor_layout.html.twig` directly to `form`, so it works even if `twig.form_themes` is not configured globally. By default it renders every field via `form_widget(form)`; override the `fields` block when you want a multi-column grid or grouped sections.
 
 ```twig
 {% extends 'layouts/app.html.twig' %}
@@ -72,7 +72,7 @@ Return HTTP `422 Unprocessable Entity` from your controller when a submitted for
 | `cancelHref` | `string\|null` | `null` | Optional destination for the Cancel link button; a URL other than relative, http(s), mailto or tel renders `#`. |
 | `cancelLabel` | `string` | `'Cancel'` | Label of the Cancel button when `cancelHref` is set. |
 | `feedback` | `string\|null` | `null` | Optional safe message shown in an `Alert` above the form. |
-| `feedbackVariant` | `'danger'\|'warning'\|'success'\|'info'` | `'danger'` | Visual style of the feedback alert. |
+| `feedbackVariant` | `'brand'\|'danger'\|'warning'\|'success'` | `'danger'` | Visual style of the feedback alert. |
 
 | Block | Description |
 | --- | --- |

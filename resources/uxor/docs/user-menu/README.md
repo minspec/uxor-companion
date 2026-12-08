@@ -27,11 +27,11 @@ php bin/console ux:install user-menu --kit=https://github.com/xormania/uxor:0.3.
 ```
 
 - **Recipes installed automatically:** `attributes`, `avatar`, `button`, `dropdown`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-Place `UserMenu` in your `Navbar` actions slot (for example in `layouts/app.html.twig`). Pass `logoutAction` and `logoutToken` so sign-out runs through a native POST request with `data-turbo="false"` and `data-turbo-prefetch="false"`.
+Place `UserMenu` in your `Navbar` actions slot (for example in `layouts/app.html.twig`). Pass `logoutAction` using your logout route (`path('app_logout')`, not `logout_path()` which appends `?_csrf_token=...` to the URL) and `logoutToken` so sign-out runs through a native POST request with `data-turbo="false"`, `data-turbo-prefetch="false"`, and Symfony's `csrf-protection` Stimulus controller on the hidden token input (so default Symfony 7.4/8.x stateless `logout` tokens work alongside session-bound tokens).
 
 ```twig
 <twig:UserMenu
@@ -42,7 +42,7 @@ Place `UserMenu` in your `Navbar` actions slot (for example in `layouts/app.html
         {label: 'Profile', href: path('app_settings_profile')},
         {label: 'Settings', href: path('app_settings')}
     ]"
-    :logoutAction="logout_path()"
+    :logoutAction="path('app_logout')"
     :logoutToken="csrf_token('logout')"
 />
 ```

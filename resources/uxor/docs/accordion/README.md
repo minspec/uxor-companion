@@ -49,8 +49,9 @@ php bin/console ux:install accordion --kit=https://github.com/xormania/uxor:0.3.
 </twig:Accordion>
 ```
 
-- **Single vs. multiple:** by default (`multiple=false`), expanding one item collapses the others. Pass `:multiple="true"` to let items stay open independently.
-- **Keyboard:** `ArrowUp`, `ArrowDown`, `Home`, and `End` move focus between enabled triggers; `Enter` or `Space` toggles the focused section.
+- **Single vs. multiple:** by default (`multiple=false`), expanding one item collapses the others (and `connect()` keeps at most one item open). Pass `:multiple="true"` to let items stay open independently.
+- **Headings & events:** pass `headingLevel` (`h2`–`h6`, default `h3`) to match the page outline. Toggling an item dispatches `uxor-accordion:toggle` (`detail: { value, open }`).
+- **Keyboard:** `ArrowUp`, `ArrowDown`, `Home`, and `End` (without modifier keys) move focus between enabled triggers; `Enter` or `Space` toggles the focused section.
 
 ## Examples
 
@@ -78,6 +79,7 @@ php bin/console ux:install accordion --kit=https://github.com/xormania/uxor:0.3.
 | `multiple` | `boolean` | `false` | Whether several items can stay open at the same time. |
 | `variant` | `'default'\|'flush'` | `'default'` | The visual container style: bordered card or divider-only flush list. |
 | `idPrefix` | `string` | _required_ | Prefix for generated trigger and panel ids; pass a unique prefix when rendering several accordions with overlapping values. |
+| `headingLevel` | `'h2'\|'h3'\|'h4'\|'h5'\|'h6'` | `'h3'` | Heading tag wrapping each accordion trigger so sections match the surrounding document outline. |
 
 | Block | Description |
 | --- | --- |

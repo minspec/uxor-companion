@@ -41,12 +41,11 @@ Pairs with [`forgot-password`](../forgot-password/README.md) inside `layouts/aut
 
 ### Expired reset link
 
-Set `invalidToken="true"` with `requestAgainHref` when the token cannot be validated or has expired.
+Set `:invalidToken="true"` with `requestAgainHref` when the token cannot be validated or has expired (`form` may be omitted).
 
 ```twig {"preview":true}
 <div class="w-full max-w-md">
     <twig:ResetPasswordForm
-        :form="form"
         :invalidToken="true"
         requestAgainHref="#"
         loginHref="#"
@@ -60,7 +59,7 @@ Set `invalidToken="true"` with `requestAgainHref` when the token cannot be valid
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `form` | `Symfony\Component\Form\FormView` | _required_ | The password reset form rendered through the `form-theme` recipe. |
+| `form` | `Symfony\Component\Form\FormView\|null` | `null` | The password reset form rendered through the `form-theme` recipe; optional when `invalidToken` is true. |
 | `title` | `string` | `'Set a new password'` | The card title rendered as the page's `h1`. |
 | `description` | `string` | `'Choose a strong password you have not used before on this account.'` | Supporting line shown below the title when the reset token is valid. |
 | `submitLabel` | `string` | `'Reset password'` | Label of the submit button. |
@@ -69,6 +68,6 @@ Set `invalidToken="true"` with `requestAgainHref` when the token cannot be valid
 | `requestAgainHref` | `string\|null` | `null` | Destination link to request a new reset email when `invalidToken` is true; a URL other than relative, http(s), mailto or tel renders `#`. |
 | `requestAgainLabel` | `string` | `'Request a new link'` | Label of the button shown when `invalidToken` and `requestAgainHref` are set. |
 | `feedback` | `string\|null` | `null` | Optional safe message shown above the form (for example password policy guidance). |
-| `feedbackVariant` | `'danger'\|'warning'\|'success'\|'info'` | `'danger'` | Visual style of the feedback alert. |
+| `feedbackVariant` | `'brand'\|'danger'\|'warning'\|'success'` | `'danger'` | Visual style of the feedback alert. |
 | `loginHref` | `string\|null` | `null` | Optional link back to the login page; a URL other than relative, http(s), mailto or tel renders `#`. |
 | `loginLabel` | `string` | `'Back to sign in'` | Label of the link back to sign in. |

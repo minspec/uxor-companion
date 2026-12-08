@@ -12,7 +12,7 @@ The `data-table` recipe as a Live Component: search while typing, filters, sorta
 php bin/console ux:install data-table-live --kit=https://github.com/xormania/uxor:0.3.9
 ```
 
-- **Recipes installed automatically:** `attributes`, `data-table`, `turbo`
+- **Recipes installed automatically:** `attributes`, `button`, `data-table`, `empty-state`, `pagination`, `table`, `turbo`
 - **Composer packages:** `symfony/ux-live-component:^3.5`, `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Run `ux:install` from your project's root directory: this recipe copies `AbstractLiveDataTable` into
