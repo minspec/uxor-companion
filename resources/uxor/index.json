@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "8715e3ec9fc11997d69278d9fcfec3afee02fe90595706aa9549b918322eaede",
+        "inputs_sha256": "c72e001b0aa37bd9bb194f84368d19ab4fca9e830546ea47c7a9f88e0c67f39f",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -463,9 +463,9 @@
                 "templates/components/Autocomplete.html.twig"
             ],
             "source_files_sha256": {
-                "autocomplete/assets/controllers/uxor_autocomplete_sync_controller.js": "c32a1cec124b7cdee41631859c0c8872833ab5c7efdbb2c1d31ff2088284d608",
+                "autocomplete/assets/controllers/uxor_autocomplete_sync_controller.js": "c66643238edfd0de0fd3570de132ffe358649157bb117fc7c92036ed8225ba74",
                 "autocomplete/assets/styles/uxor-autocomplete.css": "eed671e69b9e53c3c28aaf7e027cb2161558b6cfa857151efbac8ebd7e658fad",
-                "autocomplete/templates/components/Autocomplete.html.twig": "869531baab1a2d4b47340f62cf3914f8be5f2a601acded2d598a66dff252ea8b"
+                "autocomplete/templates/components/Autocomplete.html.twig": "80664f58722c0b1a3d12c4a08940ea084b059036000ab85a379a1d9fcb4383f6"
             },
             "interaction": {
                 "controllers": [
@@ -2811,11 +2811,18 @@
                             "default": "[{text: 'Order #1042 shipped to Lyon', time: '2 h ago'}, {text: 'New customer: Ada Lovelace', time: '5 h ago'}, {text: 'Refund issued for order #1031', time: 'Yesterday'}]"
                         },
                         {
+                            "name": "idPrefix",
+                            "type": "string",
+                            "description": "DOM id prefix for order rows and change-cue keys when multiple dashboards appear on the same page.",
+                            "required": false,
+                            "default": "'dashboard-home'"
+                        },
+                        {
                             "name": "orders",
                             "type": "array<int,array<string,string|int|bool>>",
-                            "description": "The \"Recent orders\" table rows: `{id, customer, status: 'paid'|'pending'|'refunded', total, revision?, changed?}`.",
+                            "description": "The \"Recent orders\" table rows: `{id, customer, status: 'paid'|'pending'|'refunded', total, key?, revision?, changed?}`.",
                             "required": false,
-                            "default": "[{id: '#1042', customer: 'Bonnie Green', status: 'paid', total: '$320.00'}, {id: '#1041', customer: 'Jese Leos', status: 'pending', total: '$84.50'}, {id: '#1040', customer: 'Thomas Lean', status: 'paid', total: '$1,200.00'}, {id: '#1039', customer: 'Lana Byrd', status: 'refunded', total: '$45.00'}]"
+                            "default": "[{key: '1042', id: '#1042', customer: 'Bonnie Green', status: 'paid', total: '$320.00'}, {key: '1041', id: '#1041', customer: 'Jese Leos', status: 'pending', total: '$84.50'}, {key: '1040', id: '#1040', customer: 'Thomas Lean', status: 'paid', total: '$1,200.00'}, {key: '1039', id: '#1039', customer: 'Lana Byrd', status: 'refunded', total: '$45.00'}]"
                         }
                     ],
                     "blocks": [
@@ -2830,7 +2837,7 @@
                 "templates/components/DashboardHome.html.twig"
             ],
             "source_files_sha256": {
-                "dashboard-home/templates/components/DashboardHome.html.twig": "42563b239a80eaf46b1b58b40956d9b7a6a88625eaec6e9e175b5e7fe5fdbd17"
+                "dashboard-home/templates/components/DashboardHome.html.twig": "96d82ae912d9d8b1859b2e16521c0681f284653b268dffdf237d8e255ed759d8"
             },
             "interaction": {
                 "controllers": [],
@@ -2962,14 +2969,14 @@
                 "templates/components/DataTable.html.twig"
             ],
             "source_files_sha256": {
-                "data-table/assets/controllers/uxor_data_table_controller.js": "0d33d92256100801574b40ca1c2d38053b1b8b8d061d172d390f333e1fee4b3a",
+                "data-table/assets/controllers/uxor_data_table_controller.js": "fa4b2a1ddbbbbb8b0c48c6d4c950356a12e4bd7bdc160826730c8f27bde15e28",
                 "data-table/src/UXor/DataTable/AbstractDataTable.php": "9afd6bbdee3149635bec4bc68e2513cfb65dce2146677b620996a04de85ec68d",
                 "data-table/src/UXor/DataTable/Column.php": "2ab7bdef963bd638d2d779cffa0d23cd3e623ba4dc65fd9a11cde933a67a7745",
                 "data-table/src/UXor/DataTable/DataTableView.php": "dc237ea02bcd29960466b316200e79cabc4ace105095ed45cddff86e2ef20a29",
                 "data-table/src/UXor/DataTable/Filter.php": "e1f6878ddc64f273f85a872773a2e24d9d941774867231c83a178aba82d169fc",
                 "data-table/src/UXor/DataTable/TableQuery.php": "b14b3a552341b2e0156bd3de8a62b77e11f4c6127550f52b2e3cf8cf35216f72",
                 "data-table/src/UXor/DataTable/TableResult.php": "52d01c4be969d11d64adcabc45310defd3b465fd962b7cad752cb268adb4eaf5",
-                "data-table/templates/components/DataTable.html.twig": "d73ef116552eab3547ce2346a7604a0c5a8e852a94676fe2bc7bce676686edab"
+                "data-table/templates/components/DataTable.html.twig": "ea8e0d2521c21749aa26abebe59967e69e8db695366650344a30769162f0ec13"
             },
             "interaction": {
                 "controllers": [
@@ -3080,9 +3087,9 @@
                 "templates/components/DataTableLive.html.twig"
             ],
             "source_files_sha256": {
-                "data-table-live/assets/controllers/uxor_data_table_live_controller.js": "b0e3915c4abfc49aabf42b333da584b40f4092281ad344cf4fc71b224282c532",
+                "data-table-live/assets/controllers/uxor_data_table_live_controller.js": "0f0d684a1e915683ac48e73eafb9049bd55cbef5c2a734730d3cd96c14f302bc",
                 "data-table-live/src/UXor/DataTableLive/AbstractLiveDataTable.php": "36a3b5b82cf4c085c7717d869625b8086765ba7e80ffb5055a35327492a5524d",
-                "data-table-live/templates/components/DataTableLive.html.twig": "5a129c2454a3c1bd01fbbcbc597ae7b78f947ed6e4157945fd2b9f55e4dbab39"
+                "data-table-live/templates/components/DataTableLive.html.twig": "a5ea82310e48f467ab70f94db99e420df722df9e4ca787ee40d32b5f7def5d48"
             },
             "interaction": {
                 "controllers": [
@@ -5013,7 +5020,7 @@
                 "templates/form/uxor_layout.html.twig"
             ],
             "source_files_sha256": {
-                "form-theme/templates/form/uxor_layout.html.twig": "44c71167f88545af0d8fab8805a3b7fc4f80ef641b0a3aefd76292adeb35ae61"
+                "form-theme/templates/form/uxor_layout.html.twig": "fc056fcd9b9fcbd3e09cb5177a8fe0e976f2f6bc7d53ba6c375d96b318f9ac82"
             },
             "interaction": {
                 "controllers": [],
@@ -5639,12 +5646,12 @@
                 "templates/form/uxor_markdown_widget.html.twig"
             ],
             "source_files_sha256": {
-                "markdown-editor/assets/controllers/uxor_markdown_editor_controller.js": "5645ecd66a4b6723f28e89bd5709081e046c2706754f6a8a207fa7d356699d4b",
+                "markdown-editor/assets/controllers/uxor_markdown_editor_controller.js": "b34008250004e19a3c73b602f0f92e42a8732cda03dfcc6b8bf9f3f5d9e4992c",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownEditor.php": "5af9a3df8d5baf6ff8aba3d13ae3c84b5903955a1f966d6e3d019be7a3396e9d",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownExtension.php": "b9e9747574c89eb2769b675d3475931d254b1cb99cf7acf1cc50a96b23005b16",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownRenderer.php": "f2048875f3d810ec3b3e089785e887389bbed3ad60c7a4c78da89e36ea4a5aa0",
                 "markdown-editor/src/UXor/MarkdownEditor/MarkdownType.php": "a0fb644c66f8aa8603ef6454bc084460b97cdc9adb39eaa1e30155d3429d6d81",
-                "markdown-editor/templates/components/MarkdownEditor.html.twig": "9dea24db06c7814e960abb203beff193f91dbf7ae3f4914c1045a07c5b349440",
+                "markdown-editor/templates/components/MarkdownEditor.html.twig": "21d049dfcf81cb108c57f9cee8cc9c3025e84371297e76861347ea082b3423e8",
                 "markdown-editor/templates/form/uxor_markdown_widget.html.twig": "47d111a7b34df97464a88b0464a5a62e954afc406342032feb9bf6f667f72309"
             },
             "interaction": {
@@ -5666,7 +5673,8 @@
                     "icons",
                     "interactive",
                     "live",
-                    "php-classes"
+                    "php-classes",
+                    "turbo"
                 ]
             },
             "resolved_dependencies": {
@@ -5680,7 +5688,8 @@
                     "label",
                     "radio",
                     "select",
-                    "textarea"
+                    "textarea",
+                    "turbo"
                 ],
                 "composer": [
                     "league/commonmark:^2.8",
@@ -5708,7 +5717,8 @@
                 "dependencies": {
                     "recipe": [
                         "attributes",
-                        "form-theme"
+                        "form-theme",
+                        "turbo"
                     ],
                     "composer": [
                         "league/commonmark:^2.8",
@@ -5722,7 +5732,7 @@
                     ]
                 }
             },
-            "manifest_sha256": "fc5155831d7b77d5bdaa012928ba3035691097bf4e11b5995f0d30b68b433fad",
+            "manifest_sha256": "82053022c812afd015fca6933a955baa999f12b2a3b0c3365c91e681f24c4aa3",
             "documentation": "markdown-editor/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/markdown-editor"
         },
@@ -10944,7 +10954,7 @@
                 "assets/styles/uxor.css"
             ],
             "source_files_sha256": {
-                "theme/assets/styles/uxor.css": "a2a405a247d6db73cfe126962146f722fb80e55f3d6a37b212a46afc27870f99"
+                "theme/assets/styles/uxor.css": "cb12eb9278731966d58b061b03b8fc19c08c8668b141513f4f0519aecf955f8a"
             },
             "interaction": {
                 "controllers": [],
@@ -11418,10 +11428,12 @@
             "twig_components": [],
             "files": [
                 "assets/controllers/uxor_change_cue_controller.js",
+                "assets/lib/uxor-pending.js",
                 "assets/lib/uxor-turbo.js"
             ],
             "source_files_sha256": {
-                "turbo/assets/controllers/uxor_change_cue_controller.js": "1f274786190b51700779577af9e44b860a22f8de446239d8cf381a800933973e",
+                "turbo/assets/controllers/uxor_change_cue_controller.js": "6d56016ba7f5a7c241221b20e8ac2babe5f9aa61b4fdf853ba899ebfbfdb737b",
+                "turbo/assets/lib/uxor-pending.js": "598dcf1d5d5c53178fca8154226f4ed8ae06f7fa4b020fef7259b7297e73967a",
                 "turbo/assets/lib/uxor-turbo.js": "3bf19417f4ce65de287b0e6d14d590a30891b135ddf3f6e4ad43d1d633dc6e2e"
             },
             "interaction": {
@@ -11965,20 +11977,20 @@
         },
         "dashboard-home/README.md": {
             "path": "docs/dashboard-home/README.md",
-            "sha256": "78eac0c2438f86aebc857c15ccfcba26bec71198da67a087fd35f217c9f79ded",
-            "source_sha256": "490f8ebad16f9e02fd47305b2540b1041f42006dc46d47c02f39df7364319a22",
+            "sha256": "76c1ea6b5b748a2ef6e1b8e49ab4a4fc38788e02b9019659a5fc7ca286639ac8",
+            "source_sha256": "3d2739c5f805dd21deb812b9456571d33a6bf1a35213585014f580c57598a7ef",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/dashboard-home/README.md"
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "5286529d96541af9ec9d6760d66c0771fa00b3772bc9727e2063a201e90ea549",
-            "source_sha256": "7e0ae4500d105f67c7231d8d5a16678a8d13bb1de8c345952c6343b5dd9f3834",
+            "sha256": "8abc4e0c3808b4cdb46591e4b66d437e99243b9626b565b1998ebdd58f518530",
+            "source_sha256": "e4daa5341a57fd32c2a9f29461fd48e24fda254b5b1335f49e90b42530ad5f6e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table-live/README.md"
         },
         "data-table/README.md": {
             "path": "docs/data-table/README.md",
-            "sha256": "ce4311bed403f234abcd44357a7f48c29b6ffe69696746b5f1b37c864f90f800",
-            "source_sha256": "9bd89c5620e4867394809e8f157903d439bc464f519813c7e23c759cf80d06b4",
+            "sha256": "716c5c1be00ca67903f249287770474b5ce2e0634470d258d39f61745086f0e0",
+            "source_sha256": "4f1834e0aeba0cdffc8d06144cc9cf9c95ba83ebb23f61fa3cbe084a2901aca3",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table/README.md"
         },
         "date-picker/README.md": {
@@ -12121,8 +12133,8 @@
         },
         "markdown-editor/README.md": {
             "path": "docs/markdown-editor/README.md",
-            "sha256": "21edb23301721c2bf55c05da69dc52c46acd463724484bf1c36684e618b761fd",
-            "source_sha256": "d4ae742db22b629efd69ad11401ecd2ad7aebb44148c8ebb1315e4919332a108",
+            "sha256": "3c74eda8b88dea050d836ce1c869ef292529eebc6abdb1faf99454bb70098697",
+            "source_sha256": "2d5a737c0c8953d696948970213aa2789ecb644304b0a244af70cde236eba746",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/markdown-editor/README.md"
         },
         "mobile-nav/README.md": {
@@ -12307,8 +12319,8 @@
         },
         "skeleton/README.md": {
             "path": "docs/skeleton/README.md",
-            "sha256": "1e5e46afbb3419065180bd1c43986c3d808f46793762bf8d16de2e1eee7e4dbe",
-            "source_sha256": "49af4843af5b9e775f313c59a6d1d8502488b555fa389a4699acbb09c22e3673",
+            "sha256": "71f4aa724be8d059999d7a283ff3bbd73126096042be97c26dd0f5c2c67d7cbc",
+            "source_sha256": "e35a0c4150f00c44d80bdad8b18401d61dfe9a4b662c7cbfccf15286a22210e5",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/skeleton/README.md"
         },
         "social-login/README.md": {
@@ -12391,8 +12403,8 @@
         },
         "turbo/README.md": {
             "path": "docs/turbo/README.md",
-            "sha256": "742f3251f63e5559571026cb4c515a21ce51081a33693baf1636639217d8e0b0",
-            "source_sha256": "99afbd3d26d64700e9ff4f8b150f9dffbdbddd4dbe436e93037b9ca2b93bcd5a",
+            "sha256": "ad73fa977922d5078c83776f30eecda1ddeb9906e8d03a0e641a5c809fdde978",
+            "source_sha256": "04efb82b1c7556483d8cad6bd0fe79dc2dba498e85652259d83c65665cea8b07",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/turbo/README.md"
         },
         "user-menu/README.md": {

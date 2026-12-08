@@ -18,7 +18,7 @@ stored Markdown will be printed. CommonMark with strikethrough; raw HTML, images
 php bin/console ux:install markdown-editor --kit=https://github.com/xormania/uxor:0.3.9
 ```
 
-- **Recipes installed automatically:** `attributes`, `form-theme`
+- **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`
 - **Composer packages:** `league/commonmark:^2.8`, `symfony/form`, `symfony/html-sanitizer`, `symfony/ux-icons`, `symfony/ux-live-component:^3.5`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Then run the `composer require` command `ux:install` prints: `league/commonmark`, `symfony/html-sanitizer` and
@@ -68,9 +68,10 @@ One tab stop: the arrow keys, Home and End move between its buttons.
 
 Write and Preview are tabs: the arrow keys switch between them. Typing sends nothing to the server; opening Preview
 renders the current Markdown on the server and reveals the panel via `.uxor-transition-panel` (`--uxor-motion-duration-subtle`,
-instant under `prefers-reduced-motion`) while keeping the header bar still. When a Preview request takes longer than
-`--uxor-loading-delay`, `.uxor-pending-status` reveals `pendingText` (`Preparing preview…` by default) beside the tab
-list while the draft stays readable.
+instant under `prefers-reduced-motion`) while keeping the header bar height still across phone and desktop widths. When
+a Preview request takes longer than `--uxor-loading-delay`, `uxor-markdown-editor` reveals `pendingText`
+(`Preparing preview…` by default) on its own `.uxor-pending-status` label and announces it politely outside `aria-busy`
+while the draft stays readable; aborted requests and HTTP 5xx errors clear the status and preserve the draft.
 
 ### What is rendered
 

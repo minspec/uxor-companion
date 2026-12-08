@@ -49,7 +49,8 @@ Then pass your own data. Each prop is a list of arrays, and text values are show
   narrow column;
 - `channels`: `{label, value}`, the value from 0 to 100;
 - `activity`: `{text, time}`;
-- `orders`: `{id, customer, status, total}`, the status `paid`, `pending` or `refunded`. Each row renders with a stable DOM id derived from `id` (for example `#order-1041`), and optional `revision` / `changed` keys opt the status badge into the `turbo` recipe's [`uxor-change-cue`](../turbo/README.md#opt-in-change-cue-uxor-change-cue) when a single meaningful update arrives (such as order `#1041` moving from `pending` to `paid`) while unchanged rows stay quiet.
+- `idPrefix`: DOM id prefix for order rows and change-cue keys (`dashboard-home` by default). Set a distinct prefix when rendering more than one dashboard on the same page.
+- `orders`: `{id, customer, status, total}`, the status `paid`, `pending` or `refunded`, plus optional `key`, `revision` and `changed`. Pass an explicit, stable, case-preserving `key` (matching `[A-Za-z0-9][A-Za-z0-9_-]*`) to give each row a scoped DOM id (`#<idPrefix>-order-<key>`, for example `#dashboard-home-order-1041`) that stays stable across re-sorting; rows without a valid `key` emit no row `id`. Pass both `key` and `revision` (plus `changed: true` on a newly streamed replacement) to opt the status badge into the `turbo` recipe's [`uxor-change-cue`](../turbo/README.md#opt-in-change-cue-uxor-change-cue) when a single meaningful update arrives (such as order `#1041` moving from `pending` to `paid`) while unchanged or duplicate deliveries stay quiet.
 
 For example:
 
@@ -75,7 +76,8 @@ For example:
 | `stats` | `array<int,array<string,string>>` | `[{label: 'Revenue', value: ',250', trend: 'up', change: '12%', period: 'vs last month'}, {label: 'Orders', value: '1,284', trend: 'up', change: '4.1%', period: 'vs last month'}, {label: 'Refunds', value: ',920', trend: 'down', change: '3.4%', period: 'vs last month'}]` | The key figures: `{label, value, trend: 'up'\|'down'\|null, change, period}`. |
 | `channels` | `array<int,array<string,string\|int>>` | `[{label: 'Online store', value: 64}, {label: 'Marketplaces', value: 23}, {label: 'Retail', value: 13}]` | The bars of the "Sales by channel" card: `{label, value}` with a value from 0 to 100. |
 | `activity` | `array<int,array<string,string>>` | `[{text: 'Order #1042 shipped to Lyon', time: '2 h ago'}, {text: 'New customer: Ada Lovelace', time: '5 h ago'}, {text: 'Refund issued for order #1031', time: 'Yesterday'}]` | The "Recent activity" entries: `{text, time}`. |
-| `orders` | `array<int,array<string,string\|int\|bool>>` | `[{id: '#1042', customer: 'Bonnie Green', status: 'paid', total: '0.00'}, {id: '#1041', customer: 'Jese Leos', status: 'pending', total: '.50'}, {id: '#1040', customer: 'Thomas Lean', status: 'paid', total: ',200.00'}, {id: '#1039', customer: 'Lana Byrd', status: 'refunded', total: '.00'}]` | The "Recent orders" table rows: `{id, customer, status: 'paid'\|'pending'\|'refunded', total, revision?, changed?}`. |
+| `idPrefix` | `string` | `'dashboard-home'` | DOM id prefix for order rows and change-cue keys when multiple dashboards appear on the same page. |
+| `orders` | `array<int,array<string,string\|int\|bool>>` | `[{key: '1042', id: '#1042', customer: 'Bonnie Green', status: 'paid', total: '0.00'}, {key: '1041', id: '#1041', customer: 'Jese Leos', status: 'pending', total: '.50'}, {key: '1040', id: '#1040', customer: 'Thomas Lean', status: 'paid', total: ',200.00'}, {key: '1039', id: '#1039', customer: 'Lana Byrd', status: 'refunded', total: '.00'}]` | The "Recent orders" table rows: `{id, customer, status: 'paid'\|'pending'\|'refunded', total, key?, revision?, changed?}`. |
 
 | Block | Description |
 | --- | --- |
