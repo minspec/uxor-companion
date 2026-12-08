@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "c72e001b0aa37bd9bb194f84368d19ab4fca9e830546ea47c7a9f88e0c67f39f",
+        "inputs_sha256": "ca0c9a705fda6a1a870cc587c8b089bc255eab66f8aee20d829901b2ddfd327f",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -2080,8 +2080,8 @@
                 "templates/components/CommandPalette/Item.html.twig"
             ],
             "source_files_sha256": {
-                "command-palette/assets/controllers/uxor_command_palette_controller.js": "5b584e932a76926165525930ba6a0fc1b417c33811488ec0d79c0144ccb92783",
-                "command-palette/templates/components/CommandPalette.html.twig": "ed384408645479af117ea2a36d628ae86ef0a53f9727dbf7cd1b4d2528ef3151",
+                "command-palette/assets/controllers/uxor_command_palette_controller.js": "8d3ad5bdadcd9e6d9386bab32ef1ec2a60eb5bbe522d2cf7d076b57ee784f4c8",
+                "command-palette/templates/components/CommandPalette.html.twig": "095d88a4907cae7c284998875286a2aef1309257e4ab59a707a29fda38d1753a",
                 "command-palette/templates/components/CommandPalette/Group.html.twig": "03a8d307fd30b60bebbc7c0cc01a4774db2dc70284e59bdfd93a27a9575306fd",
                 "command-palette/templates/components/CommandPalette/Item.html.twig": "c1a504e8f8b49d1c3ff366d570699c825819e6a68e1d33cdfa81f01a51771a12"
             },
@@ -2515,7 +2515,7 @@
                 "templates/components/CopyButton.html.twig"
             ],
             "source_files_sha256": {
-                "copy-button/assets/controllers/uxor_copy_button_controller.js": "dc1a5e1a82503e60273cc10d0d548e375c01fb3c7eea010dc81abeb93ef15a25",
+                "copy-button/assets/controllers/uxor_copy_button_controller.js": "f6473af8e0b464f6c205a9ef7ff0925626f4fac91de6a8e1c490cfcceb47f21d",
                 "copy-button/templates/components/CopyButton.html.twig": "7f8399c45eb998889485dea53ae4d27cf2fccfe099c3a02fd36c602e8b9f4dd7"
             },
             "interaction": {
@@ -4942,7 +4942,7 @@
                 "templates/components/FormPage.html.twig"
             ],
             "source_files_sha256": {
-                "form-page/templates/components/FormPage.html.twig": "ad3ec7c5faa3b9eacfdf8895c5b3634ab3c4797917465b8cdefe6aa373c53102"
+                "form-page/templates/components/FormPage.html.twig": "734fb50375a7750db5ce60a9e59abbb9aa63292b0814de62fa74aafdc3b35802"
             },
             "interaction": {
                 "controllers": [],
@@ -7007,6 +7007,7 @@
                     "progress"
                 ],
                 "composer": [
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -7031,13 +7032,14 @@
                         "progress"
                     ],
                     "composer": [
+                        "symfony/ux-icons",
                         "twig/html-extra:^3.24.0",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "46ed54a2ddce24916b2970b87993e4ac0ceaa653971dabbf61dad52acfc6d8f1",
+            "manifest_sha256": "1d1fca1b4a47fb2aa4bddfaac4bf98747b6e4e0403721edd67652e0576ec04ba",
             "documentation": "onboarding-checklist/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/onboarding-checklist"
         },
@@ -7378,7 +7380,7 @@
                 "templates/components/PasswordInput.html.twig"
             ],
             "source_files_sha256": {
-                "password-input/assets/controllers/uxor_password_input_controller.js": "016ee39a13a6076e87749ed1771956b64a997cbebff8e5d76c2c6777ce40328e",
+                "password-input/assets/controllers/uxor_password_input_controller.js": "9dd20c28e0420bd1bd6c6eace75a63dc0963e483856be1368b34806943de1c0d",
                 "password-input/templates/components/PasswordInput.html.twig": "b8804a02b646a2aa8f9c1ad1c79e327b330b7c830df1e837bcb674c03a44f182"
             },
             "interaction": {
@@ -7392,13 +7394,15 @@
                 "php_classes": [],
                 "capabilities": [
                     "icons",
-                    "interactive"
+                    "interactive",
+                    "turbo"
                 ]
             },
             "resolved_dependencies": {
                 "recipes": [
                     "attributes",
-                    "input"
+                    "input",
+                    "turbo"
                 ],
                 "composer": [
                     "symfony/ux-icons:^2.20",
@@ -7420,7 +7424,8 @@
                 "dependencies": {
                     "recipe": [
                         "attributes",
-                        "input"
+                        "input",
+                        "turbo"
                     ],
                     "composer": [
                         "symfony/ux-icons:^2.20",
@@ -7429,7 +7434,7 @@
                     ]
                 }
             },
-            "manifest_sha256": "a7f5c840e99ff0281def9af92e4f52e3b6d3a55b940e1f142c6a57ae05ef5ea4",
+            "manifest_sha256": "9ea6245ea18b2a7a7e982e3fe7654ba853b3e385640cd19758bf045b0cf21db5",
             "documentation": "password-input/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/password-input"
         },
@@ -7633,7 +7638,7 @@
                 "templates/components/PricingTable.html.twig"
             ],
             "source_files_sha256": {
-                "pricing-table/templates/components/PricingTable.html.twig": "f966a6e870ac1fec86ae4a03b90af9451ecb47588022e9ac4e26a697231b4f08"
+                "pricing-table/templates/components/PricingTable.html.twig": "fc03ffd1e7096c7db9758f7cd6291c6eb6560243f3e1555b578059e3c0007b21"
             },
             "interaction": {
                 "controllers": [],
@@ -7652,6 +7657,7 @@
                     "card"
                 ],
                 "composer": [
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -7675,13 +7681,14 @@
                         "card"
                     ],
                     "composer": [
+                        "symfony/ux-icons",
                         "twig/html-extra:^3.24.0",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "49052f9dcd0a20b2e5eda3f6ef85b621bd653a8b8303043fc1e33c7628c90e2f",
+            "manifest_sha256": "ca91e80a9985b087b7f007719a77a347e5b8650248950b5a5ada23cfee1188e0",
             "documentation": "pricing-table/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/pricing-table"
         },
@@ -10288,10 +10295,10 @@
                 "templates/components/Stepper/Step.html.twig"
             ],
             "source_files_sha256": {
-                "stepper/assets/controllers/uxor_stepper_controller.js": "c3554ba527ef98817fb22f3ffd4040a2a27ddc780ccd1d8f59027993f5d53306",
+                "stepper/assets/controllers/uxor_stepper_controller.js": "6d273d9c6385f42fd09ae76dcbd6b5d996f0afaafdffc5851a16f74a726da16a",
                 "stepper/templates/components/Stepper.html.twig": "2ae818b68b1499ae5b7686e5982fd1f64db9872e0300a98d6fde29b5af230829",
                 "stepper/templates/components/Stepper/Panel.html.twig": "6946145fc581e172f806a40d5f734625803e481d1db313d94b59d03ae9f9e068",
-                "stepper/templates/components/Stepper/Step.html.twig": "60045ecf6f9d61aa8a5d26856795daaf18f4426963a96ef9e080b4c0e0c80c08"
+                "stepper/templates/components/Stepper/Step.html.twig": "c9f56055cd97b129b121bd259efe9e015c9f230d361f5da2e2f4ba9abb8a8db5"
             },
             "interaction": {
                 "controllers": [
@@ -12193,7 +12200,7 @@
         },
         "onboarding-checklist/README.md": {
             "path": "docs/onboarding-checklist/README.md",
-            "sha256": "785e9766fd2dea00737e5e66cbcd67bda4449f63b9faf3de51cb310c15358898",
+            "sha256": "5697afe251d60f9f5fbfe3e204599d4cd9b2b80b564b9ec42a9e9fd74b8137c1",
             "source_sha256": "5b0a9d8b6d5374dcb92a91af014114c925668bbe17e55848e57fb9089b29a5d7",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/onboarding-checklist/README.md"
         },
@@ -12211,8 +12218,8 @@
         },
         "password-input/README.md": {
             "path": "docs/password-input/README.md",
-            "sha256": "cefc6bfe9e123310f44c498d2527592ca8ea84b37ea36489321dddac976f45c8",
-            "source_sha256": "32358a99ee05553f1c50495f6340cfc5c5fbe0b5e498724352fb711658f24135",
+            "sha256": "ced512c6cf62c4e2a1893922a7e240a9de775b9fe0aba5fcabd67bc9826a3ff9",
+            "source_sha256": "0af466ddf0667e5c33348d53899826f347023e90d46a12dba63a3b6ca14fc14b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/password-input/README.md"
         },
         "popover/README.md": {
@@ -12223,7 +12230,7 @@
         },
         "pricing-table/README.md": {
             "path": "docs/pricing-table/README.md",
-            "sha256": "22ef02b660a0540b4df2ed1f162c0b26ee423d26f5f3a6e7302cf09ddc53a03b",
+            "sha256": "2e19e470a5324dc38428f0d4afc11a5197c89363d0f4d4fe22e9220b64165e45",
             "source_sha256": "8eb58e152b10649bf84b3176c45891475095c0f1dcb4a88e4047cd63111bbaa3",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/pricing-table/README.md"
         },
