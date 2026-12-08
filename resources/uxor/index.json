@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "919ff626bc9e9ff9f345190eaae4ae0edefff24d2a1c25ae4494225ff8d5f560",
+        "inputs_sha256": "dc281f19143386c8f0c5fd716de9b2f6658441378a94c1ed7db621cdd99fa61e",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -5971,7 +5971,7 @@
                 "templates/components/Modal/Trigger.html.twig"
             ],
             "source_files_sha256": {
-                "modal/assets/controllers/uxor_modal_controller.js": "c01588d7e93e53a5e6eedd26553a0ef702178c8b9dae0ef0998e083e33c5ea23",
+                "modal/assets/controllers/uxor_modal_controller.js": "eb6d24e18d0f9ee4920c9d5224d042300e113875821a1d76039274b18c6a24b6",
                 "modal/templates/components/Modal.html.twig": "3c21806e009f2bcd4ee65cbfdf203cc0a2a6f575917723c6d4c834624a0989d1",
                 "modal/templates/components/Modal/Body.html.twig": "23eefddb4a381d7fbb6a040f7a41b9a13e68ef0a867be7b911be7f88287b8e59",
                 "modal/templates/components/Modal/Close.html.twig": "c9a8374b97b3350f0860f6886250f80d9b295e2a7903f1d4f688c88b30fbd04c",
