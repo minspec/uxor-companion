@@ -32,16 +32,18 @@ Run `uxor_plan` for the screens your application needs:
 {% block content %}
     <twig:VerifyEmail
         :email="app.user.email"
-        :feedback="app.flashes('verify_email')|first"
+        :feedback="feedback"
         :resendAction="path('app_verify_email_resend')"
         :resendToken="csrf_token('verify-email-resend')"
         :resendDisabled="cooldownActive"
         resendDisabledReason="Wait 60 seconds before requesting another email."
-        :logoutAction="logout_path()"
+        :logoutAction="path('app_logout')"
         :logoutToken="csrf_token('logout')"
     />
 {% endblock %}
 ```
+
+Pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` drains every key in `app.flashes` into toasts before `block content` renders), and pass a same-origin relative route (`path('app_logout')`) to `logoutAction` rather than `logout_path()` or `logout_url()`, which embed CSRF tokens in query strings. `VerifyEmail` submits the sign-out POST form with `data-turbo="false"`, `data-turbo-prefetch="false"`, and `data-controller="csrf-protection"`.
 
 ## Social login and OAuth security rules
 

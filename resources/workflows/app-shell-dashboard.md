@@ -19,12 +19,12 @@ Use `uxor_plan` (or `vendor/bin/uxor plan layouts dashboard-home onboarding-chec
 
 ## Wire the shared app layout
 
-Extend `layouts/app.html.twig` in your own `templates/app/base.html.twig` once, placing `CommandPalette`, `NotificationCenter`, and `UserMenu` inside the `navbar_actions` block with stable IDs:
+Extend `layouts/app.html.twig` in your own `templates/app/base.html.twig` once, placing `CommandPalette` in `navbar_search` and `NotificationCenter` + `UserMenu` in `navbar_actions` with stable IDs:
 
 ```twig
 {% extends 'layouts/app.html.twig' %}
 
-{% block navbar_actions %}
+{% block navbar_search %}
     <twig:CommandPalette id="app-command-palette">
         <twig:block name="trigger">
             <twig:Button variant="outline" size="sm" {{ ...palette_trigger_attrs }}>
@@ -36,7 +36,9 @@ Extend `layouts/app.html.twig` in your own `templates/app/base.html.twig` once, 
             <twig:CommandPalette:Item :href="path('app_settings_profile')">Settings</twig:CommandPalette:Item>
         </twig:CommandPalette:Group>
     </twig:CommandPalette>
+{% endblock %}
 
+{% block navbar_actions %}
     <twig:NotificationCenter
         id="app-notifications"
         :items="app_notifications"
@@ -53,11 +55,13 @@ Extend `layouts/app.html.twig` in your own `templates/app/base.html.twig` once, 
             {label: 'Profile', href: path('app_settings_profile')},
             {label: 'Billing', href: path('app_settings_billing')}
         ]"
-        :logoutAction="logout_path()"
+        :logoutAction="path('app_logout')"
         :logoutToken="csrf_token('logout')"
     />
 {% endblock %}
 ```
+
+Pass a same-origin relative route (`path('app_logout')`) to `logoutAction` rather than `logout_path()` or `logout_url()`, which append the CSRF token to the URL query string; `UserMenu` submits the sign-out POST form with `data-turbo="false"`, `data-turbo-prefetch="false"`, and `data-controller="csrf-protection"` for stateless logout tokens.
 
 ## Render the dashboard home
 

@@ -73,7 +73,7 @@ Run `uxor_plan` with `resource-index,resource-detail,form-page,danger-zone` plus
 
 ## 3. Create / edit screen (`<twig:FormPage>`)
 
-`FormPage` applies `form/uxor_layout.html.twig` directly to `form`. Return HTTP `303 See Other` on success and HTTP `422 Unprocessable Entity` on invalid submissions so Turbo Drive renders validation errors inline:
+`FormPage` applies `form/uxor_layout.html.twig` directly to `form` (rendering root errors once via `form_widget(form)` by default, or automatically emitting `form_errors(form)` above a custom `fields` block — do not call `form_errors(form)` again inside `fields`). Return HTTP `303 See Other` on success and HTTP `422 Unprocessable Entity` on invalid submissions so Turbo Drive renders validation errors inline:
 
 ```php
 if ($form->isSubmitted() && $form->isValid()) {
@@ -98,4 +98,4 @@ return $this->render('project/edit.html.twig', ['form' => $form, 'project' => $p
 ## Verify
 
 1. Exercise empty index, populated index, detail view, invalid edit (HTTP 422), valid edit (HTTP 303 + flash toast), and confirmed deletion via CSRF POST.
-2. Verify `DangerZone` omits the mutation form whenever `action`, `token`, or authorization blocks deletion (`disabled="true"`).
+2. Verify `DangerZone` omits the mutation form and token whenever `action` (must be a same-origin relative path), `token`, or `:disabled="true"` blocks deletion, and that `framework.http_method_override: true` is enabled if you pass `method="DELETE"`.

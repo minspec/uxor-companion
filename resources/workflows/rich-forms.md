@@ -11,7 +11,7 @@ Run `uxor_plan` with `form-theme` plus the rich inputs your form uses:
 | Control | Recipe | Opt-in via Symfony FormType |
 | --- | --- | --- |
 | Base inputs, selects, checkboxes, radios, labels, errors | `form-theme` | `{% form_theme form 'form/uxor_layout.html.twig' %}` (or `twig.form_themes`) |
-| Password with show/hide toggle & strength meter | `password-input` | `<twig:PasswordInput>` (re-masks automatically on `turbo:before-cache`) |
+| Password with show/hide toggle & strength meter | `password-input` | `<twig:PasswordInput>` (re-masks on submit, reset, `turbo:before-cache`, and native bfcache `pagehide`/`pageshow`) |
 | Calendar date / range picker | `date-picker` | `DateType` with `'widget' => 'single_text', 'block_prefix' => 'uxor_date_picker'` |
 | Searchable select (Tom Select) | `autocomplete` | `ChoiceType` / `EntityType` with `'autocomplete' => true` |
 | Drag-and-drop file upload with preview | `dropzone` | `DropzoneType` (disable upstream `@symfony/ux-dropzone/dist/style.min.css` in `controllers.json`) |
@@ -34,5 +34,5 @@ In `assets/styles/app.css`, import `uxor.css` first, followed by any installed c
 
 1. Return HTTP `303 See Other` after a successful POST submission (`Response::HTTP_SEE_OTHER`), and HTTP `422 Unprocessable Entity` when the submitted form is invalid.
 2. Keep `data-controller="uxor-form-reset"` on `<body>` (provided by `layouts`) so Back/Forward restores GET filter forms to the URL and preserves POST form drafts.
-3. Pass a stable `id` on `DatePicker`, `Editor`, `MarkdownEditor`, and `Tooltip` inside Live Components or Turbo Frames.
+3. Pass a stable `id` or `idPrefix` on components and blocks with random default IDs (`DatePicker`, `Dropzone`, `Editor`, `MarkdownEditor`, `PasswordInput`, `Tooltip`, `Popover`, `Chart`, `Accordion`, `CommandPalette`, `ConfirmDialog`, and interactive settings/auth blocks) inside Live Components or Turbo Frames.
 4. Run `uxor_doctor` (`--all-installed`) to verify every controller, importmap entry, stylesheet import, and `controllers.json` setting statically, then test invalid (422) and valid (303) submissions in a browser.

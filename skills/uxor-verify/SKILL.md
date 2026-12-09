@@ -16,7 +16,7 @@ Follow the consuming application's instructions and authorized task. Use its act
    - Validation states (HTTP 422, accessible errors, focus placement)
    - Submissions, Turbo Drive/Frames/Streams or Live Component updates (wait for observable final DOM state,
      never a generic `turbo:load` or arbitrary delay)
-   - Keyboard navigation, focus restoration, Back/Forward history restoration, return visits and repeated mounting
+   - Keyboard navigation, focus restoration, Back/Forward history restoration (both Turbo Drive and native full-document `bfcache` for `uxor-ephemeral` reveals and `PasswordInput`), return visits and repeated mounting
    - Computed theme roles, icon rendering and zero CSP violations or console/page errors
 4. For initial UXor installation or runtime dependency changes, verify application boot and rendering in an
    isolated `--no-dev` install.
