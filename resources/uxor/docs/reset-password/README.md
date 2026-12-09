@@ -19,7 +19,7 @@ php bin/console ux:install reset-password --kit=https://github.com/xormania/uxor
 
 ## Usage
 
-Pairs with [`forgot-password`](../forgot-password/README.md) inside `layouts/auth.html.twig`. `ResetPasswordForm` applies `form/uxor_layout.html.twig` directly to `form`.
+Pairs with [`forgot-password`](../forgot-password/README.md) inside `layouts/auth.html.twig`. `ResetPasswordForm` applies `form/uxor_layout.html.twig` directly to `form`. Pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
 
 ```twig
 {% extends 'layouts/auth.html.twig' %}
@@ -35,13 +35,13 @@ Pairs with [`forgot-password`](../forgot-password/README.md) inside `layouts/aut
 {% endblock %}
 ```
 
-`requestAgainHref` and `loginHref` keep relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`.
+Return HTTP `422 Unprocessable Entity` from your controller when a submitted form is invalid so Turbo Drive renders validation errors inline. `requestAgainHref` and `loginHref` keep relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`.
 
 ## Examples
 
 ### Expired reset link
 
-Set `:invalidToken="true"` with `requestAgainHref` when the token cannot be validated or has expired (`form` may be omitted).
+Set `:invalidToken="true"` with `requestAgainHref` when the token cannot be validated or has expired (omitting `form` also triggers the invalid-token state).
 
 ```twig {"preview":true}
 <div class="w-full max-w-md">
@@ -63,10 +63,10 @@ Set `:invalidToken="true"` with `requestAgainHref` when the token cannot be vali
 | `title` | `string` | `'Set a new password'` | The card title rendered as the page's `h1`. |
 | `description` | `string` | `'Choose a strong password you have not used before on this account.'` | Supporting line shown below the title when the reset token is valid. |
 | `submitLabel` | `string` | `'Reset password'` | Label of the submit button. |
-| `invalidToken` | `boolean` | `false` | When true, hides the form and displays an invalid or expired token alert. |
-| `invalidTokenMessage` | `string` | `'This password reset link is invalid or has expired. Request a new link to continue.'` | Message displayed inside the alert when `invalidToken` is true. |
-| `requestAgainHref` | `string\|null` | `null` | Destination link to request a new reset email when `invalidToken` is true; a URL other than relative, http(s), mailto or tel renders `#`. |
-| `requestAgainLabel` | `string` | `'Request a new link'` | Label of the button shown when `invalidToken` and `requestAgainHref` are set. |
+| `invalidToken` | `boolean` | `false` | When true, hides the form and displays an invalid or expired token alert (omitting `form`, i.e. `form is null`, also triggers this state). |
+| `invalidTokenMessage` | `string` | `'This password reset link is invalid or has expired. Request a new link to continue.'` | Message displayed inside the alert when `invalidToken` is true or `form` is `null`. |
+| `requestAgainHref` | `string\|null` | `null` | Destination link to request a new reset email when `invalidToken` is true or `form` is `null`; a URL other than relative, http(s), mailto or tel renders `#`. |
+| `requestAgainLabel` | `string` | `'Request a new link'` | Label of the button shown when `requestAgainHref` is set in the invalid-token state. |
 | `feedback` | `string\|null` | `null` | Optional safe message shown above the form (for example password policy guidance). |
 | `feedbackVariant` | `'brand'\|'danger'\|'warning'\|'success'` | `'danger'` | Visual style of the feedback alert. |
 | `loginHref` | `string\|null` | `null` | Optional link back to the login page; a URL other than relative, http(s), mailto or tel renders `#`. |

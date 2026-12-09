@@ -30,7 +30,7 @@ php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0
 
 ## Usage
 
-Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal, invitation cancellation) uses a native CSRF-protected POST form whose action must be a relative same-origin path (such as `path(...)`). Rejected or missing actions or tokens, `cannotRemove`, or `:readOnly="true"` disable the action without rendering a form or hidden token.
+Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal, invitation cancellation) uses a native CSRF-protected POST form whose hidden CSRF field defaults to `tokenName = '_token'` and whose action must be a relative same-origin path (such as `path(...)`). The invite form submits `email` and (when `roles` is non-empty) `role`; active member removal confirms through `ConfirmDialog`, while pending-invitation cancellation submits a direct POST form. Pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
 
 ```twig
 <twig:TeamMembers
@@ -41,7 +41,7 @@ Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal,
 />
 ```
 
-`cannotRemove` explains your policy in the UI (associated via `aria-describedby`); always enforce last-owner and permission rules on the server too.
+When `:readOnly="true"`, `cannotRemove` is set, or a member's `removeAction` or `removeToken` is missing or rejected, active member removal renders a disabled button with no `ConfirmDialog`, form, or hidden token, linked via `aria-describedby` to `readOnlyReason` when `readOnly` is `true`, otherwise `cannotRemoveReason` or a screen-reader note. By contrast, the invite form and each pending invitation's "Cancel invite" form are omitted entirely when `:readOnly="true"` or their action or token is missing or rejected. `cannotRemove` explains your policy in the UI; always enforce last-owner and permission rules on the server too.
 
 ## API Reference
 
@@ -60,6 +60,6 @@ Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal,
 | `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in invite, remove, and cancel POST forms. |
 | `inviteLabel` | `string` | `'Send invite'` | Label of the invite submit button. |
 | `readOnly` | `boolean` | `false` | Disables all mutations across the card without rendering mutation forms. |
-| `readOnlyReason` | `string` | `'Team membership cannot be changed here.'` | Explanation referenced via `aria-describedby` when mutations are unavailable. |
+| `readOnlyReason` | `string` | `'Team membership cannot be changed here.'` | Explanation referenced via `aria-describedby` when `readOnly` is `true`. |
 | `feedback` | `string\|null` | `null` | Optional safe feedback message shown in an `Alert` at the top of the card. |
 | `feedbackVariant` | `'brand'\|'success'\|'danger'\|'warning'` | `'success'` | Visual style of the feedback alert. |

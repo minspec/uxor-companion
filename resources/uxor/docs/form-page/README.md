@@ -27,7 +27,7 @@ php bin/console ux:install form-page --kit=https://github.com/xormania/uxor:0.3.
 
 ## Usage
 
-`FormPage` renders its own `PageHeader` (`h1`), so leave a layout's `page_title` block empty when extending `layouts/app.html.twig`. It applies `form/uxor_layout.html.twig` directly to `form`, so it works even if `twig.form_themes` is not configured globally. By default it renders every field via `form_widget(form)`; override the `fields` block when you want a multi-column grid or grouped sections.
+`FormPage` renders its own `PageHeader` (`h1`), so leave a layout's `page_title` block empty when extending `layouts/app.html.twig`. It applies `form/uxor_layout.html.twig` directly to `form`, so it works even if `twig.form_themes` is not configured globally. By default it renders every field and root form errors once via `form_widget(form)`; override the `fields` block when you want a multi-column grid or grouped sections (`FormPage` emits `form_errors(form)` automatically above custom `fields`, so do not call `form_errors(form)` inside `fields`). Pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
 
 ```twig
 {% extends 'layouts/app.html.twig' %}
@@ -77,6 +77,6 @@ Return HTTP `422 Unprocessable Entity` from your controller when a submitted for
 | Block | Description |
 | --- | --- |
 | `headerActions` | Optional extra actions in the page header. |
-| `fields` | Optional custom field layout inside the `<form>`; defaults to rendering all fields with `form_widget(form)`. |
+| `fields` | Optional custom field layout inside the `<form>`; defaults to `form_widget(form)`. `FormPage` renders `form_errors(form)` automatically above custom `fields`, so do not call `form_errors(form)` inside this block. |
 | `actions` | Optional extra footer controls placed beside the Save and Cancel buttons. |
 | `danger` | Optional section below the form card, such as a `DangerZone`. |

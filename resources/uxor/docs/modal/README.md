@@ -1,6 +1,6 @@
 # Modal
 
-Use the modal component to show interactive dialogs and notifications to your website users available in multiple sizes, colors, and styles
+An interactive native `<dialog>` overlay for focused prompts, forms, and details, with backdrop dismissal or a static backdrop and smooth entrance and exit transitions.
 
 ```twig {"preview":true}
 <div class="min-h-76">
@@ -60,7 +60,7 @@ php bin/console ux:install modal --kit=https://github.com/xormania/uxor:0.3.9
 
 In a Live Component, an open modal stays open and modal across a re-render. A re-render that replaces the modal's container (a wrapper whose id changes) moves the `<dialog>` to a new controller: the old one disconnects without an error and the new one keeps the dialog as it is, open or closed, with its own trigger's `aria-expanded` set to match.
 
-The backdrop fades in as the dialog opens and out before it closes (150 ms): the dialog stays open and modal while it fades out, then closes and gives the focus back. Under `prefers-reduced-motion` the backdrop does not fade and the dialog closes at once; before Turbo caches the page it closes at once either way. Browsers differ in the transitions they run on a `::backdrop`: Chromium runs both fades, and so does Firefox 157 and later (Firefox 146 ran neither, so the backdrop came and went at once); Safari runs the fade in only (the dialog closes at once).
+On both open and close, the panel fades (`opacity`) and scales (`0.97` ↔ `1`) alongside the backdrop fade over `--uxor-motion-duration-normal` (150 ms, coordinated by `DialogController`): the dialog stays open and modal while the exit transition runs, then closes and returns focus. Under `prefers-reduced-motion` transitions are skipped and the dialog closes at once; before Turbo caches the page it closes at once either way. Browsers differ in `::backdrop` transitions — Chromium and Firefox 157+ fade the backdrop in and out, whereas Safari skips `::backdrop` exit — while the panel itself animates on both open and close across browsers.
 
 Whether a `turbo:before-cache` leaves the modal open (a frame visit promoted to history, a `data-turbo-permanent`
 element) is answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), and the entrance/exit transition
@@ -186,7 +186,7 @@ You can use this modal example to show a pop-up decision dialog to your users es
 
 | Block | Description |
 | --- | --- |
-| `content` | The main content area of the moda. |
+| `content` | The main content area of the modal. |
 
 ### `<twig:Modal:Close>`
 
@@ -215,7 +215,7 @@ You can use this modal example to show a pop-up decision dialog to your users es
 
 | Block | Description |
 | --- | --- |
-| `content` | The header area, typically contains `Modal:Title` and `Modal:Description`. |
+| `content` | The header area, typically contains `Modal:Title`. |
 
 ### `<twig:Modal:Title>`
 
