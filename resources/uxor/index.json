@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "058dc4f34fafc296b84d137327c3e3b8cbc4aa5d3bc0fb2f8e36208ed46da0c1",
+        "inputs_sha256": "5e6dc63d4f64f7283b38b77c2192cc65701aa0cf6ff74e10308c08913fa533cf",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -7430,7 +7430,7 @@
                 "templates/components/PasswordInput.html.twig"
             ],
             "source_files_sha256": {
-                "password-input/assets/controllers/uxor_password_input_controller.js": "b6dbc70535bcc5a4f687013f55386ac361d6a84eaaadc25defb548a63b43132d",
+                "password-input/assets/controllers/uxor_password_input_controller.js": "40e8b057d9279b185886da696ee085872ce633236d3778c76bf64d7f03b744e9",
                 "password-input/templates/components/PasswordInput.html.twig": "8b0c247e9c940d231916444cc138ebf6fab71699e2177e1ad1e55d4c39163be8"
             },
             "interaction": {
@@ -11503,7 +11503,7 @@
             ],
             "source_files_sha256": {
                 "turbo/assets/controllers/uxor_change_cue_controller.js": "08754c2f09b69e789afd57d04c945a5b1afaf882d16731285b4746402cff1816",
-                "turbo/assets/controllers/uxor_ephemeral_controller.js": "ff54f47b111833cb4ff3a388c8e4b638089de69a7c454b80dcb030ab8a27f8e5",
+                "turbo/assets/controllers/uxor_ephemeral_controller.js": "f3422fbec50de5b3424e387c76a6f2013c091c57db1a90af93c8d30919c6aecb",
                 "turbo/assets/lib/uxor-pending.js": "aa700c8b670c1b21a2023d0c79dc9422e3257c75b35aa37d27b30bdf1991967f",
                 "turbo/assets/lib/uxor-turbo.js": "2693ec4cfa591697319520598cddb09d8e4369e834c17d90e1206ff8d88d9802"
             },
@@ -12287,8 +12287,8 @@
         },
         "password-input/README.md": {
             "path": "docs/password-input/README.md",
-            "sha256": "84d47f836609ca876e4637bb0062bb633be1b82be935290f2d0aa9a36cbf370e",
-            "source_sha256": "9bcc34900b08b4f8c2108c57a8dedb28724b4c086dc338a127a79f00897fa8db",
+            "sha256": "60e812d725ef792d7b8da48913383a25a663935645982afcaedc134bcc5dc9f0",
+            "source_sha256": "eaced1e5411f0b72af87dec51feb5dfd6e476ac90ad3dfc946ecd7ae68a2b929",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/password-input/README.md"
         },
         "popover/README.md": {
@@ -12353,8 +12353,8 @@
         },
         "settings-api-tokens/README.md": {
             "path": "docs/settings-api-tokens/README.md",
-            "sha256": "1f11d23e973698b61c31e3839dbdebcf20b0b627c2ae484072a32e6a64f8f409",
-            "source_sha256": "829665acedef17aff4ed304d55fba1ec8930e1608445940118efc2fce807a88d",
+            "sha256": "54d9b57cf6bc0e7520e41bc953c171a0d86c7f42fe215cbccd54e6be10ddf2bd",
+            "source_sha256": "5a747ef3110e988fc70f996d7464c6ddb788112a0e36ab4161c9f5cd05e1bc47",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-api-tokens/README.md"
         },
         "settings-notifications/README.md": {
@@ -12479,8 +12479,8 @@
         },
         "turbo/README.md": {
             "path": "docs/turbo/README.md",
-            "sha256": "f03ebcaa40aed5d34472bca37cf6ad3cadc1a6c78b3110c1df570d86cc040db0",
-            "source_sha256": "6f1ab507cb054e0fe9f7ff04a7593be6ee2bba4d9b3c03f6c070129509c1ee0b",
+            "sha256": "35e8aa90ee80872c28c3149e3eb313a95c7b43369992be94f51c8bf1ff09c956",
+            "source_sha256": "89729c9a312dadb66f810a3a2e2bd8eb7f3ae9a2546b8d2470d04cfe70d3cb81",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/turbo/README.md"
         },
         "user-menu/README.md": {
