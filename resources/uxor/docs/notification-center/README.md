@@ -42,7 +42,7 @@ Place `NotificationCenter` in your `Navbar` actions slot alongside `UserMenu`. W
 />
 ```
 
-`viewAllHref` and `items[].href` keep relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`. `markAllReadAction` accepts relative or `http(s)` URLs only; omitting `markAllReadAction` or `markAllReadToken` hides the mark-all-read button.
+`viewAllHref` and `items[].href` keep relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`. `markAllReadAction` accepts relative same-origin paths only (such as `path(...)`); rejecting or omitting `markAllReadAction` or `markAllReadToken` omits both the form and hidden token.
 
 ## Examples
 
@@ -73,7 +73,7 @@ When `items` is empty, the popover displays `EmptyState` inside the feed contain
 | `unreadCount` | `int\|null` | `null` | Explicit unread count; when null, counted from items where `unread` is true. |
 | `open` | `boolean` | `false` | Whether the popover renders open initially. |
 | `placement` | `'bottom'\|'top'\|'left'\|'right'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'\|'left-start'\|'left-end'\|'right-start'\|'right-end'` | `'bottom-end'` | Placement of the popover relative to the trigger. |
-| `markAllReadAction` | `string\|null` | `null` | Same-origin POST route to mark all notifications read (relative or HTTP(S) only); requires `markAllReadToken`. |
+| `markAllReadAction` | `string\|null` | `null` | Same-origin POST route to mark all notifications read (relative path only, e.g. `path(...)`); requires `markAllReadToken`. |
 | `markAllReadToken` | `string\|null` | `null` | CSRF token for the mark-all-read POST form. |
 | `markAllReadTokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in the mark-all-read POST form. |
 | `markAllReadLabel` | `string` | `'Mark all read'` | Label of the mark-all-read submit button. |

@@ -29,7 +29,7 @@ php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania
 
 Drops into `layouts/settings.html.twig`. Store only a secure hash and short display prefix of each token in your database. Immediately after generating a token, place the plaintext secret in a dedicated single-use session attribute (not Symfony's generic flash bag), pop it in the controller before rendering, and pass it as a dedicated `createdToken` variable. `layouts/base.html.twig` renders its `toasts` block before `body` and drains `app.flashes`, so putting a token into generic flashes would display it in a toast and leave `createdToken` empty.
 
-`ApiTokens` wires `data-controller="uxor-ephemeral"` (from the `turbo` recipe) onto the one-time reveal box and points `CopyButton` at the `<code>` element via `:target` so the secret is never duplicated into a data attribute. On normal Turbo Drive visits, `uxor-ephemeral` removes the box before caching; on promoted Turbo Frame visits (`data-turbo-action="advance"`), it leaves the live box on screen while removing it when Back restores the cached snapshot. When rendering a newly created token, also send HTTP `Cache-Control: no-store` and `<meta name="turbo-cache-control" content="no-cache">` in the page `<head>`.
+`ApiTokens` wires `data-controller="uxor-ephemeral"` (from the `turbo` recipe) onto the one-time reveal box and points `CopyButton` at the `<code>` element via `:target` so the secret is never duplicated into a data attribute. On normal Turbo Drive visits, `uxor-ephemeral` removes the box before caching; on promoted Turbo Frame visits (`data-turbo-action="advance"`), it leaves the live box on screen while removing it when Back restores the cached snapshot. When rendering a newly created token, also send HTTP `Cache-Control: no-store` and `<meta name="turbo-cache-control" content="no-cache">` in the page `<head>`. `createAction` and `tokens[].revokeAction` accept relative same-origin paths only (such as `path(...)`); rejecting or omitting an action or token omits both the form and its hidden CSRF token.
 
 ```php
 // src/Controller/ApiTokensController.php
@@ -104,7 +104,7 @@ When `tokens` is empty, `ApiTokens` displays `EmptyState` below the create form.
 | `createdTokenDescription` | `string` | `'Store this secret in your password manager or CI vault. It will not be shown again.'` | Warning shown alongside `createdToken` explaining it is shown once. |
 | `tokens` | `array` | `[]` | Active tokens: `[{name, prefix?, scopes?, lastUsed?, expiresAt?, revokeAction?, revokeToken?}]`. |
 | `expirations` | `array` | `[{value: '30d', label: '30 days'}, {value: '90d', label: '90 days'}, {value: '365d', label: '1 year'}, {value: 'never', label: 'No expiration'}]` | Expiration choices for the create form: `[{value, label}]`. |
-| `createAction` | `string\|null` | `null` | Same-origin POST route creating a new token (relative or HTTP(S) only); requires `createToken`. |
+| `createAction` | `string\|null` | `null` | Same-origin POST route creating a new token (relative path only, e.g. `path(...)`); requires `createToken`. |
 | `createToken` | `string\|null` | `null` | CSRF token submitted with the create POST form. |
 | `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in create and revoke POST forms. |
 | `createLabel` | `string` | `'Generate token'` | Label of the create submit button. |

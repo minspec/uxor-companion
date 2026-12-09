@@ -56,7 +56,7 @@ Drops into `layouts/settings.html.twig` alongside [`settings-profile`](../settin
 {% endblock %}
 ```
 
-`action` accepts relative or `http(s)` URLs only. Omitting `action` or `token`, or passing `:readOnly="true"`, disables all toggles and the save button with `readOnlyReason` linked via `aria-describedby`. When `groups` is empty, no form or submit button renders.
+`action` accepts relative same-origin paths only (such as `path(...)`; external, scheme-relative, and backslash URLs are rejected). Rejecting or omitting `action` or `token`, or passing `:readOnly="true"`, omits the form and hidden token and disables all toggles and the save button with `readOnlyReason` linked via `aria-describedby`. When `groups` is empty, no form or submit button renders.
 
 ## API Reference
 
@@ -68,7 +68,7 @@ Drops into `layouts/settings.html.twig` alongside [`settings-profile`](../settin
 | `title` | `string` | `'Notifications'` | The card title rendered as an `h2`. |
 | `description` | `string` | `'Choose which activity updates you want to receive.'` | Supporting explanation under the title. |
 | `groups` | `array` | `[]` | Grouped preference rows: `[{title, description?, items: [{name, label, description?, checked?, disabled?, value?}]}]`. |
-| `action` | `string\|null` | `null` | Same-origin POST route saving the preferences (relative or HTTP(S) only); requires `token`. |
+| `action` | `string\|null` | `null` | Same-origin POST route saving the preferences (relative path only, e.g. `path(...)`); requires `token`. |
 | `token` | `string\|null` | `null` | CSRF token submitted with the POST form. |
 | `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in the POST form. |
 | `submitLabel` | `string` | `'Save preferences'` | Label of the save button. |

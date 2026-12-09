@@ -38,7 +38,7 @@ Render at the top of a dashboard home page until the user completes or dismisses
 />
 ```
 
-Each step's `href` keeps relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`. `dismissAction` accepts relative or `http(s)` URLs only and requires `dismissToken`.
+Each step's `href` keeps relative, `http(s)`, `mailto`, or `tel` URLs; any other scheme renders `#`. `dismissAction` accepts relative same-origin paths only (such as `path(...)`) and requires `dismissToken`; rejecting or omitting either omits both the dismiss form and hidden token.
 
 ## API Reference
 
@@ -49,7 +49,7 @@ Each step's `href` keeps relative, `http(s)`, `mailto`, or `tel` URLs; any other
 | `title` | `string` | `'Get started'` | The card title rendered as an `h2`. |
 | `description` | `string\|null` | `'Complete these steps to finish configuring your workspace.'` | Supporting line under the title. |
 | `steps` | `array` | `[]` | Checklist steps: `[{title, description?, completed?, href?, actionLabel?}]`. |
-| `dismissAction` | `string\|null` | `null` | Optional same-origin POST route to dismiss the checklist (relative or HTTP(S) only); requires `dismissToken`. |
+| `dismissAction` | `string\|null` | `null` | Optional same-origin POST route to dismiss the checklist (relative path only, e.g. `path(...)`); requires `dismissToken`. |
 | `dismissToken` | `string\|null` | `null` | CSRF token submitted with the dismiss POST form. |
 | `dismissTokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in the dismiss POST form. |
 | `dismissLabel` | `string` | `'Dismiss'` | Label of the dismiss button. |

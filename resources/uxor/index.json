@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "58741db4666c796bb5a40a162f436ff6c24fc260e9a294eb58f3f4731eccf385",
+        "inputs_sha256": "058dc4f34fafc296b84d137327c3e3b8cbc4aa5d3bc0fb2f8e36208ed46da0c1",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -346,7 +346,7 @@
                 "src/UXor/Attributes/SafeAttributesExtension.php"
             ],
             "source_files_sha256": {
-                "attributes/src/UXor/Attributes/SafeAttributesExtension.php": "00f7f3ebc2cd3e939711b44b7f6012528c00cde9ad080dc93afbcbdb7ecee607"
+                "attributes/src/UXor/Attributes/SafeAttributesExtension.php": "088539ee02f00e01aa3fffd2c6a0a34f593c1307deb3ace26cb4b6420b5a4a70"
             },
             "interaction": {
                 "controllers": [],
@@ -2398,7 +2398,7 @@
                 "templates/components/ConnectedAccounts.html.twig"
             ],
             "source_files_sha256": {
-                "connected-accounts/templates/components/ConnectedAccounts.html.twig": "6dff87e1227503187b2f73267b8b38a212161a39d343cd71821d181f2aed7ce1"
+                "connected-accounts/templates/components/ConnectedAccounts.html.twig": "cbf87c90b5ef33432758a64d9d144636e80bb1a8b30b34279e8a4759d29aff8b"
             },
             "interaction": {
                 "controllers": [],
@@ -2465,7 +2465,7 @@
                         {
                             "name": "value",
                             "type": "string|null",
-                            "description": "Literal text to copy to the clipboard.",
+                            "description": "Non-secret literal text to copy to the clipboard (stored in a DOM data attribute; for secrets or one-time tokens, use `target` pointing into an ephemeral, `no-cache` element instead).",
                             "required": false,
                             "default": "null"
                         },
@@ -2540,7 +2540,7 @@
             ],
             "source_files_sha256": {
                 "copy-button/assets/controllers/uxor_copy_button_controller.js": "bfe405755e679e9c610b7237541a03ac1197fe9c36824f53df1ec2d3b19dc572",
-                "copy-button/templates/components/CopyButton.html.twig": "e1272a1ab9562fbbdaeeb97dc81a4dedd91739bfb3844365aa7c2000d09109e0"
+                "copy-button/templates/components/CopyButton.html.twig": "5cb5b66c4bd4e21e32dd15be00cd7116017c88b6e37b8227903b6106b824a41a"
             },
             "interaction": {
                 "controllers": [
@@ -2683,7 +2683,7 @@
                         {
                             "name": "action",
                             "type": "string|null",
-                            "description": "Same-origin POST route for the destructive action; relative or HTTP(S) only. Absent or unsafe values disable the action.",
+                            "description": "Same-origin POST route for the destructive action (relative path only, e.g. `path(...)`). Absent or unsafe values omit the form and token and disable the action.",
                             "required": false,
                             "default": "null"
                         },
@@ -2735,7 +2735,7 @@
                 "templates/components/DangerZone.html.twig"
             ],
             "source_files_sha256": {
-                "danger-zone/templates/components/DangerZone.html.twig": "e7d2ec6b07e595dc6c2d0676aeb06de8a21c17e5a82789d277bdd0750bc68425"
+                "danger-zone/templates/components/DangerZone.html.twig": "a5b13a953ef8f6f747635cd507a91171efe040c9f4281f93cc2713c5ce77ef0e"
             },
             "interaction": {
                 "controllers": [],
@@ -6589,7 +6589,7 @@
                         {
                             "name": "markAllReadAction",
                             "type": "string|null",
-                            "description": "Same-origin POST route to mark all notifications read (relative or HTTP(S) only); requires `markAllReadToken`.",
+                            "description": "Same-origin POST route to mark all notifications read (relative path only, e.g. `path(...)`); requires `markAllReadToken`.",
                             "required": false,
                             "default": "null"
                         },
@@ -6655,7 +6655,7 @@
                 "templates/components/NotificationCenter.html.twig"
             ],
             "source_files_sha256": {
-                "notification-center/templates/components/NotificationCenter.html.twig": "4be9f43e5f04949875887629750b7b35d1f74a809f882a7636cdfe7515c8cbd9"
+                "notification-center/templates/components/NotificationCenter.html.twig": "3c832c729cdeaad9b0cbaf2d2aa509029af64a957c9971278d45c3826dcc3276"
             },
             "interaction": {
                 "controllers": [],
@@ -6997,7 +6997,7 @@
                         {
                             "name": "dismissAction",
                             "type": "string|null",
-                            "description": "Optional same-origin POST route to dismiss the checklist (relative or HTTP(S) only); requires `dismissToken`.",
+                            "description": "Optional same-origin POST route to dismiss the checklist (relative path only, e.g. `path(...)`); requires `dismissToken`.",
                             "required": false,
                             "default": "null"
                         },
@@ -7030,7 +7030,7 @@
                 "templates/components/OnboardingChecklist.html.twig"
             ],
             "source_files_sha256": {
-                "onboarding-checklist/templates/components/OnboardingChecklist.html.twig": "202980d0ae2ed86c5c6e02e6a90a7ba5215a0878ac4eb85e735d2a29d018c5e0"
+                "onboarding-checklist/templates/components/OnboardingChecklist.html.twig": "25e1969a20231e291314b53159d2a478a876a3919ac687cfac614abce5a1ec61"
             },
             "interaction": {
                 "controllers": [],
@@ -7430,7 +7430,7 @@
                 "templates/components/PasswordInput.html.twig"
             ],
             "source_files_sha256": {
-                "password-input/assets/controllers/uxor_password_input_controller.js": "c33433e0b50bdc2a1187dbb26cd3e1102ee6358ef7f98640fd5a8286760c1288",
+                "password-input/assets/controllers/uxor_password_input_controller.js": "b6dbc70535bcc5a4f687013f55386ac361d6a84eaaadc25defb548a63b43132d",
                 "password-input/templates/components/PasswordInput.html.twig": "8b0c247e9c940d231916444cc138ebf6fab71699e2177e1ad1e55d4c39163be8"
             },
             "interaction": {
@@ -8831,7 +8831,7 @@
                         {
                             "name": "createAction",
                             "type": "string|null",
-                            "description": "Same-origin POST route creating a new token (relative or HTTP(S) only); requires `createToken`.",
+                            "description": "Same-origin POST route creating a new token (relative path only, e.g. `path(...)`); requires `createToken`.",
                             "required": false,
                             "default": "null"
                         },
@@ -8906,7 +8906,7 @@
                 "templates/components/ApiTokens.html.twig"
             ],
             "source_files_sha256": {
-                "settings-api-tokens/templates/components/ApiTokens.html.twig": "1466b743137ecf4c59a44f0cc8aac7fc99dc92d75646348c815f786418a3179b"
+                "settings-api-tokens/templates/components/ApiTokens.html.twig": "5f94c2133d760422429faa237c0594888847a0bae3b1018bead23ceef828f0b7"
             },
             "interaction": {
                 "controllers": [],
@@ -9022,7 +9022,7 @@
                         {
                             "name": "action",
                             "type": "string|null",
-                            "description": "Same-origin POST route saving the preferences (relative or HTTP(S) only); requires `token`.",
+                            "description": "Same-origin POST route saving the preferences (relative path only, e.g. `path(...)`); requires `token`.",
                             "required": false,
                             "default": "null"
                         },
@@ -9083,7 +9083,7 @@
                 "templates/components/SettingsNotifications.html.twig"
             ],
             "source_files_sha256": {
-                "settings-notifications/templates/components/SettingsNotifications.html.twig": "b48399636b5fc887ae2e22669686e70d07ee69ca568bbafb51303b389fa5f28c"
+                "settings-notifications/templates/components/SettingsNotifications.html.twig": "d60d6557c29581ddb97bbf455bf62631fcd7501d683a3275bddc9785ca839a34"
             },
             "interaction": {
                 "controllers": [],
@@ -10807,7 +10807,7 @@
                         {
                             "name": "inviteAction",
                             "type": "string|null",
-                            "description": "Same-origin POST route for inviting a member (relative or HTTP(S) only); requires `inviteToken`.",
+                            "description": "Same-origin POST route for inviting a member (relative path only, e.g. `path(...)`); requires `inviteToken`.",
                             "required": false,
                             "default": "null"
                         },
@@ -10868,7 +10868,7 @@
                 "templates/components/TeamMembers.html.twig"
             ],
             "source_files_sha256": {
-                "team-members/templates/components/TeamMembers.html.twig": "8fd94e88b46faedd2ad1f6dce7328f64969ab8d9e419dc5caf94ad4c281f7be1"
+                "team-members/templates/components/TeamMembers.html.twig": "9e4b2668d61bb1a9f6f86091e99a5f63d50e3d66d33dc47ba883b9a95796bd8e"
             },
             "interaction": {
                 "controllers": [],
@@ -11503,9 +11503,9 @@
             ],
             "source_files_sha256": {
                 "turbo/assets/controllers/uxor_change_cue_controller.js": "08754c2f09b69e789afd57d04c945a5b1afaf882d16731285b4746402cff1816",
-                "turbo/assets/controllers/uxor_ephemeral_controller.js": "628c3f84d70161278b172d5a3c60284b103f601cef272ad431f22e4fc9c3e62b",
+                "turbo/assets/controllers/uxor_ephemeral_controller.js": "ff54f47b111833cb4ff3a388c8e4b638089de69a7c454b80dcb030ab8a27f8e5",
                 "turbo/assets/lib/uxor-pending.js": "aa700c8b670c1b21a2023d0c79dc9422e3257c75b35aa37d27b30bdf1991967f",
-                "turbo/assets/lib/uxor-turbo.js": "3bf19417f4ce65de287b0e6d14d590a30891b135ddf3f6e4ad43d1d633dc6e2e"
+                "turbo/assets/lib/uxor-turbo.js": "2693ec4cfa591697319520598cddb09d8e4369e834c17d90e1206ff8d88d9802"
             },
             "interaction": {
                 "controllers": [
@@ -11609,7 +11609,7 @@
                         {
                             "name": "logoutAction",
                             "type": "string|null",
-                            "description": "Same-origin POST logout route (relative or HTTP(S) only); requires `logoutToken` to render the sign-out form.",
+                            "description": "Same-origin POST logout route (relative path only, e.g. `path('app_logout')`); requires `logoutToken` to render the sign-out form.",
                             "required": false,
                             "default": "null"
                         },
@@ -11647,7 +11647,7 @@
                 "templates/components/UserMenu.html.twig"
             ],
             "source_files_sha256": {
-                "user-menu/templates/components/UserMenu.html.twig": "829d063c76bf580d2d88c690f3a8496eafa1daf11f956e403350444813d7befb"
+                "user-menu/templates/components/UserMenu.html.twig": "47214746effbf7d39503357413bd5cfab6a90198d47a6606e72d88cd080e4394"
             },
             "interaction": {
                 "controllers": [],
@@ -11760,7 +11760,7 @@
                         {
                             "name": "resendAction",
                             "type": "string|null",
-                            "description": "Same-origin POST route to resend the verification email (relative or HTTP(S) only); requires `resendToken`.",
+                            "description": "Same-origin POST route to resend the verification email (relative path only, e.g. `path(...)`); requires `resendToken`.",
                             "required": false,
                             "default": "null"
                         },
@@ -11816,7 +11816,7 @@
                         {
                             "name": "logoutAction",
                             "type": "string|null",
-                            "description": "Optional same-origin POST logout route (relative or HTTP(S) only); requires `logoutToken`.",
+                            "description": "Optional same-origin POST logout route (relative path only, e.g. `path('app_logout')`); requires `logoutToken`.",
                             "required": false,
                             "default": "null"
                         },
@@ -11849,7 +11849,7 @@
                 "templates/components/VerifyEmail.html.twig"
             ],
             "source_files_sha256": {
-                "verify-email/templates/components/VerifyEmail.html.twig": "931a7ee33448e118f0335a0add9709b84477f053b666ce3f5c5722f76832ac6b"
+                "verify-email/templates/components/VerifyEmail.html.twig": "c3f90c999634c92be806825ef1509e9a8de891895383f6ded8d228115eb9e357"
             },
             "interaction": {
                 "controllers": [],
@@ -11951,8 +11951,8 @@
         },
         "attributes/README.md": {
             "path": "docs/attributes/README.md",
-            "sha256": "f34a6c47655641217ed65c9095f449f3f965c440ec9e0970148260e0fbddd927",
-            "source_sha256": "234605c038a47d59de02dcba04eea797c0d4f4e555038bf6aed0a06dc6c9e1ab",
+            "sha256": "2fd915b61f2b3f121e48dead53a621af3a5eeb55e04577a09054646b72b845c2",
+            "source_sha256": "41e4be5c235762208ff56da6c25376dde4f63164713799315c306e453cb144b3",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/attributes/README.md"
         },
         "autocomplete/README.md": {
@@ -12035,20 +12035,20 @@
         },
         "connected-accounts/README.md": {
             "path": "docs/connected-accounts/README.md",
-            "sha256": "d5c95d36e9ea17a4a4a6ee5aefe8e8f284e0d2e02d90590e6df367a754104761",
-            "source_sha256": "c56dd470d7f0548f2dec898a2d88fbd8dcf3c4d9de94faf1b81520a581f1e178",
+            "sha256": "12f1ae05ff6952c82198e914c24f95737920dde369d0df05dac8fda1ff5e6d5c",
+            "source_sha256": "f07852d782ad48de150b71f3d2e47250e4b3458a4d2534443f9b85f06c578f0b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/connected-accounts/README.md"
         },
         "copy-button/README.md": {
             "path": "docs/copy-button/README.md",
-            "sha256": "e79f434b456417713df2e53f9feac7f4da0150062ef26003d9e9e052aab270d7",
-            "source_sha256": "152ef581021a63442b53a400d825da929bcc98a8bb235d6cb8f64dc9626de115",
+            "sha256": "c2107ac8d5a382d2443d39460a79e6293fb621e1c3606c3b337915c803ce7e0e",
+            "source_sha256": "a634bf31a3b76be2e979afb14499ebb62eb22ae9ba1b71e5f758ccab2a3122db",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/copy-button/README.md"
         },
         "danger-zone/README.md": {
             "path": "docs/danger-zone/README.md",
-            "sha256": "e58dfad73519c302a547ad557bb3951a3bbdef09ba55ad3d59477c519b7972b5",
-            "source_sha256": "b07fe930b10a0acb6653fae02994100046980f7a820ddf4ef2b347497d85e559",
+            "sha256": "93f590acaba9f1350db2dd5f052e51415fa4cb6f2ccaf7e0b06a49415e4d75cd",
+            "source_sha256": "2b2ac07b269bb55751ebb44d16fc10215c6e2b1376e59fadbfa5da8dedadf13f",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/danger-zone/README.md"
         },
         "dashboard-home/README.md": {
@@ -12251,8 +12251,8 @@
         },
         "notification-center/README.md": {
             "path": "docs/notification-center/README.md",
-            "sha256": "ac2cb6af0f7502d5baaed7d4ca8ee0c1e6cb02f2df8eb55fd2665bf29c4d3a32",
-            "source_sha256": "81e148c6f343ea4c150c8505086cee2f432d45ca1deb3dc9faa96d9b44ebc5ff",
+            "sha256": "497cfd094bab78df8d6ac48a647141415a5ea2494de12410ebf096f9b281b934",
+            "source_sha256": "c61fbba356dab97aa65b095118506c026a5ee5a5775b1d118a5d5aa7abe5dfe3",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/notification-center/README.md"
         },
         "oauth-provider-button/README.md": {
@@ -12269,8 +12269,8 @@
         },
         "onboarding-checklist/README.md": {
             "path": "docs/onboarding-checklist/README.md",
-            "sha256": "5697afe251d60f9f5fbfe3e204599d4cd9b2b80b564b9ec42a9e9fd74b8137c1",
-            "source_sha256": "5b0a9d8b6d5374dcb92a91af014114c925668bbe17e55848e57fb9089b29a5d7",
+            "sha256": "b7ef87aee3ab691dad513fe4fdbcec288a94b6650cf295cb4a619ab9d831181a",
+            "source_sha256": "3e6b92f1037b29a354f0975ce206c4891f92ec97ac304f6a168884a1cf60aa9d",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/onboarding-checklist/README.md"
         },
         "page-header/README.md": {
@@ -12287,8 +12287,8 @@
         },
         "password-input/README.md": {
             "path": "docs/password-input/README.md",
-            "sha256": "fa23029101c99398e0beb3583bafe260d0b4369fc8c4345db5f90502944150be",
-            "source_sha256": "d36cb15f81adcf94128a925c8c23aaf874b0ed1b26fd68a9c776fa7aae305a3b",
+            "sha256": "84d47f836609ca876e4637bb0062bb633be1b82be935290f2d0aa9a36cbf370e",
+            "source_sha256": "9bcc34900b08b4f8c2108c57a8dedb28724b4c086dc338a127a79f00897fa8db",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/password-input/README.md"
         },
         "popover/README.md": {
@@ -12353,14 +12353,14 @@
         },
         "settings-api-tokens/README.md": {
             "path": "docs/settings-api-tokens/README.md",
-            "sha256": "a8b4261d10f20f34e2bf878b73474fa2596235cf90f74b845947156f4e8fdad0",
-            "source_sha256": "8516fc80ba6dbdf6a6c00a092c4443296e61487761d9cbc3f5bd9ddc7d334c01",
+            "sha256": "1f11d23e973698b61c31e3839dbdebcf20b0b627c2ae484072a32e6a64f8f409",
+            "source_sha256": "829665acedef17aff4ed304d55fba1ec8930e1608445940118efc2fce807a88d",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-api-tokens/README.md"
         },
         "settings-notifications/README.md": {
             "path": "docs/settings-notifications/README.md",
-            "sha256": "1cd29cf75793d236121c1f9eabe25fb446c93225187025055508451a1acb28be",
-            "source_sha256": "8c1ee347d2e55c1389c15ffc68cd2df8b95203d249b5de5f961923f8d0c49523",
+            "sha256": "33b43bac61107d435d59e8ec4b125a55baf668d7da9dcda2af49a804a84c750d",
+            "source_sha256": "45777b59d81bb9c31ac70e9c37a7f6af4012b78392096387ea1defd93afcd07b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-notifications/README.md"
         },
         "settings-password/README.md": {
@@ -12437,8 +12437,8 @@
         },
         "team-members/README.md": {
             "path": "docs/team-members/README.md",
-            "sha256": "974df4eb39376aad864909ac8476edf2994e8d5c454fa341a3cd70a2c56cb292",
-            "source_sha256": "a1b9653b76cb5eda7e04c94169f0e0ed0f9fe4418bb1e17265a3204f32c23902",
+            "sha256": "6bf8df70427ac14d385b70dfec3d898434e0a1d8155ec1910feb2d1f6aa9796d",
+            "source_sha256": "c20a192cb6e7e2b40a8ad72aa87659eb05ebfb0ddab9a9a010be0d19663fa47a",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/team-members/README.md"
         },
         "textarea/README.md": {
@@ -12479,20 +12479,20 @@
         },
         "turbo/README.md": {
             "path": "docs/turbo/README.md",
-            "sha256": "595b51ab9d38ef4be2c058c6330fc36c84db68c64d403122ec9c28eff6d94113",
-            "source_sha256": "c55c1910e39e4073066b0695c76920d5646de33647130b19e64f771c1cd4cf2a",
+            "sha256": "f03ebcaa40aed5d34472bca37cf6ad3cadc1a6c78b3110c1df570d86cc040db0",
+            "source_sha256": "6f1ab507cb054e0fe9f7ff04a7593be6ee2bba4d9b3c03f6c070129509c1ee0b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/turbo/README.md"
         },
         "user-menu/README.md": {
             "path": "docs/user-menu/README.md",
-            "sha256": "0989f3c5588faa0c833bd1a150d7888fbfa7ed1e05830f1d7fdaec3876e829c4",
-            "source_sha256": "9ccdcbd9cfdea15e39c8d64fd7206fac857d9bec6e313b190ced79490e4bae92",
+            "sha256": "fdad6fcc75e7d792badaaccd4ac1988d6ef8aba515562c48b05d241b2e705447",
+            "source_sha256": "a1dd51f9565d5887c91f272ee0814b9f0c1f1ae043ac8a26472210ed1e493c0f",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/user-menu/README.md"
         },
         "verify-email/README.md": {
             "path": "docs/verify-email/README.md",
-            "sha256": "60bbc555fc490c786ccaa1ccc65dcfa0500b50a3032cc7bf26e4e15e6449218f",
-            "source_sha256": "f5fb76826424d58968dd1b5b9aedfcdca0dc465d979c207b65255079170f3e9f",
+            "sha256": "c72e05487dbf2fe397a4894a1b7bb5883ad1ef751ce5254e810f50d1fd373647",
+            "source_sha256": "90c33d41e953e20d59173bec3de7f9335087c23855370d4ae9d3fc1145f564d9",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/verify-email/README.md"
         }
     }

@@ -30,7 +30,7 @@ php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0
 
 ## Usage
 
-Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal, invitation cancellation) uses a native CSRF-protected POST form whose action must be relative or `http(s)`. Missing actions or tokens, `cannotRemove`, or `:readOnly="true"` disable the action without rendering a form or token.
+Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal, invitation cancellation) uses a native CSRF-protected POST form whose action must be a relative same-origin path (such as `path(...)`). Rejected or missing actions or tokens, `cannotRemove`, or `:readOnly="true"` disable the action without rendering a form or hidden token.
 
 ```twig
 <twig:TeamMembers
@@ -55,7 +55,7 @@ Drops into `layouts/settings.html.twig`. Every mutation (invite, member removal,
 | `members` | `array` | `[]` | Active members: `[{name, email, role, roleVariant?, avatarSrc?, removeAction?, removeToken?, cannotRemove?, cannotRemoveReason?}]`. |
 | `invitations` | `array` | `[]` | Pending invitations: `[{email, role, sentAt?, cancelAction?, cancelToken?}]`. |
 | `roles` | `array` | `[{value: 'member', label: 'Member'}, {value: 'admin', label: 'Admin'}, {value: 'viewer', label: 'Viewer'}]` | Role options offered in the invite form: `[{value, label}]`. |
-| `inviteAction` | `string\|null` | `null` | Same-origin POST route for inviting a member (relative or HTTP(S) only); requires `inviteToken`. |
+| `inviteAction` | `string\|null` | `null` | Same-origin POST route for inviting a member (relative path only, e.g. `path(...)`); requires `inviteToken`. |
 | `inviteToken` | `string\|null` | `null` | CSRF token submitted with the invite POST form. |
 | `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in invite, remove, and cancel POST forms. |
 | `inviteLabel` | `string` | `'Send invite'` | Label of the invite submit button. |

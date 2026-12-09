@@ -46,7 +46,7 @@ Supply a server-generated `action` route and a CSRF `token`. Clicking the danger
 />
 ```
 
-`action` accepts relative or `http(s)` URLs only. When `action` is missing or rejected, when `token` is empty, or when `disabled` is `true`, no form or token renders; the button stays disabled and references `disabledReason` through `aria-describedby`.
+`action` accepts relative same-origin paths only (such as `path(...)`; external, scheme-relative, and backslash URLs are rejected). When `action` is missing or rejected, when `token` is empty, or when `disabled` is `true`, no form or token renders; the button stays disabled and references `disabledReason` through `aria-describedby`.
 
 ## Examples
 
@@ -83,7 +83,7 @@ Use `:disabled="true"` with `disabledReason` when policy blocks deletion (for ex
 | `confirmDescription` | `string` | `'This action cannot be undone. Are you sure you want to proceed?'` | Warning text inside the confirmation dialog. |
 | `confirmLabel` | `string` | `'Delete permanently'` | Submit button label inside the confirmation dialog. |
 | `cancelLabel` | `string` | `'Cancel'` | Cancel button label inside the confirmation dialog. |
-| `action` | `string\|null` | `null` | Same-origin POST route for the destructive action; relative or HTTP(S) only. Absent or unsafe values disable the action. |
+| `action` | `string\|null` | `null` | Same-origin POST route for the destructive action (relative path only, e.g. `path(...)`). Absent or unsafe values omit the form and token and disable the action. |
 | `token` | `string\|null` | `null` | CSRF token submitted with the destructive POST form; omitting it disables the action. |
 | `tokenName` | `string` | `'_token'` | Hidden CSRF input name submitted in the POST form. |
 | `method` | `string\|null` | `null` | Optional HTTP method override submitted as a hidden `_method` input (for example `DELETE`). |
