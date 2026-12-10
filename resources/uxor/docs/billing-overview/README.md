@@ -67,7 +67,7 @@ Drops into `layouts/settings.html.twig` alongside [`settings-profile`](../settin
 | `planName` | `string` | `'Team'` | Name of the active subscription plan. |
 | `planStatus` | `string\|null` | `'Active'` | Optional status badge text (for example `Active` or `Trialing`). |
 | `planStatusVariant` | `'brand'\|'gray'\|'danger'\|'success'\|'warning'` | `'success'` | Color variant of the plan status badge. |
-| `planPrice` | `string\|null` | `null` | Formatted recurring price string (for example ` / month`). |
+| `planPrice` | `string\|null` | `null` | Formatted recurring price string (for example `$49 / month`). |
 | `renewalNote` | `string\|null` | `null` | Billing cycle or next-renewal summary line. |
 | `manageHref` | `string\|null` | `null` | Optional destination link for the billing portal (Stripe/Paddle customer portal); a URL other than relative, http(s), mailto or tel renders `#`. |
 | `manageLabel` | `string` | `'Manage billing'` | Label of the `manageHref` button. |

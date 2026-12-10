@@ -22,21 +22,20 @@ Run `uxor_plan` with the settings blocks your application needs:
 
 ## Shared settings base template
 
-Extend `layouts/settings.html.twig` in `templates/settings/base.html.twig` and declare your `SectionNav` items once (`SectionNav` automatically marks `aria-current="page"` on the active route across Turbo visits):
+Extend `layouts/settings.html.twig` in `templates/settings/base.html.twig` and supply only `<twig:SectionNav:Item>` children in `{% block settings_nav %}` (`layouts/settings.html.twig` already wraps that block inside `<twig:SectionNav>`, which automatically marks `aria-current="page"` on the active route across Turbo visits):
 
 ```twig
 {% extends 'layouts/settings.html.twig' %}
 
 {% block page_title %}Settings{% endblock %}
+{% block settings_nav_label %}Settings sections{% endblock %}
 {% block settings_nav %}
-    <twig:SectionNav label="Settings sections">
-        <twig:SectionNav:Item :href="path('app_settings_profile')">Profile</twig:SectionNav:Item>
-        <twig:SectionNav:Item :href="path('app_settings_password')">Password</twig:SectionNav:Item>
-        <twig:SectionNav:Item :href="path('app_settings_notifications')">Notifications</twig:SectionNav:Item>
-        <twig:SectionNav:Item :href="path('app_settings_team')">Team</twig:SectionNav:Item>
-        <twig:SectionNav:Item :href="path('app_settings_tokens')">API tokens</twig:SectionNav:Item>
-        <twig:SectionNav:Item :href="path('app_settings_billing')">Billing</twig:SectionNav:Item>
-    </twig:SectionNav>
+    <twig:SectionNav:Item :href="path('app_settings_profile')">Profile</twig:SectionNav:Item>
+    <twig:SectionNav:Item :href="path('app_settings_password')">Password</twig:SectionNav:Item>
+    <twig:SectionNav:Item :href="path('app_settings_notifications')">Notifications</twig:SectionNav:Item>
+    <twig:SectionNav:Item :href="path('app_settings_team')">Team</twig:SectionNav:Item>
+    <twig:SectionNav:Item :href="path('app_settings_tokens')">API tokens</twig:SectionNav:Item>
+    <twig:SectionNav:Item :href="path('app_settings_billing')">Billing</twig:SectionNav:Item>
 {% endblock %}
 ```
 

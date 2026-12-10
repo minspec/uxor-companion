@@ -144,6 +144,19 @@ errors clear the status immediately while keeping the last committed rows; row s
 
 Extend `App\UXor\DataTableLive\AbstractLiveDataTable` with `#[AsLiveComponent(template: 'components/DataTableLive.html.twig')]` in your application.
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `search` | `string` | `''` | Writable LiveProp. |
+| `filterValues` | `array<string, string>` | `[]` | The chosen value of each filter, by filter key (not `$filters`: Symfony's property accessor would read the filters() method instead). (writable LiveProp) |
+| `sort` | `string\|null` | `null` | Writable LiveProp. |
+| `direction` | `string` | `'asc'` | Writable LiveProp. |
+| `page` | `int` | `1` | Writable LiveProp. |
+| `pageSize` | `int` | `0` | Writable LiveProp. |
+| `selectedIds` | `list<string>` | `[]` | The ids of the selected rows, on every page; hydrateSelectedIds() bounds what the browser sends. (writable LiveProp) |
+| `tableId` | `string` | `'table'` | The prefix of the rows' element ids, unique on the page. |
+| `label` | `string\|null` | `null` | The table's accessible name, also its caption. |
+| `pendingText` | `string` | `'Updating results…'` | Local status text revealed while a query request exceeds `--uxor-loading-delay`. |
+
 | Block | Description |
 | --- | --- |
 | `cell_` | A cell rendered by the page, named `cell_<column key>`, with `row` the current row; without it, the cell shows `row.<column key>`. |
