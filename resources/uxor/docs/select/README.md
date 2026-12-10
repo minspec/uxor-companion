@@ -17,9 +17,12 @@ A styled native select for choosing from a list of options. Add `multiple` to al
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install select --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=select#recipes). To install `select` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component select --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -73,4 +76,8 @@ For this example, install the [label](../label/README.md) recipe.
 
 ## API Reference
 
-::: api-reference
+### `<twig:Select>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The select options (`<option>` elements). |

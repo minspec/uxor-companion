@@ -8,9 +8,12 @@ The content of a 404 (or any error) page: status, title, explanation and a way b
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install not-found --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=not-found#recipes). To install `not-found` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component not-found --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -33,3 +36,19 @@ For other errors, Symfony renders `templates/bundles/TwigBundle/Exception/error.
     <twig:block name="actions"><twig:Button as="a" href="mailto:support@example.com" variant="outline">Contact support</twig:Button></twig:block>
 </twig:NotFound>
 ```
+
+## API Reference
+
+### `<twig:NotFound>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `int\|string` | `404` | The status code shown above the title. |
+| `title` | `string` | `'Page not found'` | The title, the page's `h1`. |
+| `message` | `string` | `'Sorry, we can’t find the page you’re looking for. It may have moved or never existed.'` | The explanation under the title. |
+| `homeHref` | `string\|null` | `'/'` | The link of the main action. A URL other than relative, http(s), mailto or tel renders `#`. |
+| `homeLabel` | `string` | `'Back to the homepage'` | The label of the main action. |
+
+| Block | Description |
+| --- | --- |
+| `actions` | More actions next to the main one, e.g. a link to support. |

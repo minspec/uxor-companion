@@ -16,9 +16,12 @@ The KBD (Keyboard) component can be used to indicate a textual user input from t
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install kbd --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=kbd#recipes). To install `kbd` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component kbd --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -37,22 +40,22 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
 ```twig {"preview":true}
 <div>
     <twig:Kbd>
-        <twig:ux:icon name="flowbite:caret-up-solid" class="h-3 w-3" aria-hidden="true" />
+        <twig:ux:icon name="lucide:arrow-up" class="h-3 w-3" aria-hidden="true" />
         <span class="sr-only">Arrow key up</span>
     </twig:Kbd>
 
     <twig:Kbd>
-        <twig:ux:icon name="flowbite:caret-down-solid" class="h-3 w-3" aria-hidden="true" />
+        <twig:ux:icon name="lucide:arrow-down" class="h-3 w-3" aria-hidden="true" />
         <span class="sr-only">Arrow key down</span>
     </twig:Kbd>
 
     <twig:Kbd>
-        <twig:ux:icon name="flowbite:caret-left-solid" class="h-3 w-3" aria-hidden="true" />
+        <twig:ux:icon name="lucide:arrow-left" class="h-3 w-3" aria-hidden="true" />
         <span class="sr-only">Arrow key left</span>
     </twig:Kbd>
 
     <twig:Kbd>
-        <twig:ux:icon name="flowbite:caret-right-solid" class="h-3 w-3" aria-hidden="true" />
+        <twig:ux:icon name="lucide:arrow-right" class="h-3 w-3" aria-hidden="true" />
         <span class="sr-only">Arrow key right</span>
     </twig:Kbd>
 </div>
@@ -60,4 +63,8 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
 
 ## API Reference
 
-::: api-reference
+### `<twig:Kbd>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The keyboard key text (e.g., "Ctrl", "⌘", "Enter"). |

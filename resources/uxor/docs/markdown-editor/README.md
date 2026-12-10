@@ -14,9 +14,12 @@ stored Markdown will be printed. CommonMark with strikethrough; raw HTML, images
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install markdown-editor --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=markdown-editor#recipes). To install `markdown-editor` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component markdown-editor --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`
+- **Composer packages:** `league/commonmark:^2.8`, `symfony/form`, `symfony/html-sanitizer`, `symfony/ux-icons`, `symfony/ux-live-component:^3.5`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Then run the `composer require` command `ux:install` prints: `league/commonmark`, `symfony/html-sanitizer` and
 `symfony/ux-live-component` (the preview is a Live Component).
@@ -41,10 +44,10 @@ $builder->add('body', MarkdownType::class, [
 - `getData()` gives the Markdown with Windows line breaks made `\n`, or `null` when blank, so `NotBlank` works.
 - `max_bytes` (default 100000, at most 1000000) and `max_chars` (default 20000) limit the Markdown: longer input is a
   field error, and the content stays as typed.
-- Print stored Markdown with the `flowbite_markdown_html` filter, the same rendering as the preview. Never with `|raw`:
+- Print stored Markdown with the `uxor_markdown_html` filter, the same rendering as the preview. Never with `|raw`:
 
   ```twig
-  <div class="space-y-2">{{ post.body|flowbite_markdown_html }}</div>
+  <div class="space-y-2">{{ post.body|uxor_markdown_html }}</div>
   ```
 
 Outside a form, `<twig:MarkdownEditor id="…" name="…" />` submits its Markdown under `name`; render it with
@@ -53,7 +56,7 @@ it.
 
 - `label` names the textarea when no label points at it; a `FormField`'s label points at it through `id`.
 - `value` is the initial Markdown.
-- `placeholder`, `rows` (8), `maxChars` (the counter), `counterText` (`%count%`, `%max%`), `toolbarLabel`,
+- `placeholder`, `rows` (8), `maxChars` (the counter), `counterText` (`%count%`, `%max%`), `toolbarLabel`, `pendingText`,
   `readonly`, `disabled`.
 - `aria-describedby`, `aria-invalid` and `aria-required` go to the textarea, as on a form control.
 
@@ -61,10 +64,17 @@ it.
 
 The toolbar writes Markdown around the selection (bold, italic, a link with its address selected) or before the
 selected lines (a heading, a bulleted or numbered list; again to remove it). Its edits join the browser's undo history.
-One tab stop: the arrow keys, Home and End move between its buttons.
+Inside an editable textarea, `Cmd/Ctrl+B` (bold), `Cmd/Ctrl+I` (italic) and `Cmd/Ctrl+K` (link) apply the same
+formatting shortcuts. One tab stop: the arrow keys, Home and End move between its buttons.
 
 Write and Preview are tabs: the arrow keys switch between them. Typing sends nothing to the server; opening Preview
-renders the current Markdown on the server.
+renders the current Markdown on the server and reveals the panel via `.uxor-transition-panel` (`--uxor-motion-duration-subtle`,
+instant under `prefers-reduced-motion`) while keeping the header bar height still across phone and desktop widths. When
+a Preview request takes longer than `--uxor-loading-delay`, `uxor-markdown-editor` reveals `pendingText`
+(`Preparing preview…` by default) on its own `.uxor-pending-status` label and announces it politely outside `aria-busy`
+while the draft stays readable; aborted requests and HTTP 5xx errors clear the status and preserve the draft. Before
+Turbo caches the page, the controller saves the current draft and clears pending and panel-entrance state via the
+`turbo` recipe (`assets/lib/uxor-turbo.js` and `assets/lib/uxor-pending.js`, installed with `ux:install markdown-editor`).
 
 ### What is rendered
 
@@ -98,7 +108,7 @@ deeper than 20 levels and more than 500 emphasis markers on a line are kept as t
 ## Security
 
 - The server renders: CommonMark strips raw HTML and refuses unsafe links, and a sanitizer keeps only the table above.
-  The preview and `flowbite_markdown_html` use the same `MarkdownRenderer`.
+  The preview and `uxor_markdown_html` use the same `MarkdownRenderer`.
 
 ## Examples
 
@@ -130,3 +140,9 @@ deeper than 20 levels and more than 500 emphasis markers on a line are kept as t
     <p id="terms" tabindex="-1" class="hidden target:block">Terms of sale: prices include taxes and orders may be returned within 30 days.</p>
 </div>
 ```
+
+## API Reference
+
+### `<twig:MarkdownEditor>`
+
+No declared props or blocks (`templates/components/MarkdownEditor.html.twig`).

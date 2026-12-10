@@ -208,4 +208,65 @@ final class OperationsTest extends TestCase
         $encoded = ResponseEncoder::decode($mate->project());
         self::assertSame(['templates/components/Button.html.twig'], $encoded['untrusted_data']['data']['component_evidence']['files']);
     }
+
+    public function testPlanResolvesTransitiveDependenciesAndDiffsProjectWithoutMutating(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $tester = new CommandTester((new Application($realOps))->find('plan'));
+        self::assertSame(0, $tester->execute([
+            'recipes' => ['danger-zone', 'editor'],
+            '--project-root' => $app,
+            '--format' => 'json',
+        ]));
+        $result = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame('completed', $result['status']);
+        self::assertContains('confirm-dialog', $result['data']['transitive_dependencies']);
+        self::assertContains('dialog', $result['data']['transitive_dependencies']);
+        self::assertContains('@tiptap/core', $result['data']['dependencies']['importmap_missing']);
+        self::assertContains('@import "./uxor-editor.css";', $result['data']['dependencies']['stylesheet_imports_missing']);
+        self::assertTrue($result['data']['dependencies']['icons_lock_recommended']);
+        self::assertContains('<twig:DangerZone>', $result['data']['twig_components']['danger-zone']['components']);
+
+        $mate = new Capabilities($realOps, $app);
+        $matePlan = ResponseEncoder::decode($mate->plan('danger-zone,editor'))['untrusted_data'];
+        self::assertSame($result['data']['all_recipes'], $matePlan['data']['all_recipes']);
+        self::assertSame('completed', $mate->workflowsResource()['status']);
+    }
+
+    public function testPlanUsesConfiguredConsolePathForAllSymfonyCommands(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'paths' => [
+                        'console' => 'tools/symfony-console',
+                    ],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['danger-zone', 'editor']]);
+        self::assertSame('completed', $result['status']);
+        $commands = $result['data']['commands'];
+        $symfonyCommands = array_values(array_filter($commands, static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($symfonyCommands);
+        foreach ($symfonyCommands as $cmd) {
+            self::assertStringStartsWith('php tools/symfony-console ', $cmd);
+            self::assertStringNotContainsString('bin/console', $cmd);
+        }
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' ux:install ')));
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' importmap:require ')));
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_ends_with($cmd, ' ux:icons:lock')));
+    }
 }

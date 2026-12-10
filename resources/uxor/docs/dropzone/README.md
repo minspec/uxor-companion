@@ -12,9 +12,12 @@ File uploads with [Symfony UX Dropzone](https://symfony.com/bundles/ux-dropzone/
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install dropzone --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=dropzone#recipes). To install `dropzone` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component dropzone --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`
+- **Composer packages:** `symfony/ux-dropzone:^3.8`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Then:
 
@@ -48,7 +51,7 @@ app that registers its services otherwise adds it with the `form.type_extension`
 
 ## Usage
 
-`Dropzone` renders UX Dropzone's markup with its controller, and the kit's `dropzone-assist` controller next to it.
+`Dropzone` renders UX Dropzone's markup with its controller, and the kit's `uxor-dropzone-assist` controller next to it.
 `class` goes to the box's wrapper; every other attribute goes to the `<input type="file">`: `id`, `name`, `accept`,
 `required`, `disabled`, `form`, `capture`, `aria-*`, `data-*`. A `data-controller` you pass joins UX Dropzone's on the
 wrapper, where its events are dispatched; your `data-action` and your controller's values, classes, outlets and params
@@ -89,7 +92,7 @@ go there with it, and its target (`data-<controller>-target`) stays on the input
             <img class="size-10 rounded-sm object-cover" alt="" data-dropzone-slot="image">
             <span class="min-w-0 flex-1 text-sm text-heading" data-dropzone-slot="filename"></span>
             <button type="button" class="rounded-base p-1 text-body hover:text-heading" data-dropzone-slot="remove">
-                <twig:ux:icon name="flowbite:close-outline" class="size-5" aria-hidden="true" />
+                <twig:ux:icon name="lucide:x" class="size-5" aria-hidden="true" />
             </button>
         </li>
     </twig:block>
@@ -137,12 +140,12 @@ own `dropzone_preview_item_template` block (a whole `<template>`, as its documen
 theme: rename yours to `dropzone_preview_item` and keep only what is inside its `<template>`.
 
 ```twig
-{# templates/form/theme.html.twig, after form/flowbite_layout.html.twig in twig.form_themes #}
+{# templates/form/theme.html.twig, after form/uxor_layout.html.twig in twig.form_themes #}
 {% block dropzone_preview_item %}
     <li class="flex items-center gap-3">
         <span class="min-w-0 flex-1 text-sm text-heading" data-dropzone-slot="filename"></span>
         <button type="button" class="rounded-base p-1 text-body" data-dropzone-slot="remove">
-            <twig:ux:icon name="flowbite:close-outline" class="size-5" aria-hidden="true" />
+            <twig:ux:icon name="lucide:x" class="size-5" aria-hidden="true" />
         </button>
     </li>
 {% endblock %}
@@ -351,7 +354,7 @@ promoted to history, are answered by the `turbo` recipe's module (`assets/lib/ux
 <div class="w-full max-w-md">
     <twig:FormField for="dropzone-custom" label="Invoice">
         <twig:Dropzone id="dropzone-custom" name="invoice" accept="application/pdf" hint="PDF only">
-            <twig:ux:icon name="flowbite:paper-clip-outline" class="size-8 text-body" aria-hidden="true" />
+            <twig:ux:icon name="lucide:paperclip" class="size-8 text-body" aria-hidden="true" />
             <p class="text-sm text-body"><span class="font-semibold text-heading">Click to upload</span> or drag and drop</p>
         </twig:Dropzone>
     </twig:FormField>
@@ -376,3 +379,21 @@ promoted to history, are answered by the `turbo` recipe's module (`assets/lib/ux
 (`docs/GUIDE.md`, *Security*), and `maxFiles` renders only as digits. The `preview_item` block (and the form theme's
 `dropzone_preview_item`) is your own markup, rendered as you write it; UX Dropzone puts each file's name in it as
 text, never as HTML.
+
+## API Reference
+
+### `<twig:Dropzone>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `multiple` | `boolean` | `false` | Whether several files can be chosen: they add up across picks, and each one gets its own Remove button. |
+| `placeholder` | `string\|false\|null` | `'Drag and drop or browse'` | The main line of the box; false, null or an empty string shows none. |
+| `hint` | `string\|null` | `null` | A second, smaller line, such as "PNG or JPG, up to 2 MB"; the file input is described by it. |
+| `removeLabel` | `string` | `'Remove'` | The name of the Remove buttons, followed by the file name ("Remove photo.png"). |
+| `reselect` | `string\|null` | `null` | A note in the box, such as a file that was not kept after a form error; the file input is described by it. |
+| `maxFiles` | `int\|null` | `null` | The most files a zone for several files keeps: files over it are left out with `dropzone:reject` (reason `max_files`). Without `multiple` it does nothing. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The inside of the box before a pick, above the hint: the icon and the placeholder, for a custom look. |
+| `preview_item` | One file's preview, for a custom look: one root element, cloned for each picked file; mark its parts with `data-dropzone-slot="image"`, `"filename"` and `"remove"` (UX Dropzone fills them, and names Remove "Remove photo.png"). |

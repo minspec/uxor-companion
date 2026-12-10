@@ -78,7 +78,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertSame($files, $generator->build($this->source));
 
         $index = json_decode($files['index.json'], true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame(2, $index['schema_version']);
+        self::assertSame(3, $index['schema_version']);
         self::assertEqualsCanonicalizing(['repository', 'ref', 'inputs_sha256', 'manifest_sha256', 'license'], array_keys($index['source']));
         self::assertSame('1.4.0', $index['source']['ref']);
         self::assertSame(['button'], array_keys($index['components']));
@@ -522,10 +522,80 @@ final class ReferenceBundleTest extends TestCase
         self::assertSame('kbd/README.md', $component['documentation']);
         self::assertStringContainsString('Kbd', $bundle->document('kbd/README.md')['content']);
 
+        // Schema v3 offline expanded API reference & rich block/primitive metadata.
+        $blocks = $bundle->catalog(type: 'block', limit: 50);
+        self::assertGreaterThanOrEqual(24, $blocks['total']);
+        self::assertContains('resource-index', array_column($blocks['items'], 'name'));
+        self::assertContains('billing-overview', array_column($blocks['items'], 'name'));
+
+        $interactive = $bundle->catalog(interactive: true, limit: 50);
+        self::assertContains('command-palette', array_column($interactive['items'], 'name'));
+        self::assertNotContains('kbd', array_column($interactive['items'], 'name'));
+
+        $resourceIndex = $bundle->component('resource-index');
+        self::assertSame('block', $resourceIndex['type']);
+        self::assertSame('ResourceIndex', $resourceIndex['twig_components'][0]['name']);
+        self::assertNotEmpty($resourceIndex['twig_components'][0]['props']);
+        self::assertNotEmpty($resourceIndex['twig_components'][0]['blocks']);
+        self::assertContains('empty-state', $resourceIndex['resolved_dependencies']['recipes']);
+
+        $readme = $bundle->document('resource-index/README.md')['content'];
+        self::assertStringNotContainsString('::: api-reference', $readme);
+        self::assertStringNotContainsString('::: installation', $readme);
+        self::assertStringContainsString('### `<twig:ResourceIndex>`', $readme);
+        self::assertStringContainsString('php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:', $readme);
+
+        // Expression defaults (such as random()) stay optional with default_generated: true, not required.
+        $passwordInput = $bundle->component('password-input');
+        $passwordProps = array_column($passwordInput['twig_components'][0]['props'], null, 'name');
+        self::assertFalse($passwordProps['id']['required']);
+        self::assertTrue($passwordProps['id']['default_generated'] ?? false);
+        self::assertStringContainsString('| `id` | `string` | _generated_ |', $bundle->document('password-input/README.md')['content']);
+
+        $accordion = $bundle->component('accordion');
+        $accordionProps = array_column($accordion['twig_components'][0]['props'], null, 'name');
+        self::assertFalse($accordionProps['idPrefix']['required']);
+        self::assertTrue($accordionProps['idPrefix']['default_generated'] ?? false);
+        self::assertContains('twig/extra-bundle', $accordion['manifest']['dependencies']['composer']);
+        self::assertContains('symfony/ux-icons', $accordion['manifest']['dependencies']['composer']);
+        self::assertNotContains('symfony/ux-icons:^2.20', $accordion['manifest']['dependencies']['composer']);
+
+        // App-bound Live Component base templates stay separate from directly callable twig_components.
+        $dataTableLive = $bundle->component('data-table-live');
+        self::assertSame([], $dataTableLive['twig_components']);
+        self::assertSame('templates/components/DataTableLive.html.twig', $dataTableLive['app_templates'][0]['template'] ?? null);
+        self::assertSame('live-component-base', $dataTableLive['app_templates'][0]['kind'] ?? null);
+        self::assertSame('App\\UXor\\DataTableLive\\AbstractLiveDataTable', $dataTableLive['app_templates'][0]['base_class'] ?? null);
+        $markdownEditor = $bundle->component('markdown-editor');
+        self::assertSame(['MarkdownEditor'], array_column($markdownEditor['twig_components'], 'name'));
+        self::assertArrayNotHasKey('app_templates', $markdownEditor);
+
+        $workflows = $bundle->workflows();
+        self::assertGreaterThanOrEqual(6, count($workflows));
+        self::assertContains('crud-resource-screens', array_column($workflows, 'name'));
+        self::assertContains('app-shell-dashboard', array_column($workflows, 'name'));
+
         $workflow = $bundle->workflow('customer-management');
         self::assertStringContainsString('AbstractDataTable', $workflow['content']);
         self::assertStringNotContainsString('uxorscient', $workflow['content']);
         self::assertStringNotContainsString('packages/uxor/dev', $workflow['content']);
+
+        // Every App\UXor\<SubNamespace>\<Class> referenced by a shipped workflow must match a real installed PHP class.
+        $installedClasses = [];
+        foreach ($bundle->components() as $component) {
+            foreach ($component['interaction']['php_classes'] ?? [] as $phpPath) {
+                if (preg_match('#^src/UXor/(.+)\.php$#', (string) $phpPath, $m)) {
+                    $installedClasses['App\\UXor\\'.str_replace('/', '\\', $m[1])] = true;
+                }
+            }
+        }
+        foreach ($workflows as $entry) {
+            $body = $bundle->workflow($entry['name'])['content'];
+            preg_match_all('/\bApp\\\\UXor\\\\[A-Za-z0-9_]+(?:\\\\[A-Za-z0-9_]+)+/', $body, $matches);
+            foreach ($matches[0] as $fqcn) {
+                self::assertArrayHasKey($fqcn, $installedClasses, sprintf('Workflow "%s" references nonexistent class %s', $entry['name'], $fqcn));
+            }
+        }
     }
 
     /**
@@ -589,6 +659,9 @@ final class ReferenceBundleTest extends TestCase
         ];
         foreach ($index['components'] as $name => $component) {
             $inputs[$name.'/manifest.json'] = $component['manifest_sha256'];
+            foreach ($component['source_files_sha256'] ?? [] as $filePath => $fileSha) {
+                $inputs[$filePath] = $fileSha;
+            }
         }
         foreach ($index['documents'] as $path => $document) {
             $inputs[$path] = $document['source_sha256'];

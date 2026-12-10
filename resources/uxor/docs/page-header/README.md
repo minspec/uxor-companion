@@ -15,9 +15,12 @@ For this example, install the [button](../button/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install page-header --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=page-header#recipes). To install `page-header` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component page-header --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -31,3 +34,17 @@ For this example, install the [breadcrumb](../breadcrumb/README.md) recipe.
 ```
 
 The `layouts` recipe's `app.html.twig` renders a `PageHeader` from its `page_title`, `page_description`, `page_before` and `page_actions` blocks: pages that extend it fill those blocks instead.
+
+## API Reference
+
+### `<twig:PageHeader>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | _required_ | The page title, rendered as the page's `h1`. |
+| `description` | `string\|null` | `null` | A line describing the page. |
+
+| Block | Description |
+| --- | --- |
+| `before` | Content above the title, typically a `Breadcrumb`. |
+| `actions` | The page's actions, typically buttons. |

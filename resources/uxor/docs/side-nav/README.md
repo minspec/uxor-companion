@@ -13,11 +13,11 @@ A multi-level navigation tree: links grouped in branches that open and close, at
     <nav aria-label="Documentation">
         <twig:SideNav label="Documentation" storageKey="side-nav-preview">
             <twig:SideNav:Item href="#overview">
-                <twig:block name="icon"><twig:ux:icon name="flowbite:chart-pie-outline" class="size-5" /></twig:block>
+                <twig:block name="icon"><twig:ux:icon name="lucide:chart-pie" class="size-5" /></twig:block>
                 Overview
             </twig:SideNav:Item>
             <twig:SideNav:Branch label="Guides">
-                <twig:block name="icon"><twig:ux:icon name="flowbite:file-code-outline" class="size-5" /></twig:block>
+                <twig:block name="icon"><twig:ux:icon name="lucide:file-code" class="size-5" /></twig:block>
                 <twig:SideNav:Item href="#installation">Installation</twig:SideNav:Item>
                 <twig:SideNav:Branch label="Forms">
                     <twig:SideNav:Item href="#fields" :active="true">Fields</twig:SideNav:Item>
@@ -25,7 +25,7 @@ A multi-level navigation tree: links grouped in branches that open and close, at
                 </twig:SideNav:Branch>
             </twig:SideNav:Branch>
             <twig:SideNav:Branch label="Reference">
-                <twig:block name="icon"><twig:ux:icon name="flowbite:list-outline" class="size-5" /></twig:block>
+                <twig:block name="icon"><twig:ux:icon name="lucide:list" class="size-5" /></twig:block>
                 <twig:SideNav:Item href="#components">Components</twig:SideNav:Item>
                 <twig:SideNav:Item href="#controllers">Controllers</twig:SideNav:Item>
             </twig:SideNav:Branch>
@@ -36,9 +36,12 @@ A multi-level navigation tree: links grouped in branches that open and close, at
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install side-nav --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=side-nav#recipes). To install `side-nav` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component side-nav --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `navigation`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -48,11 +51,11 @@ Use your application’s route names for the `path()` calls and matching `route`
 <nav aria-label="Main">
     <twig:SideNav label="Main" storageKey="main-nav">
         <twig:SideNav:Item href="{{ path('app_dashboard') }}" route="app_dashboard">
-            <twig:block name="icon"><twig:ux:icon name="flowbite:chart-pie-outline" class="size-5" /></twig:block>
+            <twig:block name="icon"><twig:ux:icon name="lucide:chart-pie" class="size-5" /></twig:block>
             Dashboard
         </twig:SideNav:Item>
         <twig:SideNav:Branch label="Orders">
-            <twig:block name="icon"><twig:ux:icon name="flowbite:cart-outline" class="size-5" /></twig:block>
+            <twig:block name="icon"><twig:ux:icon name="lucide:shopping-cart" class="size-5" /></twig:block>
             <twig:SideNav:Item href="{{ path('app_orders') }}" route="app_orders">All orders</twig:SideNav:Item>
             <twig:SideNav:Branch label="Returns">
                 <twig:SideNav:Item href="{{ path('app_returns_open') }}" route="app_returns_open">Open</twig:SideNav:Item>
@@ -87,7 +90,7 @@ Use your application’s route names for the `path()` calls and matching `route`
   link, or opens or closes a branch. A click on a branch's row opens or closes it, and so does assistive technology's
   click on the branch (a TalkBack double-tap, a speech command); a click beside its children does nothing.
 - **Turbo:** the tree works on every page or inside a `data-turbo-permanent` element; such an element needs an `id`.
-- **Motion:** a branch's chevron turns with a transform transition, which stops under `prefers-reduced-motion`.
+- **Motion:** a branch's chevron turns with a transform transition (`--uxor-motion-duration-normal`) and its branch list fades in (`opacity`, `--uxor-motion-duration-fast`); both stop under `prefers-reduced-motion`.
 
 ### In a sidebar
 
@@ -109,3 +112,42 @@ page, tree included; or render the same tree, with the same `storageKey`, in a
 
 Marking the current item is the `navigation` recipe's module (`assets/lib/uxor-navigation.js`), which
 `ux:install side-nav` installs with it.
+
+## API Reference
+
+### `<twig:SideNav>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `'Navigation'` | The accessible name of the tree. |
+| `storageKey` | `string\|null` | `'side-nav'` | The `sessionStorage` key of the branches' open state, kept across Turbo visits; null keeps it in the page only. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The tree: `SideNav:Item` links and `SideNav:Branch`es holding more of them, at any depth. |
+
+### `<twig:SideNav:Branch>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | _required_ | The branch's label, also its accessible name. |
+| `name` | `string\|null` | `null` | The name its open state is saved under, unique among its sibling branches; defaults to the label. |
+| `open` | `boolean` | `false` | Whether the branch renders open; a branch holding the current page (`aria-current="page"`) renders open anyway, and the controller then restores the state saved during the visit. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The branch's children: `SideNav:Item`s and nested `SideNav:Branch`es. |
+| `icon` | The branch's icon, kept visible when a `Sidebar` around the tree is collapsed. |
+
+### `<twig:SideNav:Item>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | _required_ | The link. A URL other than relative, http(s), mailto or tel renders `#`. |
+| `route` | `string\|null` | `null` | A route name: the item is the current page when it is the current route (`app.current_route`), and its branches render open. |
+| `active` | `boolean\|null` | `null` | Forces the current-page state; when null, `route` or the controller (on the current URL) decide. |
+
+| Block | Description |
+| --- | --- |
+| `icon` | The item's icon, kept visible when a `Sidebar` around the tree is collapsed. |
+| `content` | The item's label. |

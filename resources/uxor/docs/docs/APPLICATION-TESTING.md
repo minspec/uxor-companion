@@ -2,7 +2,8 @@
 
 Choose one real page in your Symfony application and the result a user should see. Use the app's existing
 checks, or exercise the page in a browser. The same approach works with recipes installed directly through
-Symfony UX Toolkit and with the optional UXor Composer development package.
+Symfony UX Toolkit and with the optional [`xormania/uxor`](../INSTALL.md#optional-companion-packages) Composer
+companion package.
 
 ## Select the application and contract
 
@@ -11,7 +12,7 @@ Identify the checkout, its native or container PHP invocation and the served URL
 release or revision from the project's installation history. If that history is unavailable, report the recipe revision
 as unknown.
 
-With the development package installed, run these read-only checks from the app's root in its PHP environment.
+With the optional `xormania/uxor` companion package installed, run these read-only checks from the app's root in its PHP environment.
 This example checks an app that uses the modal recipe.
 
 ```sh
@@ -23,7 +24,6 @@ Confirm `data.root` in the inspection result. Read the doctor's individual `data
 in the conventional asset layout gives you a file to inspect. If the app uses its own asset layout, select
 `--asset-profile=custom` and check registration in that pipeline. The doctor can return exit code 2 for failing
 or incomplete checks. Use a served page to settle runtime findings marked `unknown`.
-[Project evidence and first-setup checks](https://github.com/xormania/uxor/blob/0.3.7/packages/uxor/OPERATIONS.md#project-evidence-and-first-setup-checks).
 
 ## Verify what changed
 
@@ -38,6 +38,13 @@ them. A Frame's new content, a Stream's updated row or a Live Component's render
 operation has finished. Check for failed requests, browser errors and Content Security Policy violations.
 An expected validation response belongs to its invalid-input case.
 
+When verifying `uxor-ephemeral` one-time secrets or `PasswordInput` masking, exercise both Turbo Drive Back/Forward
+and a native full-document navigation (for example via a `data-turbo="false"` link) so browser `bfcache` restoration
+does not bring back secrets or unmasked passwords. When testing CSRF-bearing POST blocks (such as `DangerZone`,
+`UserMenu`, `VerifyEmail`, `ApiTokens`, or `TeamMembers`), account for Symfony's CSRF mode: stateless token IDs need
+`csrf_protection_controller.js` to connect before submitting right after a full page load, whereas session-bound token
+IDs work on the first click without waiting for JavaScript.
+
 For a first installation or a change to runtime dependencies, verify that a separate installation of the app
 with development dependencies omitted can boot and render the selected component. Keep the project's working
 environment intact. The [installation guide](../INSTALL.md) covers missing dependencies and the
@@ -47,17 +54,14 @@ environment intact. The [installation guide](../INSTALL.md) covers missing depen
 
 Start with the first failing response or UI observation. If markup renders but a control does nothing, check the
 installed controller, asset requests and browser console. If the server returned an error, inspect the application's
-logs or the Symfony profile for that request. With the Composer development package installed, run
-`vendor/bin/uxor-browser http://127.0.0.1:8000/` with your page's URL to capture errors, failed requests
-and available profiler tokens. Use your application's Playwright tests to exercise interactions.
-Read either capture through `uxor_browser_diagnostics` or `vendor/bin/uxor browser-diagnostics`,
-then open an available `profileUri` in the Mate environment that served the request.
-[Browser diagnostics and fallback evidence](https://github.com/xormania/uxor/blob/0.3.7/packages/uxor/OPERATIONS.md#browser-diagnostics).
+logs or the Symfony profile for that request. If your project uses the optional
+[`xormania/php-xor`](../INSTALL.md#optional-companion-packages) companion plugin, run
+`vendor/bin/php-xor-browser http://127.0.0.1:8000/` with your page's URL to capture errors, failed requests
+and available profiler tokens, then read the capture through `vendor/bin/php-xor browser-diagnostics` or the
+`php_xor_browser_diagnostics` Mate tool. Use your application's Playwright tests to exercise interactions.
 
 Report the route, runtime, steps, expected result and actual result, including any checks you could not run.
 Review the application diff after a change. Redact sensitive URLs, profiler records and traces before sharing.
-For existing browser tests, the testing reference in UXor's repository has examples of
-[transition completion](https://github.com/xormania/uxor/blob/0.3.7/docs/TESTING.md#wait-for-the-operation-to-complete-not-for-content),
-[history restoration](https://github.com/xormania/uxor/blob/0.3.7/docs/TESTING.md#back-after-the-cache-snapshot),
-[Live Components](https://github.com/xormania/uxor/blob/0.3.7/docs/TESTING.md#live-components) and
-[accessibility](https://github.com/xormania/uxor/blob/0.3.7/docs/TESTING.md#accessibility).
+When writing browser tests for interactive recipes, wait for the operation or transition to complete (such as a
+Frame reload, Stream update, or Live re-render) rather than sleeping, check Back/Forward restoration after
+cache snapshots, and verify keyboard navigation and accessibility in both light and dark themes.

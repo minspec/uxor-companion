@@ -15,9 +15,12 @@ For this example, install the [badge](../badge/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install data-table --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=data-table#recipes). To install `data-table` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component data-table --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `table`, `pagination`, `input`, `select`, `button`, `empty-state`, `turbo`
+- **Composer packages:** `symfony/http-foundation`, `symfony/ux-icons`, `symfony/ux-turbo:^3.5`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Run `ux:install` from your project's root directory: besides its template, this recipe copies PHP classes into
 `src/UXor/DataTable/`, in the `App\UXor\DataTable` namespace. If your project's root namespace is not
@@ -162,11 +165,30 @@ toolbar and the pager wrap, and a table wider than the screen scrolls sideways i
 
 The search, filters and page size apply when the form is submitted (the Apply button, or Enter in the search field).
 After Back or Forward, the form shows the state of the URL on screen, never an edit made before leaving: its
-`data-table` controller resets the fields to the values the server rendered when a copy Turbo restores connects.
+`uxor-data-table` controller resets the fields to the values the server rendered when a copy Turbo restores connects.
 Back or Forward cancels a pending change when history navigation starts. Even if a page link has already changed
 the URL and its frame is still rendering, the rows and controls match the history entry you chose.
 
-Changing the search, a filter, the sort or the page size goes back to the first page.
+Changing the search, a filter, the sort or the page size goes back to the first page. While a frame update takes longer
+than `--uxor-loading-delay` (`200ms` by default in `theme`), the table keeps the current rows and controls at full
+contrast, reveals its own `pendingText` label (`Updating results…` by default) via `.uxor-pending-status` without
+affecting nested components, and announces the wait politely outside `aria-busy`; fast responses show no loader and
+aborted requests clear the status immediately.
 
 Whether a `turbo:before-cache` comes from a frame visit promoted to history (nothing is cancelled then) is answered by
 the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), which `ux:install data-table` installs with it.
+
+## API Reference
+
+### `<twig:DataTable>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `App\UXor\DataTable\DataTableView` | _required_ | What to render: `$table->handleRequest($request)`. |
+| `id` | `string` | _required_ | The id of the table's Turbo Frame, unique on the page; it also prefixes the rows' ids. |
+| `label` | `string\|null` | `null` | The table's accessible name, also shown as its caption. |
+| `pendingText` | `string` | `'Updating results…'` | Local status text revealed while a frame request exceeds `--uxor-loading-delay`. |
+
+| Block | Description |
+| --- | --- |
+| `cell_` | A cell rendered by the page, named `cell_<column key>`, with `row` the current row; without it, the cell shows `row.<column key>`. |

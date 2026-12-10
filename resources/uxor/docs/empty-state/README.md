@@ -14,15 +14,32 @@ For this example, install the [button](../button/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install empty-state --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=empty-state#recipes). To install `empty-state` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component empty-state --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
 ```twig
 <twig:EmptyState title="Nothing here" description="Optional hint">
-    <twig:block name="icon"><twig:ux:icon name="flowbite:inbox-outline" class="size-6" aria-hidden="true" /></twig:block>
+    <twig:block name="icon"><twig:ux:icon name="lucide:inbox" class="size-6" aria-hidden="true" /></twig:block>
     <twig:block name="actions">…</twig:block>
 </twig:EmptyState>
 ```
+
+## API Reference
+
+### `<twig:EmptyState>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | _required_ | The headline saying what is empty. |
+| `description` | `string\|null` | `null` | What to do about it. |
+
+| Block | Description |
+| --- | --- |
+| `icon` | An icon illustrating the empty content. |
+| `actions` | The actions leading out of the empty state, typically a button. |

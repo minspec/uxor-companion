@@ -8,9 +8,12 @@ The `data-table` recipe as a Live Component: search while typing, filters, sorta
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install data-table-live --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=data-table-live#recipes). To install `data-table-live` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component data-table-live --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`, `data-table`, `empty-state`, `pagination`, `table`, `turbo`
+- **Composer packages:** `symfony/ux-live-component:^3.5`, `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Run `ux:install` from your project's root directory: this recipe copies `AbstractLiveDataTable` into
 `src/UXor/DataTableLive/` (namespace `App\UXor\DataTableLive`), and installs the `data-table` recipe,
@@ -115,7 +118,7 @@ The search, filters, sort, page and page size are in the URL, with the parameter
 without adding a history entry: Back leaves the page, and coming back, or reloading, or opening a copied URL, shows
 the same state, in every field too: a search typed and not yet sent when the page was left is not shown (the live
 controller sets the fields from the component's state as it connects). The selection is not in the URL: leaving the
-page drops it, so Back and Forward show no row selected (the recipe's `data-table-live` controller clears the
+page drops it, so Back and Forward show no row selected (the recipe's `uxor-data-table-live` controller clears the
 selection of the copy Turbo shows, through the table's `clearSelection` action). For Back and Forward through every
 state, use the `data-table` recipe in its Turbo Frame.
 
@@ -128,4 +131,20 @@ at once. Turbo 8's refresh with morphing is not supported.
 
 Whether a `turbo:before-cache` leaves the table as it is (a frame visit promoted to history, a `data-turbo-permanent`
 element) is answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), which `ux:install
-data-table-live` installs with it.
+data-table-live` installs with it. While a query update (`search`, filters, page size, or any Live action listed in
+`data-uxor-data-table-live-query-actions-value`, defaulting to `["sortBy","goTo"]`) takes longer than
+`--uxor-loading-delay`, `uxor-data-table-live` toggles `data-uxor-pending` directly on the table's own
+`.uxor-pending-status` label to reveal `pendingText` (`Updating results…` by default) and announce it politely outside
+`aria-busy` without dimming the rows, including when clearing a filter from zero rows. Aborted requests and HTTP 5xx
+errors clear the status immediately while keeping the last committed rows; row selection stays quiet.
+
+## API Reference
+
+### App-bound template: `templates/components/DataTableLive.html.twig`
+
+Extend `App\UXor\DataTableLive\AbstractLiveDataTable` with `#[AsLiveComponent(template: 'components/DataTableLive.html.twig')]` in your application.
+
+| Block | Description |
+| --- | --- |
+| `cell_` | A cell rendered by the page, named `cell_<column key>`, with `row` the current row; without it, the cell shows `row.<column key>`. |
+| `selection_actions` | The actions on the selected rows, typically buttons calling the table's own #[LiveAction]s. |

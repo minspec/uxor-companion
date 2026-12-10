@@ -16,9 +16,12 @@ Use these responsive card components to show data entries and information to you
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install card --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=card#recipes). To install `card` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component card --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -57,7 +60,7 @@ For this example, install the [button](../button/README.md) recipe and run `comp
     <twig:Card:Footer>
         <twig:Button as="a" href="#">
             Read more
-            <twig:ux:icon name="flowbite:arrow-right-outline" class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true"/>
+            <twig:ux:icon name="lucide:arrow-right" class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true"/>
         </twig:Button>
     </twig:Card:Footer>
 </twig:Card>
@@ -82,7 +85,7 @@ For this example, install the [badge](../badge/README.md) and [button](../button
 
     <twig:Card:Content>
         <twig:Badge border="bordered" class="mb-2">
-            <twig:ux:icon name="flowbite:fire-outline" class="w-3 h-3 me-1" aria-hidden="true"/>
+            <twig:ux:icon name="lucide:flame" class="w-3 h-3 me-1" aria-hidden="true"/>
             Trending
         </twig:Badge>
         <a href="#">
@@ -94,7 +97,7 @@ For this example, install the [badge](../badge/README.md) and [button](../button
     <twig:Card:Footer>
         <twig:Button variant="secondary" as="a" href="#">
             Read more
-            <twig:ux:icon name="flowbite:arrow-right-outline" class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true"/>
+            <twig:ux:icon name="lucide:arrow-right" class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true"/>
         </twig:Button>
     </twig:Card:Footer>
 </twig:Card>
@@ -144,4 +147,36 @@ For this example, install the [button](../button/README.md), [checkbox](../check
 
 ## API Reference
 
-::: api-reference
+### `<twig:Card>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The card content, typically includes `Card:Content` with `Card:Header`, and/or `Card:Footer`. |
+
+### `<twig:Card:Content>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The main content area of the card. |
+
+### `<twig:Card:Footer>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The footer area, typically contains actions or additional information. |
+
+### `<twig:Card:Header>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The header area, typically contains `Card:Title`. |
+
+### `<twig:Card:Title>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `'span'\|'div'\|'p'\|'h1'\|'h2'\|'h3'\|'h4'\|'h5'\|'h6'` | `'span'` | The HTML tag used to render the title; any other value renders a `span`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The title text of the card. |

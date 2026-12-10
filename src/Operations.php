@@ -11,12 +11,13 @@ final class Operations
         private readonly ReferenceBundle $references,
         private readonly ProjectInspector $inspector,
         private readonly ProjectDoctor $doctor,
+        private readonly InstallPlanner $planner = new InstallPlanner(),
     ) {
     }
 
     public static function create(): self
     {
-        return new self(new ReferenceBundle(), new ProjectInspector(), new ProjectDoctor());
+        return new self(new ReferenceBundle(), new ProjectInspector(), new ProjectDoctor(), new InstallPlanner());
     }
 
     public function run(string $operation, array $arguments = []): array
@@ -33,7 +34,7 @@ final class Operations
             $version = class_exists(\Composer\InstalledVersions::class) && \Composer\InstalledVersions::isInstalled('xormania/uxor')
                 ? \Composer\InstalledVersions::getPrettyVersion('xormania/uxor') : null;
             $result['reference'] = ['package' => 'xormania/uxor', 'version' => $version]
-                + ('workflow' === $operation ? ['source_type' => 'uxor-authored'] : ['uxor' => $this->references->metadata()]);
+                + (in_array($operation, ['workflow', 'workflows'], true) ? ['source_type' => 'uxor-authored'] : ['uxor' => $this->references->metadata()]);
             $root = (string) ($arguments['project_root'] ?? '');
             $result['data'] = match ($operation) {
                 'catalog' => $this->references->catalog(
@@ -41,6 +42,9 @@ final class Operations
                     (string) ($arguments['category'] ?? ''),
                     (int) ($arguments['limit'] ?? 10),
                     (int) ($arguments['offset'] ?? 0),
+                    (string) ($arguments['type'] ?? ''),
+                    self::parseOptionalBool($arguments['interactive'] ?? null),
+                    (string) ($arguments['capability'] ?? ''),
                 ),
                 'component' => $this->references->component((string) ($arguments['name'] ?? '')),
                 'reference' => $this->references->document(
@@ -48,14 +52,27 @@ final class Operations
                     (int) ($arguments['offset'] ?? 0),
                     (int) ($arguments['limit'] ?? 12000),
                 ),
+                'workflows' => [
+                    'items' => $this->references->workflows(),
+                ],
                 'workflow' => $this->references->workflow(
                     (string) ($arguments['name'] ?? ''),
                     (int) ($arguments['offset'] ?? 0),
                     (int) ($arguments['limit'] ?? 12000),
                 ),
                 'inspect' => $this->inspector->inspect($root),
-                'doctor' => $this->diagnose($root, (string) ($arguments['component'] ?? ''), (string) ($arguments['asset_profile'] ?? '')),
-                default => throw new \InvalidArgumentException('Unknown operation. Use catalog, component, reference, workflow, inspect, or doctor.'),
+                'plan' => $this->plan(
+                    $root,
+                    $arguments['recipes'] ?? [],
+                    (string) ($arguments['asset_profile'] ?? ''),
+                ),
+                'doctor' => $this->diagnose(
+                    $root,
+                    (string) ($arguments['component'] ?? ''),
+                    (string) ($arguments['asset_profile'] ?? ''),
+                    (bool) ($arguments['all_installed'] ?? false),
+                ),
+                default => throw new \InvalidArgumentException('Unknown operation. Use catalog, component, reference, workflow, inspect, plan, or doctor.'),
             };
             $result['status'] = $result['data']['status'] ?? 'completed';
             $result['changes'] = $result['data']['changes'] ?? [];
@@ -63,6 +80,7 @@ final class Operations
                 'catalog' => sprintf('%d component references match.', $result['data']['total']),
                 'component' => 'UXor component reference loaded; inspect application-owned files before editing.',
                 'reference' => 'Packaged UXor reference loaded.',
+                'workflows' => sprintf('%d UXor-authored workflows available.', count($result['data']['items'])),
                 'workflow' => 'UXor-authored workflow loaded; adapt it to the selected application.',
                 'inspect' => 'Application metadata inspected; runtime behavior remains unverified.',
                 default => 'Operation completed.',
@@ -76,15 +94,38 @@ final class Operations
         return $result;
     }
 
-    private function diagnose(string $root, string $component, string $assetProfile): array
+    /** @param list<string>|string $recipes */
+    private function plan(string $root, array|string $recipes, string $assetProfile): array
+    {
+        $project = $this->inspector->inspect($root);
+        $list = is_array($recipes)
+            ? $recipes
+            : (preg_split('/[\s,]+/', trim($recipes), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+
+        return $this->planner->plan($project, $this->references, $list, $assetProfile);
+    }
+
+    private function diagnose(string $root, string $component, string $assetProfile, bool $allInstalled): array
     {
         $project = $this->inspector->inspect($root);
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
+        if ('' !== $component && $allInstalled) {
+            throw new \InvalidArgumentException('Use either --component or --all-installed, not both.');
+        }
+
         $selected = '' === $component ? null : $this->references->component($component);
-        $findings = $this->doctor->findings($project, $selected, $effectiveProfile);
+        $detectedNames = null;
+        $batch = [];
+        if ($allInstalled) {
+            $detectedNames = $this->doctor->detectInstalledRecipes($project, $this->references->components());
+            foreach ($detectedNames as $name) {
+                $batch[] = $this->references->component($name);
+            }
+        }
+        $findings = $this->doctor->findings($project, $selected, $effectiveProfile, $batch);
         $counts = array_count_values(array_column($findings, 'status'));
 
-        return [
+        $payload = [
             'status' => ($counts['unknown'] ?? 0) > 0 ? 'incomplete' : 'completed',
             'summary' => sprintf('%d failed checks; %d checks need project-specific verification.', $counts['fail'] ?? 0, $counts['unknown'] ?? 0),
             'project' => ['root' => $project['root'], 'php_binary' => $project['php_binary']],
@@ -93,5 +134,31 @@ final class Operations
             'findings' => $findings,
             'counts' => $counts,
         ];
+        if (null !== $detectedNames) {
+            $payload['detected_components'] = $detectedNames;
+            $payload['detection'] = 'heuristic-file-presence';
+        }
+
+        return $payload;
+    }
+
+    private static function parseOptionalBool(mixed $value): ?bool
+    {
+        if (null === $value || '' === $value) {
+            return null;
+        }
+        if (is_bool($value)) {
+            return $value;
+        }
+        if (is_string($value)) {
+            $normalized = strtolower(trim($value));
+            if (in_array($normalized, ['1', 'true', 'yes'], true)) {
+                return true;
+            }
+            if (in_array($normalized, ['0', 'false', 'no'], true)) {
+                return false;
+            }
+        }
+        throw new \InvalidArgumentException('Interactive filter must be true, false, or empty.');
     }
 }

@@ -14,9 +14,12 @@ Use the indicator component to show a number count, account status, or as a load
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install indicator --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=indicator#recipes). To install `indicator` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component indicator --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -38,7 +41,7 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 ```twig {"preview":true}
 <twig:Button class="relative">
-    <twig:ux:icon name="flowbite:inbox-full-outline" class="size-4 me-1.5 -ms-0.5" aria-hidden="true" />
+    <twig:ux:icon name="lucide:mail" class="size-4 me-1.5 -ms-0.5" aria-hidden="true" />
     <span class="sr-only">Notifications</span>
     Messages
     <twig:Indicator variant="danger" size="lg" class="absolute -top-2 -end-2 border-2 border-buffer">8</twig:Indicator>
@@ -47,4 +50,13 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 ## API Reference
 
-::: api-reference
+### `<twig:Indicator>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'brand'\|'gray'\|'danger'\|'success'\|'warning'` | `'brand'` | The visual style variant. |
+| `size` | `'default'\|'lg'` | `'default'` | The badge size. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The value. |

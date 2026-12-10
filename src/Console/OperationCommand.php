@@ -21,25 +21,29 @@ final class OperationCommand extends Command
     protected function configure(): void
     {
         $this->setDescription(match ($this->operation) {
-            'catalog' => 'Find UXor component references.',
-            'component' => 'Describe one component reference.',
+            'catalog' => 'Find UXor component and block references.',
+            'component' => 'Describe one component or block reference.',
             'reference' => 'Read a packaged UXor document.',
             'workflow' => 'Read a practical UXor-authored application workflow.',
             'inspect' => 'Inspect the selected application metadata and extra.uxor configuration.',
-            'doctor' => 'Check UXor runtime dependencies, selected component wiring and runtime unknowns.',
+            'plan' => 'Resolve transitive dependencies and exact install commands for requested UXor recipes/blocks.',
+            'doctor' => 'Check UXor runtime dependencies, component wiring and runtime unknowns.',
         })->addOption('format', null, InputOption::VALUE_REQUIRED, 'text or json', 'text');
 
-        if (in_array($this->operation, ['inspect', 'doctor'], true)) {
+        if (in_array($this->operation, ['inspect', 'plan', 'doctor'], true)) {
             $this->addOption('project-root', null, InputOption::VALUE_REQUIRED, 'Explicit application directory; defaults to current directory', getcwd());
         }
         if ('catalog' === $this->operation) {
-            $this->addOption('query', null, InputOption::VALUE_REQUIRED, 'Component name or intent', '')
+            $this->addOption('query', null, InputOption::VALUE_REQUIRED, 'Component/block name, Twig tag, or intent', '')
                 ->addOption('category', null, InputOption::VALUE_REQUIRED, 'Exact category filter', '')
+                ->addOption('type', null, InputOption::VALUE_REQUIRED, 'Recipe type filter: component or block', '')
+                ->addOption('interactive', null, InputOption::VALUE_REQUIRED, 'Filter Stimulus-interactive recipes: true or false', '')
+                ->addOption('capability', null, InputOption::VALUE_REQUIRED, 'Capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets)', '')
                 ->addOption('limit', null, InputOption::VALUE_REQUIRED, 'Result limit (1–50)', 10)
                 ->addOption('offset', null, InputOption::VALUE_REQUIRED, 'Result offset', 0);
         }
         if ('component' === $this->operation) {
-            $this->addArgument('name', InputArgument::OPTIONAL, 'Exact component name');
+            $this->addArgument('name', InputArgument::OPTIONAL, 'Exact component or block name');
         }
         if ('reference' === $this->operation) {
             $this->addArgument('path', InputArgument::OPTIONAL, 'Indexed document key, e.g. INSTALL.md')
@@ -47,12 +51,17 @@ final class OperationCommand extends Command
                 ->addOption('limit', null, InputOption::VALUE_REQUIRED, 'Byte limit (1–24000)', 12000);
         }
         if ('workflow' === $this->operation) {
-            $this->addArgument('name', InputArgument::OPTIONAL, 'Known workflow name: customer-management')
+            $this->addArgument('name', InputArgument::OPTIONAL, 'Workflow name (e.g. customer-management, crud-resource-screens, app-shell-dashboard)')
                 ->addOption('offset', null, InputOption::VALUE_REQUIRED, 'Byte offset', 0)
                 ->addOption('limit', null, InputOption::VALUE_REQUIRED, 'Byte limit (1–24000)', 12000);
         }
+        if ('plan' === $this->operation) {
+            $this->addArgument('recipes', InputArgument::IS_ARRAY | InputArgument::OPTIONAL, 'One or more UXor recipe or block names to plan')
+                ->addOption('asset-profile', null, InputOption::VALUE_REQUIRED, 'auto, assetmapper, or custom (defaults to extra.uxor.asset-profile)', '');
+        }
         if ('doctor' === $this->operation) {
             $this->addOption('component', null, InputOption::VALUE_REQUIRED, 'Installed component to check against its reference requirements', '')
+                ->addOption('all-installed', null, InputOption::VALUE_NONE, 'Heuristically detect all installed UXor recipes and check wiring for each')
                 ->addOption('asset-profile', null, InputOption::VALUE_REQUIRED, 'auto, assetmapper, or custom (defaults to extra.uxor.asset-profile)', '');
         }
     }
@@ -60,12 +69,12 @@ final class OperationCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $arguments = [];
-        foreach (['project-root', 'query', 'category', 'limit', 'offset', 'component', 'asset-profile'] as $name) {
+        foreach (['project-root', 'query', 'category', 'type', 'interactive', 'capability', 'limit', 'offset', 'component', 'all-installed', 'asset-profile'] as $name) {
             if ($this->getDefinition()->hasOption($name)) {
                 $arguments[str_replace('-', '_', $name)] = $input->getOption($name);
             }
         }
-        foreach (['name', 'path'] as $name) {
+        foreach (['name', 'path', 'recipes'] as $name) {
             if ($this->getDefinition()->hasArgument($name)) {
                 $arguments[$name] = $input->getArgument($name);
             }

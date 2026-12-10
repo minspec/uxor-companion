@@ -30,9 +30,12 @@ For this example, install the [button](../button/README.md), [input](../input/RE
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install popover --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=popover#recipes). To install `popover` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component popover --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `floating`, `turbo`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -62,8 +65,8 @@ For this example, install the [button](../button/README.md) recipe.
 - Popovers with the same `name` close each other.
 - `open` renders it open, without taking the focus.
 - `Popover:Content` takes `label` for the dialog's name; without it, the trigger's text names it.
-- Before moving the focus, the popover dispatches a cancelable `popover:focus` event: a controller of yours that
-  places the focus itself (`data-action="popover:focus->picker#focusDay"`) cancels it, and the popover stays open.
+- Before moving the focus, the popover dispatches a cancelable `uxor-popover:focus` event: a controller of yours that
+  places the focus itself (`data-action="uxor-popover:focus->picker#focusDay"`) cancels it, and the popover stays open.
 
 Popover or dropdown: use `dropdown` for a menu of actions (`role="menu"`, arrow keys between items), `popover` for
 anything else next to a control.
@@ -135,3 +138,35 @@ For this example, install the [button](../button/README.md) recipe.
 
 Built from the `popover` recipe of the Symfony UX Toolkit shadcn kit (3.5.1, MIT), with this kit's colors and its
 shared positioning (the `floating` recipe).
+
+## API Reference
+
+### `<twig:Popover>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _generated_ | Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames. |
+| `name` | `string\|null` | `null` | A group name: opening a popover closes the open popovers of the same group. |
+| `open` | `boolean` | `false` | Whether the popover is open on render (it does not take the focus then). |
+| `placement` | `'bottom'\|'top'\|'left'\|'right'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'\|'left-start'\|'left-end'\|'right-start'\|'right-end'` | `'bottom'` | Where the content opens; it flips to the opposite side when it does not fit, and shifts along the trigger to stay in the viewport. |
+| `offsetDistance` | `int` | `8` | The gap between the trigger and the content, in pixels. |
+
+| Block | Description |
+| --- | --- |
+| `content` | A `Popover:Trigger` and a `Popover:Content`. |
+
+### `<twig:Popover:Content>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string\|null` | `null` | The dialog's accessible name. Without it, the trigger's text names the dialog. |
+
+| Block | Description |
+| --- | --- |
+| `content` | What the popover shows: text, links, a small form. |
+
+### `<twig:Popover:Trigger>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The element opening the popover, usually a `Button` given `{{ ...popover_trigger_attrs }}`. |

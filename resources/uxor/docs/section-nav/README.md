@@ -19,9 +19,12 @@ Vertical tabs that navigate: one link per page of a group of pages (settings, an
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install section-nav --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=section-nav#recipes). To install `section-nav` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component section-nav --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `navigation`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -71,3 +74,28 @@ The `layouts` recipe's `settings.html.twig` renders one: fill its `settings_nav`
 
 Marking the current section and giving the links their rendered `aria-current` back on disconnect are the `navigation`
 recipe's module (`assets/lib/uxor-navigation.js`), which `ux:install section-nav` installs with it.
+
+## API Reference
+
+### `<twig:SectionNav>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `'Sections'` | The accessible name of the navigation landmark. |
+| `orientation` | `'responsive'\|'vertical'\|'horizontal'` | `'responsive'` | A strip that scrolls sideways below the `lg` breakpoint and a column from it, always a column, or always a strip. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The sections: one `SectionNav:Item` link per page. |
+
+### `<twig:SectionNav:Item>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | _required_ | The section's page. A URL other than relative, http(s), mailto or tel renders `#`. |
+| `route` | `string\|null` | `null` | A route name: the item is the current section when it is the current route (`app.current_route`). |
+| `active` | `boolean\|null` | `null` | Forces the current-section state; when null, `route` decides, or without `route` the controller (on the current URL's path). |
+
+| Block | Description |
+| --- | --- |
+| `content` | The section's name. |

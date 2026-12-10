@@ -4,9 +4,12 @@ Page layouts to extend: an app shell with sidebar, navbar with its menu, and mob
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install layouts --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=layouts#recipes). To install `layouts` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component layouts --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `theme-toggle`, `toast`, `sidebar`, `navbar`, `page-header`, `section-nav`, `mobile-nav`, `nav-menu`, `turbo`
+- **Composer packages:** `symfony/asset-mapper`, `symfony/ux-turbo:^3.5`
 
 ## Usage
 
@@ -48,7 +51,7 @@ Fill `settings_nav` with one `SectionNav:Item` per settings page (the `section-n
 {% endblock %}
 ```
 
-Flash messages added with `$this->addFlash('success', '…')` (also `warning`, `danger`, anything else as `info`) appear as toasts on the next page, whatever its layout, Turbo visit or not.
+Flash messages added with `$this->addFlash('success', '…')` (also `warning`, `danger`, anything else as `info`) appear as toasts on the next page, whatever its layout, Turbo visit or not. Because `base.html.twig` drains **every** key in `app.flashes` inside `block toasts` before `block body` renders, custom flash keys or one-time secrets should be stored in a dedicated session attribute popped in the controller (or handled by overriding `block toasts`) rather than placed in the flash bag.
 
 ## Page transitions
 
@@ -68,7 +71,7 @@ customize the entrance.
 
 ## Back and forms
 
-`base.html.twig` puts `data-controller="form-reset"` on `<body>`. After Back and Forward, Turbo shows the copy of the
+`base.html.twig` puts `data-controller="uxor-form-reset"` on `<body>`. After Back and Forward, Turbo shows the copy of the
 page it cached, with the fields as the user left them. The controller applies the kit's rule to every form of the page:
 
 - a GET form reflects the URL, so it goes back to the values the server rendered (`form.reset()`);
@@ -79,7 +82,7 @@ focus is inside it (text typed before the page's scripts ran) and inside a `data
 `data-table` search form resets itself as well, so a table works without this recipe. In a layout of your own, put
 the same attribute on `<body>`.
 
-`form-reset` leaves a form inside a `data-turbo-permanent` element alone with the check of the `turbo` recipe's module
+`uxor-form-reset` leaves a form inside a `data-turbo-permanent` element alone with the check of the `turbo` recipe's module
 (`assets/lib/uxor-turbo.js`), which `ux:install layouts` installs with it.
 
 ## Content Security Policy

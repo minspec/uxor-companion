@@ -10,13 +10,16 @@ A profile settings card: avatar, name and a Symfony form rendered through the fo
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install settings-profile --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=settings-profile#recipes). To install `settings-profile` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component settings-profile --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `card`, `avatar`, `button`, `form-theme`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-`SettingsProfile` applies the form theme (`form/flowbite_layout.html.twig`, from the `form-theme` recipe) to its own form, so you do not need a `twig.form_themes` setting. It renders every field of the form, so `ProfileType`, your own form type, decides the fields (for example `name` and `email`).
+`SettingsProfile` applies the form theme (`form/uxor_layout.html.twig`, from the `form-theme` recipe) to its own form, so you do not need a `twig.form_themes` setting. It renders every field of the form, so `ProfileType`, your own form type, decides the fields (for example `name` and `email`).
 
 ```php
 // src/Controller/SettingsController.php
@@ -52,3 +55,17 @@ The page below extends the `layouts` recipe's `settings.html.twig` (`ux:install 
 ```
 
 Without `avatarSrc`, the avatar shows the initials of `name`.
+
+## API Reference
+
+### `<twig:SettingsProfile>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `Symfony\Component\Form\FormView` | _required_ | The profile form; every field renders through the form theme. |
+| `name` | `string` | _required_ | The name shown next to the avatar. |
+| `email` | `string\|null` | `null` | The email shown under the name. |
+| `avatarSrc` | `string\|null` | `null` | The avatar image; without one, the initials of the name. |
+| `title` | `string` | `'Profile'` | The card title. |
+| `description` | `string` | `'This information appears on your public profile.'` | The line under the title. |
+| `submitLabel` | `string` | `'Save changes'` | The label of the submit button. |

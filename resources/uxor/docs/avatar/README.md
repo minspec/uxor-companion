@@ -5,11 +5,11 @@ Use the avatar component to show a visual representation of a user profile using
 ```twig {"preview":true}
 <div class="flex items-center justify-center gap-4">
     <twig:Avatar>
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Default avatar" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Default avatar" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar shape="rounded">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Rounded avatar" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Rounded avatar" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
 </div>
@@ -17,9 +17,12 @@ Use the avatar component to show a visual representation of a user profile using
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install avatar --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=avatar#recipes). To install `avatar` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component avatar --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`, `symfony/ux-icons`
 
 ## Usage
 
@@ -45,11 +48,11 @@ Apply a border around the avatar component you can use the `ring-{color}` class 
 ```twig {"preview":true}
 <div class="flex items-center justify-center gap-4">
     <twig:Avatar border="bordered">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Bordered avatar" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Bordered avatar" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar border="bordered" shape="rounded">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Bordered rounded avatar" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Bordered rounded avatar" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
 </div>
@@ -83,28 +86,28 @@ For this example, install the [indicator](../indicator/README.md) recipe.
 <div class="flex items-center justify-center gap-6">
     <div class="relative">
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Online user" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Online user" />
             <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Indicator class="absolute top-0 right-0 border-2 border-buffer" variant="success"/>
     </div>
     <div class="relative">
         <twig:Avatar shape="rounded">
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Offline user" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Offline user" />
             <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Indicator class="absolute -top-1 -right-1 border-2 border-buffer" variant="danger"/>
     </div>
     <div class="relative">
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Online user" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Online user" />
             <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Indicator class="absolute bottom-0 right-0 border-2 border-buffer" variant="success"/>
     </div>
     <div class="relative">
         <twig:Avatar shape="rounded">
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Online user" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Online user" />
             <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Indicator class="absolute -bottom-1 -right-1 border-2 border-buffer" variant="success"/>
@@ -120,34 +123,34 @@ Use `Avatar:Group` if you want to stack a group of users by overlapping the avat
 <div class="flex flex-col items-center gap-6">
     <twig:Avatar:Group>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="" />
             <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-2.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-2.jpg" alt="" />
             <twig:Avatar:Fallback>BG</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-3.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-3.jpg" alt="" />
             <twig:Avatar:Fallback>TL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-4.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-4.jpg" alt="" />
             <twig:Avatar:Fallback>RL</twig:Avatar:Fallback>
         </twig:Avatar>
     </twig:Avatar:Group>
 
     <twig:Avatar:Group>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="" />
             <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-2.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-2.jpg" alt="" />
             <twig:Avatar:Fallback>BG</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Avatar>
-            <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-3.jpg" alt="" />
+            <twig:Avatar:Image src="https://example.com/images/people/profile-picture-3.jpg" alt="" />
             <twig:Avatar:Fallback>TL</twig:Avatar:Fallback>
         </twig:Avatar>
         <twig:Avatar:GroupCount as="a" href="#">+99</twig:Avatar:GroupCount>
@@ -162,7 +165,7 @@ This example can be used if you want to show additional information in the form 
 ```twig {"preview":true}
 <div class="flex items-center justify-center gap-2.5">
     <twig:Avatar>
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Jese Leos" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Jese Leos" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <div class="font-medium text-heading">
@@ -183,7 +186,7 @@ For this example, install the [button](../button/README.md) and [dropdown](../dr
     <twig:Dropdown:Trigger>
         <twig:Button variant="ghost" size="icon" class="rounded-full border-0" aria-label="Open user menu" {{ ...dropdown_trigger_attrs }}>
             <twig:Avatar class="cursor-pointer">
-                <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Default avatar" />
+                <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Default avatar" />
                 <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
             </twig:Avatar>
         </twig:Button>
@@ -211,27 +214,27 @@ Use the `size` prop to change the avatar dimensions.
 ```twig {"preview":true}
 <div class="flex items-center justify-center gap-4">
     <twig:Avatar shape="rounded" size="xs">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Extra small" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Extra small" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar shape="rounded" size="sm">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Small" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Small" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar shape="rounded" size="md">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Medium" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Medium" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar shape="rounded" size="lg">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Large" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Large" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar shape="rounded" size="xl">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Extra large" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Extra large" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
     <twig:Avatar shape="rounded" size="2xl">
-        <twig:Avatar:Image src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Big" />
+        <twig:Avatar:Image src="https://example.com/images/people/profile-picture-5.jpg" alt="Big" />
         <twig:Avatar:Fallback>JL</twig:Avatar:Fallback>
     </twig:Avatar>
 </div>
@@ -239,4 +242,42 @@ Use the `size` prop to change the avatar dimensions.
 
 ## API Reference
 
-::: api-reference
+### `<twig:Avatar>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'xs'\|'sm'\|'md'\|'lg'\|'xl'\|'2xl'` | `'md'` | The avatar size. |
+| `shape` | `'circle'\|'rounded'` | `'circle'` | The avatar shape. |
+| `border` | `'none'\|'bordered'` | `'none'` | Whether to show a ring border. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The avatar content, typically `Avatar:Image` and `Avatar:Fallback`. |
+
+### `<twig:Avatar:Fallback>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The fallback content displayed when no image is available, typically initials or a placeholder icon. |
+
+### `<twig:Avatar:Group>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The grouped avatars, typically multiple `Avatar` components. |
+
+### `<twig:Avatar:GroupCount>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `'div'\|'a'\|'button'` | `'div'` | The avatar group tag; any other value renders a `div`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The count indicator, e.g. "+99". |
+
+### `<twig:Avatar:Image>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string\|null` | `null` | The image URL; a URL other than relative or http(s) renders no `src`. |

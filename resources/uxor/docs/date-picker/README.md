@@ -12,7 +12,7 @@ For this example, install the [button](../button/README.md) and [label](../label
             <twig:DatePicker:Trigger>
                 <twig:Button variant="outline" class="w-full justify-between gap-2 font-normal" {{ ...date_picker_trigger_attrs }}>
                     <twig:DatePicker:Value placeholder="Pick a date" />
-                    <twig:ux:icon name="flowbite:calendar-month-outline" class="size-4 text-body" aria-hidden="true" />
+                    <twig:ux:icon name="lucide:calendar" class="size-4 text-body" aria-hidden="true" />
                 </twig:Button>
             </twig:DatePicker:Trigger>
             <twig:DatePicker:Content>
@@ -25,9 +25,12 @@ For this example, install the [button](../button/README.md) and [label](../label
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install date-picker --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=date-picker#recipes). To install `date-picker` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component date-picker --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`, `calendar`, `form-theme`, `input`, `popover`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `twig/intl-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Formatting dates needs PHP's `intl` extension for every locale but `en` (the `calendar` recipe's requirement).
 
@@ -63,7 +66,7 @@ The `form-theme` recipe renders a `DateType` as a date picker when you opt in, w
 ```php
 $builder->add('startsOn', DateType::class, [
     'widget' => 'single_text',
-    'block_prefix' => 'flowbite_date_picker',
+    'block_prefix' => 'uxor_date_picker',
     'attr' => ['min' => '2026-01-01'],          // the calendar's bounds; validate with constraints too
     'constraints' => [new GreaterThanOrEqual('2026-01-01')],
 ]);
@@ -95,7 +98,7 @@ For this example, install the [button](../button/README.md), [input](../input/RE
                 </twig:DatePicker:Input>
                 <twig:DatePicker:Trigger>
                     <twig:Button variant="outline" size="icon" aria-label="Choose date" {{ ...date_picker_trigger_attrs }}>
-                        <twig:ux:icon name="flowbite:calendar-month-outline" class="size-5" aria-hidden="true" />
+                        <twig:ux:icon name="lucide:calendar" class="size-5" aria-hidden="true" />
                     </twig:Button>
                 </twig:DatePicker:Trigger>
             </div>
@@ -124,7 +127,7 @@ For this example, install the [button](../button/README.md) recipe.
     <twig:DatePicker id="date-picker-range" :selected="['2026-03-09', '2026-03-13']" dateStyle="medium" open>
         <twig:DatePicker:Trigger>
             <twig:Button variant="outline" class="w-64 justify-start gap-2 font-normal" {{ ...date_picker_trigger_attrs }}>
-                <twig:ux:icon name="flowbite:calendar-month-outline" class="size-4 text-body" aria-hidden="true" />
+                <twig:ux:icon name="lucide:calendar" class="size-4 text-body" aria-hidden="true" />
                 <twig:DatePicker:Value placeholder="Pick dates" />
             </twig:Button>
         </twig:DatePicker:Trigger>
@@ -145,7 +148,7 @@ For this example, install the [button](../button/README.md) recipe.
         <twig:DatePicker:Trigger>
             <twig:Button variant="outline" class="w-60 justify-between gap-2 font-normal" {{ ...date_picker_trigger_attrs }}>
                 <twig:DatePicker:Value placeholder="Date of birth" />
-                <twig:ux:icon name="flowbite:chevron-down-outline" class="size-4 text-body" aria-hidden="true" />
+                <twig:ux:icon name="lucide:chevron-down" class="size-4 text-body" aria-hidden="true" />
             </twig:Button>
         </twig:DatePicker:Trigger>
         <twig:DatePicker:Content>
@@ -163,3 +166,50 @@ For this example, install the [button](../button/README.md) recipe.
 
 Built from the `date-picker` recipe of the Symfony UX Toolkit shadcn kit (3.5.1, MIT), with this kit's popover and
 calendar.
+
+## API Reference
+
+### `<twig:DatePicker>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _generated_ | Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames. |
+| `selected` | `string\|array<string>\|null` | `null` | The selected dates, as `Y-m-d` strings (the nested Calendar's `selected`), for the text rendered before JavaScript runs. |
+| `locale` | `string\|null` | `null` | The locale of the formatted dates; without it, the request's locale. |
+| `dateStyle` | `'full'\|'long'\|'medium'\|'short'` | `'medium'` | The length of the formatted dates. |
+| `separator` | `string` | `' – '` | The text between two formatted dates (a range, several dates). |
+| `closeOnSelect` | `boolean` | `true` | Whether completing the selection closes the popover. |
+| `open` | `boolean` | `false` | Whether the popover is open on render. |
+| `placement` | `'bottom'\|'top'\|'left'\|'right'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'\|'left-start'\|'left-end'\|'right-start'\|'right-end'` | `'bottom-start'` | Where the calendar opens. |
+
+| Block | Description |
+| --- | --- |
+| `content` | A `DatePicker:Trigger` (or a `DatePicker:Input` beside one) and a `DatePicker:Content` holding a `Calendar`. |
+
+### `<twig:DatePicker:Content>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `'Choose a date'` | The dialog's accessible name. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The `Calendar`. |
+
+### `<twig:DatePicker:Input>`
+
+| Block | Description |
+| --- | --- |
+| `content` | A text field where a date can be typed, usually an `Input` given `{{ ...date_picker_input_attrs }}`; give it a label, and no `name`: the Calendar's hidden input holds the value. |
+
+### `<twig:DatePicker:Trigger>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The element opening the calendar, usually a `Button` given `{{ ...date_picker_trigger_attrs }}`. |
+
+### `<twig:DatePicker:Value>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `'Pick a date'` | The text shown while nothing is selected. |

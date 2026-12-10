@@ -14,16 +14,16 @@ For this example, install the [side-nav](../side-nav/README.md) recipe.
         <twig:block name="header"><span class="text-lg font-semibold text-heading">[Product name]</span></twig:block>
         <twig:SideNav label="Pages" storageKey="mobile-nav-preview">
             <twig:SideNav:Item href="#dashboard" :active="true">
-                <twig:block name="icon"><twig:ux:icon name="flowbite:chart-pie-outline" class="size-5" /></twig:block>
+                <twig:block name="icon"><twig:ux:icon name="lucide:chart-pie" class="size-5" /></twig:block>
                 Dashboard
             </twig:SideNav:Item>
             <twig:SideNav:Branch label="Orders" open>
-                <twig:block name="icon"><twig:ux:icon name="flowbite:cart-outline" class="size-5" /></twig:block>
+                <twig:block name="icon"><twig:ux:icon name="lucide:shopping-cart" class="size-5" /></twig:block>
                 <twig:SideNav:Item href="#orders">All orders</twig:SideNav:Item>
                 <twig:SideNav:Item href="#returns">Returns</twig:SideNav:Item>
             </twig:SideNav:Branch>
             <twig:SideNav:Item href="#profile">
-                <twig:block name="icon"><twig:ux:icon name="flowbite:user-outline" class="size-5" /></twig:block>
+                <twig:block name="icon"><twig:ux:icon name="lucide:user" class="size-5" /></twig:block>
                 Profile
             </twig:SideNav:Item>
         </twig:SideNav>
@@ -33,9 +33,12 @@ For this example, install the [side-nav](../side-nav/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install mobile-nav --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=mobile-nav#recipes). To install `mobile-nav` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component mobile-nav --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `drawer`, `navigation`
+- **Composer packages:** `symfony/ux-icons`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -78,8 +81,24 @@ For this example, install the [navbar](../navbar/README.md) and [side-nav](../si
 
 ### In the app layout
 
-The `layouts` recipe's `app.html.twig` does this already: its navbar holds a `MobileNav` with the `brand` and
-`sidebar` blocks, the same ones the `Sidebar` shows on wide screens.
+The `layouts` recipe's `app.html.twig` does this already: its navbar holds a `MobileNav` with the `brand`,
+`sidebar`, and `navbar_nav` blocks, matching what the `Sidebar` and `Navbar` show on wide screens.
 
 Telling a link this tab follows and closing the drawer when the screen grows are the `navigation` recipe's module
 (`assets/lib/uxor-navigation.js`), which `ux:install mobile-nav` installs with it.
+
+## API Reference
+
+### `<twig:MobileNav>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `'mobile-nav'` | The drawer's id: its `<dialog>` is `drawer-<id>`, which the menu button controls. |
+| `label` | `string` | `'Main'` | The accessible name of the drawer and of the navigation in it. |
+| `menuLabel` | `string` | `'Open menu'` | The accessible name of the menu button. |
+| `open` | `boolean` | `false` | Whether the drawer is open on initial render. |
+
+| Block | Description |
+| --- | --- |
+| `header` | The top of the drawer, typically the brand. |
+| `content` | The navigation: a `SideNav`, or `Sidebar:Group`s of `Sidebar:Item`s. |
