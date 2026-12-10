@@ -32,7 +32,7 @@ php bin/console ux:install billing-overview --kit=https://github.com/xormania/ux
 ```
 
 - **Recipes installed automatically:** `attributes`, `badge`, `button`, `card`, `empty-state`, `progress`, `table`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 

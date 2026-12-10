@@ -14,9 +14,10 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 - Bundled reference Schema v3 (`tools/ReferenceGenerator.php` & `resources/uxor/`) synchronized with UXor `0.3.9`
   (89 recipes, 24 blocks, 7 new interactive primitives, shared `dialog` module): records parsed `twig_components`
-  (props and blocks via Symfony UX Toolkit's `ComponentDocParser`), copied `files`, `interaction` (controllers,
-  stylesheets, PHP classes, capabilities), `resolved_dependencies`, `used_in_blocks`, and expands
-  `::: installation` and `::: api-reference` directives offline in bundled READMEs.
+  (props with accurate requiredness and `default_generated` flags via `ComponentDocParser` + `PropsDeclarationParser`,
+  plus blocks), `app_templates` (app-bound Live Component base templates such as `DataTableLive.html.twig`), copied
+  `files`, `interaction` (controllers, stylesheets, PHP classes, capabilities), `resolved_dependencies`,
+  `used_in_blocks`, and expands `::: installation` and `::: api-reference` directives offline in bundled READMEs.
 - New `uxor_plan` Mate tool and `vendor/bin/uxor plan <recipes...>` command resolving transitive dependencies and
   emitting exact read-only `composer require`, `ux:install`, `importmap:require`, CSS `@import`, and
   `ux:icons:lock` commands.

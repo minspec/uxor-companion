@@ -3,7 +3,7 @@
     "source": {
         "repository": "https://github.com/xormania/uxor",
         "ref": "0.3.9",
-        "inputs_sha256": "d533a955ceccd89123845c432fb6e66847dd5c1184c9db2e8e84e7744dfe81bb",
+        "inputs_sha256": "dcc97bfc6e1f746719b1bc279ac755a9b67c2faa854d49550f2c06ae548439c4",
         "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
         "license": "MIT"
     },
@@ -46,7 +46,8 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Prefix for generated trigger and panel ids; pass a unique prefix when rendering several accordions with overlapping values.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "headingLevel",
@@ -119,10 +120,10 @@
                 "templates/components/Accordion/Trigger.html.twig"
             ],
             "source_files_sha256": {
-                "accordion/assets/controllers/uxor_accordion_controller.js": "898b06872f2a4aba6c9daeabcfc9505e96055b8d1d69cbe7065f96790b398b49",
+                "accordion/assets/controllers/uxor_accordion_controller.js": "e8d825fcfa51dbea247acb0cae1f49dc7ac51959dfb23115839df490fe47ca6a",
                 "accordion/templates/components/Accordion.html.twig": "110d0be9e19d52183ba2bc39cc6a49e5377b96ab58e53a35863fb55bc0aa1188",
                 "accordion/templates/components/Accordion/Content.html.twig": "9201a140c851587a58c06d39eb5dc2f52f3f76cb13cf0d3e423d0cd174083089",
-                "accordion/templates/components/Accordion/Item.html.twig": "c14c1825addf896685d1d4fe24b2644d2d7c8982acd6ab80367e548b5b91c2e7",
+                "accordion/templates/components/Accordion/Item.html.twig": "049bac53d0d31a3f9358d4642666c5ecea946facf3b30f2c16928fbce72a3357",
                 "accordion/templates/components/Accordion/Trigger.html.twig": "c6d6de6e8d5a2345a1c67ce360cd98414e43ee41fce7ffbe866665886b0ab0ac"
             },
             "interaction": {
@@ -144,9 +145,10 @@
                     "attributes"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
+                    "twig/extra-bundle",
                     "twig/html-extra:^3.24.0"
                 ],
                 "importmap": []
@@ -167,14 +169,15 @@
                         "attributes"
                     ],
                     "composer": [
+                        "twig/extra-bundle",
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "17c6238862b216e524a2b485a04f9b99964fde5bf1aab75e5bfc6f1c1568db36",
+            "manifest_sha256": "05fbe8f85d8ff20ec0a10b0a61c56188bf0e7055b71943bf07516875d3738ccd",
             "documentation": "accordion/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/accordion"
         },
@@ -975,7 +978,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -1003,13 +1005,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "944b3ca4f387e4ca52031fff15f0a74825864e4cc94f060e95e89d143328acdf",
+            "manifest_sha256": "ea58dc3660cdf7998e9a5284bda279e769b4f0059ab12f1fe58021593df8907d",
             "documentation": "billing-overview/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/billing-overview"
         },
@@ -1975,7 +1977,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique id for the command palette dialog.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "label",
@@ -2097,7 +2100,7 @@
                 "templates/components/CommandPalette/Item.html.twig"
             ],
             "source_files_sha256": {
-                "command-palette/assets/controllers/uxor_command_palette_controller.js": "16a619754606db89873ee0fe53004ae0e9bd756a50f493ec4323402469b5568f",
+                "command-palette/assets/controllers/uxor_command_palette_controller.js": "953142d528388940831d43591876ef54a5cf2df02a0c2ba64ddc6fe0f39fd750",
                 "command-palette/templates/components/CommandPalette.html.twig": "e4d714ad648896271e78249b517342a5ce5b4d12e6e7786065b36645a624b375",
                 "command-palette/templates/components/CommandPalette/Group.html.twig": "0915a944dde49f99f90be25928422636392195eb7d8993ac167d4888ea3000e1",
                 "command-palette/templates/components/CommandPalette/Item.html.twig": "980f667698668e8571686cde2be742cba5a38b2944c066771da7f61e579c734f"
@@ -2126,7 +2129,7 @@
                     "turbo"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -2152,13 +2155,13 @@
                         "turbo"
                     ],
                     "composer": [
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "5fa97db1ca2d0d5e19bf3b1f932677516ff24cffd23eacaaee91d9639af808ea",
+            "manifest_sha256": "c4f88c93ffd10465b26aa3f4af1c39719081c60f61e1daa2e9baaf62d5a85766",
             "documentation": "command-palette/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/command-palette"
         },
@@ -2177,7 +2180,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique id for the dialog element and its ARIA title/description ids.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -2276,7 +2280,7 @@
                     "turbo"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -2305,14 +2309,15 @@
                         "turbo"
                     ],
                     "composer": [
+                        "twig/extra-bundle",
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "3af298cae0de70be0b52aedf83cc1f8f477c855a40e43e19b60a789f7ee83f56",
+            "manifest_sha256": "d6a4374a3d54353fa1fa38d45bfc0f147703dbe510089777651faf535f43358b",
             "documentation": "confirm-dialog/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/confirm-dialog"
         },
@@ -2539,7 +2544,7 @@
                 "templates/components/CopyButton.html.twig"
             ],
             "source_files_sha256": {
-                "copy-button/assets/controllers/uxor_copy_button_controller.js": "bfe405755e679e9c610b7237541a03ac1197fe9c36824f53df1ec2d3b19dc572",
+                "copy-button/assets/controllers/uxor_copy_button_controller.js": "c5f1421920980298a0658b3b91e79dab418950780e04eb89e038cee5e7a97472",
                 "copy-button/templates/components/CopyButton.html.twig": "5cb5b66c4bd4e21e32dd15be00cd7116017c88b6e37b8227903b6106b824a41a"
             },
             "interaction": {
@@ -2564,7 +2569,7 @@
                     "turbo"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -2590,13 +2595,13 @@
                         "turbo"
                     ],
                     "composer": [
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "e758331fd8cd56f060be21efd425d4a44975a80c0b75a0d3b61bfb7486b77de0",
+            "manifest_sha256": "2615b27e36eddab4ada54cddcf5ef7e99bbeead1038df8e7e544279c6c6b4b46",
             "documentation": "copy-button/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/copy-button"
         },
@@ -2615,7 +2620,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique id prefix for the confirmation dialog and disabled-reason description.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -2757,7 +2763,7 @@
                     "turbo"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -2782,13 +2788,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "b1a977c94e84b5986765eed9346365c276af0b5414488fbbf6c393eab518ac61",
+            "manifest_sha256": "d514e293fff1d5a78ec514a832268f34475a6c95416fb36a75c6434b8f655e02",
             "documentation": "danger-zone/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/danger-zone"
         },
@@ -3092,23 +3098,7 @@
             "type": "component",
             "interactive": true,
             "install_command": "php bin/console ux:install data-table-live --kit=https://github.com/xormania/uxor:0.3.9",
-            "twig_components": [
-                {
-                    "name": "DataTableLive",
-                    "template": "templates/components/DataTableLive.html.twig",
-                    "props": [],
-                    "blocks": [
-                        {
-                            "name": "cell_",
-                            "description": "A cell rendered by the page, named `cell_<column key>`, with `row` the current row; without it, the cell shows `row.<column key>`."
-                        },
-                        {
-                            "name": "selection_actions",
-                            "description": "The actions on the selected rows, typically buttons calling the table's own #[LiveAction]s."
-                        }
-                    ]
-                }
-            ],
+            "twig_components": [],
             "files": [
                 "assets/controllers/uxor_data_table_live_controller.js",
                 "src/UXor/DataTableLive/AbstractLiveDataTable.php",
@@ -3193,7 +3183,24 @@
             },
             "manifest_sha256": "88038c4df289fc69a807455852eb60330a8a8f70c6bb454ae858df27d50bee60",
             "documentation": "data-table-live/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.3.9/data-table-live"
+            "source_url": "https://github.com/xormania/uxor/tree/0.3.9/data-table-live",
+            "app_templates": [
+                {
+                    "template": "templates/components/DataTableLive.html.twig",
+                    "kind": "live-component-base",
+                    "base_class": "App\\UXor\\DataTableLive\\AbstractLiveDataTable",
+                    "blocks": [
+                        {
+                            "name": "cell_",
+                            "description": "A cell rendered by the page, named `cell_<column key>`, with `row` the current row; without it, the cell shows `row.<column key>`."
+                        },
+                        {
+                            "name": "selection_actions",
+                            "description": "The actions on the selected rows, typically buttons calling the table's own #[LiveAction]s."
+                        }
+                    ]
+                }
+            ]
         },
         "date-picker": {
             "summary": "A date or a range picked in a calendar that opens from a button or a typed field; a DateType opts in through the form theme.",
@@ -3210,7 +3217,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "selected",
@@ -3429,7 +3437,7 @@
                 "assets/lib/uxor-dialog.js"
             ],
             "source_files_sha256": {
-                "dialog/assets/lib/uxor-dialog.js": "f915eead051024220cdee8733dc42e91a6f30b3e726fea11f377ee9a02673ffb"
+                "dialog/assets/lib/uxor-dialog.js": "fa815c5cadb3cbea7cc591ddf37468d7b0a334c9cbe05fbe260279fd75e6c8f9"
             },
             "interaction": {
                 "controllers": [],
@@ -4446,7 +4454,8 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique prefix passed to the inner `Accordion` for trigger and panel ids.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -4535,7 +4544,7 @@
                     "button"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -6542,7 +6551,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique id for the popover; pass a stable id inside Live Components or Turbo Frames.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -6680,7 +6690,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -6707,13 +6716,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "2e6e8b8b202aaa80edf221852b6a0d692ac8f932cb8d174559cea7cf7efecaa6",
+            "manifest_sha256": "747355b07d38c5d732f2dd30cfaaafae04707a56a5db545a9fd59717704a9ad0",
             "documentation": "notification-center/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/notification-center"
         },
@@ -7349,7 +7358,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique id for the `<input>`, matching its `<label for=\"…\">`.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "name",
@@ -7455,7 +7465,7 @@
                     "turbo"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/html-extra:^3.24.0"
@@ -7478,13 +7488,13 @@
                         "turbo"
                     ],
                     "composer": [
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "9ea6245ea18b2a7a7e982e3fe7654ba853b3e385640cd19758bf045b0cf21db5",
+            "manifest_sha256": "c4cd467b88b4b7c7d4bef4d93e3b91872e900b2a8c0960c81513564d424d5d98",
             "documentation": "password-input/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/password-input"
         },
@@ -7503,7 +7513,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "name",
@@ -8203,7 +8214,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -8230,13 +8240,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "0b55923aefd97366b20611a95279df97ea0a2de8b089756971b839ab5a74ec0d",
+            "manifest_sha256": "1d6e605529579bc78575fa0340af42be6f2ee9bf84c826428b9ab1dbdb50591b",
             "documentation": "resource-detail/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/resource-detail"
         },
@@ -8342,8 +8352,8 @@
                             "description": "Optional filter controls, search input, or `SegmentedControl` view switcher."
                         },
                         {
-                            "name": "content",
-                            "description": "The main collection content (a `Table`, `DataTable`, or card list), shown when `empty` is false."
+                            "name": "footer",
+                            "description": "Optional footer below the collection, such as `Pagination`."
                         },
                         {
                             "name": "emptyIcon",
@@ -8354,8 +8364,8 @@
                             "description": "Optional custom actions inside the `EmptyState` when `empty` is true."
                         },
                         {
-                            "name": "footer",
-                            "description": "Optional footer below the collection, such as `Pagination`."
+                            "name": "content",
+                            "description": "The main collection content (a `Table`, `DataTable`, or card list), shown when `empty` is false."
                         }
                     ]
                 }
@@ -8364,7 +8374,7 @@
                 "templates/components/ResourceIndex.html.twig"
             ],
             "source_files_sha256": {
-                "resource-index/templates/components/ResourceIndex.html.twig": "fa3f3adf92a62542e2333e39acb1239674cf66d95c8043db2cc7009514ebfd3d"
+                "resource-index/templates/components/ResourceIndex.html.twig": "b5156835638c01640a753df87ea25991eac5fe19622abfced82898a4a33b9210"
             },
             "interaction": {
                 "controllers": [],
@@ -8387,7 +8397,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -8415,13 +8424,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "f0217ed974fac9f5c45303c3b095043e5e30eec99a04b4479cb338d950187535",
+            "manifest_sha256": "e73a2e9c8c4a8ffd949bfd8e10b5550fa6fb9cb28885d99e91ae0ab320f7d997",
             "documentation": "resource-index/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/resource-index"
         },
@@ -8634,7 +8643,7 @@
                 "templates/components/SegmentedControl/Item.html.twig"
             ],
             "source_files_sha256": {
-                "segmented-control/assets/controllers/uxor_segmented_control_controller.js": "079496fe0fa83cc3092c880303d3a3cb312e17f0d527b0c10e85f1aa60877e67",
+                "segmented-control/assets/controllers/uxor_segmented_control_controller.js": "37802f67b05a1d314db4e933703f83a901c860c109897854c893ebbee3baefd9",
                 "segmented-control/templates/components/SegmentedControl.html.twig": "20d85bf6321663fc52fc27ae0f83a32b7f656d8c84e78be4837cd88b95f39390",
                 "segmented-control/templates/components/SegmentedControl/Item.html.twig": "691d58b0b67ce2ed24f90908c12fb6f0ee1743bab047f9bd8ec414afc21f4e6b"
             },
@@ -8658,6 +8667,7 @@
                 "composer": [
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
+                    "twig/extra-bundle",
                     "twig/html-extra:^3.24.0"
                 ],
                 "importmap": []
@@ -8676,13 +8686,14 @@
                         "attributes"
                     ],
                     "composer": [
+                        "twig/extra-bundle",
                         "twig/html-extra:^3.24.0",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "768aee55748ac8acbc31b655344c89f0cd20f27d9751e14bf2f1a15d74aa7157",
+            "manifest_sha256": "0db2ec62ae6d08178eaa5c99a321df6c619bfcbecc5c78eb304d6527a5049750",
             "documentation": "segmented-control/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/segmented-control"
         },
@@ -8777,7 +8788,8 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -8906,7 +8918,7 @@
                 "templates/components/ApiTokens.html.twig"
             ],
             "source_files_sha256": {
-                "settings-api-tokens/templates/components/ApiTokens.html.twig": "30871ea595de7d08bdb538e652855f50410bf37a083f9e5eaefd5a876b5d6a75"
+                "settings-api-tokens/templates/components/ApiTokens.html.twig": "8ed881f02bf27db0a2af2cee391219d40817e20d10aa5f8c3e969ae3fbc6733f"
             },
             "interaction": {
                 "controllers": [],
@@ -8937,7 +8949,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -8971,13 +8982,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "d5e6b719120eb1919436a039fd544b24b06590281c2b0da4a567286e2f5426ae",
+            "manifest_sha256": "785e254a076f4f6d04b45dcf74e5054772f984cd08331c1f0ca5058c22896f28",
             "documentation": "settings-api-tokens/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/settings-api-tokens"
         },
@@ -8996,7 +9007,8 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for inputs and disabled-reason descriptions.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -10381,7 +10393,7 @@
                     "attributes"
                 ],
                 "composer": [
-                    "symfony/ux-icons:^2.20",
+                    "symfony/ux-icons",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/html-extra:^3.24.0"
@@ -10403,13 +10415,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "0064a17a3ee490700187ce0563aaefa06c1e5eebee15dcddb3b0f8c04f31340e",
+            "manifest_sha256": "3a040975e7546537868514966dd3a253b3583756b351e6d7f5ad2c18cac4a951",
             "documentation": "stepper/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/stepper"
         },
@@ -10767,7 +10779,8 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for inputs, confirmation dialogs, and disabled-reason descriptions.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -10897,7 +10910,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -10928,13 +10940,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "ea19531d4d96841fcca01d6a1470348c5a0f84fb9b1e4aeea5c25d63e4c2b156",
+            "manifest_sha256": "9ca4f3138ada4078ed466fbbea141b433529a147df6bddb7d108abec94549a03",
             "documentation": "team-members/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/team-members"
         },
@@ -11419,7 +11431,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique identifier, used for the tooltip's id.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         }
                     ],
                     "blocks": [
@@ -11563,7 +11576,8 @@
                             "name": "id",
                             "type": "string",
                             "description": "Unique id for the dropdown menu; pass a stable id inside Live Components or Turbo Frames.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "name",
@@ -11670,7 +11684,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -11695,13 +11708,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "89dfd82ab0ee526c8ffe99937f4f3d745255caf596cdece86bad58b874a53d93",
+            "manifest_sha256": "c8be53d6766c5a442a1cab7698cbcb2e3adff834d3fc31dc39794f6707512812",
             "documentation": "user-menu/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/user-menu"
         },
@@ -11720,7 +11733,8 @@
                             "name": "idPrefix",
                             "type": "string",
                             "description": "Unique id prefix for disabled-reason descriptions when multiple instances exist.",
-                            "required": true
+                            "required": false,
+                            "default_generated": true
                         },
                         {
                             "name": "title",
@@ -11870,7 +11884,6 @@
                 ],
                 "composer": [
                     "symfony/ux-icons",
-                    "symfony/ux-icons:^2.20",
                     "symfony/ux-twig-component:^3.5",
                     "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
                     "twig/extra-bundle",
@@ -11895,13 +11908,13 @@
                     ],
                     "composer": [
                         "twig/html-extra:^3.24.0",
-                        "symfony/ux-icons:^2.20",
+                        "symfony/ux-icons",
                         "symfony/ux-twig-component:^3.5",
                         "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
                     ]
                 }
             },
-            "manifest_sha256": "52b54d97a6e7d6f6276a58fed234f79a76f876f15163b4bcb8b901c4387f3398",
+            "manifest_sha256": "e101b83f8b7ed76feec72aad14e47d26f6926046e23a44eea4ec35907dc7a6a9",
             "documentation": "verify-email/README.md",
             "source_url": "https://github.com/xormania/uxor/tree/0.3.9/verify-email"
         }
@@ -11909,14 +11922,14 @@
     "documents": {
         "FOR-AGENTS.md": {
             "path": "docs/FOR-AGENTS.md",
-            "sha256": "064e1ccbac712791a9e4a325b2dd406e3bedbf0383784aec925eb3c21daf48ee",
-            "source_sha256": "f896bebe353e65504a1d4d6d334825602c04c7f8b8866e3ecf158fdff194d892",
+            "sha256": "c0209c8455c0e50cbbd9e291817a1fac7bbc4b8adc89599fd86f93744e507f82",
+            "source_sha256": "928eef5a80b20073711f0562a274c284aeba8f7568550031f51dfd709d9da669",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/FOR-AGENTS.md"
         },
         "INSTALL.md": {
             "path": "docs/INSTALL.md",
-            "sha256": "50c291fd8f63d4f1aad1c548bce38d4d5708dbb8284424da6048d9396bd028c0",
-            "source_sha256": "50c291fd8f63d4f1aad1c548bce38d4d5708dbb8284424da6048d9396bd028c0",
+            "sha256": "7d0ff848e47d90d97086aa01c898fe3fb1ec82885f23911993a0e9b53ffe2707",
+            "source_sha256": "7d0ff848e47d90d97086aa01c898fe3fb1ec82885f23911993a0e9b53ffe2707",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/INSTALL.md"
         },
         "LICENSE": {
@@ -11939,7 +11952,7 @@
         },
         "accordion/README.md": {
             "path": "docs/accordion/README.md",
-            "sha256": "42579c81b9b7d504898466909ff5664fb6c3ce84f7751356079c0417d21153c2",
+            "sha256": "a846e029d0b8f706d45f4231010299dcb417d75be60b445c201200d237375588",
             "source_sha256": "e68a776ebb6afd9625b1419394c4211794e471d04d68dfde9f62b684d04c13e9",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/accordion/README.md"
         },
@@ -11975,7 +11988,7 @@
         },
         "billing-overview/README.md": {
             "path": "docs/billing-overview/README.md",
-            "sha256": "5f559363bb5b600368572f951e628a59f18e69cd8f99f021fdf18952a8c52db4",
+            "sha256": "247475a8962fef16f726e0fd7f3c142374a438e06993bd624fa0441ce44779b1",
             "source_sha256": "568464b8db8d7417624375fabc890917b74236c14fff784b0a825e480a2b780e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/billing-overview/README.md"
         },
@@ -12023,13 +12036,13 @@
         },
         "command-palette/README.md": {
             "path": "docs/command-palette/README.md",
-            "sha256": "5e45faebb34c4d6e8e4b2e35a03cd880e520c62f4ded09607f69c9bdf4ccad0b",
+            "sha256": "63122ae3ed6f7630a425794a87bcdfa2ff97478cbaf92586affcc34e8dcfbd81",
             "source_sha256": "e47d4e045362c5e1a6864f8b3cf614a23752956a76f7f3fb9ed8e779e8c3c0bc",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/command-palette/README.md"
         },
         "confirm-dialog/README.md": {
             "path": "docs/confirm-dialog/README.md",
-            "sha256": "e8b1ef9b42ce1151d00b50fb0f7fbad043dcddfee81895f103215e79f7d5526b",
+            "sha256": "8246f53654cf1513efd1e13927a8fa235a540674b187f5ee4d0457398e10d2e6",
             "source_sha256": "2245b54c893677886f2cec5a8754eacb8370f397ddf2dd2a86a7de1c749e988b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/confirm-dialog/README.md"
         },
@@ -12041,13 +12054,13 @@
         },
         "copy-button/README.md": {
             "path": "docs/copy-button/README.md",
-            "sha256": "c2107ac8d5a382d2443d39460a79e6293fb621e1c3606c3b337915c803ce7e0e",
-            "source_sha256": "a634bf31a3b76be2e979afb14499ebb62eb22ae9ba1b71e5f758ccab2a3122db",
+            "sha256": "c302d6ceb957aacb0ecdfad25e7717ba8f30346800f964ab6d964dfc1cd1460e",
+            "source_sha256": "fb6c186bea2849dc72c84f9413499c0ff04c0b220d73cd66a76e650ba26d99eb",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/copy-button/README.md"
         },
         "danger-zone/README.md": {
             "path": "docs/danger-zone/README.md",
-            "sha256": "be12cbaccbfda968d55e45de40321afae012fc6c66455d186e8b1eb21411b8f7",
+            "sha256": "48672f30a32ee750b4335fc21a142cdba33ac7c82d9d5898e26b405ae80e7ba3",
             "source_sha256": "a79867984abe8a4fcd72e05f93743193ba5cc20d44d5539a8db25651412755fe",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/danger-zone/README.md"
         },
@@ -12059,7 +12072,7 @@
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "8f66bf465557990217c0395c68c80470b1737e6ab1f7def0619b1563159db497",
+            "sha256": "371f401307702b6b555ff26afa28368baff624b53c62458286ec1708c51a6d8b",
             "source_sha256": "e4daa5341a57fd32c2a9f29461fd48e24fda254b5b1335f49e90b42530ad5f6e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table-live/README.md"
         },
@@ -12071,7 +12084,7 @@
         },
         "date-picker/README.md": {
             "path": "docs/date-picker/README.md",
-            "sha256": "a4798765088a494d94f918819db32ef6cf4ff8e87a54fc8dfc993fbc18ef2f88",
+            "sha256": "0ffe9ebc863661f3e38f309169896afc9058fb09dc0ca2ac0c6badd85dc472e7",
             "source_sha256": "4176ba5fe14763708996165ebc89532a52958b3e2783b4073c046b2c36d63ca5",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/date-picker/README.md"
         },
@@ -12089,8 +12102,8 @@
         },
         "docs/GUIDE.md": {
             "path": "docs/docs/GUIDE.md",
-            "sha256": "9929e7c1a0e3f8222aca250f14b9a5fd35062dda7d0cd83ae42c65998189124f",
-            "source_sha256": "98d34e44b6073db62f43312215c2cea1707394c6fdb05534672a0d6ecb61d7da",
+            "sha256": "ca119707717a8c9b75eca2a754ae5148546d63745b389d481bfe2271cf92d80b",
+            "source_sha256": "15131d1c203668b2000245c1a5b3be31749632a712d77c4e3ee1a2f76c2c9123",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/docs/GUIDE.md"
         },
         "docs/PROJECT-AGENTS-SNIPPET.md": {
@@ -12137,7 +12150,7 @@
         },
         "faq-section/README.md": {
             "path": "docs/faq-section/README.md",
-            "sha256": "a8935c4d4075ecf7727178e5d9276bfb9fae7294583c23b8b3209f2f9d20c2c4",
+            "sha256": "61292d054972d0619dd82a295116cb8d7e461d222124ac3f132b11d11e8adbd6",
             "source_sha256": "d5e833728a484415d58b0bf70110c42822fcf5ad7310099e2dde570b3b9a4ab7",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/faq-section/README.md"
         },
@@ -12251,7 +12264,7 @@
         },
         "notification-center/README.md": {
             "path": "docs/notification-center/README.md",
-            "sha256": "497cfd094bab78df8d6ac48a647141415a5ea2494de12410ebf096f9b281b934",
+            "sha256": "94212833a66b20d0400dbf4cea5790213dc3ad41d2560f485ba9ee10db98a83f",
             "source_sha256": "c61fbba356dab97aa65b095118506c026a5ee5a5775b1d118a5d5aa7abe5dfe3",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/notification-center/README.md"
         },
@@ -12287,13 +12300,13 @@
         },
         "password-input/README.md": {
             "path": "docs/password-input/README.md",
-            "sha256": "60e812d725ef792d7b8da48913383a25a663935645982afcaedc134bcc5dc9f0",
+            "sha256": "c5e9ae208e0b40cd2c074b5f68aac90838ad979415078da60f80d280f91a96b2",
             "source_sha256": "eaced1e5411f0b72af87dec51feb5dfd6e476ac90ad3dfc946ecd7ae68a2b929",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/password-input/README.md"
         },
         "popover/README.md": {
             "path": "docs/popover/README.md",
-            "sha256": "c47f9b8db1388bc0ea3a9878563fa77e8e5fdeed897caa1c3889466f1c0e7730",
+            "sha256": "618a8506f8cb532990ac33302f6ee09ad59cb213f053fd0ab1d1fda5faedf9fa",
             "source_sha256": "ee50fa57e9cfda2a86d6c419f70337a15aa8f56b2621114725897818a1e786df",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/popover/README.md"
         },
@@ -12323,13 +12336,13 @@
         },
         "resource-detail/README.md": {
             "path": "docs/resource-detail/README.md",
-            "sha256": "680757c057a2df2a3778e411b2ed092971ac4c3be64fb025c050b54adfdf9aa3",
+            "sha256": "bdf1d76f841af2eaefbfa94dac149ac4c2b61b15da8520e71528e133e4aa9b54",
             "source_sha256": "3f848bb8a429de09b17cb2a47c34a130188d3243acb624469e6ac5e17cd7386d",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/resource-detail/README.md"
         },
         "resource-index/README.md": {
             "path": "docs/resource-index/README.md",
-            "sha256": "174fd5a9db65529714020365a598fdb0985ad5e3e302261c81a51f4474e57073",
+            "sha256": "caa787f98790420729f6537761b37dce3ee1b4a39129103345f55798a649eebd",
             "source_sha256": "d3a29a8decc36f78b88f635adb5c6e440c5a35269fe51e958eb6e65328991201",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/resource-index/README.md"
         },
@@ -12341,7 +12354,7 @@
         },
         "segmented-control/README.md": {
             "path": "docs/segmented-control/README.md",
-            "sha256": "e673c971b79e590a6088f22dfd339e9c2e7b8ead5df491c29b7f423bf385507d",
+            "sha256": "87945d9d8d2a2670067d275bd451bfc6f256411c6798206b4e726bd279039133",
             "source_sha256": "b5973d762f61d8e5cbce2fb37099d07dba8682f625d0a447f9626e04c5d71ed1",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/segmented-control/README.md"
         },
@@ -12353,13 +12366,13 @@
         },
         "settings-api-tokens/README.md": {
             "path": "docs/settings-api-tokens/README.md",
-            "sha256": "8f49e9955555765976dbe6e649eabdffa7d2866edfeb622ad1b4b3cd241beefb",
-            "source_sha256": "f8978175c749350239f68333937e4768036fb54b6c6dfab79b08b8bc66020081",
+            "sha256": "8c9ae2d2f94a95a4b469d84020df54c3185e81e86f89d0b2e4cbd0b173ca5552",
+            "source_sha256": "e7632c7fcf3f46819ad7896b7ce5c2ee5a4ee176d545e091f97dd7bed4c1e76c",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-api-tokens/README.md"
         },
         "settings-notifications/README.md": {
             "path": "docs/settings-notifications/README.md",
-            "sha256": "33b43bac61107d435d59e8ec4b125a55baf668d7da9dcda2af49a804a84c750d",
+            "sha256": "cadeba6c7800273efc6adf3837f588aab29edb2a77cacde6265abc4141cb72b3",
             "source_sha256": "45777b59d81bb9c31ac70e9c37a7f6af4012b78392096387ea1defd93afcd07b",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/settings-notifications/README.md"
         },
@@ -12419,7 +12432,7 @@
         },
         "stepper/README.md": {
             "path": "docs/stepper/README.md",
-            "sha256": "5689df1d4762430dbab9d7a24e493a3852a221c6de434e68f4eff0d490ed7706",
+            "sha256": "18616f6290ea8ef24502877b6383c31de64d2f4ba2d0c66fe0fde62ec4525743",
             "source_sha256": "75db54b115634ddc3776873526ed3b3a17d9477e0841612996a6baae7b46b369",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/stepper/README.md"
         },
@@ -12437,7 +12450,7 @@
         },
         "team-members/README.md": {
             "path": "docs/team-members/README.md",
-            "sha256": "c93671c6ba0a8e240ec3f238ba9a7bd81e68febb5e88670842cf3e9bfeb25d18",
+            "sha256": "b1c9720ac2f8be3a2248092277e236b27e968b10dc9d60ef3e6852345608ecb1",
             "source_sha256": "90583051f96da36e402f7228ef61c836a2db2e4157daf2f125acafcced007775",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/team-members/README.md"
         },
@@ -12473,7 +12486,7 @@
         },
         "tooltip/README.md": {
             "path": "docs/tooltip/README.md",
-            "sha256": "c24e40731930bbc6aea000bef88a0852b4cdb836d1789ec141bcd42e2593935b",
+            "sha256": "91dc551dd1c10f8b1f76682425e669410cf7dc57bcd5d571658fb4eae4f40ba3",
             "source_sha256": "eaa18b9665bb50dd0ab4271e31d81b48107dad83e884e7e6057fa4128f470b6a",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/tooltip/README.md"
         },
@@ -12485,13 +12498,13 @@
         },
         "user-menu/README.md": {
             "path": "docs/user-menu/README.md",
-            "sha256": "fdad6fcc75e7d792badaaccd4ac1988d6ef8aba515562c48b05d241b2e705447",
+            "sha256": "e6303a94e74bd93f779c2436b49ea4c243c0ad225f5d45471f3c2a2b681ee20c",
             "source_sha256": "a1dd51f9565d5887c91f272ee0814b9f0c1f1ae043ac8a26472210ed1e493c0f",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/user-menu/README.md"
         },
         "verify-email/README.md": {
             "path": "docs/verify-email/README.md",
-            "sha256": "7c3483bb224465f3a5c95ec387e7e2ca26b2d89010042c799c7dba369ca4be68",
+            "sha256": "614032d85a7577f735cb93c61b9c7922b7333321c868c0d935f2437aafa27826",
             "source_sha256": "14a7d2ef9d6b6b05da6da53d3184fed4a11ef5f053a3c4e52c6b8a0fea3b3f00",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/verify-email/README.md"
         }

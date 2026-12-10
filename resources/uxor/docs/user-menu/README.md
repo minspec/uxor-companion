@@ -27,7 +27,7 @@ php bin/console ux:install user-menu --kit=https://github.com/xormania/uxor:0.3.
 ```
 
 - **Recipes installed automatically:** `attributes`, `avatar`, `button`, `dropdown`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -57,7 +57,7 @@ Add custom grouped items (including items with icons) through the default `conte
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique id for the dropdown menu; pass a stable id inside Live Components or Turbo Frames. |
+| `id` | `string` | _generated_ | Unique id for the dropdown menu; pass a stable id inside Live Components or Turbo Frames. |
 | `name` | `string` | _required_ | Display name of the signed-in user; also used for avatar initials when `avatarSrc` is omitted. |
 | `email` | `string\|null` | `null` | Optional email address or secondary line shown in the menu header. |
 | `avatarSrc` | `string\|null` | `null` | Optional avatar image URL; guarded by `Avatar:Image` (relative or HTTP(S) only). |

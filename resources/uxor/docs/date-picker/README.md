@@ -173,7 +173,7 @@ calendar.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames. |
+| `id` | `string` | _generated_ | Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames. |
 | `selected` | `string\|array<string>\|null` | `null` | The selected dates, as `Y-m-d` strings (the nested Calendar's `selected`), for the text rendered before JavaScript runs. |
 | `locale` | `string\|null` | `null` | The locale of the formatted dates; without it, the request's locale. |
 | `dateStyle` | `'full'\|'long'\|'medium'\|'short'` | `'medium'` | The length of the formatted dates. |

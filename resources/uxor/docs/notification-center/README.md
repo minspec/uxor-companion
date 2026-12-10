@@ -26,7 +26,7 @@ php bin/console ux:install notification-center --kit=https://github.com/xormania
 ```
 
 - **Recipes installed automatically:** `attributes`, `badge`, `button`, `empty-state`, `indicator`, `popover`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -66,7 +66,7 @@ When `items` is empty, the popover displays `EmptyState` inside the feed contain
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique id for the popover; pass a stable id inside Live Components or Turbo Frames. |
+| `id` | `string` | _generated_ | Unique id for the popover; pass a stable id inside Live Components or Turbo Frames. |
 | `title` | `string` | `'Notifications'` | Heading shown at the top of the popover and used as the dialog's accessible name. |
 | `triggerLabel` | `string` | `'Notifications'` | Accessible label of the bell trigger button; unread count is appended when greater than zero. |
 | `items` | `array` | `[]` | Notification rows: `[{title, description?, time?, href?, unread?}]`. |

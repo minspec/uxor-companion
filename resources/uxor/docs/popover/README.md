@@ -145,7 +145,7 @@ shared positioning (the `floating` recipe).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames. |
+| `id` | `string` | _generated_ | Unique identifier, the base of the trigger's and the content's ids. Without it, a random one, which changes on every render: pass a stable one inside Live Components and Turbo Frames. |
 | `name` | `string\|null` | `null` | A group name: opening a popover closes the open popovers of the same group. |
 | `open` | `boolean` | `false` | Whether the popover is open on render (it does not take the focus then). |
 | `placement` | `'bottom'\|'top'\|'left'\|'right'\|'bottom-start'\|'bottom-end'\|'top-start'\|'top-end'\|'left-start'\|'left-end'\|'right-start'\|'right-end'` | `'bottom'` | Where the content opens; it flips to the opposite side when it does not fit, and shifts along the trigger to stay in the viewport. |

@@ -25,7 +25,7 @@ php bin/console ux:install danger-zone --kit=https://github.com/xormania/uxor:0.
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `card`, `confirm-dialog`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -73,7 +73,7 @@ Use `:disabled="true"` with `disabledReason` when policy blocks deletion (for ex
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique id prefix for the confirmation dialog and disabled-reason description. |
+| `id` | `string` | _generated_ | Unique id prefix for the confirmation dialog and disabled-reason description. |
 | `title` | `string` | `'Danger zone'` | Card heading rendered as an `h2`. |
 | `description` | `string` | `'Irreversible and destructive actions.'` | Short explanation below the card heading. |
 | `actionTitle` | `string` | `'Delete this resource'` | Label of the destructive action row. |

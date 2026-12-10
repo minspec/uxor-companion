@@ -17,13 +17,13 @@ php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `turbo`
-- **Composer packages:** `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
 ```twig
-{# Copy a non-secret literal value #}
-<twig:CopyButton value="https://example.com/invite/abc123" label="Copy link" copiedLabel="Link copied" />
+{# Copy a non-secret literal value (public URLs only) #}
+<twig:CopyButton value="https://example.com/docs/getting-started" label="Copy docs link" copiedLabel="Link copied" />
 
 {# Copy a one-time secret from an ephemeral target on a no-cache response #}
 <div data-controller="uxor-ephemeral" class="flex items-center gap-2">
@@ -32,7 +32,7 @@ php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.
 </div>
 ```
 
-- **Secrets & `value` vs `target`:** `value` is rendered in a `data-uxor-copy-button-value-value` attribute and stays in Turbo cached snapshots — use it only for non-secret text (URLs, CLI commands, public IDs). For credentials or one-time secrets (such as API tokens), render the secret inside a `data-controller="uxor-ephemeral"` container on a `<meta name="turbo-cache-control" content="no-cache">` / `Cache-Control: no-store` response and point `CopyButton` at it with `target="#..."`.
+- **Secrets & `value` vs `target`:** `value` is rendered in a `data-uxor-copy-button-value-value` attribute and stays in Turbo cached snapshots — use it only for non-secret text (**public URLs only**, CLI commands, public IDs). Treat credentials, API tokens, and capability-bearing URLs (invite links, password-reset links, signed download URLs) as secrets: render them inside a non-live `data-controller="uxor-ephemeral"` container on a `<meta name="turbo-cache-control" content="no-cache">` / `Cache-Control: no-store` response and point `CopyButton` at them with a unique `target="#..."` selector. `target` fails closed unless `querySelectorAll()` matches exactly one element in the button's root so duplicate IDs or classes cannot poison the clipboard.
 
 - **Accessible feedback:** copies via `navigator.clipboard.writeText()` (with a modal-safe fallback), swaps the copy icon and label for `copiedLabel` while preserving custom block content, and writes `copiedLabel` into a visually hidden `aria-live="polite"` status element.
 - **Turbo:** resets back to the resting state on `turbo:before-cache` (leaving promoted-frame and permanent elements undisturbed while on screen) and clears stale cached `"Copied"` state on `connect()`.

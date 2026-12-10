@@ -64,7 +64,7 @@ Drops into `layouts/settings.html.twig` alongside [`settings-profile`](../settin
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | _required_ | Unique id prefix for inputs and disabled-reason descriptions. |
+| `idPrefix` | `string` | _generated_ | Unique id prefix for inputs and disabled-reason descriptions. |
 | `title` | `string` | `'Notifications'` | The card title rendered as an `h2`. |
 | `description` | `string` | `'Choose which activity updates you want to receive.'` | Supporting explanation under the title. |
 | `groups` | `array` | `[]` | Grouped preference rows: `[{title, description?, items: [{name, label, description?, checked?, disabled?, value?}]}]`. |

@@ -26,7 +26,7 @@ php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `avatar`, `badge`, `button`, `card`, `confirm-dialog`, `input`, `label`, `select`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -49,7 +49,7 @@ When `:readOnly="true"`, `cannotRemove` is set, or a member's `removeAction` or 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | _required_ | Unique id prefix for inputs, confirmation dialogs, and disabled-reason descriptions. |
+| `idPrefix` | `string` | _generated_ | Unique id prefix for inputs, confirmation dialogs, and disabled-reason descriptions. |
 | `title` | `string` | `'Team members'` | The card title rendered as an `h2`. |
 | `description` | `string` | `'Invite collaborators and manage workspace roles.'` | Supporting explanation under the title. |
 | `members` | `array` | `[]` | Active members: `[{name, email, role, roleVariant?, avatarSrc?, removeAction?, removeToken?, cannotRemove?, cannotRemoveReason?}]`. |

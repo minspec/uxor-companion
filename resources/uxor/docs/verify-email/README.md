@@ -23,7 +23,7 @@ php bin/console ux:install verify-email --kit=https://github.com/xormania/uxor:0
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `button`, `card`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -55,7 +55,7 @@ Render inside `layouts/auth.html.twig` after registration or when an unverified 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | _required_ | Unique id prefix for disabled-reason descriptions when multiple instances exist. |
+| `idPrefix` | `string` | _generated_ | Unique id prefix for disabled-reason descriptions when multiple instances exist. |
 | `title` | `string` | `'Check your inbox'` | The card title rendered as the page's `h1`. |
 | `email` | `string\|null` | `null` | The email address the verification link was sent to. |
 | `description` | `string` | `'Click the verification link we sent to finish activating your account.'` | Instructions shown below the title. |

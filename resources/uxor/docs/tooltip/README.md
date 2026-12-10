@@ -50,7 +50,7 @@ Without `id`, the tooltip gets a random one, which changes on every render. Insi
 | --- | --- | --- | --- |
 | `content` | `string` | _required_ | The tooltip text. |
 | `placement` | `'top'\|'bottom'\|'left'\|'right'` | `'top'` | Where the tooltip opens; it flips to the opposite side when it does not fit. |
-| `id` | `string` | _required_ | Unique identifier, used for the tooltip's id. |
+| `id` | `string` | _generated_ | Unique identifier, used for the tooltip's id. |
 
 | Block | Description |
 | --- | --- |

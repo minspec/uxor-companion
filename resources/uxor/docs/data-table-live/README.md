@@ -140,7 +140,9 @@ errors clear the status immediately while keeping the last committed rows; row s
 
 ## API Reference
 
-### `<twig:DataTableLive>`
+### App-bound template: `templates/components/DataTableLive.html.twig`
+
+Extend `App\UXor\DataTableLive\AbstractLiveDataTable` with `#[AsLiveComponent(template: 'components/DataTableLive.html.twig')]` in your application.
 
 | Block | Description |
 | --- | --- |

@@ -22,7 +22,7 @@ php bin/console ux:install password-input --kit=https://github.com/xormania/uxor
 ```
 
 - **Recipes installed automatically:** `attributes`, `input`, `turbo`
-- **Composer packages:** `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -41,7 +41,7 @@ php bin/console ux:install password-input --kit=https://github.com/xormania/uxor
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique id for the `<input>`, matching its `<label for="…">`. |
+| `id` | `string` | _generated_ | Unique id for the `<input>`, matching its `<label for="…">`. |
 | `name` | `string\|null` | `null` | The form field name attribute. |
 | `value` | `string\|null` | `null` | The initial value (normally omitted for passwords). |
 | `placeholder` | `string\|null` | `null` | Placeholder text shown when empty. |

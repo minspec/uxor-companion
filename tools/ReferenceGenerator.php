@@ -9,6 +9,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
 use Symfony\UX\Toolkit\Component\ComponentDocParser;
+use Symfony\UX\Toolkit\Component\PropsDeclarationParser;
 
 /**
  * Maintainer-only export of UXor kit catalog, manifests and documentation into resources/uxor/.
@@ -129,6 +130,7 @@ final class ReferenceGenerator
         }
 
         $docParser = class_exists(ComponentDocParser::class) ? new ComponentDocParser() : null;
+        $propsParser = class_exists(PropsDeclarationParser::class) ? new PropsDeclarationParser() : null;
 
         /** @var array<string, array<string, mixed>> $manifests */
         $manifests = [];
@@ -201,7 +203,7 @@ final class ReferenceGenerator
         $components = [];
         foreach ($names as $name) {
             $manifest = $manifests[$name];
-            $scanned = $this->scanRecipeFiles($root, $name, $manifest, $resolvedDeps[$name], $read, $docParser);
+            $scanned = $this->scanRecipeFiles($root, $name, $manifest, $resolvedDeps[$name], $read, $docParser, $propsParser);
             $blocksUsing = array_keys($usedInBlocks[$name] ?? []);
             sort($blocksUsing, SORT_STRING);
             $interactive = $catalog[$name]['interactive'] || [] !== $scanned['controllers'];
@@ -211,7 +213,7 @@ final class ReferenceGenerator
             $capabilities = array_keys($scanned['capabilities']);
             sort($capabilities, SORT_STRING);
 
-            $components[$name] = [
+            $entry = [
                 'summary' => $catalog[$name]['summary'],
                 'category' => $catalog[$name]['category'],
                 'type' => (string) ($manifest['type'] ?? 'component'),
@@ -234,6 +236,10 @@ final class ReferenceGenerator
                 'documentation' => $name.'/README.md',
                 'source_url' => self::REPOSITORY.'/tree/'.$ref.'/'.$name,
             ];
+            if ([] !== $scanned['app_templates']) {
+                $entry['app_templates'] = $scanned['app_templates'];
+            }
+            $components[$name] = $entry;
         }
 
         $paths = self::GUIDES;
@@ -353,6 +359,7 @@ final class ReferenceGenerator
      *
      * @return array{
      *     twig_components: list<array<string, mixed>>,
+     *     app_templates: list<array<string, mixed>>,
      *     files: list<string>,
      *     source_files_sha256: array<string, string>,
      *     controllers: list<string>,
@@ -369,6 +376,7 @@ final class ReferenceGenerator
         array $resolved,
         callable $read,
         ?ComponentDocParser $docParser,
+        ?PropsDeclarationParser $propsParser,
     ): array {
         $files = [];
         $sourceHashes = [];
@@ -377,8 +385,17 @@ final class ReferenceGenerator
         $stylesheets = [];
         $phpClasses = [];
         $twigComponents = [];
+        $appTemplates = [];
         $capabilities = [];
+        $isLiveRecipe = false;
+        foreach ($resolved['composer'] as $pkg) {
+            if (str_starts_with($pkg, 'symfony/ux-live-component')) {
+                $isLiveRecipe = true;
+                $capabilities['live'] = true;
+            }
+        }
 
+        $allEntries = [];
         $copyFiles = is_array($manifest['copy-files'] ?? null) ? $manifest['copy-files'] : [];
         foreach ($copyFiles as $source => $destination) {
             if (!is_string($source) || !is_string($destination)) {
@@ -407,66 +424,119 @@ final class ReferenceGenerator
                 }
             }
             usort($entries, static fn (array $a, array $b): int => strcmp($a[1], $b[1]));
+            foreach ($entries as $entry) {
+                $allEntries[] = $entry;
+            }
+        }
 
-            foreach ($entries as [$kitRelative, $destRelative]) {
-                $files[] = $destRelative;
-                $bytes = $read($kitRelative);
-                $sourceHashes[$kitRelative] = hash('sha256', $bytes);
+        // First pass: read copied files and inspect PHP classes for concrete #[AsLiveComponent] bindings and abstract base classes.
+        $fileBytes = [];
+        $concreteLiveTemplates = [];
+        $abstractBaseClass = null;
+        foreach ($allEntries as [$kitRelative, $destRelative]) {
+            $bytes = $read($kitRelative);
+            $fileBytes[$kitRelative] = $bytes;
+            if (!str_starts_with($destRelative, 'src/') || !str_ends_with($destRelative, '.php')) {
+                continue;
+            }
+            $code = '';
+            foreach (token_get_all($bytes) as $token) {
+                if (is_array($token) && (\T_COMMENT === $token[0] || \T_DOC_COMMENT === $token[0])) {
+                    continue;
+                }
+                $code .= is_array($token) ? $token[1] : $token;
+            }
+            $ns = preg_match('/^\s*namespace\s+([^;]+);/m', $code, $nsMatch) ? trim($nsMatch[1]) : '';
+            if (preg_match('/#\[AsLiveComponent\b([^\]]*)\]/s', $code, $attrMatch)) {
+                if (preg_match('/template\s*:\s*[\'"]([^\'"]+)[\'"]/', $attrMatch[1], $tplMatch)) {
+                    $concreteLiveTemplates['templates/'.ltrim($tplMatch[1], '/')] = true;
+                } elseif (preg_match('/\bclass\s+([A-Za-z_]\w*)/', $code, $clsMatch)) {
+                    $concreteLiveTemplates['templates/components/'.$clsMatch[1].'.html.twig'] = true;
+                }
+            } elseif (preg_match('/\babstract\s+class\s+([A-Za-z_]\w*)/', $code, $absMatch)) {
+                $abstractBaseClass = '' !== $ns ? $ns.'\\'.$absMatch[1] : $absMatch[1];
+            }
+        }
 
-                if (preg_match('#(?:^|/)controllers/([a-z0-9_]+)_controller\.js$#', $destRelative, $match)) {
-                    $controllers[] = str_replace('_', '-', $match[1]);
-                    $controllerFiles[] = $destRelative;
-                    $capabilities['interactive'] = true;
+        foreach ($allEntries as [$kitRelative, $destRelative]) {
+            $files[] = $destRelative;
+            $bytes = $fileBytes[$kitRelative];
+            $sourceHashes[$kitRelative] = hash('sha256', $bytes);
+
+            if (preg_match('#(?:^|/)controllers/([a-z0-9_]+)_controller\.js$#', $destRelative, $match)) {
+                $controllers[] = str_replace('_', '-', $match[1]);
+                $controllerFiles[] = $destRelative;
+                $capabilities['interactive'] = true;
+            }
+            if (str_ends_with($destRelative, '.css')) {
+                $stylesheets[] = $destRelative;
+                $capabilities['stylesheets'] = true;
+            }
+            if (str_starts_with($destRelative, 'src/') && str_ends_with($destRelative, '.php')) {
+                $phpClasses[] = $destRelative;
+                $capabilities['php-classes'] = true;
+            }
+            if (preg_match('#(?:^|/)templates/components/(.+)\.html\.twig$#', $destRelative, $match)) {
+                $componentName = str_replace('/', ':', $match[1]);
+                if (str_contains($bytes, 'ux:icon')) {
+                    $capabilities['icons'] = true;
                 }
-                if (str_ends_with($destRelative, '.css')) {
-                    $stylesheets[] = $destRelative;
-                    $capabilities['stylesheets'] = true;
+                if (str_contains($bytes, 'data-turbo') || str_contains($bytes, 'turbo-frame')) {
+                    $capabilities['turbo'] = true;
                 }
-                if (str_starts_with($destRelative, 'src/') && str_ends_with($destRelative, '.php')) {
-                    $phpClasses[] = $destRelative;
-                    $capabilities['php-classes'] = true;
+                if (str_contains($bytes, 'form_theme') || str_contains($bytes, 'FormView')) {
+                    $capabilities['form'] = true;
                 }
-                if (preg_match('#(?:^|/)templates/components/(.+)\.html\.twig$#', $destRelative, $match)) {
-                    $componentName = str_replace('/', ':', $match[1]);
-                    if (str_contains($bytes, 'ux:icon')) {
-                        $capabilities['icons'] = true;
+
+                $declaration = $propsParser?->parse($bytes);
+                $hasDefaultByName = [];
+                if (null !== $declaration) {
+                    foreach ($declaration->props as $declared) {
+                        $hasDefaultByName[$declared->name] = $declared->hasDefault;
                     }
-                    if (str_contains($bytes, 'data-turbo') || str_contains($bytes, 'turbo-frame')) {
-                        $capabilities['turbo'] = true;
+                }
+
+                $props = [];
+                $blocks = [];
+                if (null !== $docParser) {
+                    $doc = $docParser->parse($bytes);
+                    foreach ($doc->blocks as $block) {
+                        $blocks[] = [
+                            'name' => $block->name,
+                            'description' => $block->description,
+                        ];
                     }
-                    if (str_contains($bytes, 'form_theme') || str_contains($bytes, 'FormView')) {
-                        $capabilities['form'] = true;
+                    if ($isLiveRecipe && null === $declaration && !isset($concreteLiveTemplates[$destRelative]) && null !== $abstractBaseClass) {
+                        $appTemplates[] = [
+                            'template' => $destRelative,
+                            'kind' => 'live-component-base',
+                            'base_class' => $abstractBaseClass,
+                            'blocks' => $blocks,
+                        ];
+                        continue;
                     }
-                    $props = [];
-                    $blocks = [];
-                    if (null !== $docParser) {
-                        $doc = $docParser->parse($bytes);
-                        foreach ($doc->props as $prop) {
-                            $entry = [
-                                'name' => $prop->name,
-                                'type' => $prop->type,
-                                'description' => $prop->description,
-                                'required' => null === $prop->default,
-                            ];
-                            if (null !== $prop->default) {
-                                $entry['default'] = $prop->default;
-                            }
-                            $props[] = $entry;
+                    foreach ($doc->props as $prop) {
+                        $hasDefault = $hasDefaultByName[$prop->name] ?? (null !== $prop->default);
+                        $entry = [
+                            'name' => $prop->name,
+                            'type' => $prop->type,
+                            'description' => $prop->description,
+                            'required' => !$hasDefault,
+                        ];
+                        if (null !== $prop->default) {
+                            $entry['default'] = $prop->default;
+                        } elseif ($hasDefault) {
+                            $entry['default_generated'] = true;
                         }
-                        foreach ($doc->blocks as $block) {
-                            $blocks[] = [
-                                'name' => $block->name,
-                                'description' => $block->description,
-                            ];
-                        }
+                        $props[] = $entry;
                     }
-                    $twigComponents[] = [
-                        'name' => $componentName,
-                        'template' => $destRelative,
-                        'props' => $props,
-                        'blocks' => $blocks,
-                    ];
                 }
+                $twigComponents[] = [
+                    'name' => $componentName,
+                    'template' => $destRelative,
+                    'props' => $props,
+                    'blocks' => $blocks,
+                ];
             }
         }
 
@@ -475,11 +545,6 @@ final class ReferenceGenerator
         }
         if (in_array('turbo', $resolved['recipes'], true) || 'turbo' === $name) {
             $capabilities['turbo'] = true;
-        }
-        foreach ($resolved['composer'] as $pkg) {
-            if (str_starts_with($pkg, 'symfony/ux-live-component')) {
-                $capabilities['live'] = true;
-            }
         }
 
         $files = array_values(array_unique($files));
@@ -496,6 +561,7 @@ final class ReferenceGenerator
 
         return [
             'twig_components' => $twigComponents,
+            'app_templates' => $appTemplates,
             'files' => $files,
             'source_files_sha256' => $sourceHashes,
             'controllers' => $controllers,
@@ -549,7 +615,9 @@ final class ReferenceGenerator
                 $section[] = '| Prop | Type | Default | Description |';
                 $section[] = '| --- | --- | --- | --- |';
                 foreach ($twigComponent['props'] as $prop) {
-                    $default = $prop['required'] ? '_required_' : '`'.self::escapeTableCell((string) ($prop['default'] ?? '')).'`';
+                    $default = $prop['required']
+                        ? '_required_'
+                        : (!empty($prop['default_generated']) ? '_generated_' : '`'.self::escapeTableCell((string) ($prop['default'] ?? '')).'`');
                     $section[] = sprintf(
                         '| `%s` | `%s` | %s | %s |',
                         self::escapeTableCell($prop['name']),
@@ -574,6 +642,32 @@ final class ReferenceGenerator
             }
             if ([] === ($twigComponent['props'] ?? []) && [] === ($twigComponent['blocks'] ?? [])) {
                 $section[] = 'No declared props or blocks (`'.$twigComponent['template'].'`).';
+                $section[] = '';
+            }
+            $apiBlocks[] = trim(implode("\n", $section));
+        }
+
+        foreach ($component['app_templates'] ?? [] as $appTemplate) {
+            $section = ['### App-bound template: `'.$appTemplate['template'].'`', ''];
+            if (is_string($appTemplate['base_class'] ?? null) && '' !== $appTemplate['base_class']) {
+                $tplShort = preg_replace('#^templates/#', '', (string) $appTemplate['template']);
+                $section[] = sprintf(
+                    'Extend `%s` with `#[AsLiveComponent(template: \'%s\')]` in your application.',
+                    $appTemplate['base_class'],
+                    $tplShort,
+                );
+                $section[] = '';
+            }
+            if ([] !== ($appTemplate['blocks'] ?? [])) {
+                $section[] = '| Block | Description |';
+                $section[] = '| --- | --- |';
+                foreach ($appTemplate['blocks'] as $block) {
+                    $section[] = sprintf(
+                        '| `%s` | %s |',
+                        self::escapeTableCell($block['name']),
+                        self::escapeTableCell($block['description']),
+                    );
+                }
                 $section[] = '';
             }
             $apiBlocks[] = trim(implode("\n", $section));

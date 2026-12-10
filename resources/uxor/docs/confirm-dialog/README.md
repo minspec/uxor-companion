@@ -23,7 +23,7 @@ php bin/console ux:install confirm-dialog --kit=https://github.com/xormania/uxor
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `dialog`, `turbo`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -86,7 +86,7 @@ Dialog entrance and exit transitions use the shared `dialog` recipe (`assets/lib
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique id for the dialog element and its ARIA title/description ids. |
+| `id` | `string` | _generated_ | Unique id for the dialog element and its ARIA title/description ids. |
 | `title` | `string` | `'Confirm action'` | The dialog heading. |
 | `description` | `string` | `'Are you sure you want to continue?'` | Explanatory message describing the consequence of confirming. |
 | `confirmLabel` | `string` | `'Confirm'` | Label of the default confirm button. |

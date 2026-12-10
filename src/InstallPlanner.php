@@ -125,7 +125,7 @@ final class InstallPlanner
 
         $twigComponents = [];
         foreach ($requested as $name) {
-            $twigComponents[$name] = [
+            $planEntry = [
                 'type' => (string) ($allComponents[$name]['type'] ?? ($allComponents[$name]['manifest']['type'] ?? 'component')),
                 'components' => array_values(array_map(
                     static fn (array $tc): string => '<twig:'.($tc['name'] ?? '').'>',
@@ -133,6 +133,10 @@ final class InstallPlanner
                 )),
                 'reference_uri' => 'uxor://reference/'.$allComponents[$name]['documentation'],
             ];
+            if (is_array($allComponents[$name]['app_templates'] ?? null) && [] !== $allComponents[$name]['app_templates']) {
+                $planEntry['app_templates'] = $allComponents[$name]['app_templates'];
+            }
+            $twigComponents[$name] = $planEntry;
         }
 
         $commands = [];

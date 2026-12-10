@@ -23,13 +23,13 @@ php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `badge`, `button`, `card`, `confirm-dialog`, `copy-button`, `empty-state`, `input`, `label`, `select`, `table`, `turbo`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
 Drops into `layouts/settings.html.twig`. Store only a secure hash and short display prefix of each token in your database. Immediately after generating a token, place the plaintext secret in a dedicated single-use session attribute (not Symfony's generic flash bag), pop it in the controller before rendering, and pass it as a dedicated `createdToken` variable. `layouts/base.html.twig` renders its `toasts` block before `body` and drains `app.flashes`, so putting a token into generic flashes would display it in a toast and leave `createdToken` empty; for the same reason, pass `feedback` as a controller variable rather than reading `app.flashes`.
 
-`ApiTokens` wires `data-controller="uxor-ephemeral"` (from the `turbo` recipe) onto the one-time reveal box and points `CopyButton` at the `<code>` element via `:target` so the secret is never duplicated into a data attribute. On normal Turbo Drive visits, `uxor-ephemeral` removes the box before caching; on promoted Turbo Frame visits (`data-turbo-action="advance"`), it leaves the live box on screen while removing it when Back restores the cached snapshot; and on native full-document navigations, it removes the box on `pagehide` and persisted `pageshow` so browsers that bfcache `Cache-Control: no-store` responses cannot restore the token on Back. When rendering a newly created token, also send HTTP `Cache-Control: no-store` and `<meta name="turbo-cache-control" content="no-cache">` in the page `<head>`.
+`ApiTokens` wires `data-controller="uxor-ephemeral"` (from the `turbo` recipe) onto the one-time reveal box as a labelled non-live region (`role="region"`), placing `role="status"` only on the generic `createdTokenTitle` heading so assistive technology never automatically announces the plaintext secret, and points `CopyButton` at the `<code>` element via `:target` so the secret is never duplicated into a data attribute. On normal Turbo Drive visits, `uxor-ephemeral` removes the box before caching; on promoted Turbo Frame visits (`data-turbo-action="advance"`), it leaves the live box on screen while removing it when Back restores the cached snapshot; and on native full-document navigations, it removes the box on `pagehide` and persisted `pageshow` so browsers that bfcache `Cache-Control: no-store` responses cannot restore the token on Back. When rendering a newly created token, also send HTTP `Cache-Control: no-store` and `<meta name="turbo-cache-control" content="no-cache">` in the page `<head>`.
 
 The create form submits `name` and (when `expirations` is non-empty) `expires_in`, and both create and revoke POST forms send their CSRF token in the `tokenName` hidden field (default `'_token'`). `createAction` and `tokens[].revokeAction` accept relative same-origin paths only (such as `path(...)`); rejecting or omitting an action or token omits both the form and its hidden CSRF token (rendering a disabled Revoke button for that row). Setting `:readOnly="true"` omits the create form, displays `readOnlyReason`, and links disabled Revoke buttons to it via `aria-describedby`.
 
@@ -98,7 +98,7 @@ When `tokens` is empty, `ApiTokens` displays `EmptyState` below the create form.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | _required_ | Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions. |
+| `idPrefix` | `string` | _generated_ | Unique id prefix for form inputs, confirmation dialogs, and disabled-reason descriptions. |
 | `title` | `string` | `'API tokens'` | The card title rendered as an `h2`. |
 | `description` | `string` | `'Generate personal tokens to authenticate CLI tools and automated integrations.'` | Supporting explanation under the title. |
 | `createdToken` | `string\|null` | `null` | Optional newly-created plaintext token shown once with a `CopyButton` immediately after generation. |

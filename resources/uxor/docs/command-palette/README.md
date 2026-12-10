@@ -30,7 +30,7 @@ php bin/console ux:install command-palette --kit=https://github.com/xormania/uxo
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `dialog`, `kbd`, `turbo`
-- **Composer packages:** `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -58,7 +58,7 @@ Dialog entrance and exit transitions use the shared `dialog` recipe (`assets/lib
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | _required_ | Unique id for the command palette dialog. |
+| `id` | `string` | _generated_ | Unique id for the command palette dialog. |
 | `label` | `string` | `'Command palette'` | Accessible name of the command dialog. |
 | `placeholder` | `string` | `'Type a command or search…'` | Placeholder shown in the search input. |
 | `emptyText` | `string` | `'No matching commands.'` | Empty-state text shown when no items match the query. |

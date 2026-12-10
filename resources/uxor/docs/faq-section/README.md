@@ -43,7 +43,7 @@ Pass `items` as `{question, answer, open?}` entries. Set `:multiple="true"` to a
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `idPrefix` | `string` | _required_ | Unique prefix passed to the inner `Accordion` for trigger and panel ids. |
+| `idPrefix` | `string` | _generated_ | Unique prefix passed to the inner `Accordion` for trigger and panel ids. |
 | `title` | `string` | `'Frequently asked questions'` | Section heading rendered as an `h2`. |
 | `description` | `string\|null` | `null` | Supporting line under the heading. |
 | `items` | `array` | `[]` | Question and answer items: `[{question, answer, open?}]`. |

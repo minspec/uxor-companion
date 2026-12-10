@@ -545,6 +545,31 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString('### `<twig:ResourceIndex>`', $readme);
         self::assertStringContainsString('php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:', $readme);
 
+        // Expression defaults (such as random()) stay optional with default_generated: true, not required.
+        $passwordInput = $bundle->component('password-input');
+        $passwordProps = array_column($passwordInput['twig_components'][0]['props'], null, 'name');
+        self::assertFalse($passwordProps['id']['required']);
+        self::assertTrue($passwordProps['id']['default_generated'] ?? false);
+        self::assertStringContainsString('| `id` | `string` | _generated_ |', $bundle->document('password-input/README.md')['content']);
+
+        $accordion = $bundle->component('accordion');
+        $accordionProps = array_column($accordion['twig_components'][0]['props'], null, 'name');
+        self::assertFalse($accordionProps['idPrefix']['required']);
+        self::assertTrue($accordionProps['idPrefix']['default_generated'] ?? false);
+        self::assertContains('twig/extra-bundle', $accordion['manifest']['dependencies']['composer']);
+        self::assertContains('symfony/ux-icons', $accordion['manifest']['dependencies']['composer']);
+        self::assertNotContains('symfony/ux-icons:^2.20', $accordion['manifest']['dependencies']['composer']);
+
+        // App-bound Live Component base templates stay separate from directly callable twig_components.
+        $dataTableLive = $bundle->component('data-table-live');
+        self::assertSame([], $dataTableLive['twig_components']);
+        self::assertSame('templates/components/DataTableLive.html.twig', $dataTableLive['app_templates'][0]['template'] ?? null);
+        self::assertSame('live-component-base', $dataTableLive['app_templates'][0]['kind'] ?? null);
+        self::assertSame('App\\UXor\\DataTableLive\\AbstractLiveDataTable', $dataTableLive['app_templates'][0]['base_class'] ?? null);
+        $markdownEditor = $bundle->component('markdown-editor');
+        self::assertSame(['MarkdownEditor'], array_column($markdownEditor['twig_components'], 'name'));
+        self::assertArrayNotHasKey('app_templates', $markdownEditor);
+
         $workflows = $bundle->workflows();
         self::assertGreaterThanOrEqual(6, count($workflows));
         self::assertContains('crud-resource-screens', array_column($workflows, 'name'));

@@ -62,7 +62,7 @@ php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor
 ```
 
 - **Recipes installed automatically:** `attributes`, `breadcrumb`, `page-header`, `badge`, `button`, `card`, `empty-state`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -133,7 +133,7 @@ Pass `:empty="true"` to swap the collection slot for an `EmptyState` card automa
 | `actions` | Extra actions in the page header alongside the optional create button. |
 | `stats` | Optional summary metrics (for example a `StatCard` grid) rendered above the toolbar. |
 | `toolbar` | Optional filter controls, search input, or `SegmentedControl` view switcher. |
-| `content` | The main collection content (a `Table`, `DataTable`, or card list), shown when `empty` is false. |
+| `footer` | Optional footer below the collection, such as `Pagination`. |
 | `emptyIcon` | Optional icon overriding the default `EmptyState` icon when `empty` is true. |
 | `emptyActions` | Optional custom actions inside the `EmptyState` when `empty` is true. |
-| `footer` | Optional footer below the collection, such as `Pagination`. |
+| `content` | The main collection content (a `Table`, `DataTable`, or card list), shown when `empty` is false. |

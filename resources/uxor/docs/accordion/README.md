@@ -32,7 +32,7 @@ php bin/console ux:install accordion --kit=https://github.com/xormania/uxor:0.3.
 ```
 
 - **Recipes installed automatically:** `attributes`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons:^2.20`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -78,7 +78,7 @@ php bin/console ux:install accordion --kit=https://github.com/xormania/uxor:0.3.
 | --- | --- | --- | --- |
 | `multiple` | `boolean` | `false` | Whether several items can stay open at the same time. |
 | `variant` | `'default'\|'flush'` | `'default'` | The visual container style: bordered card or divider-only flush list. |
-| `idPrefix` | `string` | _required_ | Prefix for generated trigger and panel ids; pass a unique prefix when rendering several accordions with overlapping values. |
+| `idPrefix` | `string` | _generated_ | Prefix for generated trigger and panel ids; pass a unique prefix when rendering several accordions with overlapping values. |
 | `headingLevel` | `'h2'\|'h3'\|'h4'\|'h5'\|'h6'` | `'h3'` | Heading tag wrapping each accordion trigger so sections match the surrounding document outline. |
 
 | Block | Description |
