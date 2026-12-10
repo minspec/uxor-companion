@@ -10,6 +10,8 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
 ### Added
 
 - Bundled reference Schema v3 (`tools/ReferenceGenerator.php` & `resources/uxor/`) synchronized with UXor `0.3.9`
@@ -20,10 +22,11 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
   `used_in_blocks`, and expands `::: installation` and `::: api-reference` directives offline in bundled READMEs.
 - New `uxor_plan` Mate tool and `vendor/bin/uxor plan <recipes...>` command resolving transitive dependencies and
   emitting exact read-only `composer require`, `ux:install`, `importmap:require`, CSS `@import`, and
-  `ux:icons:lock` commands.
+  `ux:icons:lock` commands using the configured `extra.uxor.paths.console` path.
 - Structured `uxor_catalog` filters (`type`, `interactive`, `capability`) with inline metadata (`type`,
   `twig_components`, `interactive`, `capabilities`, `install_command`).
-- Batch wiring verification via `uxor_doctor` (`allInstalled: true`) / `vendor/bin/uxor doctor --all-installed`.
+- Batch wiring verification via `uxor_doctor` (`allInstalled: true`) / `vendor/bin/uxor doctor --all-installed`,
+  including partial-installation and legacy pre-`0.3.8` controller detection.
 - Directory-indexed `resources/workflows/` with `uxor://workflows` discovery and five new practical workflow guides
   (`app-shell-dashboard`, `crud-resource-screens`, `auth-and-verification`, `settings-and-team`, `rich-forms`).
 - Block-first fast path in `skills/uxor-build/SKILL.md`.
@@ -35,6 +38,10 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
   warnings (`legacy_controller_file`).
 - Updated the `dev/` consumer harness (`dev/check-workflow.sh` and `dev/app/templates/`) for UXor `0.3.8+`
   `uxor_*` controllers and `form/uxor_layout.html.twig`.
+
+### Fixed
+
+- Removed vertical hover movement on documentation website buttons, cards, and links.
 
 ## [0.1.0] - 2026-12-07
 
@@ -56,5 +63,6 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.1...HEAD
+[0.1.1]: https://github.com/xormania/uxor-companion/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/xormania/uxor-companion/releases/tag/0.1.0

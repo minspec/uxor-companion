@@ -25,7 +25,7 @@ composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true
 Install the development package.
 
 ```sh
-composer require --dev 'xormania/uxor:^0.1.0'
+composer require --dev 'xormania/uxor:^0.1.1'
 ```
 
 <!-- package-install:end -->
