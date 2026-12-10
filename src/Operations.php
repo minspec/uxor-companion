@@ -113,16 +113,17 @@ final class Operations
             throw new \InvalidArgumentException('Use either --component or --all-installed, not both.');
         }
 
+        $allComponents = $this->references->components();
         $selected = '' === $component ? null : $this->references->component($component);
         $detectedNames = null;
         $batch = [];
         if ($allInstalled) {
-            $detectedNames = $this->doctor->detectInstalledRecipes($project, $this->references->components());
+            $detectedNames = $this->doctor->detectInstalledRecipes($project, $allComponents);
             foreach ($detectedNames as $name) {
                 $batch[] = $this->references->component($name);
             }
         }
-        $findings = $this->doctor->findings($project, $selected, $effectiveProfile, $batch);
+        $findings = $this->doctor->findings($project, $selected, $effectiveProfile, $batch, $allComponents);
         $counts = array_count_values(array_column($findings, 'status'));
 
         $payload = [

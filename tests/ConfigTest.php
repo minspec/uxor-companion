@@ -27,6 +27,7 @@ final class ConfigTest extends TestCase
                 'uxor' => [
                     'asset-profile' => 'assetmapper',
                     'kit-source' => 'https://example.test/custom-uxor',
+                    'kit-ref' => '0.3.8',
                     'component-paths' => ['ui/components', 'src/UI'],
                     'paths' => [
                         'importmap' => 'config/importmap.php',
@@ -42,6 +43,8 @@ final class ConfigTest extends TestCase
         ]);
         self::assertSame('assetmapper', $config->assetProfile);
         self::assertSame('https://example.test/custom-uxor', $config->kitSource);
+        self::assertSame('0.3.8', $config->kitRef);
+        self::assertSame('0.3.8', $config->toArray()['kit_ref']);
         self::assertSame(['ui/components', 'src/UI'], $config->componentPaths);
         self::assertSame('config/importmap.php', $config->importmap);
         self::assertSame('frontend/controllers', $config->controllersDir);
@@ -54,6 +57,10 @@ final class ConfigTest extends TestCase
             ['extra' => ['uxor' => ['paths' => ['importmap' => '../escape.php']]]],
             ['extra' => ['uxor' => ['asset-profile' => 'webpack']]],
             ['extra' => ['uxor' => ['component-paths' => ['not-a-list' => 'templates']]]],
+            ['extra' => ['uxor' => ['kit-ref' => '../main']]],
+            ['extra' => ['uxor' => ['kit-ref' => '-rf']]],
+            ['extra' => ['uxor' => ['kit-ref' => '0.3.9; rm -rf /']]],
+            ['extra' => ['uxor' => ['kit-ref' => '']]],
         ] as $composer) {
             try {
                 Config::fromComposer($composer);

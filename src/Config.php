@@ -33,9 +33,13 @@ final readonly class Config
         public string $appStylesheet = 'assets/styles/app.css',
         public string $bootstrapJs = 'assets/bootstrap.js',
         public string $console = 'bin/console',
+        public ?string $kitRef = null,
     ) {
         if (!in_array($this->assetProfile, ['auto', 'assetmapper', 'custom'], true)) {
             throw new \InvalidArgumentException('extra.uxor.asset-profile must be auto, assetmapper, or custom.');
+        }
+        if (null !== $this->kitRef && ('' === $this->kitRef || str_contains($this->kitRef, '..') || 1 !== preg_match('/^[A-Za-z0-9][A-Za-z0-9._\/-]{0,127}$/D', $this->kitRef))) {
+            throw new \InvalidArgumentException('extra.uxor.kit-ref must be a valid Git tag, branch, or commit SHA.');
         }
     }
 
@@ -48,6 +52,13 @@ final readonly class Config
 
         $assetProfile = self::stringOption($raw, 'asset-profile', 'auto');
         $kitSource = self::stringOption($raw, 'kit-source', self::DEFAULT_KIT_SOURCE);
+        $kitRef = null;
+        if (array_key_exists('kit-ref', $raw) && null !== $raw['kit-ref']) {
+            if (!is_string($raw['kit-ref']) || '' === trim($raw['kit-ref'])) {
+                throw new \InvalidArgumentException('extra.uxor.kit-ref must be a non-empty string.');
+            }
+            $kitRef = trim($raw['kit-ref']);
+        }
 
         $componentPaths = self::DEFAULT_COMPONENT_PATHS;
         if (array_key_exists('component-paths', $raw)) {
@@ -82,6 +93,7 @@ final readonly class Config
             appStylesheet: self::pathOption($paths, 'app-stylesheet', 'assets/styles/app.css'),
             bootstrapJs: self::pathOption($paths, 'bootstrap-js', 'assets/bootstrap.js'),
             console: self::pathOption($paths, 'console', 'bin/console'),
+            kitRef: $kitRef,
         );
     }
 
@@ -90,6 +102,7 @@ final readonly class Config
         return [
             'asset_profile' => $this->assetProfile,
             'kit_source' => $this->kitSource,
+            'kit_ref' => $this->kitRef,
             'component_paths' => $this->componentPaths,
             'paths' => [
                 'importmap' => $this->importmap,
