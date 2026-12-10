@@ -269,4 +269,73 @@ final class OperationsTest extends TestCase
         self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' importmap:require ')));
         self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_ends_with($cmd, ' ux:icons:lock')));
     }
+
+    public function testPlanCoversMissingDependenciesOfAlreadyPresentRequestedRecipes(): void
+    {
+        $realOps = Operations::create();
+        $bundle = new ReferenceBundle();
+        $app = $this->directory.'/app';
+        // Install every file owned by modal, but leave all of modal's recipe dependencies (dialog, button, attributes, turbo) absent.
+        $modal = $bundle->component('modal');
+        foreach ($modal['files'] as $relative) {
+            $full = $app.'/'.$relative;
+            if (!is_dir(dirname($full))) {
+                mkdir(dirname($full), 0777, true);
+            }
+            file_put_contents($full, "fixture\n");
+        }
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['modal', 'theme']]);
+        self::assertSame('completed', $result['status']);
+        self::assertContains('modal', $result['data']['already_present_heuristic']);
+        self::assertContains('dialog', $result['data']['missing_recipes_heuristic']);
+        self::assertContains('theme', $result['data']['missing_recipes_heuristic']);
+
+        // Every missing recipe in the resolved graph must be covered by at least one emitted ux:install target.
+        $installTargets = [];
+        foreach ($result['data']['commands'] as $cmd) {
+            if (preg_match('/^php \S+ ux:install ([a-z0-9-]+) /', $cmd, $m)) {
+                $installTargets[] = $m[1];
+            }
+        }
+        self::assertContains('theme', $installTargets);
+        self::assertNotContains('modal', $installTargets);
+        $components = $bundle->components();
+        $covered = [];
+        foreach ($installTargets as $target) {
+            $covered[$target] = true;
+            foreach ($components[$target]['resolved_dependencies']['recipes'] ?? [] as $dep) {
+                $covered[$dep] = true;
+            }
+        }
+        foreach ($result['data']['missing_recipes_heuristic'] as $missing) {
+            self::assertArrayHasKey($missing, $covered, sprintf('Emitted ux:install targets [%s] fail to cover missing dependency "%s".', implode(', ', $installTargets), $missing));
+        }
+    }
+
+    public function testPlanKeepsAssetRequirementsUnverifiedUnderCustomProfile(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', [
+            'project_root' => $app,
+            'recipes' => ['chart', 'editor'],
+            'asset_profile' => 'custom',
+        ]);
+        self::assertSame('completed', $result['status']);
+        $deps = $result['data']['dependencies'];
+        self::assertFalse($deps['importmap_checked']);
+        self::assertSame([], $deps['importmap_missing']);
+        self::assertContains('chart.js', $deps['importmap_unverified']);
+        self::assertContains('@tiptap/core', $deps['importmap_unverified']);
+        self::assertFalse($deps['stylesheet_imports_checked']);
+        self::assertSame([], $deps['stylesheet_imports_missing']);
+        self::assertContains('@import "./uxor-editor.css";', $deps['stylesheet_imports_unverified']);
+        self::assertFalse(array_any($result['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'importmap:require')));
+        self::assertTrue(array_any($result['data']['limitations'], static fn (string $note): bool => str_contains($note, 'importmap.php')));
+    }
 }

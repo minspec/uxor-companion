@@ -46,12 +46,49 @@ final class InstallPlanner
         }
         $allNames = array_keys($resolved);
         sort($allNames, SORT_STRING);
+        $depsOf = [];
+        foreach ($allNames as $name) {
+            $depsOf[$name] = $allComponents[$name]['resolved_dependencies']['recipes'] ?? $this->walkRecipeDeps($name, $allComponents);
+        }
         $transitive = array_values(array_diff($allNames, $requested));
 
         $detected = $this->wiring->detectInstalledRecipes($project, array_intersect_key($allComponents, $resolved));
         $alreadyPresent = array_values(array_intersect($allNames, $detected));
         $missingRecipes = array_values(array_diff($allNames, $alreadyPresent));
         $toInstall = array_values(array_diff($requested, $alreadyPresent));
+
+        // Cover every missing resolved dependency, including missing dependencies of already-present requested recipes.
+        $covered = [];
+        foreach ($toInstall as $target) {
+            $covered[$target] = true;
+            foreach ($depsOf[$target] as $dep) {
+                $covered[$dep] = true;
+            }
+        }
+        $uncoveredMissing = array_values(array_filter(
+            $missingRecipes,
+            static fn (string $name): bool => !isset($covered[$name]),
+        ));
+        $extraTargets = [];
+        foreach ($uncoveredMissing as $candidate) {
+            $coveredByOther = false;
+            foreach ($uncoveredMissing as $other) {
+                if ($other !== $candidate
+                    && in_array($candidate, $depsOf[$other], true)
+                    && !in_array($other, $depsOf[$candidate], true)) {
+                    $coveredByOther = true;
+                    break;
+                }
+            }
+            if (!$coveredByOther) {
+                $extraTargets[] = $candidate;
+            }
+        }
+        sort($extraTargets, SORT_STRING);
+        $installTargets = array_values(array_unique([...$toInstall, ...$extraTargets]));
+        if ([] === $installTargets) {
+            $installTargets = $requested;
+        }
 
         // Merge Composer & Importmap dependencies across the full resolved graph.
         $composerRequired = [];
@@ -102,6 +139,7 @@ final class InstallPlanner
         $console = is_string($paths['console'] ?? null) && '' !== $paths['console'] ? $paths['console'] : 'bin/console';
         $consoleArg = 1 === preg_match('/^[A-Za-z0-9._\/-]+$/D', $console) ? $console : escapeshellarg($console);
         $missingImportmap = [];
+        $unverifiedImportmap = [];
         $importmapChecked = 'custom' !== $effectiveProfile && is_file($project['root'].'/'.$paths['importmap']);
         if ($importmapChecked) {
             foreach ($importmapList as $pkg) {
@@ -110,17 +148,24 @@ final class InstallPlanner
                 }
             }
         } else {
-            $missingImportmap = $importmapList;
+            $unverifiedImportmap = $importmapList;
         }
 
         $missingCssImports = [];
-        foreach ($stylesheetList as $filename) {
-            if (true !== $this->wiring->hasStylesheetImport($project['root'], $paths['app_stylesheet'], $filename)) {
-                $missingCssImports[] = sprintf('@import "./%s";', $filename);
+        $unverifiedCssImports = [];
+        $stylesheetChecked = 'custom' !== $effectiveProfile && is_file($project['root'].'/'.$paths['app_stylesheet']);
+        if ($stylesheetChecked) {
+            foreach ($stylesheetList as $filename) {
+                if (true !== $this->wiring->hasStylesheetImport($project['root'], $paths['app_stylesheet'], $filename)) {
+                    $missingCssImports[] = sprintf('@import "./%s";', $filename);
+                }
+            }
+        } else {
+            foreach ($stylesheetList as $filename) {
+                $unverifiedCssImports[] = sprintf('@import "./%s";', $filename);
             }
         }
 
-        $installTargets = [] !== $toInstall ? $toInstall : $requested;
         $installCommands = array_map(
             static fn (string $recipe): string => sprintf('php %s ux:install %s --kit=%s:%s', $consoleArg, $recipe, $repository, $ref),
             $installTargets,
@@ -154,14 +199,25 @@ final class InstallPlanner
             $commands[] = sprintf('php %s ux:icons:lock', $consoleArg);
         }
 
+        $limitations = [
+            'Read-only static plan: no files were modified and no application PHP was booted.',
+            'Recipe presence is inferred from expected copied file paths and does not establish source version or local customizations.',
+        ];
+        if ('custom' === $effectiveProfile || [] !== $unverifiedImportmap || [] !== $unverifiedCssImports) {
+            $limitations[] = 'Asset pipeline requirements were not checked against importmap.php or app.css; verify required browser packages and stylesheets in your configured asset pipeline.';
+        }
+
         return [
             'summary' => sprintf(
-                'Planned %d requested recipe(s) (%d total with transitive dependencies; %d missing Composer, %d missing importmap, %d missing CSS imports).',
+                'Planned %d requested recipe(s) (%d total with transitive dependencies; %d missing Composer, %d missing importmap, %d missing CSS imports%s).',
                 count($requested),
                 count($allNames),
                 count($missingComposer),
                 count($missingImportmap),
                 count($missingCssImports),
+                ([] !== $unverifiedImportmap || [] !== $unverifiedCssImports)
+                    ? sprintf(', %d unverified browser package(s), %d unverified CSS import(s)', count($unverifiedImportmap), count($unverifiedCssImports))
+                    : '',
             ),
             'project' => ['root' => $project['root'], 'asset_profile' => $effectiveProfile],
             'kit' => ['repository' => $repository, 'ref' => $ref],
@@ -177,15 +233,15 @@ final class InstallPlanner
                 'composer_in_require_dev' => $misplacedComposer,
                 'importmap_required' => $importmapList,
                 'importmap_missing' => $missingImportmap,
+                'importmap_unverified' => $unverifiedImportmap,
                 'importmap_checked' => $importmapChecked,
                 'stylesheet_imports_missing' => $missingCssImports,
+                'stylesheet_imports_unverified' => $unverifiedCssImports,
+                'stylesheet_imports_checked' => $stylesheetChecked,
                 'icons_lock_recommended' => $iconsNeeded,
             ],
             'commands' => $commands,
-            'limitations' => [
-                'Read-only static plan: no files were modified and no application PHP was booted.',
-                'Recipe presence is inferred from expected copied file paths and does not establish source version or local customizations.',
-            ],
+            'limitations' => $limitations,
         ];
     }
 
