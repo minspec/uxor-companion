@@ -179,13 +179,16 @@ final class ComponentWiring
 
     /**
      * Heuristically detects recipes whose copied files appear present in the project root.
+     * When $includePartial is true (used by batch `doctor --all-installed`), any recipe with at least one
+     * copied file or leftover pre-0.3.8 controller present is returned so missing wiring is diagnosed;
+     * when false (used by `plan`), all copied files must be present before treating a recipe as installed.
      * File presence never proves UXor source provenance or version.
      *
      * @param array<string, array<string, mixed>> $components
      *
      * @return list<string>
      */
-    public function detectInstalledRecipes(array $project, array $components): array
+    public function detectInstalledRecipes(array $project, array $components, bool $includePartial = false): array
     {
         $root = $project['root'];
         $paths = $project['config']['paths'] ?? [
@@ -196,6 +199,24 @@ final class ComponentWiring
         foreach ($components as $name => $component) {
             $files = is_array($component['files'] ?? null) ? $component['files'] : [];
             if ([] === $files) {
+                continue;
+            }
+            if ($includePartial) {
+                $anyPresent = false;
+                foreach ($files as $relative) {
+                    $mapped = $this->mapProjectPath((string) $relative, $paths);
+                    if (null !== $this->read($root, $mapped)) {
+                        $anyPresent = true;
+                        break;
+                    }
+                }
+                if (!$anyPresent && isset(self::LEGACY_CONTROLLERS[$name])) {
+                    $legacyPath = rtrim($paths['controllers_dir'] ?? 'assets/controllers', '/').'/'.self::LEGACY_CONTROLLERS[$name];
+                    $anyPresent = null !== $this->read($root, $legacyPath);
+                }
+                if ($anyPresent) {
+                    $detected[] = $name;
+                }
                 continue;
             }
             $allPresent = true;

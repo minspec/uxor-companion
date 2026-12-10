@@ -579,6 +579,23 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString('AbstractDataTable', $workflow['content']);
         self::assertStringNotContainsString('uxorscient', $workflow['content']);
         self::assertStringNotContainsString('packages/uxor/dev', $workflow['content']);
+
+        // Every App\UXor\<SubNamespace>\<Class> referenced by a shipped workflow must match a real installed PHP class.
+        $installedClasses = [];
+        foreach ($bundle->components() as $component) {
+            foreach ($component['interaction']['php_classes'] ?? [] as $phpPath) {
+                if (preg_match('#^src/UXor/(.+)\.php$#', (string) $phpPath, $m)) {
+                    $installedClasses['App\\UXor\\'.str_replace('/', '\\', $m[1])] = true;
+                }
+            }
+        }
+        foreach ($workflows as $entry) {
+            $body = $bundle->workflow($entry['name'])['content'];
+            preg_match_all('/\bApp\\\\UXor\\\\[A-Za-z0-9_]+(?:\\\\[A-Za-z0-9_]+)+/', $body, $matches);
+            foreach ($matches[0] as $fqcn) {
+                self::assertArrayHasKey($fqcn, $installedClasses, sprintf('Workflow "%s" references nonexistent class %s', $entry['name'], $fqcn));
+            }
+        }
     }
 
     /**

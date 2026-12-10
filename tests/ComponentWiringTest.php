@@ -150,6 +150,25 @@ final class ComponentWiringTest extends TestCase
         self::assertSame('pass', $this->findingStatus($result['data']['findings'], 'component_controller_file', 'assets/controllers/uxor_confirm_dialog_controller.js'));
     }
 
+    public function testDoctorAllInstalledDetectsPartialInstallsAndReportsMissingWiring(): void
+    {
+        mkdir($this->root.'/templates/components', 0777, true);
+        file_put_contents($this->root.'/templates/components/ConfirmDialog.html.twig', '<dialog></dialog>');
+
+        $project = (new ProjectInspector())->inspect($this->root);
+        $components = (new ReferenceBundle())->components();
+        // Planner detection stays strict (all files required), while batch doctor includes partial installs.
+        self::assertNotContains('confirm-dialog', (new ComponentWiring())->detectInstalledRecipes($project, $components));
+        self::assertContains('confirm-dialog', (new ComponentWiring())->detectInstalledRecipes($project, $components, true));
+
+        $command = new CommandTester((new Application())->find('doctor'));
+        self::assertSame(2, $command->execute(['--project-root' => $this->root, '--all-installed' => true, '--format' => 'json']));
+        $result = json_decode($command->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertContains('confirm-dialog', $result['data']['detected_components']);
+        self::assertSame('fail', $this->findingStatus($result['data']['findings'], 'component_controller_file', 'assets/controllers/uxor_confirm_dialog_controller.js'));
+        self::assertGreaterThanOrEqual(1, $result['data']['counts']['fail'] ?? 0);
+    }
+
     private function findings(array $component, string $profile = 'auto'): array
     {
         return (new ComponentWiring())->findings((new ProjectInspector())->inspect($this->root), $component, $profile);

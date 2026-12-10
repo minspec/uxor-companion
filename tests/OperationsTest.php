@@ -237,4 +237,36 @@ final class OperationsTest extends TestCase
         self::assertSame($result['data']['all_recipes'], $matePlan['data']['all_recipes']);
         self::assertSame('completed', $mate->workflowsResource()['status']);
     }
+
+    public function testPlanUsesConfiguredConsolePathForAllSymfonyCommands(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'paths' => [
+                        'console' => 'tools/symfony-console',
+                    ],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['danger-zone', 'editor']]);
+        self::assertSame('completed', $result['status']);
+        $commands = $result['data']['commands'];
+        $symfonyCommands = array_values(array_filter($commands, static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($symfonyCommands);
+        foreach ($symfonyCommands as $cmd) {
+            self::assertStringStartsWith('php tools/symfony-console ', $cmd);
+            self::assertStringNotContainsString('bin/console', $cmd);
+        }
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' ux:install ')));
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' importmap:require ')));
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_ends_with($cmd, ' ux:icons:lock')));
+    }
 }

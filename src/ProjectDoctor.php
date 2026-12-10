@@ -89,6 +89,6 @@ final class ProjectDoctor
      */
     public function detectInstalledRecipes(array $project, array $allComponents): array
     {
-        return $this->wiring->detectInstalledRecipes($project, $allComponents);
+        return $this->wiring->detectInstalledRecipes($project, $allComponents, true);
     }
 }

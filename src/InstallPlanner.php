@@ -97,7 +97,10 @@ final class InstallPlanner
         $paths = $project['config']['paths'] ?? [
             'importmap' => 'importmap.php',
             'app_stylesheet' => 'assets/styles/app.css',
+            'console' => 'bin/console',
         ];
+        $console = is_string($paths['console'] ?? null) && '' !== $paths['console'] ? $paths['console'] : 'bin/console';
+        $consoleArg = 1 === preg_match('/^[A-Za-z0-9._\/-]+$/D', $console) ? $console : escapeshellarg($console);
         $missingImportmap = [];
         $importmapChecked = 'custom' !== $effectiveProfile && is_file($project['root'].'/'.$paths['importmap']);
         if ($importmapChecked) {
@@ -119,7 +122,7 @@ final class InstallPlanner
 
         $installTargets = [] !== $toInstall ? $toInstall : $requested;
         $installCommands = array_map(
-            static fn (string $recipe): string => sprintf('php bin/console ux:install %s --kit=%s:%s', $recipe, $repository, $ref),
+            static fn (string $recipe): string => sprintf('php %s ux:install %s --kit=%s:%s', $consoleArg, $recipe, $repository, $ref),
             $installTargets,
         );
 
@@ -145,10 +148,10 @@ final class InstallPlanner
         }
         $commands = [...$commands, ...$installCommands];
         if ([] !== $missingImportmap) {
-            $commands[] = 'php bin/console importmap:require '.implode(' ', array_map(static fn (string $s): string => escapeshellarg($s), $missingImportmap));
+            $commands[] = sprintf('php %s importmap:require %s', $consoleArg, implode(' ', array_map(static fn (string $s): string => escapeshellarg($s), $missingImportmap)));
         }
         if ($iconsNeeded) {
-            $commands[] = 'php bin/console ux:icons:lock';
+            $commands[] = sprintf('php %s ux:icons:lock', $consoleArg);
         }
 
         return [

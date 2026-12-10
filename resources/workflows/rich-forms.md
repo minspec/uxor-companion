@@ -15,8 +15,8 @@ Run `uxor_plan` with `form-theme` plus the rich inputs your form uses:
 | Calendar date / range picker | `date-picker` | `DateType` with `'widget' => 'single_text', 'block_prefix' => 'uxor_date_picker'` |
 | Searchable select (Tom Select) | `autocomplete` | `ChoiceType` / `EntityType` with `'autocomplete' => true` |
 | Drag-and-drop file upload with preview | `dropzone` | `DropzoneType` (disable upstream `@symfony/ux-dropzone/dist/style.min.css` in `controllers.json`) |
-| Sanitized rich text (Tiptap) | `editor` | `App\UXor\Editor\Form\EditorType` + `uxor_editor_html` filter |
-| Server-previewed Markdown | `markdown-editor` | `App\UXor\MarkdownEditor\Form\MarkdownType` + `uxor_markdown_html` filter |
+| Sanitized rich text (Tiptap) | `editor` | `App\UXor\Editor\EditorType` + `uxor_editor_html` filter |
+| Server-previewed Markdown | `markdown-editor` | `App\UXor\MarkdownEditor\MarkdownType` + `uxor_markdown_html` filter |
 
 ## Required stylesheet imports
 
