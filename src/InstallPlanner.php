@@ -136,7 +136,11 @@ final class InstallPlanner
             'app_stylesheet' => 'assets/styles/app.css',
             'console' => 'bin/console',
         ];
-        $console = is_string($paths['console'] ?? null) && '' !== $paths['console'] ? $paths['console'] : 'bin/console';
+        $rawConsole = is_string($paths['console'] ?? null) && '' !== $paths['console'] ? $paths['console'] : 'bin/console';
+        $console = ProjectPath::relative($rawConsole);
+        if (str_starts_with(ltrim($console), '-')) {
+            $console = './'.$console;
+        }
         $consoleArg = 1 === preg_match('/^[A-Za-z0-9._\/-]+$/D', $console) ? $console : escapeshellarg($console);
         $missingImportmap = [];
         $unverifiedImportmap = [];

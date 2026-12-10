@@ -338,4 +338,56 @@ final class OperationsTest extends TestCase
         self::assertFalse(array_any($result['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'importmap:require')));
         self::assertTrue(array_any($result['data']['limitations'], static fn (string $note): bool => str_contains($note, 'importmap.php')));
     }
+
+    public function testPlanNeutralizesOptionLikeConsolePathAgainstPhpCodeExecution(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        $payload = '-rfile_put_contents("pwned","owned");';
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'paths' => [
+                        'console' => $payload,
+                    ],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['editor']]);
+        self::assertSame('completed', $result['status']);
+        $phpCommands = array_values(array_filter($result['data']['commands'], static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($phpCommands);
+        foreach ($phpCommands as $cmd) {
+            self::assertStringStartsWith('php '.escapeshellarg('./'.$payload).' ', $cmd);
+            // Executing the emitted command must treat the path as a missing file, never as a PHP -r option.
+            $runCmd = escapeshellarg(PHP_BINARY).substr($cmd, 3);
+            $proc = proc_open(['sh', '-c', $runCmd], [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $app);
+            self::assertIsResource($proc);
+            stream_get_contents($pipes[1]);
+            stream_get_contents($pipes[2]);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            $exit = proc_close($proc);
+            self::assertNotSame(0, $exit);
+            self::assertFileDoesNotExist($app.'/pwned');
+        }
+
+        // Option-like paths using only filename-safe characters (e.g. -r1) also receive a ./ prefix.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['paths' => ['console' => '-r1']]],
+        ], JSON_THROW_ON_ERROR));
+        $safeCharResult = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['theme']]);
+        self::assertSame('completed', $safeCharResult['status']);
+        $safePhpCommands = array_values(array_filter($safeCharResult['data']['commands'], static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($safePhpCommands);
+        foreach ($safePhpCommands as $cmd) {
+            self::assertStringStartsWith('php ./-r1 ', $cmd);
+        }
+    }
 }
