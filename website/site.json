@@ -3,9 +3,9 @@
     "package": "xormania/uxor",
     "kicker": "UXor Composer Companion",
     "hero_title": "xormania/uxor",
-    "title": "Offline UXor Catalog, Mate Tools & Diagnostics",
-    "description": "Standalone Composer dev library providing offline UXor recipe search, bundled docs, Symfony AI Mate tools and skills, and component wiring diagnostics.",
-    "hero_lead": "Equip your Symfony application and coding agents with an offline UXor recipe catalog, bundled documentation references, Symfony AI Mate tools and skills, and static wiring diagnostics — with zero runtime lock-in.",
+    "title": "All-in-One UXor Starter, Mate Tools & Diagnostics",
+    "description": "All-in-one Symfony UXor dev starter providing offline UXor recipe search, installation planning, wiring diagnostics, self-driving Mate skills, and xormania/php-xor tooling.",
+    "hero_lead": "One composer require --dev gives your Symfony application and coding agents an offline UXor recipe catalog, installation planner, static wiring checks, self-driving Mate skills, and xormania/php-xor (Mago, Serena, headless browser, and profiler tooling) — with zero runtime lock-in.",
     "og_image_alt": "xormania/uxor — UXor Composer Companion for Symfony",
     "repository": "https://github.com/xormania/uxor-companion",
     "packagist": "https://packagist.org/packages/xormania/uxor",
@@ -35,13 +35,13 @@
     ],
     "install": {
         "heading": "Install in a Symfony app",
-        "intro": "Add the standalone `xormania/uxor` library as a development dependency. It installs no Composer plugin hooks and modifies no application files.",
+        "intro": "Add `xormania/uxor` as a development dependency. It installs no plugin hooks of its own, keeps `xormania/php-xor` at `auto-setup: false` by default, modifies no application files on install, and disappears cleanly under `--no-dev`.",
         "command": "composer require --dev xormania/uxor",
-        "followup": "Inspect your project right away with `vendor/bin/uxor inspect --format=json` and `vendor/bin/uxor doctor --format=json`, or expose the Mate tools via `vendor/bin/mate init && vendor/bin/mate discover --composer`."
+        "followup": "Inspect your project right away with `vendor/bin/uxor inspect --format=json` and `vendor/bin/uxor doctor --format=json`, or let your coding agent drive setup, build, and verification through Symfony AI Mate (`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`)."
     },
     "at_a_glance": {
         "heading": "At a glance",
-        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and pairs optionally with [xormania/php-xor](https://xormania.github.io/php-xor/).",
+        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and bundles [xormania/php-xor](https://xormania.github.io/php-xor/) by default (opt out via Composer `replace` if desired).",
         "items": [
             { "term": "Package", "value": "`xormania/uxor` (`type: library`)" },
             { "term": "PHP", "value": "PHP 8.4+" },
@@ -66,12 +66,12 @@
         {
             "title": "Static wiring diagnostics",
             "slug": "docs",
-            "description": "Run `vendor/bin/uxor doctor` or `uxor_doctor` to verify installed UXor templates, Stimulus controllers, Tailwind imports, and Turbo wiring statically."
+            "description": "Run `vendor/bin/uxor doctor` or `uxor_doctor` to verify installed UXor templates, Stimulus controllers, shared JS modules, Tailwind imports, and Turbo wiring statically."
         },
         {
-            "title": "Symfony AI Mate skills",
+            "title": "Self-driving Mate skills + php-xor",
             "slug": "instructions",
-            "description": "Ships focused `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` skills that guide coding agents through setup, feature building, and verification."
+            "description": "Ships focused `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` skills paired with `xormania/php-xor` for Mago static analysis, headless browser checks, and Symfony Profiler verification."
         }
     ],
     "ecosystem": [
@@ -83,7 +83,7 @@
         {
             "title": "php-xor",
             "url": "https://xormania.github.io/php-xor/",
-            "description": "Optional generic PHP and Symfony dev tooling (Mago, Serena, headless browser diagnostics, and Mate tools)."
+            "description": "Bundled generic PHP and Symfony dev tooling (Mago, Serena, headless browser diagnostics, and Symfony/Monolog Mate tools)."
         },
         {
             "title": "UXor Demo App",

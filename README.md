@@ -1,14 +1,16 @@
 # UXor Composer Companion (`xormania/uxor`)
 
-`xormania/uxor` is the Composer development companion for the [UXor Symfony UX Toolkit kit](https://github.com/xormania/uxor). It bundles the kit's recipe catalog, offline references, composition workflows, static component wiring checks, and Symfony AI Mate tools and skills.
+`xormania/uxor` is the all-in-one Symfony development starter for the [UXor Symfony UX Toolkit kit](https://github.com/xormania/uxor). One `composer require --dev` gives you and your coding agent:
 
-Symfony UX Toolkit copies selected recipes into your application, where you own and customize them. This package stays strictly in `require-dev` and does **not** mutate application files on `composer install`.
+- **UXor offline catalog, planner & doctor:** all 89 recipes and 24 page blocks, release-pinned offline references, composition workflows, transitive `uxor plan` resolution, and static `uxor doctor` wiring checks.
+- **Self-driving Symfony AI Mate tools & skills:** `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` so you can describe the screen or feature you want without manually stitching commands.
+- **Full Symfony dev tooling (`xormania/php-xor`):** Mago static analysis, Serena MCP/LSP wiring, headless browser diagnostics, and Symfony debug/profiler/Monolog Mate extensions out of the box.
 
-For general Symfony development tooling (Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and Symfony debug/profiler setup), install the separate [`xormania/php-xor`](https://github.com/xormania/php-xor) package alongside this companion.
+Symfony UX Toolkit copies selected recipes into your application, where you own and customize them. This package (`type: library`) stays strictly in `require-dev`, installs no Composer plugin hooks of its own, and does **not** mutate application files on `composer install` (`xormania/php-xor` also keeps `extra.php-xor.auto-setup: false` by default). Everything disappears cleanly under `composer install --no-dev`.
 
 ## Install
 
-This release integrates with Symfony AI Mate 1.x while 1.x is in beta. `prefer-stable` keeps stable packages wherever constraints allow them, and allowing Mate's Composer plugin enables automatic tool and skill discovery.
+This release integrates with Symfony AI Mate 1.x while 1.x is in beta. `prefer-stable` keeps stable packages wherever constraints allow them, and allowing the dev plugins (`symfony/ai-mate-composer-plugin` and `xormania/php-xor`) enables automatic Mate tool/skill discovery and `php-xor` tooling.
 
 <!-- package-install:start -->
 
@@ -20,6 +22,7 @@ For a fresh application or a noninteractive install, apply these project setting
 composer config minimum-stability 'beta'
 composer config prefer-stable true
 composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true
+composer config 'allow-plugins.xormania/php-xor' true
 ```
 
 Install the development package.
@@ -30,7 +33,11 @@ composer require --dev 'xormania/uxor:^0.1.1'
 
 <!-- package-install:end -->
 
-Verify the bundled catalog immediately:
+- **Zero install-time mutation:** `xormania/php-xor` keeps `extra.php-xor.auto-setup: false` by default, so `composer require --dev` never edits your application files.
+- **Zero production footprint:** `composer install --no-dev` removes `xormania/uxor`, `xormania/php-xor`, Symfony AI Mate, Mago, and Symfony UX Toolkit completely.
+- **Minimalist opt-out:** if you only want the UXor catalog, planner, doctor, and UXor Mate tools without `xormania/php-xor`, add `"replace": {"xormania/php-xor": "*"}` to your application's `composer.json` (or deny `"xormania/php-xor": false` in `config.allow-plugins` to keep its plugin inactive).
+
+Once installed, tell your coding agent what screen or feature to build — its bundled Mate skills (`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`) handle Symfony prerequisites, recipe planning, installation, wiring, static analysis, and browser/profiler verification. Or verify the bundled catalog directly:
 
 ```sh
 vendor/bin/uxor catalog --query=kbd --format=json
@@ -47,6 +54,7 @@ All project paths and defaults are configurable in your application's `composer.
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/xormania/uxor",
+            "kit-ref": "0.3.9",
             "component-paths": [
                 "templates/components",
                 "templates/uxor",
@@ -68,7 +76,8 @@ All project paths and defaults are configurable in your application's `composer.
 }
 ```
 
-- `asset-profile`: `auto` (detects AssetMapper + `importmap.php`), `assetmapper`, or `custom` (marks layout-specific static checks as unknown instead of failing).
+- `asset-profile`: `auto` (detects AssetMapper + `importmap.php`), `assetmapper`, or `custom` (keeps asset-pipeline requirements unverified instead of failing or emitting `importmap:require`).
+- `kit-source` / `kit-ref`: pin a custom fork or specific kit release tag; `uxor plan` preserves your configured source/ref and warns whenever it differs from the bundled offline reference.
 - `paths`: relocate any AssetMapper or Symfony path without colliding with non-standard project layouts.
 
 ## Use with Symfony UX Toolkit
