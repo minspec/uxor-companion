@@ -14,9 +14,13 @@ sanitizes the same set, so what the toolbar makes is all a field ever stores.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install editor --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=editor#recipes). To install `editor` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component editor --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `form-theme`, `popover`, `button`, `input`, `label`
+- **Composer packages:** `symfony/form`, `symfony/html-sanitizer`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Importmap packages:** `@tiptap/core`, `@tiptap/extension-blockquote`, `@tiptap/extension-bold`, `@tiptap/extension-code`, `@tiptap/extension-document`, `@tiptap/extension-hard-break`, `@tiptap/extension-heading`, `@tiptap/extension-horizontal-rule`, `@tiptap/extension-italic`, `@tiptap/extension-link`, `@tiptap/extension-list`, `@tiptap/extension-paragraph`, `@tiptap/extension-strike`, `@tiptap/extension-text`, `@tiptap/extension-underline`, `@tiptap/extensions`
 
 Then:
 
@@ -53,18 +57,18 @@ $builder->add('body', EditorType::class, [
   the editor shows empty, with the error.
 - `max_chars` counts the characters the editor's counter shows: the text without markup, an entity as one character,
   a line break (`<br>`) as one, and white space between blocks as none.
-- Print stored content with the `flowbite_editor_html` filter, which sanitizes it again (content saved by another
+- Print stored content with the `uxor_editor_html` filter, which sanitizes it again (content saved by another
   path is safe too; sanitized content comes back unchanged, nested blocks included), and throws a `LengthException`
   for more than 1000000 bytes. Never with `|raw`:
 
   ```twig
-  <div class="space-y-2">{{ post.body|flowbite_editor_html }}</div>
+  <div class="space-y-2">{{ post.body|uxor_editor_html }}</div>
   ```
 
 Outside a form, `<twig:Editor id="…" name="…" />` submits its HTML under `name` (a hidden textarea): sanitize it on
 the server with `EditorHtmlPolicy::sanitize()` before you store it. It throws a `LengthException` for more than
 1000000 bytes rather than keep part of the HTML: check the length first (`EditorHtmlPolicy::isReadable()`, in Twig
-`value is flowbite_editor_readable`).
+`value is uxor_editor_readable`).
 
 - `label` names the editor when no label points at it; with a `FormField`, give the label an id
   (`labelAttr: {id: '<id>_label'}`) and pass it as `labelledBy`. A click on the label focuses the editor.
@@ -120,7 +124,7 @@ extensions and `EditorHtmlPolicy` together.
 ## Security
 
 - Tiptap's own stylesheet is never injected: the editor works under a strict Content Security Policy.
-- The server decides: `EditorType` sanitizes every submit, and `flowbite_editor_html` sanitizes on output. Scripts,
+- The server decides: `EditorType` sanitizes every submit, and `uxor_editor_html` sanitizes on output. Scripts,
   event attributes, styles, `javascript:` links and anything outside the table above are removed.
 
 ## Examples
@@ -153,3 +157,23 @@ extensions and `EditorHtmlPolicy` together.
     <p id="terms-of-sale" tabindex="-1" class="hidden target:block">Terms of sale: prices include taxes and orders may be returned within 30 days.</p>
 </div>
 ```
+
+## API Reference
+
+### `<twig:Editor>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | _required_ | The id of the editable element: a `FormField` label's `for` and the help and error ids (`<id>_help`, `<id>_error`) derive from it. |
+| `name` | `string` | _required_ | The name the HTML submits under (a hidden textarea). |
+| `value` | `string` | `''` | The initial content, HTML; it is sanitized with the editor's policy before it is shown. Longer than the policy reads (`EditorHtmlPolicy::MAX_INPUT_BYTES`, a submit refused for its bytes), it is shown empty: never cut. |
+| `label` | `string\|null` | `null` | The editor's accessible name, when no label points at it (`labelledBy`). |
+| `labelledBy` | `string\|null` | `null` | The id of the element naming the editor, e.g. a `FormField` label given `labelAttr: {id: '<id>_label'}`. |
+| `placeholder` | `string\|null` | `null` | A text shown while the editor is empty. |
+| `maxChars` | `int` | `20000` | The most characters of text the server accepts; a counter shows them. |
+| `counterText` | `string` | `'%count% / %max% characters'` | The counter's text: `%count%` and `%max%` are replaced. |
+| `toolbarLabel` | `string` | `'Formatting'` | The toolbar's accessible name. |
+| `readonly` | `boolean` | `false` | Whether the content is read-only. |
+| `disabled` | `boolean` | `false` | Whether the editor is disabled (read-only, and the textarea does not submit). |
+| `model` | `string\|null` | `null` | The Live model the textarea binds to, written as for `data-model` (`on(change)\|body`): the content reaches the component when the editor loses the focus. |
+| `reset` | `string\|null` | `null` | Bumped by a Live Component to replace the content with the textarea's value (an explicit reset or another record). |

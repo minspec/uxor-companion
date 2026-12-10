@@ -17,9 +17,12 @@ Use a button to submit a form or trigger an action. Set `as="a"` and supply `hre
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install button --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=button#recipes). To install `button` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component button --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -94,13 +97,13 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
 ```twig {"preview":true}
 <div class="flex items-center space-x-2">
     <twig:Button>
-        <twig:ux:icon name="flowbite:cart-outline" class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:shopping-cart" class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true"/>
         Buy now
     </twig:Button>
 
     <twig:Button>
         Choose plan
-        <twig:ux:icon name="flowbite:arrow-right-outline"  class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:arrow-right"  class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true"/>
     </twig:Button>
 </div>
 ```
@@ -114,32 +117,32 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
 ```twig {"preview":true}
 <div class="space-x-2 space-y-2">
     <twig:Button size="icon-xs">
-        <twig:ux:icon name="flowbite:heart-outline" class="w-5 h-5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:heart" class="w-5 h-5" aria-hidden="true"/>
         <span class="sr-only">Icon description</span>
     </twig:Button>
 
     <twig:Button size="icon-sm">
-        <twig:ux:icon name="flowbite:heart-outline" class="w-5 h-5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:heart" class="w-5 h-5" aria-hidden="true"/>
         <span class="sr-only">Icon description</span>
     </twig:Button>
 
     <twig:Button size="icon">
-        <twig:ux:icon name="flowbite:heart-outline" class="w-5 h-5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:heart" class="w-5 h-5" aria-hidden="true"/>
         <span class="sr-only">Icon description</span>
     </twig:Button>
 
     <twig:Button size="icon-xs" variant="outline">
-        <twig:ux:icon name="flowbite:heart-outline" class="w-5 h-5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:heart" class="w-5 h-5" aria-hidden="true"/>
         <span class="sr-only">Icon description</span>
     </twig:Button>
 
     <twig:Button size="icon-sm" variant="outline">
-        <twig:ux:icon name="flowbite:heart-outline" class="w-5 h-5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:heart" class="w-5 h-5" aria-hidden="true"/>
         <span class="sr-only">Icon description</span>
     </twig:Button>
 
     <twig:Button size="icon" variant="outline">
-        <twig:ux:icon name="flowbite:heart-outline" class="w-5 h-5" aria-hidden="true"/>
+        <twig:ux:icon name="lucide:heart" class="w-5 h-5" aria-hidden="true"/>
         <span class="sr-only">Icon description</span>
     </twig:Button>
 </div>
@@ -162,4 +165,16 @@ For this example, install the [spinner](../spinner/README.md) recipe.
 
 ## API Reference
 
-::: api-reference
+### `<twig:Button>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'brand'\|'secondary'\|'tertiary'\|'success'\|'danger'\|'warning'\|'dark'\|'ghost'\|'outline'\|'outline-brand'\|'outline-success'\|'outline-danger'\|'outline-warning'` | `'brand'` | The visual style variant. |
+| `size` | `'default'\|'xs'\|'sm'\|'lg'\|'xl'\|'icon'\|'icon-xs'\|'icon-sm'` | `'default'` | The button size. |
+| `shape` | `'rounded'\|'pill'` | `'rounded'` | The badge shape. |
+| `as` | `'button'\|'a'` | `'button'` | The HTML tag to render; any other value renders a `button`. |
+| `href` | `string\|null` | `null` | The link when `as="a"`; a URL other than relative, http(s), mailto or tel renders `#`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The button label and/or icon. |

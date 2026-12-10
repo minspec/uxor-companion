@@ -17,9 +17,12 @@ For this example, install the [input](../input/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install form-field --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=form-field#recipes). To install `form-field` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component form-field --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -42,3 +45,22 @@ Group several controls (radios, checkboxes) with `as="fieldset"`: the label beco
 ```
 
 The `form-theme` recipe renders every Symfony form row through this component.
+
+## API Reference
+
+### `<twig:FormField>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `for` | `string` | _required_ | The id of the control (or of the group), which the label points to and the help/error ids derive from (`<for>_help`, `<for>_error`, as in Symfony forms). |
+| `label` | `string\|null` | `null` | The visible label. |
+| `help` | `string\|null` | `null` | A hint below the control. |
+| `error` | `string\|string[]\|null` | `null` | An error message, or several, below the control. |
+| `required` | `boolean` | `false` | Whether the field is required (adds a marker to the label). |
+| `as` | `'div'\|'fieldset'` | `'div'` | A `fieldset` (with the label as its `legend`) groups several controls, such as radios; any other value renders a `div`. |
+| `labelAttr` | `array<string,string\|bool>` | `[]` | Extra attributes for the label (or legend), e.g. `{class: 'sr-only'}`; inline event handlers (`on…`) are left out. |
+| `helpAttr` | `array<string,string\|bool>` | `[]` | Extra attributes for the help text; inline event handlers (`on…`) are left out. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The control: an `Input`, `Select`, `Textarea`… with `id` set to `for`, and `aria-describedby`/`aria-invalid` as needed. |

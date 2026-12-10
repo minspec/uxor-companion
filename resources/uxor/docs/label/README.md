@@ -13,9 +13,12 @@ For this example, install the [input](../input/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install label --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=label#recipes). To install `label` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component label --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -25,4 +28,12 @@ For this example, install the [input](../input/README.md) recipe.
 
 ## API Reference
 
-::: api-reference
+### `<twig:Label>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default'\|'invalid'` | `'default'` | The visual style variant. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The label text for a form control. |

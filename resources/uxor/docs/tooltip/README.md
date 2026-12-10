@@ -11,7 +11,7 @@ For this example, install the [button](../button/README.md) recipe and run `comp
     </twig:Tooltip>
     <twig:Tooltip content="Delete the draft" placement="bottom" id="tooltip-delete">
         <twig:Button variant="outline" size="icon" aria-label="Delete">
-            <twig:ux:icon name="flowbite:close-outline" class="size-5" aria-hidden="true" />
+            <twig:ux:icon name="lucide:x" class="size-5" aria-hidden="true" />
         </twig:Button>
     </twig:Tooltip>
 </div>
@@ -19,9 +19,12 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install tooltip --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=tooltip#recipes). To install `tooltip` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component tooltip --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `floating`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -35,6 +38,20 @@ For this example, install the [button](../button/README.md) recipe.
 
 Wrap a focusable element: the tooltip opens on hover and on keyboard focus, closes on Escape, and the element gets `aria-describedby`. Tooltips only describe; never put the only label of an icon button in one (give the button an `aria-label`).
 
-The tooltip opens on its `placement` side, 8 pixels from the element, flips to the other side when it does not fit there (on `left` or `right` with room on neither side, as on a phone, it opens below the element, or above it), and stays inside the viewport, a border on the wrapper included; it is placed once each time it shows (`data-placement` holds the side used). The placement and the flip are the `floating` recipe's module (`assets/lib/uxor-floating.js`), shared with `dropdown` and `popover`, which `ux:install tooltip` installs with it.
+The tooltip opens on its `placement` side, 8 pixels from the element, flips to the other side when it does not fit there (on `left` or `right` with room on neither side, as on a phone, it opens below the element, or above it), and stays inside the viewport, a border on the wrapper included (`data-placement` holds the side used). While open, it follows scroll and resize via `follow()` from the `floating` recipe's module (`assets/lib/uxor-floating.js`, shared with `dropdown` and `popover` and installed with `ux:install tooltip`) until hidden. Showing uses a subtle `opacity` and `translate` entrance transition (`--uxor-motion-duration-fast`, skipped under `prefers-reduced-motion`).
 
 Without `id`, the tooltip gets a random one, which changes on every render. Inside a Live Component or a Turbo Frame, pass a stable `id` (e.g. `id="stock-{{ row.id }}"`) so a re-render keeps the same tooltip id.
+
+## API Reference
+
+### `<twig:Tooltip>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `string` | _required_ | The tooltip text. |
+| `placement` | `'top'\|'bottom'\|'left'\|'right'` | `'top'` | Where the tooltip opens; it flips to the opposite side when it does not fit. |
+| `id` | `string` | _generated_ | Unique identifier, used for the tooltip's id. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The element the tooltip describes, a focusable control such as a `Button`. |

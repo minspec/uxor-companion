@@ -15,9 +15,12 @@ The badge component can be used to complement other elements such as buttons or 
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install badge --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=badge#recipes). To install `badge` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component badge --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -102,15 +105,28 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
 
 ```twig {"preview":true}
 <div class="flex flex-wrap justify-center gap-4">
-    <twig:Badge variant="brand" border="bordered"><twig:ux:icon name="flowbite:clock-outline" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
-    <twig:Badge variant="alternative" border="bordered"><twig:ux:icon name="flowbite:clock-outline" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
-    <twig:Badge variant="gray" border="bordered"><twig:ux:icon name="flowbite:clock-outline" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
-    <twig:Badge variant="danger" border="bordered"><twig:ux:icon name="flowbite:clock-outline" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
-    <twig:Badge variant="success" border="bordered"><twig:ux:icon name="flowbite:clock-outline" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
-    <twig:Badge variant="warning" border="bordered"><twig:ux:icon name="flowbite:clock-outline" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
+    <twig:Badge variant="brand" border="bordered"><twig:ux:icon name="lucide:clock" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
+    <twig:Badge variant="alternative" border="bordered"><twig:ux:icon name="lucide:clock" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
+    <twig:Badge variant="gray" border="bordered"><twig:ux:icon name="lucide:clock" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
+    <twig:Badge variant="danger" border="bordered"><twig:ux:icon name="lucide:clock" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
+    <twig:Badge variant="success" border="bordered"><twig:ux:icon name="lucide:clock" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
+    <twig:Badge variant="warning" border="bordered"><twig:ux:icon name="lucide:clock" class="h-3 w-3 me-1" aria-hidden="true"/> 2 min ago</twig:Badge>
 </div>
 ```
 
 ## API Reference
 
-::: api-reference
+### `<twig:Badge>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'brand'\|'alternative'\|'gray'\|'danger'\|'success'\|'warning'` | `'brand'` | The visual style variant. |
+| `size` | `'default'\|'lg'` | `'default'` | The badge size. |
+| `shape` | `'rounded'\|'pill'` | `'rounded'` | The badge shape. |
+| `border` | `'none'\|'bordered'` | `'none'` | The badge border. |
+| `as` | `'div'\|'span'\|'a'` | `'div'` | The HTML tag to render; any other value renders a `div`. |
+| `href` | `string\|null` | `null` | The link when `as="a"`; a URL other than relative, http(s), mailto or tel renders `#`. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The badge label or content. |

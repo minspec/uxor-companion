@@ -208,4 +208,186 @@ final class OperationsTest extends TestCase
         $encoded = ResponseEncoder::decode($mate->project());
         self::assertSame(['templates/components/Button.html.twig'], $encoded['untrusted_data']['data']['component_evidence']['files']);
     }
+
+    public function testPlanResolvesTransitiveDependenciesAndDiffsProjectWithoutMutating(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $tester = new CommandTester((new Application($realOps))->find('plan'));
+        self::assertSame(0, $tester->execute([
+            'recipes' => ['danger-zone', 'editor'],
+            '--project-root' => $app,
+            '--format' => 'json',
+        ]));
+        $result = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame('completed', $result['status']);
+        self::assertContains('confirm-dialog', $result['data']['transitive_dependencies']);
+        self::assertContains('dialog', $result['data']['transitive_dependencies']);
+        self::assertContains('@tiptap/core', $result['data']['dependencies']['importmap_missing']);
+        self::assertContains('@import "./uxor-editor.css";', $result['data']['dependencies']['stylesheet_imports_missing']);
+        self::assertTrue($result['data']['dependencies']['icons_lock_recommended']);
+        self::assertContains('<twig:DangerZone>', $result['data']['twig_components']['danger-zone']['components']);
+
+        $mate = new Capabilities($realOps, $app);
+        $matePlan = ResponseEncoder::decode($mate->plan('danger-zone,editor'))['untrusted_data'];
+        self::assertSame($result['data']['all_recipes'], $matePlan['data']['all_recipes']);
+        self::assertSame('completed', $mate->workflowsResource()['status']);
+    }
+
+    public function testPlanUsesConfiguredConsolePathForAllSymfonyCommands(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'paths' => [
+                        'console' => 'tools/symfony-console',
+                    ],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['danger-zone', 'editor']]);
+        self::assertSame('completed', $result['status']);
+        $commands = $result['data']['commands'];
+        $symfonyCommands = array_values(array_filter($commands, static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($symfonyCommands);
+        foreach ($symfonyCommands as $cmd) {
+            self::assertStringStartsWith('php tools/symfony-console ', $cmd);
+            self::assertStringNotContainsString('bin/console', $cmd);
+        }
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' ux:install ')));
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_contains($cmd, ' importmap:require ')));
+        self::assertTrue(array_any($symfonyCommands, static fn (string $cmd): bool => str_ends_with($cmd, ' ux:icons:lock')));
+    }
+
+    public function testPlanCoversMissingDependenciesOfAlreadyPresentRequestedRecipes(): void
+    {
+        $realOps = Operations::create();
+        $bundle = new ReferenceBundle();
+        $app = $this->directory.'/app';
+        // Install every file owned by modal, but leave all of modal's recipe dependencies (dialog, button, attributes, turbo) absent.
+        $modal = $bundle->component('modal');
+        foreach ($modal['files'] as $relative) {
+            $full = $app.'/'.$relative;
+            if (!is_dir(dirname($full))) {
+                mkdir(dirname($full), 0777, true);
+            }
+            file_put_contents($full, "fixture\n");
+        }
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['modal', 'theme']]);
+        self::assertSame('completed', $result['status']);
+        self::assertContains('modal', $result['data']['already_present_heuristic']);
+        self::assertContains('dialog', $result['data']['missing_recipes_heuristic']);
+        self::assertContains('theme', $result['data']['missing_recipes_heuristic']);
+
+        // Every missing recipe in the resolved graph must be covered by at least one emitted ux:install target.
+        $installTargets = [];
+        foreach ($result['data']['commands'] as $cmd) {
+            if (preg_match('/^php \S+ ux:install ([a-z0-9-]+) /', $cmd, $m)) {
+                $installTargets[] = $m[1];
+            }
+        }
+        self::assertContains('theme', $installTargets);
+        self::assertNotContains('modal', $installTargets);
+        $components = $bundle->components();
+        $covered = [];
+        foreach ($installTargets as $target) {
+            $covered[$target] = true;
+            foreach ($components[$target]['resolved_dependencies']['recipes'] ?? [] as $dep) {
+                $covered[$dep] = true;
+            }
+        }
+        foreach ($result['data']['missing_recipes_heuristic'] as $missing) {
+            self::assertArrayHasKey($missing, $covered, sprintf('Emitted ux:install targets [%s] fail to cover missing dependency "%s".', implode(', ', $installTargets), $missing));
+        }
+    }
+
+    public function testPlanKeepsAssetRequirementsUnverifiedUnderCustomProfile(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', [
+            'project_root' => $app,
+            'recipes' => ['chart', 'editor'],
+            'asset_profile' => 'custom',
+        ]);
+        self::assertSame('completed', $result['status']);
+        $deps = $result['data']['dependencies'];
+        self::assertFalse($deps['importmap_checked']);
+        self::assertSame([], $deps['importmap_missing']);
+        self::assertContains('chart.js', $deps['importmap_unverified']);
+        self::assertContains('@tiptap/core', $deps['importmap_unverified']);
+        self::assertFalse($deps['stylesheet_imports_checked']);
+        self::assertSame([], $deps['stylesheet_imports_missing']);
+        self::assertContains('@import "./uxor-editor.css";', $deps['stylesheet_imports_unverified']);
+        self::assertFalse(array_any($result['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'importmap:require')));
+        self::assertTrue(array_any($result['data']['limitations'], static fn (string $note): bool => str_contains($note, 'importmap.php')));
+    }
+
+    public function testPlanNeutralizesOptionLikeConsolePathAgainstPhpCodeExecution(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        $payload = '-rfile_put_contents("pwned","owned");';
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'paths' => [
+                        'console' => $payload,
+                    ],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/styles/app.css', "@import \"tailwindcss\";\n");
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['editor']]);
+        self::assertSame('completed', $result['status']);
+        $phpCommands = array_values(array_filter($result['data']['commands'], static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($phpCommands);
+        foreach ($phpCommands as $cmd) {
+            self::assertStringStartsWith('php '.escapeshellarg('./'.$payload).' ', $cmd);
+            // Executing the emitted command must treat the path as a missing file, never as a PHP -r option.
+            $runCmd = escapeshellarg(PHP_BINARY).substr($cmd, 3);
+            $proc = proc_open(['sh', '-c', $runCmd], [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $app);
+            self::assertIsResource($proc);
+            stream_get_contents($pipes[1]);
+            stream_get_contents($pipes[2]);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            $exit = proc_close($proc);
+            self::assertNotSame(0, $exit);
+            self::assertFileDoesNotExist($app.'/pwned');
+        }
+
+        // Option-like paths using only filename-safe characters (e.g. -r1) also receive a ./ prefix.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['paths' => ['console' => '-r1']]],
+        ], JSON_THROW_ON_ERROR));
+        $safeCharResult = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['theme']]);
+        self::assertSame('completed', $safeCharResult['status']);
+        $safePhpCommands = array_values(array_filter($safeCharResult['data']['commands'], static fn (string $cmd): bool => str_starts_with($cmd, 'php ')));
+        self::assertNotEmpty($safePhpCommands);
+        foreach ($safePhpCommands as $cmd) {
+            self::assertStringStartsWith('php ./-r1 ', $cmd);
+        }
+    }
 }

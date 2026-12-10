@@ -47,9 +47,12 @@ Use the table component to show text, images, links, and other elements inside a
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install table --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=table#recipes). To install `table` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component table --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -167,4 +170,58 @@ Use this example of a table component without any border between the table cells
 
 ## API Reference
 
-::: api-reference
+### `<twig:Table>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `borderless` | `boolean` | `false` | Whether to hide the table borders. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The table structure, typically includes `Table:Header`, `Table:Body`, and optionally `Table:Footer`. |
+
+### `<twig:Table:Body>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `highlight` | `'none'\|'hover'\|'striped'` | `'hover'` | The visual row style highlight. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The table body rows, typically `Table:Row` components. |
+
+### `<twig:Table:Caption>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The table caption text. |
+
+### `<twig:Table:Cell>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The cell content. |
+
+### `<twig:Table:Footer>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The table footer rows, typically `Table:Row` components. |
+
+### `<twig:Table:Head>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The header cell content. |
+
+### `<twig:Table:Header>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The header row(s), typically a `Table:Row` with `Table:Head` cells. |
+
+### `<twig:Table:Row>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The row cells, typically `Table:Cell` or `Table:Head` components. |

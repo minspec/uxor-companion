@@ -23,9 +23,12 @@ For this example, install the [button](../button/README.md) recipe.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install button-group --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=button-group#recipes). To install `button-group` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component button-group --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -83,4 +86,12 @@ For this example, install the [button](../button/README.md) recipe.
 
 ## API Reference
 
-::: api-reference
+### `<twig:ButtonGroup>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'\|'vertical'` | `'horizontal'` | The layout direction of the button group. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The grouped buttons and/or separators. |

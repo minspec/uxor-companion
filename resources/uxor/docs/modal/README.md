@@ -1,6 +1,6 @@
 # Modal
 
-Use the modal component to show interactive dialogs and notifications to your website users available in multiple sizes, colors, and styles
+An interactive native `<dialog>` overlay for focused prompts, forms, and details, with backdrop dismissal or a static backdrop and smooth entrance and exit transitions.
 
 ```twig {"preview":true}
 <div class="min-h-76">
@@ -36,9 +36,12 @@ Use the modal component to show interactive dialogs and notifications to your we
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install modal --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=modal#recipes). To install `modal` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component modal --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `button`, `dialog`, `turbo`
+- **Composer packages:** `symfony/ux-icons`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -57,11 +60,11 @@ Use the modal component to show interactive dialogs and notifications to your we
 
 In a Live Component, an open modal stays open and modal across a re-render. A re-render that replaces the modal's container (a wrapper whose id changes) moves the `<dialog>` to a new controller: the old one disconnects without an error and the new one keeps the dialog as it is, open or closed, with its own trigger's `aria-expanded` set to match.
 
-The backdrop fades in as the dialog opens and out before it closes (150 ms): the dialog stays open and modal while it fades out, then closes and gives the focus back. Under `prefers-reduced-motion` the backdrop does not fade and the dialog closes at once; before Turbo caches the page it closes at once either way. Browsers differ in the transitions they run on a `::backdrop`: Chromium runs both fades, and so does Firefox 157 and later (Firefox 146 ran neither, so the backdrop came and went at once); Safari runs the fade in only (the dialog closes at once).
+On both open and close, the panel fades (`opacity`) and scales (`0.97` ↔ `1`) alongside the backdrop fade over `--uxor-motion-duration-normal` (150 ms, coordinated by `DialogController`): the dialog stays open and modal while the exit transition runs, then closes and returns focus. Under `prefers-reduced-motion` transitions are skipped and the dialog closes at once; before Turbo caches the page it closes at once either way. Browsers differ in `::backdrop` transitions — Chromium and Firefox 157+ fade the backdrop in and out, whereas Safari skips `::backdrop` exit — while the panel itself animates on both open and close across browsers.
 
 Whether a `turbo:before-cache` leaves the modal open (a frame visit promoted to history, a `data-turbo-permanent`
-element) is answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), which `ux:install modal`
-installs with it.
+element) is answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), and the entrance/exit transition
+helpers live in the `dialog` recipe's module (`assets/lib/uxor-dialog.js`), both installed with `ux:install modal`.
 
 ## Examples
 
@@ -112,7 +115,7 @@ You can use this modal example to show a pop-up decision dialog to your users es
         <twig:Modal:Content class="sm:max-w-md" :showCloseButton="false">
 
             <twig:Modal:Body class="text-center">
-                <twig:ux:icon name="flowbite:exclamation-circle-outline" class="mx-auto size-12 text-fg-disabled" aria-hidden="true" />
+                <twig:ux:icon name="lucide:circle-alert" class="mx-auto size-12 text-fg-disabled" aria-hidden="true" />
                 <twig:Modal:Title>Are you sure you want to delete this product from your account?</twig:Modal:Title>
                 <div class="flex items-center space-x-4 justify-center">
                     <twig:Button variant="danger">
@@ -168,4 +171,60 @@ You can use this modal example to show a pop-up decision dialog to your users es
 
 ## API Reference
 
-::: api-reference
+### `<twig:Modal>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | `false` | Whether the modal is open on initial render. |
+| `id` | `string` | _required_ | Unique identifier used to generate internal Modal IDs. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The modal structure, typically includes `Modal:Trigger` and `Modal:Content`. |
+
+### `<twig:Modal:Body>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The main content area of the modal. |
+
+### `<twig:Modal:Close>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The close trigger element (e.g., a `Button`) that closes the modal when clicked. |
+
+### `<twig:Modal:Content>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` | Whether to display the close button in the top-right corner. |
+| `backdrop` | `'dynamic'\|'static'` | `'dynamic'` | To prevent the modal from closing when clicking outside. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The modal content, typically includes `Modal:Header` and optionally `Modal:Footer`. |
+
+### `<twig:Modal:Footer>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The footer area, typically contains action buttons. |
+
+### `<twig:Modal:Header>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The header area, typically contains `Modal:Title`. |
+
+### `<twig:Modal:Title>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The title text of the modal. |
+
+### `<twig:Modal:Trigger>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The trigger element (e.g., a `Button`) that opens the modal when clicked. |

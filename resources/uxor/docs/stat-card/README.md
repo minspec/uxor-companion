@@ -14,9 +14,12 @@ A key figure with its label and, optionally, how it changed over a period.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install stat-card --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=stat-card#recipes). To install `stat-card` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component stat-card --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -31,3 +34,19 @@ for three columns. The example above is a [container](https://tailwindcss.com/do
 (`@container`) whose grid takes three columns from `@2xl` (42rem) up. Inside a container narrower than `@3xs` (16rem),
 such as a grid cell marked `@container`, the value is a step smaller (`text-2xl`); a value still too long for its card
 wraps instead of spilling out of it.
+
+## API Reference
+
+### `<twig:StatCard>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | _required_ | What the value measures. |
+| `value` | `string` | _required_ | The value, already formatted. |
+| `trend` | `'up'\|'down'\|null` | `null` | The direction of the change, shown with an arrow and a color. |
+| `change` | `string\|null` | `null` | The size of the change, already formatted (e.g. "12%"). |
+| `period` | `string\|null` | `null` | The period the change compares to (e.g. "vs last month"). |
+
+| Block | Description |
+| --- | --- |
+| `content` | Extra content below the value, e.g. a sparkline or a link. |

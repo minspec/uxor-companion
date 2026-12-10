@@ -8,9 +8,12 @@ Pick a date, several dates or a range, inline in the page: keyboard navigation, 
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install calendar --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=calendar#recipes). To install `calendar` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component calendar --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `twig/intl-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Formatting the month and day names needs PHP's `intl` extension for every locale but `en`.
 
@@ -42,7 +45,7 @@ With `name`, the calendar renders hidden inputs that the form submits:
 `inputAttr` adds attributes to them, e.g. `:inputAttr="{form: 'booking'}"` for a form elsewhere on the page (inline event handlers, `on…`, are left out: behavior belongs in a Stimulus controller). Each pick
 dispatches `input` and `change` on the inputs, as a typed field would. The day and navigation buttons are
 `type="button"`: they never submit the form. A reset of the form (a reset button, or Back to a GET form through
-the layouts' [`form-reset`](../layouts/README.md#back-and-forms)) brings back the month and dates the server rendered,
+the layouts' [`uxor-form-reset`](../layouts/README.md#back-and-forms)) brings back the month and dates the server rendered,
 with no `input` or `change`, in the same task (a `FormData` taken right after `form.reset()` holds them): a reset
 another listener cancels (`preventDefault()` on the `reset` event) changes nothing, as for the native fields; one
 cancelled by a window listener added after the calendar's is put back as soon as the event is over. That holds for inputs tied to a form outside the calendar (`inputAttr: {form: …}`), even
@@ -71,12 +74,12 @@ them with a Live action that reads the form.
 
 ### Events and other controllers
 
-- `calendar:select` (detail: `selected`, `mode`, `source`: `click`, `key`, `api`, or `reset` when the form holding
+- `uxor-calendar:select` (detail: `selected`, `mode`, `source`: `click`, `key`, `api`, or `reset` when the form holding
   its inputs is reset) after each change, and
-  `calendar:month-change` (detail: `month`) on navigation. Both bubble.
+  `uxor-calendar:month-change` (detail: `month`) on navigation. Both bubble.
 - From another Stimulus controller: `calendar.canSelect('2026-03-20')` and `calendar.select(['2026-03-20'])`, which
   refuses disabled dates and, in range mode, a range over a disabled day.
-- A button inside the calendar with `data-action="click->calendar#selectDate"` and `data-calendar-date-param` selects
+- A button inside the calendar with `data-action="click->uxor-calendar#selectDate"` and `data-uxor-calendar-date-param` selects
   that date (presets below).
 
 ## Examples
@@ -129,7 +132,7 @@ For this example, install the [button](../button/README.md) recipe.
 >
     <div class="mt-3 flex gap-2 border-t border-default pt-3">
         {% for preset in [{label: 'Today', date: '2026-03-15'}, {label: 'Tomorrow', date: '2026-03-16'}, {label: 'In a week', date: '2026-03-22'}] %}
-            <twig:Button variant="outline" size="xs" class="flex-1" data-action="click->calendar#selectDate" data-calendar-date-param="{{ preset.date }}">{{ preset.label }}</twig:Button>
+            <twig:Button variant="outline" size="xs" class="flex-1" data-action="click->uxor-calendar#selectDate" data-uxor-calendar-date-param="{{ preset.date }}">{{ preset.label }}</twig:Button>
         {% endfor %}
     </div>
 </twig:Calendar>
@@ -153,3 +156,37 @@ For this example, install the [button](../button/README.md) recipe.
 - Disabled days are disabled buttons, struck through.
 
 Built from the `calendar` recipe of the Symfony UX Toolkit shadcn kit (3.5.1, MIT), with this kit's colors and icons.
+
+## API Reference
+
+### `<twig:Calendar>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `'single'\|'multiple'\|'range'` | `'single'` | The selection mode. |
+| `name` | `string\|null` | `null` | The name of the hidden inputs holding the selection, so a form submits it: `name` (single), `name[]` (multiple), `name[from]` and `name[to]` (range). |
+| `selected` | `string\|array<string>\|null` | `null` | The selected dates, as `Y-m-d` strings; in `range` mode, the start then the end. Anything else is ignored. |
+| `month` | `string\|null` | `null` | The first month displayed, as a `Y-m-d` string. |
+| `numberOfMonths` | `int` | `1` | The number of months displayed side by side. |
+| `captionLayout` | `'label'\|'dropdown'` | `'label'` | Whether the caption is a label or month and year dropdowns. |
+| `showOutsideDays` | `boolean` | `true` | Whether the days of the surrounding months are displayed. |
+| `showWeekNumber` | `boolean` | `false` | Whether a leading column shows the ISO week number. |
+| `fixedWeeks` | `boolean` | `false` | Whether every month displays six weeks. |
+| `weekStartsOn` | `int` | `0` | The first day of the week, from `0` for Sunday to `6` for Saturday. |
+| `locale` | `string\|null` | `null` | The locale of the month, weekday and day names; without it, the request's locale. |
+| `today` | `string\|null` | `null` | The date shown as today, as a `Y-m-d` string; without it, the server's today. |
+| `disabled` | `array<string>` | `[]` | The dates that cannot be selected, as `Y-m-d` strings. |
+| `minDate` | `string\|null` | `null` | The earliest selectable date, as a `Y-m-d` string. |
+| `maxDate` | `string\|null` | `null` | The latest selectable date, as a `Y-m-d` string. |
+| `startMonth` | `string\|null` | `null` | The earliest month navigation reaches, as a `Y-m-d` string. |
+| `endMonth` | `string\|null` | `null` | The latest month navigation reaches, as a `Y-m-d` string. |
+| `modifiers` | `array<string,array<string>>` | `[]` | Extra flags: each name (lowercase letters, digits, dashes) with its `Y-m-d` dates, rendered as `data-<name>="true"` on those days. |
+| `model` | `string\|null` | `null` | A Live Component property the selection is bound to (`date`; `stay`, an array with `from` and `to`, in range mode). Use it rather than `data-model`, which a Twig component inside a Live Component reads as its own binding. |
+| `inputAttr` | `array<string,string\|bool>` | `[]` | Extra attributes for the hidden inputs, such as `{form: 'booking'}` or `{disabled: true}`; `type`, `name`, `value` and inline event handlers (`on…`) are left out. |
+| `label` | `string` | `'Calendar'` | The calendar's accessible name. |
+| `previousLabel` | `string` | `'Previous month'` | The accessible name of the previous month button. |
+| `nextLabel` | `string` | `'Next month'` | The accessible name of the next month button. |
+
+| Block | Description |
+| --- | --- |
+| `content` | Content below the month grids, such as preset buttons: a button with `data-action="click->uxor-calendar#selectDate"` and `data-uxor-calendar-date-param="<Y-m-d>"` selects that date. |

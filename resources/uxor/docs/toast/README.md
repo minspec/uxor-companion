@@ -11,9 +11,12 @@ Short-lived notifications in a fixed region, added on page load or by Turbo Stre
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install toast --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=toast#recipes). To install `toast` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component toast --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `turbo`
+- **Composer packages:** `symfony/ux-icons`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -37,10 +40,47 @@ A toast placed outside a region belongs to its page: Back and Forward never show
 
 Toasts written inside `<twig:ToastRegion>` show on a full page load only: on a Turbo Drive visit, Turbo keeps the region already on screen and drops the new page's copy, with its toasts. Use `<twig:Toast:Stream>` instead.
 
-The region is a polite live region, so new toasts are announced (`danger` ones interrupt, with `role="alert"`). Toasts pause while hovered or focused and never move focus.
+The region is a polite live region, so new toasts are announced (`danger` ones interrupt, with `role="alert"`). Toasts pause while hovered or focused, never move focus, and dismiss when pressing `Escape` while focus is inside the toast.
 
-A closed toast fades out (`opacity`), then leaves the page; under `prefers-reduced-motion` it leaves at once.
+New toasts enter with a subtle fade and slide (`opacity`, `translate`), and closing transitions both `opacity` and `translate` before leaving the page; under `prefers-reduced-motion` both entrance and dismissal are immediate.
 
 Whether a toast connects in a cached copy of the page, and whether it sits in a `data-turbo-permanent` region, are
 answered by the `turbo` recipe's module (`assets/lib/uxor-turbo.js`), which `ux:install toast` installs with
 it.
+
+## API Reference
+
+### `<twig:Toast>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'info'\|'success'\|'warning'\|'danger'` | `'info'` | The kind of message, shown by the icon and color. |
+| `timeout` | `int` | `5000` | Milliseconds before the toast dismisses itself, 0 to keep it until closed. Paused while hovered or focused. |
+| `closeLabel` | `string` | `'Close'` | The accessible name of the close button. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The message. |
+
+### `<twig:Toast:Stream>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `target` | `string` | `'toasts'` | The id of the `ToastRegion` to append to. |
+| `variant` | `'info'\|'success'\|'warning'\|'danger'` | `'info'` | The kind of message. |
+| `timeout` | `int` | `5000` | Milliseconds before the toast dismisses itself, 0 to keep it until closed. |
+
+| Block | Description |
+| --- | --- |
+| `content` | The message. |
+
+### `<twig:ToastRegion>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `'toasts'` | The id Turbo Streams target to add toasts, the same as `Toast:Stream`'s `target`. |
+| `label` | `string` | `'Notifications'` | The accessible name of the region. |
+
+| Block | Description |
+| --- | --- |
+| `content` | Toasts rendered with the region, shown on a full page load only: on a Turbo visit, Turbo keeps the region already on screen. Use `Toast:Stream` for flash messages. |

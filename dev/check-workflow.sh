@@ -20,8 +20,8 @@ if payload.get("status") != "completed":
 files = set(payload.get("data", {}).get("component_evidence", {}).get("files", []))
 required = {
     "src/UXor/DataTable/AbstractDataTable.php",
-    "assets/controllers/data_table_controller.js",
-    "assets/controllers/flowbite_modal_controller.js",
+    "assets/controllers/uxor_data_table_controller.js",
+    "assets/controllers/uxor_modal_controller.js",
 }
 missing = sorted(required - files)
 if missing:
@@ -78,8 +78,8 @@ for setup in (
         raise SystemExit(f"uxor doctor expected pass for setup_file {setup}: {findings}")
 
 expected_controllers = {
-    "data-table": "assets/controllers/data_table_controller.js",
-    "modal": "assets/controllers/flowbite_modal_controller.js",
+    "data-table": "assets/controllers/uxor_data_table_controller.js",
+    "modal": "assets/controllers/uxor_modal_controller.js",
 }
 if component in expected_controllers:
     controller_path = expected_controllers[component]

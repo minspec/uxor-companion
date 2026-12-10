@@ -4,9 +4,9 @@ What the kit's navigation controllers share, in one JavaScript module: marking t
 
 ## Installation
 
-::: installation
-
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=navigation#recipes). To install `navigation` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component navigation --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+```bash
+php bin/console ux:install navigation --kit=https://github.com/xormania/uxor:0.3.9
+```
 
 ## Usage
 

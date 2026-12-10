@@ -38,9 +38,12 @@ The alert component can be used to provide information to your users such as suc
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install alert --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=alert#recipes). To install `alert` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component alert --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `symfony/ux-icons`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -49,10 +52,10 @@ For this example, install the [button](../button/README.md) recipe.
 ```twig
 <twig:Alert
     variant="brand | danger | success | warning | dark"
-    border=" none | bordered | accent"
+    border="none | bordered | accent"
 >
     <twig:block name="icon">
-        <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+        <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
     </twig:block>
     <twig:Alert:Title>Info alert!</twig:Alert:Title>
     <twig:Alert:Description>
@@ -64,7 +67,7 @@ For this example, install the [button](../button/README.md) recipe.
 </twig:Alert>
 ```
 
-Under `prefers-reduced-motion`, a dismissed alert hides at once, without its 300 ms fade.
+Under `prefers-reduced-motion`, a dismissed alert hides at once, without its 150 ms fade (`--uxor-motion-duration-normal`, `0.15` s fallback).
 
 ## Examples
 
@@ -76,7 +79,7 @@ You can also include a descriptive icon to complement the message inside the ale
 <div class="grid w-full max-w-xl items-start gap-4">
     <twig:Alert>
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Info alert!</span> Change a few things up and try submitting again.</p>
@@ -85,7 +88,7 @@ You can also include a descriptive icon to complement the message inside the ale
 
     <twig:Alert variant="danger">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Danger alert!</span> Change a few things up and try submitting again.</p>
@@ -94,7 +97,7 @@ You can also include a descriptive icon to complement the message inside the ale
 
     <twig:Alert variant="success">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Success alert!</span> Change a few things up and try submitting again.</p>
@@ -103,7 +106,7 @@ You can also include a descriptive icon to complement the message inside the ale
 
     <twig:Alert variant="warning">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Warning alert!</span> Change a few things up and try submitting again.</p>
@@ -112,7 +115,7 @@ You can also include a descriptive icon to complement the message inside the ale
 
     <twig:Alert variant="dark">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Dark alert!</span> Change a few things up and try submitting again.</p>
@@ -129,7 +132,7 @@ Use this example to add a border accent to the alert component instead of just a
 <div class="grid w-full max-w-xl items-start gap-4">
     <twig:Alert border="bordered">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Info alert!</span> Change a few things up and try submitting again.</p>
@@ -138,7 +141,7 @@ Use this example to add a border accent to the alert component instead of just a
 
     <twig:Alert variant="danger" border="bordered">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Danger alert!</span> Change a few things up and try submitting again.</p>
@@ -147,7 +150,7 @@ Use this example to add a border accent to the alert component instead of just a
 
     <twig:Alert variant="success" border="bordered">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Success alert!</span> Change a few things up and try submitting again.</p>
@@ -156,7 +159,7 @@ Use this example to add a border accent to the alert component instead of just a
 
     <twig:Alert variant="warning" border="bordered">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Warning alert!</span> Change a few things up and try submitting again.</p>
@@ -165,7 +168,7 @@ Use this example to add a border accent to the alert component instead of just a
 
     <twig:Alert variant="dark" border="bordered">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Dark alert!</span> Change a few things up and try submitting again.</p>
@@ -182,7 +185,7 @@ Use this example to show a list and a description inside an alert component.
 <div class="grid w-full max-w-xl items-start gap-4">
     <twig:Alert variant="success">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Title>Ensure that these requirements are met:</twig:Alert:Title>
         <twig:Alert:Description>
@@ -199,7 +202,7 @@ Use this example to show a list and a description inside an alert component.
 
     <twig:Alert variant="warning">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Title>Ensure that these requirements are met:</twig:Alert:Title>
         <twig:Alert:Description>
@@ -216,7 +219,7 @@ Use this example to show a list and a description inside an alert component.
 
     <twig:Alert variant="danger">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Title>Ensure that these requirements are met:</twig:Alert:Title>
         <twig:Alert:Description>
@@ -235,14 +238,14 @@ Use this example to show a list and a description inside an alert component.
 
 ### Dismissing
 
-Set `dismissible` to add a close button. The recipe's `alert` Stimulus controller fades the alert out and hides it;
+Set `dismissible` to add a close button. The recipe's `uxor-alert` Stimulus controller fades the alert out and hides it;
 with reduced motion enabled, it hides it immediately.
 
 ```twig {"preview":true}
 <div class="grid w-full max-w-xl items-start gap-4">
     <twig:Alert dismissible>
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p>A simple info alert with an <a href="#" class="font-medium">example link</a>. Give it a click if you like.</p>
@@ -251,7 +254,7 @@ with reduced motion enabled, it hides it immediately.
 
     <twig:Alert variant="danger" dismissible>
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p>A simple danger alert with an <a href="#" class="font-medium">example link</a>. Give it a click if you like.</p>
@@ -260,7 +263,7 @@ with reduced motion enabled, it hides it immediately.
 
     <twig:Alert variant="success" dismissible>
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p>A simple success alert with an <a href="#" class="font-medium">example link</a>. Give it a click if you like.</p>
@@ -269,7 +272,7 @@ with reduced motion enabled, it hides it immediately.
 
     <twig:Alert variant="warning" dismissible>
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p>A simple warning alert with an <a href="#" class="font-medium">example link</a>. Give it a click if you like.</p>
@@ -278,7 +281,7 @@ with reduced motion enabled, it hides it immediately.
 
     <twig:Alert variant="dark" dismissible>
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p>A simple dark alert with an <a href="#" class="font-medium">example link</a>. Give it a click if you like.</p>
@@ -296,7 +299,7 @@ For this example, install the [button](../button/README.md) recipe.
 ```twig {"preview":true}
 <twig:Alert class="max-w-xl">
     <twig:block name="icon">
-        <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+        <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
     </twig:block>
     <twig:Alert:Title>This is an info alert</twig:Alert:Title>
     <twig:Alert:Description>
@@ -304,7 +307,7 @@ For this example, install the [button](../button/README.md) recipe.
     </twig:Alert:Description>
     <twig:Alert:Action>
         <twig:Button size="sm">
-            <twig:ux:icon name="flowbite:eye-outline" class="size-3.5 me-1.5" aria-hidden="true" />
+            <twig:ux:icon name="lucide:eye" class="size-3.5 me-1.5" aria-hidden="true" />
             View more
         </twig:Button>
     </twig:Alert:Action>
@@ -319,7 +322,7 @@ Use this example to add a border accent on top of the alert component for furthe
 <div class="grid w-full max-w-xl items-start gap-4">
     <twig:Alert border="accent" class="rounded-none">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Info alert!</span> Change a few things up and try submitting again.</p>
@@ -328,7 +331,7 @@ Use this example to add a border accent on top of the alert component for furthe
 
     <twig:Alert variant="danger" border="accent" class="rounded-none">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Danger alert!</span> Change a few things up and try submitting again.</p>
@@ -337,7 +340,7 @@ Use this example to add a border accent on top of the alert component for furthe
 
     <twig:Alert variant="success" border="accent" class="rounded-none">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Success alert!</span> Change a few things up and try submitting again.</p>
@@ -346,7 +349,7 @@ Use this example to add a border accent on top of the alert component for furthe
 
     <twig:Alert variant="warning" border="accent" class="rounded-none">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Warning alert!</span> Change a few things up and try submitting again.</p>
@@ -355,7 +358,7 @@ Use this example to add a border accent on top of the alert component for furthe
 
     <twig:Alert variant="dark" border="accent" class="rounded-none">
         <twig:block name="icon">
-            <twig:ux:icon name="flowbite:info-circle-outline" class="shrink-0" aria-hidden="true" />
+            <twig:ux:icon name="lucide:info" class="shrink-0" aria-hidden="true" />
         </twig:block>
         <twig:Alert:Description>
             <p><span class="font-medium">Dark alert!</span> Change a few things up and try submitting again.</p>
@@ -366,4 +369,33 @@ Use this example to add a border accent on top of the alert component for furthe
 
 ## API Reference
 
-::: api-reference
+### `<twig:Alert>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'brand'\|'danger'\|'success'\|'warning'\|'dark'` | `'brand'` | The visual style variant. |
+| `border` | `'none'\|'bordered'\|'accent'` | `'none'` | The visual border style. |
+| `dismissible` | `boolean` | `false` | Whether the alert can be dismissible. |
+
+| Block | Description |
+| --- | --- |
+| `icon` | The alert icon, typically includes `twig:ux:icon`. |
+| `content` | The alert content, typically includes `Alert:Title` and `Alert:Description`. |
+
+### `<twig:Alert:Action>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The action element, typically a button or link. |
+
+### `<twig:Alert:Description>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The descriptive text of the alert. |
+
+### `<twig:Alert:Title>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The title text of the alert. |

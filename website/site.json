@@ -45,8 +45,8 @@
         "items": [
             { "term": "Package", "value": "`xormania/uxor` (`type: library`)" },
             { "term": "PHP", "value": "PHP 8.4+" },
-            { "term": "CLI", "value": "`vendor/bin/uxor` (`catalog`, `component`, `reference`, `workflow`, `inspect`, `doctor`, `mate`)" },
-            { "term": "Mate tools", "value": "`uxor_catalog`, `uxor_component`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`" },
+            { "term": "CLI", "value": "`vendor/bin/uxor` (`catalog`, `component`, `plan`, `reference`, `workflow`, `inspect`, `doctor`, `mate`)" },
+            { "term": "Mate tools", "value": "`uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`" },
             { "term": "Mate skills", "value": "`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`" }
         ]
     },
@@ -56,7 +56,7 @@
         {
             "title": "Offline recipe catalog",
             "slug": "docs",
-            "description": "Search all 64 UXor components, layouts, dependencies, and install commands locally via `uxor catalog` or `uxor_catalog` without network lookups."
+            "description": "Search all 89 UXor components, blocks, layouts, dependencies, and install commands locally via `uxor catalog`, `uxor plan`, or `uxor_catalog` without network lookups."
         },
         {
             "title": "Bundled references & workflows",
@@ -78,7 +78,7 @@
         {
             "title": "UXor Toolkit Kit",
             "url": "https://xormania.github.io/uxor/",
-            "description": "64 Symfony UX Toolkit Twig components, layouts, Tailwind CSS v4 themes, and Stimulus controllers."
+            "description": "89 Symfony UX Toolkit Twig components, page blocks, layouts, Tailwind CSS v4 themes, and Stimulus controllers."
         },
         {
             "title": "php-xor",

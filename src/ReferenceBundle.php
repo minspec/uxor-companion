@@ -20,24 +20,79 @@ final class ReferenceBundle
         return $this->index()['source'];
     }
 
-    public function catalog(string $query = '', string $category = '', int $limit = 10, int $offset = 0): array
+    /** @return array<string, array<string, mixed>> */
+    public function components(): array
     {
+        return $this->index()['components'];
+    }
+
+    public function catalog(
+        string $query = '',
+        string $category = '',
+        int $limit = 10,
+        int $offset = 0,
+        string $type = '',
+        ?bool $interactive = null,
+        string $capability = '',
+    ): array {
+        if (!in_array($type, ['', 'component', 'block'], true)) {
+            throw new \InvalidArgumentException('Type filter must be empty, component, or block.');
+        }
         $limit = max(1, min(50, $limit));
         $offset = max(0, $offset);
+        $needle = strtolower(trim($query));
+        $capFilter = strtolower(trim($capability));
         $items = [];
         foreach ($this->index()['components'] as $name => $component) {
             $summary = (string) ($component['summary'] ?? '');
             $kind = (string) ($component['category'] ?? '');
-            if (('' !== $query && !str_contains(strtolower($name.' '.$summary.' '.$kind), strtolower($query)))
-                || ('' !== $category && $kind !== $category)) {
+            $recipeType = (string) ($component['type'] ?? ($component['manifest']['type'] ?? 'component'));
+            $isInteractive = (bool) ($component['interactive'] ?? false);
+            $twigNames = array_values(array_map(
+                static fn (array $tc): string => (string) ($tc['name'] ?? ''),
+                is_array($component['twig_components'] ?? null) ? $component['twig_components'] : [],
+            ));
+            $capabilities = array_values(array_map(
+                'strval',
+                is_array($component['interaction']['capabilities'] ?? null) ? $component['interaction']['capabilities'] : [],
+            ));
+
+            if ('' !== $needle) {
+                $haystack = strtolower($name.' '.$summary.' '.$kind.' '.implode(' ', $twigNames).' '.implode(' ', $capabilities));
+                if (!str_contains($haystack, $needle)) {
+                    continue;
+                }
+            }
+            if ('' !== $category && $kind !== $category) {
                 continue;
             }
-            $items[] = [
+            if ('' !== $type && $recipeType !== $type) {
+                continue;
+            }
+            if (null !== $interactive && $isInteractive !== $interactive) {
+                continue;
+            }
+            if ('' !== $capFilter && !in_array($capFilter, $capabilities, true)) {
+                continue;
+            }
+
+            $item = [
                 'name' => $name,
+                'type' => $recipeType,
                 'summary' => $summary,
                 'category' => $kind,
+                'interactive' => $isInteractive,
+                'twig_components' => $twigNames,
+                'capabilities' => $capabilities,
+                'install_command' => (string) ($component['install_command'] ?? sprintf(
+                    'php bin/console ux:install %s --kit=%s:%s',
+                    $name,
+                    $this->index()['source']['repository'],
+                    $this->index()['source']['ref'],
+                )),
                 'documentation' => 'uxor://reference/'.$component['documentation'],
             ];
+            $items[] = $item;
         }
 
         return [
@@ -71,12 +126,53 @@ final class ReferenceBundle
             + $this->readDocument($this->directory, $document['path'], $offset, $limit, $document['sha256']);
     }
 
+    /** @return list<array{name: string, title: string, summary: string, path: string, uri: string}> */
+    public function workflows(): array
+    {
+        $root = realpath($this->workflowDirectory);
+        if (false === $root || !is_dir($root)) {
+            return [];
+        }
+        $entries = [];
+        foreach (scandir($root) ?: [] as $entry) {
+            if (!preg_match('/^([a-z0-9][a-z0-9-]*)\.md$/D', $entry, $match)) {
+                continue;
+            }
+            $full = $root.DIRECTORY_SEPARATOR.$entry;
+            if (is_link($full) || !is_file($full)) {
+                continue;
+            }
+            $content = (string) file_get_contents($full);
+            $title = $match[1];
+            $summary = '';
+            $blocks = preg_split('/\R\s*\R/', trim($content), 3) ?: [];
+            if (isset($blocks[0]) && str_starts_with(ltrim($blocks[0]), '# ')) {
+                $title = trim(substr(ltrim($blocks[0]), 2));
+            }
+            if (isset($blocks[1]) && !str_starts_with(ltrim($blocks[1]), '#')) {
+                $summary = trim((string) preg_replace('/\s+/', ' ', $blocks[1]));
+            }
+            $entries[] = [
+                'name' => $match[1],
+                'title' => $title,
+                'summary' => $summary,
+                'path' => 'resources/workflows/'.$entry,
+                'uri' => 'uxor://workflow/'.$match[1],
+            ];
+        }
+        usort($entries, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+
+        return $entries;
+    }
+
     public function workflow(string $name, int $offset = 0, int $limit = 12000): array
     {
-        $path = match ($name) {
-            'customer-management' => 'customer-management.md',
-            default => throw new \InvalidArgumentException('Unknown workflow. Available workflow: customer-management.'),
-        };
+        $available = array_column($this->workflows(), 'name');
+        if (1 !== preg_match('/^[a-z0-9][a-z0-9-]*$/D', $name) || !in_array($name, $available, true)) {
+            $list = [] !== $available ? implode(', ', $available) : 'none';
+            throw new \InvalidArgumentException('Unknown workflow. Available workflows: '.$list.'.');
+        }
+        $path = $name.'.md';
 
         return [
             'name' => $name,
@@ -146,7 +242,7 @@ final class ReferenceBundle
         } catch (\JsonException $e) {
             throw new \RuntimeException('The UXor reference index is invalid.', 0, $e);
         }
-        if (!is_array($index) || 2 !== ($index['schema_version'] ?? null) || !is_array($index['source'] ?? null)
+        if (!is_array($index) || !in_array($index['schema_version'] ?? null, [2, 3], true) || !is_array($index['source'] ?? null)
             || !is_string($index['source']['ref'] ?? null)
             || 1 !== preg_match('/^[a-f0-9]{64}$/D', (string) ($index['source']['inputs_sha256'] ?? ''))
             || !is_array($index['components'] ?? null) || !is_array($index['documents'] ?? null)) {

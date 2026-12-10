@@ -16,14 +16,18 @@ Charts drawn with Symfony UX Chart.js in the theme's colors, light and dark, eac
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install chart --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=chart#recipes). To install `chart` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component chart --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`, `theme`
+- **Composer packages:** `symfony/ux-chartjs:^3.5`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Importmap packages:** `chart.js`
 
 Run the `composer require` command `ux:install` prints: Symfony Flex registers UX Chart.js and its Stimulus controller,
 and adds `chart.js` to the import map. If `importmap.php` has no `chart.js` entry afterwards, run
 `php bin/console importmap:require chart.js`. There is no stylesheet: the colors are the theme's `chart-1` to
-`chart-6` and `chart-other` roles (reinstall the `theme` recipe if your `uxor.css` has no `--color-chart-1`).
+`chart-6` and `chart-other` roles.
 
 ## Usage
 
@@ -71,7 +75,7 @@ $chart = $chartBuilder->createChart(Chart::TYPE_LINE)
 <twig:Chart :chart="chart" title="Visits this week" />
 ```
 
-`render_chart(chart, {'data-controller': 'chart'})` themes a chart drawn with UX Chart.js's own function, without the
+`render_chart(chart, {'data-controller': 'uxor-chart'})` themes a chart drawn with UX Chart.js's own function, without the
 title, description and table.
 
 ### A color of your own
@@ -186,3 +190,27 @@ For this example, install the [card](../card/README.md) recipe.
 `type`, `size` and `table` fall back to their defaults for any other value. Labels and values are printed escaped in
 the table, and the chart's data reaches the canvas as JSON in an attribute: Chart.js callbacks cannot come from the
 server.
+
+## API Reference
+
+### `<twig:Chart>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | _required_ | The chart's title: it names the chart, its canvas and its data table. |
+| `type` | `'bar'\|'line'\|'pie'\|'doughnut'\|'radar'\|'polarArea'\|'scatter'\|'bubble'` | `'bar'` | The Chart.js chart type; any other value draws a bar chart. |
+| `labels` | `array` | `[]` | The category labels (the x axis, or the slices). |
+| `datasets` | `array` | `[]` | The Chart.js datasets, each with a `label` and its `data`, plus any Chart.js dataset option. Leave colors out: the theme gives them. |
+| `options` | `array` | `[]` | Chart.js options, merged over `{responsive: true, maintainAspectRatio: false}`. |
+| `chart` | `Symfony\UX\Chartjs\Model\Chart\|null` | `null` | A chart built with `ChartBuilderInterface`; it replaces `type`, `labels`, `datasets` and `options`, and its attributes go on the canvas. |
+| `description` | `string\|null` | `null` | One sentence saying what the chart shows ("Sales doubled in March"), printed under the title and given to screen readers. |
+| `size` | `'sm'\|'md'\|'lg'\|'xl'` | `'md'` | The height of the chart. |
+| `table` | `'details'\|'visible'\|'hidden'` | `'details'` | How the data table shows: behind a "Show the data" toggle, always, or for screen readers only. |
+| `tableLabel` | `string` | `'Show the data as a table'` | The text of the toggle showing the data table. |
+| `labelsHeader` | `string` | `'Label'` | The header of the table's label column, e.g. "Month". |
+| `id` | `string\|null` | `null` | The base of the chart's ids; pass a stable one inside Live Components and Turbo Frames. |
+| `hideTitle` | `boolean` | `false` | Whether the title is for screen readers only. |
+
+| Block | Description |
+| --- | --- |
+| `value` | A value in the data table, as given; override it to format values (`value`, its `dataset` and its `label` are set). |

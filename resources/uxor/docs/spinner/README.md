@@ -8,9 +8,12 @@ An indicator that can be used to show a loading state.
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install spinner --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=spinner#recipes). To install `spinner` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component spinner --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -22,7 +25,7 @@ For this example, install the [button](../button/README.md) recipe.
 </twig:Button>
 ```
 
-Under `prefers-reduced-motion`, the spinner turns three times slower (3 s a turn instead of 1 s).
+Under `prefers-reduced-motion`, the spinner stays static; pair it with visible text or a status label so the pending state stays clear.
 
 ## Examples
 
@@ -116,11 +119,11 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
     <h2 class="mb-4 text-lg font-medium text-heading">Converting your image:</h2>
     <ul class="max-w-md space-y-3 text-body list-inside">
         <li class="flex items-center">
-            <twig:ux:icon name="flowbite:check-circle-outline" class="size-5 text-fg-success shrink-0 me-2" />
+            <twig:ux:icon name="lucide:circle-check" class="size-5 text-fg-success shrink-0 me-2" />
             Upload your file to our website
         </li>
         <li class="flex items-center">
-            <twig:ux:icon name="flowbite:check-circle-outline" class="size-5 text-fg-success shrink-0 me-2" />
+            <twig:ux:icon name="lucide:circle-check" class="size-5 text-fg-success shrink-0 me-2" />
             Choose your file format
         </li>
         <li class="flex items-center">
@@ -151,4 +154,6 @@ For this example, install the [button](../button/README.md) recipe.
 
 ## API Reference
 
-::: api-reference
+### `<twig:Spinner>`
+
+No declared props or blocks (`templates/components/Spinner.html.twig`).

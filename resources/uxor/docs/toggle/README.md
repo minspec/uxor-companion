@@ -1,6 +1,6 @@
 # Toggle
 
-Use the toggle component to switch between a binary state of true or false using a single click available in multiple sizes, variants, and colors
+A binary switch control built on a native checkbox input, with an optional label and a sliding knob that respects reduced motion.
 
 ```twig {"preview":true}
 <twig:Toggle id="checked" value="" checked>
@@ -10,9 +10,12 @@ Use the toggle component to switch between a binary state of true or false using
 
 ## Installation
 
-::: installation
+```bash
+php bin/console ux:install toggle --kit=https://github.com/xormania/uxor:0.3.9
+```
 
-[Find this recipe in the latest published catalog](https://xormania.github.io/uxor/?recipe=toggle#recipes). To install `toggle` from this revision, follow the [kit installation guide](../INSTALL.md#choosing-a-revision). With the Composer dev package, `vendor/bin/uxor component toggle --format=json` reads the bundled recipe manifest offline. <!-- recipe-source-note -->
+- **Recipes installed automatically:** `attributes`
+- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -22,7 +25,7 @@ Use the toggle component to switch between a binary state of true or false using
 </twig:Toggle>
 ```
 
-The knob slides (`translate`); under `prefers-reduced-motion` it moves at once.
+The knob slides (`translate`); under `prefers-reduced-motion` it moves at once. When `content` is empty (for example when an external `<label for="…">` labels the switch), the trailing label span and its `ms-3` margin are omitted.
 
 ## Examples
 
@@ -44,4 +47,8 @@ Apply the disabled attribute to disallow the users from making any further selec
 
 ## API Reference
 
-::: api-reference
+### `<twig:Toggle>`
+
+| Block | Description |
+| --- | --- |
+| `content` | The toggle label text. |
