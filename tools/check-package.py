@@ -380,7 +380,6 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
                 },
                 "config": {
                     "allow-plugins": {
-                        "carthage-software/mago": True,
                         "symfony/ai-mate-composer-plugin": True,
                         "xormania/php-xor": True,
                     },

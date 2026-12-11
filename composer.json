@@ -45,7 +45,6 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "carthage-software/mago": true,
             "symfony/ai-mate-composer-plugin": true,
             "xormania/php-xor": true
         }
