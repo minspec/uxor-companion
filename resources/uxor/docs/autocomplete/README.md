@@ -18,7 +18,7 @@ Searchable selects with [Symfony UX Autocomplete](https://symfony.com/bundles/ux
 ## Installation
 
 ```bash
-php bin/console ux:install autocomplete --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install autocomplete --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `select`, `form-theme`

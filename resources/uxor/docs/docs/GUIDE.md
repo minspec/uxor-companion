@@ -151,7 +151,7 @@ unchecked. On top of escaping, the components check what shapes their markup:
   strict policy (nonces and `'strict-dynamic'`, no `'unsafe-inline'`). The layouts print their inline script and the
   importmap with your nonces: see *Content Security Policy* in [`layouts/README.md`](../layouts/README.md).
 
-Report a vulnerability privately: see [`SECURITY.md`](https://github.com/xormania/uxor/blob/0.3.9/SECURITY.md).
+Report a vulnerability privately: see [`SECURITY.md`](https://github.com/xormania/uxor/blob/0.4.0/SECURITY.md).
 
 ## Verification
 
@@ -163,5 +163,5 @@ application's routes, asset pipeline and browser environment.
 
 Use a tagged release (`X.Y.Z`) of the kit for new work. Keep the version your application already uses until
 you choose to update it. [Choosing a revision](../INSTALL.md#choosing-a-revision) explains how to pin a release
-or a commit when testing unreleased work. UXor is in `0.x` development. Read the [changelog](https://github.com/xormania/uxor/blob/0.3.9/CHANGELOG.md)
+or a commit when testing unreleased work. UXor is in `0.x` development. Read the [changelog](https://github.com/xormania/uxor/blob/0.4.0/CHANGELOG.md)
 for compatibility changes and migration steps before an update.

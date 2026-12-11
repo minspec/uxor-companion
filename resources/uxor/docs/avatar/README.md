@@ -18,7 +18,7 @@ Use the avatar component to show a visual representation of a user profile using
 ## Installation
 
 ```bash
-php bin/console ux:install avatar --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install avatar --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

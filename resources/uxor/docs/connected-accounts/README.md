@@ -18,7 +18,7 @@ An account settings card with connection forms, identity summaries and explicit 
 ## Installation
 
 ```bash
-php bin/console ux:install connected-accounts --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install connected-accounts --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `card`, `alert`, `button`

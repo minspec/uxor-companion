@@ -72,7 +72,7 @@ For this example, install the [table](../table/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install resource-detail --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install resource-detail --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `breadcrumb`, `page-header`, `badge`, `button`, `card`

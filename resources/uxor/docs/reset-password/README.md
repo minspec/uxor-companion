@@ -11,7 +11,7 @@ A password reset card rendering a Symfony form through the form theme, with an e
 ## Installation
 
 ```bash
-php bin/console ux:install reset-password --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install reset-password --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `button`, `card`, `form-theme`

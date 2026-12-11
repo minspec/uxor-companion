@@ -19,7 +19,7 @@ An API token management settings card with token generation, a one-time secret r
 ## Installation
 
 ```bash
-php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `badge`, `button`, `card`, `confirm-dialog`, `copy-button`, `empty-state`, `input`, `label`, `select`, `table`, `turbo`

@@ -12,7 +12,7 @@ Short-lived notifications in a fixed region, added on page load or by Turbo Stre
 ## Installation
 
 ```bash
-php bin/console ux:install toast --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install toast --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `turbo`

@@ -9,7 +9,7 @@ Pick a date, several dates or a range, inline in the page: keyboard navigation, 
 ## Installation
 
 ```bash
-php bin/console ux:install calendar --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install calendar --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

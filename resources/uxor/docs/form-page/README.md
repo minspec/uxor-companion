@@ -19,7 +19,7 @@ A create or edit screen wrapping a Symfony form in a card with breadcrumbs, page
 ## Installation
 
 ```bash
-php bin/console ux:install form-page --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install form-page --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `breadcrumb`, `page-header`, `alert`, `button`, `card`, `form-theme`

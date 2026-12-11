@@ -5,7 +5,7 @@ Shared Twig filters (`uxor_safe_attributes` and `uxor_safe_url`) enforcing UXor'
 ## Installation
 
 ```bash
-php bin/console ux:install attributes --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install attributes --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Composer packages:** `symfony/ux-twig-component:^3.5`

@@ -31,7 +31,7 @@ For this example, install the [button](../button/README.md), [input](../input/RE
 ## Installation
 
 ```bash
-php bin/console ux:install popover --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install popover --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `floating`, `turbo`
