@@ -31,9 +31,9 @@ final class Operations
             'data' => null,
         ];
         try {
-            $version = class_exists(\Composer\InstalledVersions::class) && \Composer\InstalledVersions::isInstalled('xormania/uxor')
-                ? \Composer\InstalledVersions::getPrettyVersion('xormania/uxor') : null;
-            $result['reference'] = ['package' => 'xormania/uxor', 'version' => $version]
+            $version = class_exists(\Composer\InstalledVersions::class) && \Composer\InstalledVersions::isInstalled('xormania/uxor-companion')
+                ? \Composer\InstalledVersions::getPrettyVersion('xormania/uxor-companion') : null;
+            $result['reference'] = ['package' => 'xormania/uxor-companion', 'version' => $version]
                 + (in_array($operation, ['workflow', 'workflows'], true) ? ['source_type' => 'uxor-authored'] : ['uxor' => $this->references->metadata()]);
             $root = (string) ($arguments['project_root'] ?? '');
             $result['data'] = match ($operation) {

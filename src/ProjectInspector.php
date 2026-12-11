@@ -17,7 +17,7 @@ final class ProjectInspector
         'symfony/asset-mapper',
         'symfony/ai-mate',
         'symfony/ai-symfony-mate-extension',
-        'xormania/uxor',
+        'xormania/uxor-companion',
         'xormania/php-xor',
     ];
 

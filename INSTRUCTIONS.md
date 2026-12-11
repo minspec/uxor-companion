@@ -32,7 +32,7 @@ guidance, not application source provenance.
   runtime dependencies and documented (or `extra.uxor`-configured) template/controller/shared-module/CSS/PHP wiring.
   Static checks never prove runtime behavior.
 - Toolkit's `bin/console ux:install` remains the component installation path. Keep runtime UI dependencies
-  in `require` and keep `xormania/uxor` (plus `symfony/ux-toolkit` and `xormania/php-xor`) in `require-dev`.
+  in `require` and keep `xormania/uxor-companion` (plus `symfony/ux-toolkit` and `xormania/php-xor`) in `require-dev`.
 
 ## Bundled php-xor tooling
 
@@ -49,4 +49,4 @@ static analysis, headless browser diagnostics, and Symfony Profiler inspection (
   `uxor://reference/docs/APPLICATION-TESTING.md`
 - End-to-end composition workflows: `uxor://workflows` (`crud-resource-screens`, `app-shell-dashboard`,
   `auth-and-verification`, `settings-and-team`, `rich-forms`, `customer-management`)
-- Full CLI and `extra.uxor` reference: `vendor/xormania/uxor/OPERATIONS.md`
+- Full CLI and `extra.uxor` reference: `vendor/xormania/uxor-companion/OPERATIONS.md`

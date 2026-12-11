@@ -1,18 +1,18 @@
 {
     "name": "UXor Companion",
-    "package": "xormania/uxor",
+    "package": "xormania/uxor-companion",
     "kicker": "UXor Composer Companion",
-    "hero_title": "xormania/uxor",
+    "hero_title": "xormania/uxor-companion",
     "title": "All-in-One UXor Starter, Mate Tools & Diagnostics",
     "description": "All-in-one Symfony UXor dev starter providing offline UXor recipe search, installation planning, wiring diagnostics, self-driving Mate skills, and xormania/php-xor tooling.",
     "hero_lead": "One composer require --dev gives your Symfony application and coding agents an offline UXor recipe catalog, installation planner, static wiring checks, self-driving Mate skills, and xormania/php-xor (Mago, Serena, headless browser, and profiler tooling) — with zero runtime lock-in.",
-    "og_image_alt": "xormania/uxor — UXor Composer Companion for Symfony",
+    "og_image_alt": "xormania/uxor-companion — UXor Composer Companion for Symfony",
     "repository": "https://github.com/xormania/uxor-companion",
-    "packagist": "https://packagist.org/packages/xormania/uxor",
+    "packagist": "https://packagist.org/packages/xormania/uxor-companion",
     "license_url": "https://opensource.org/licenses/MIT",
     "runtime_platform": "Symfony / Composer",
     "programming_languages": ["PHP", "Twig", "Markdown"],
-    "keywords": "xormania/uxor, UXor, Symfony UX Toolkit, Symfony AI Mate, Composer dev package, offline recipe catalog, component wiring diagnostics",
+    "keywords": "xormania/uxor-companion, UXor, Symfony UX Toolkit, Symfony AI Mate, Composer dev package, offline recipe catalog, component wiring diagnostics",
     "badges": [
         "PHP 8.4+",
         "Composer Library",
@@ -35,15 +35,15 @@
     ],
     "install": {
         "heading": "Install in a Symfony app",
-        "intro": "Add `xormania/uxor` as a development dependency. It installs no plugin hooks of its own, keeps `xormania/php-xor` at `auto-setup: false` by default, modifies no application files on install, and disappears cleanly under `--no-dev`.",
-        "command": "composer require --dev xormania/uxor",
+        "intro": "Add `xormania/uxor-companion` as a development dependency. It installs no plugin hooks of its own, keeps `xormania/php-xor` at `auto-setup: false` by default, modifies no application files on install, and `--no-dev` omits all development packages and binaries from production installs (leaving only `allow-plugins` and stability config in `composer.json`).",
+        "command": "composer require --dev xormania/uxor-companion",
         "followup": "Inspect your project right away with `vendor/bin/uxor inspect --format=json` and `vendor/bin/uxor doctor --format=json`, or let your coding agent drive setup, build, and verification through Symfony AI Mate (`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`)."
     },
     "at_a_glance": {
         "heading": "At a glance",
         "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and bundles [xormania/php-xor](https://xormania.github.io/php-xor/) by default (opt out via Composer `replace` if desired).",
         "items": [
-            { "term": "Package", "value": "`xormania/uxor` (`type: library`)" },
+            { "term": "Package", "value": "`xormania/uxor-companion` (`type: library`)" },
             { "term": "PHP", "value": "PHP 8.4+" },
             { "term": "CLI", "value": "`vendor/bin/uxor` (`catalog`, `component`, `plan`, `reference`, `workflow`, `inspect`, `doctor`, `mate`)" },
             { "term": "Mate tools", "value": "`uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`" },
@@ -51,7 +51,7 @@
         ]
     },
     "highlights_heading": "What it provides",
-    "highlights_intro": "Everything stays local to your repository in `vendor/` and disappears cleanly with `--no-dev` in production.",
+    "highlights_intro": "Development packages and binaries stay local to your repository in `vendor/` and are omitted by `--no-dev` in production.",
     "highlights": [
         {
             "title": "Offline recipe catalog",
@@ -96,7 +96,7 @@
             "section": "Getting started",
             "file": "README.md",
             "title": "Install & overview",
-            "description": "Install xormania/uxor in a Symfony project, explore the CLI and Mate tools, and see how it pairs with the UXor kit."
+            "description": "Install xormania/uxor-companion in a Symfony project, explore the CLI and Mate tools, and see how it pairs with the UXor kit."
         },
         "docs": {
             "section": "Getting started",
@@ -114,7 +114,7 @@
             "section": "Reference",
             "file": "CHANGELOG.md",
             "title": "Changelog",
-            "description": "Release history and notable changes for xormania/uxor (uxor-companion)."
+            "description": "Release history and notable changes for xormania/uxor-companion."
         },
         "customer-workflow": {
             "section": "Workflows & skills",

@@ -4,7 +4,7 @@
 chdir(__DIR__.'/app');
 require 'vendor/autoload.php';
 
-if (Composer\InstalledVersions::isInstalled('xormania/uxor') || Composer\InstalledVersions::isInstalled('symfony/ux-toolkit')) {
+if (Composer\InstalledVersions::isInstalled('xormania/uxor-companion') || Composer\InstalledVersions::isInstalled('symfony/ux-toolkit')) {
     fwrite(STDERR, "Run the fixture's composer install --no-dev before this runtime check.\n");
     exit(1);
 }

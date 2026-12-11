@@ -1,5 +1,5 @@
 {
-    "name": "xormania/uxor",
+    "name": "xormania/uxor-companion",
     "description": "All-in-one UXor Symfony dev starter: offline component catalog, planner, wiring checks, Mate tools/skills, and php-xor developer tooling.",
     "type": "library",
     "license": "MIT",

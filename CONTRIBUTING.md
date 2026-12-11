@@ -1,4 +1,4 @@
-# Contributing to `xormania/uxor` (`uxor-companion`)
+# Contributing to `xormania/uxor-companion`
 
 Use feature branches (`type/short-topic`) and pull requests against `main`. Commit and pull request titles
 follow `type(scope): verb and outcome` with an optional scope and at most 72 characters.
@@ -81,7 +81,7 @@ denylist independent of `.gitattributes`:
   declares valid `autoload.psr-4`, `bin`, and `extra.ai-mate` entries.
 - With `--consumer`, installs the exported dist tarball via Composer into a throwaway consumer project,
   exercises every `vendor/bin/uxor` command and Mate discovery/validation/tool call, and confirms
-  `composer install --no-dev` removes the companion cleanly.
+  `composer install --no-dev` omits the companion and bundled `xormania/php-xor` packages from `vendor/`.
 
 ## Commit and pull request attribution
 

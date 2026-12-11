@@ -208,7 +208,7 @@ final class ReferenceBundleTest extends TestCase
     {
         $template = "# Companion\n\n<!-- package-install:start -->\n<!-- package-install:end -->\n";
         $package = [
-            'name' => 'xormania/uxor',
+            'name' => 'xormania/uxor-companion',
             'type' => 'library',
             'minimum-stability' => 'beta',
             'prefer-stable' => true,
@@ -228,11 +228,11 @@ final class ReferenceBundleTest extends TestCase
 
         $rendered = PackageInstallGuide::render($template, $package, $lock, '1.4.0');
         self::assertSame(1, substr_count($rendered, 'composer require --dev'));
-        self::assertStringContainsString("composer require --dev 'xormania/uxor:^1.4.0'\n", $rendered);
+        self::assertStringContainsString("composer require --dev 'xormania/uxor-companion:^1.4.0'\n", $rendered);
         self::assertStringContainsString("composer config minimum-stability 'beta'", $rendered);
         self::assertStringContainsString('composer config prefer-stable true', $rendered);
         self::assertStringContainsString("composer config 'allow-plugins.vendor/example-plugin' true", $rendered);
-        self::assertStringNotContainsString('allow-plugins.xormania/uxor', $rendered);
+        self::assertStringNotContainsString('allow-plugins.xormania/uxor-companion', $rendered);
         self::assertStringNotContainsString('allow-plugins.vendor/dev-plugin', $rendered);
         self::assertStringNotContainsString('vendor/experimental:', $rendered);
         self::assertStringNotContainsString('vendor/stable:', $rendered);
@@ -281,7 +281,7 @@ final class ReferenceBundleTest extends TestCase
         $after = (string) file_get_contents($readmePath);
         self::assertStringContainsString("composer require --dev 'example/renamed:^", $after);
         self::assertStringContainsString('>=8.5', $after);
-        self::assertStringNotContainsString('xormania/uxor:^', $after);
+        self::assertStringNotContainsString('xormania/uxor-companion:^', $after);
         self::assertSame(0, $this->runProcess([PHP_BINARY, $script, '--check'])[0]);
     }
 

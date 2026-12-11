@@ -20,7 +20,7 @@ List navigation owns search, sort and page history. Editing opens over that list
 
 Install the selected recipes through Symfony UX Toolkit (`bin/console ux:install data-table modal form-theme toast --kit=https://github.com/xormania/uxor:<version>`) and complete its printed dependency commands plus each README's CSS and configuration steps. Keep the application's chosen kit release explicit.
 
-Installed PHP belongs in the application's normal `src/UXor/` tree under `App\UXor\`, using its `App\` PSR-4 mapping and service discovery. Runtime PHP, Twig and browser dependencies remain in `require`; Toolkit and `xormania/uxor` stay in `require-dev`.
+Installed PHP belongs in the application's normal `src/UXor/` tree under `App\UXor\`, using its `App\` PSR-4 mapping and service discovery. Runtime PHP, Twig and browser dependencies remain in `require`; Toolkit and `xormania/uxor-companion` stay in `require-dev`.
 
 ## Connect application data to the table
 

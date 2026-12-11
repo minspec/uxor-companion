@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "48f6e79327f08804d5dbca3cecdc2f8e",
+    "content-hash": "058bd1efcd068154df5d2fd4e63ddc64",
     "packages": [
         {
             "name": "composer/semver",
@@ -8473,7 +8473,7 @@
             "time": "2026-12-11T13:19:19+00:00"
         },
         {
-            "name": "xormania/uxor",
+            "name": "xormania/uxor-companion",
             "version": "dev-main",
             "dist": {
                 "type": "path",
@@ -8555,7 +8555,7 @@
     "aliases": [],
     "minimum-stability": "beta",
     "stability-flags": {
-        "xormania/uxor": 20
+        "xormania/uxor-companion": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

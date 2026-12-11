@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for developing `xormania/uxor` (`xormania/uxor-companion`), the standalone Composer companion library
+Guidance for developing `xormania/uxor-companion`, the standalone Composer companion library
 for UXor. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and commits. Repository policies do not
 govern a consuming Symfony application's own work.
 
@@ -15,12 +15,12 @@ govern a consuming Symfony application's own work.
 
 ## Scope and boundaries
 
-- This repository owns only the standalone Composer `require-dev` library `xormania/uxor` (`Xormania\UXor\`),
+- This repository owns only the standalone Composer `require-dev` library `xormania/uxor-companion` (`Xormania\UXor\`),
   its bundled references (`resources/uxor/`), workflows, Mate skills, verification harness (`dev/`), and static
   documentation site (`website/`).
 - The Symfony UX Toolkit recipes live in `xormania/uxor` (`https://github.com/xormania/uxor`). Generic Symfony
   developer tooling (Mago, Serena, headless browser diagnostics) lives in `xormania/php-xor`.
-- `xormania/uxor` is a pure library (`type: library`): never add Composer plugin hooks, never mutate consuming
+- `xormania/uxor-companion` is a pure library (`type: library`): never add Composer plugin hooks, never mutate consuming
   application files on install, and never boot consuming application PHP during `inspect` or `doctor`.
 - Never hand-edit generated files under `resources/uxor/` or generated doc blocks in `OPERATIONS.md` and
   `README.md`; use the repository's generators documented in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -16,7 +16,7 @@ Follow the consuming application's instructions and authorized task. Use its act
    shared `assets/lib/` modules (such as `uxor-dialog.js` or `uxor-turbo.js`), missing controllers/stylesheets/PHP
    classes, and verified leftover pre-0.3.8 UXor controllers (never delete unrelated app-owned controllers).
 3. **Run static PHP analysis (`xormania/php-xor` Mago) when available:** when `xormania/php-xor` is installed
-   (bundled by default with `xormania/uxor`), run Mago static analysis (`vendor/bin/php-xor-mago` with
+   (bundled by default with `xormania/uxor-companion`), run Mago static analysis (`vendor/bin/php-xor-mago` with
    `--trust-project-code` when explicitly authorized for the checkout) and check Symfony wiring before browser
    testing so PHP/type/DI bugs are caught immediately.
 4. **Verify rendered pages, interactions, and Symfony Profiler end to end:**
@@ -33,7 +33,7 @@ Follow the consuming application's instructions and authorized task. Use its act
      - Computed theme roles, Lucide icon rendering, and zero CSP violations or console/page errors
 5. **Verify production `--no-dev` boundary:** for initial UXor installation or runtime dependency changes, verify
    application boot and rendering in an isolated `composer install --no-dev` checkout (confirming zero runtime
-   dependence on `xormania/uxor`, `xormania/php-xor`, or `symfony/ux-toolkit`).
+   dependence on `xormania/uxor-companion`, `xormania/php-xor`, or `symfony/ux-toolkit`).
 6. **Report evidence:** inspect the final diff and report checks actually run, failures, skipped checks, and
    concrete remaining limits separately.
 

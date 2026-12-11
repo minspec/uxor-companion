@@ -1,14 +1,24 @@
 # Changelog
 
-All notable changes to `xormania/uxor` (`uxor-companion`) are documented in this file.
+All notable changes to `xormania/uxor-companion` (formerly `xormania/uxor`) are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions use [Semantic Versioning](https://semver.org/)'s `X.Y.Z` format as Git tags, without a `v`.
 
 Pre-split history for `xormania/uxor` releases `0.3.0` through `0.3.7` is preserved in the kit repository's
-[0.3.7 changelog](https://github.com/xormania/uxor/blob/0.3.7/CHANGELOG.md). Standalone `xormania/uxor`
-releases from `xormania/uxor-companion` use independent versioning starting at `0.1.0`.
+[0.3.7 changelog](https://github.com/xormania/uxor/blob/0.3.7/CHANGELOG.md). Standalone companion releases
+from `xormania/uxor-companion` (published as `xormania/uxor` through `0.1.3`) use independent versioning
+starting at `0.1.0`.
 
 ## [Unreleased]
+
+### Changed
+
+- Renamed the Composer/Packagist package from `xormania/uxor` to `xormania/uxor-companion` so the package name
+  matches the `xormania/uxor-companion` GitHub repository and stays distinct from the `xormania/uxor` Symfony UX
+  Toolkit kit repository (the PHP namespace `Xormania\UXor\` and CLI executable `bin/uxor` remain unchanged).
+- Clarified `--no-dev` production behavior (omits development packages and binaries while `config.allow-plugins`
+  and stability settings remain in `composer.json`) and documented why `minimum-stability: beta` is recommended
+  alongside the package-scoped `^1.0@beta` alternative for projects keeping `"minimum-stability": "stable"`.
 
 ## [0.1.3] - 2026-12-11
 

@@ -23,11 +23,11 @@ and customized components.
      `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`,
      and `symfonycasts/tailwind-bundle` (run `php bin/console tailwind:init` keeping Tailwind v4 when Tailwind is
      not yet initialized).
-   - Keep `xormania/uxor`, `xormania/php-xor`, and `symfony/ux-toolkit` strictly in `require-dev`.
+   - Keep `xormania/uxor-companion`, `xormania/php-xor`, and `symfony/ux-toolkit` strictly in `require-dev`.
 4. **Initialize Mate and bundled `php-xor` tooling when needed:**
    - Ensure Mate discovery is active (`vendor/bin/mate init` / `vendor/bin/mate discover --composer` if
      `mate/extensions.php` is absent).
-   - When `xormania/php-xor` is installed (the default with `xormania/uxor`; `auto-setup: false` keeps install
+   - When `xormania/php-xor` is installed (the default with `xormania/uxor-companion`; `auto-setup: false` keeps install
      read-only), inspect readiness with `php_xor_environment` and follow `mate-php-xor-setup` (`php_xor_setup`,
      applying with `--apply` only for authorized writes) to enable Mago static analysis, Serena, headless browser
      diagnostics, and Symfony Profiler defaults.
