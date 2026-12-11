@@ -1,6 +1,6 @@
 ---
 name: contributing-release
-description: Use when preparing a xormania/uxor release in xormania/uxor-companion or checking what merging a release PR triggers.
+description: Use when preparing a xormania/uxor-companion release or checking what merging a release PR triggers.
 ---
 
 # Prepare a release

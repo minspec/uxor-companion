@@ -11,12 +11,12 @@
 Report vulnerabilities privately through GitHub: **Security** › **Report a vulnerability**
 (<https://github.com/xormania/uxor-companion/security/advisories/new>). Do not open a public issue.
 
-Name the affected `xormania/uxor` version, command or Mate tool, relevant input, and observed behavior.
+Name the affected `xormania/uxor-companion` version, command or Mate tool, relevant input, and observed behavior.
 Include a minimal reproduction when possible; omit credentials and private application data.
 
 ## Security boundaries
 
-- `xormania/uxor` is a `require-dev` Composer package. `uxor inspect` and `uxor doctor` perform read-only
+- `xormania/uxor-companion` is a `require-dev` Composer package. `uxor inspect` and `uxor doctor` perform read-only
   static file inspection without booting application PHP or executing `importmap.php`.
 - `ReferenceBundle` enforces SHA-256 checksums on every indexed reference document and rejects path
   traversal and symlinks escaping the shipped bundle directory.

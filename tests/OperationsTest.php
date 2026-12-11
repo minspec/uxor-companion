@@ -105,6 +105,8 @@ final class OperationsTest extends TestCase
         self::assertSame(0, $tester->execute(['name' => 'customer-management', '--limit' => 12, '--format' => 'json']));
         $page = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame('uxor-authored', $page['data']['source']['type']);
+        self::assertSame('xormania/uxor-companion', $page['data']['source']['package']);
+        self::assertSame('xormania/uxor-companion', $page['reference']['package']);
         self::assertArrayNotHasKey('uxor', $page['reference']);
         self::assertSame(hash_file('sha256', $this->directory.'/workflows/customer-management.md'), $page['data']['sha256']);
         self::assertTrue($page['data']['truncated']);
@@ -123,6 +125,8 @@ final class OperationsTest extends TestCase
         self::assertSame('require-dev', $result['data']['packages']['symfony/ux-turbo']['declared_in']);
         self::assertNull($result['data']['packages']['symfony/ux-turbo']['installed_version']);
         self::assertSame('v3.5.1', $result['data']['packages']['symfony/ux-turbo']['locked_version']);
+        self::assertArrayHasKey('xormania/uxor-companion', $result['data']['packages']);
+        self::assertArrayNotHasKey('xormania/uxor', $result['data']['packages']);
         self::assertArrayHasKey('xormania/php-xor', $result['data']['packages']);
         self::assertSame('unknown', $result['data']['component_evidence']['provenance']);
         mkdir($this->directory.'/app/vendor/composer', 0777, true);

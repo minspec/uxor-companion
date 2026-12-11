@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exported Composer archive of xormania/uxor and optional real consumer installation.
+"""Verify the exported Composer archive of xormania/uxor-companion and optional real consumer installation.
 
 The archive is `git archive HEAD` (or `--revision`), checked against an explicit allowlist and
 denylist kept independent of `.gitattributes` so this script is the oracle for what the export
@@ -25,7 +25,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_NAME = "xormania/uxor"
+PACKAGE_NAME = "xormania/uxor-companion"
 UPSTREAM = "https://github.com/xormania/uxor-companion.git"
 RELEASE_NUMBER = r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}"
 COMMIT_SHA = r"(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})"
@@ -394,13 +394,13 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
 
     installed = consumer / "vendor" / PACKAGE_NAME
     if installed.is_symlink() or not installed.is_dir():
-        raise RuntimeError("Composer did not install xormania/uxor as a regular distribution directory")
+        raise RuntimeError(f"Composer did not install {PACKAGE_NAME} as a regular distribution directory")
     installed_meta = json.loads((consumer / "vendor/composer/installed.json").read_text())["packages"]
     pkg_meta = next((p for p in installed_meta if p.get("name") == PACKAGE_NAME), None)
     if pkg_meta is None or pkg_meta.get("installation-source") != "dist":
-        raise RuntimeError("Installed xormania/uxor metadata does not report a dist installation")
+        raise RuntimeError(f"Installed {PACKAGE_NAME} metadata does not report a dist installation")
     if pkg_meta.get("dist", {}).get("url") != archive.as_uri():
-        raise RuntimeError("Installed xormania/uxor dist URL does not match the exported archive")
+        raise RuntimeError(f"Installed {PACKAGE_NAME} dist URL does not match the exported archive")
     for forbidden in (*DEVELOPMENT_DIRECTORIES, *DEVELOPMENT_FILES):
         if (installed / forbidden).exists():
             raise RuntimeError(f"Development-only path present in installed package: {forbidden}")
@@ -412,6 +412,8 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     catalog = json.loads(execute([*uxor, "catalog", "--query=kbd", "--format=json"], consumer, capture=True).stdout)
     if catalog.get("status") != "completed" or not any(item["name"] == "kbd" for item in catalog["data"]["items"]):
         raise RuntimeError("vendor/bin/uxor catalog did not return the kbd component")
+    if catalog.get("reference", {}).get("package") != PACKAGE_NAME:
+        raise RuntimeError(f"vendor/bin/uxor catalog reference package does not match {PACKAGE_NAME}")
     if catalog.get("reference", {}).get("uxor", {}).get("inputs_sha256") != expected_inputs:
         raise RuntimeError("vendor/bin/uxor catalog inputs_sha256 does not match the bundled index")
 
@@ -436,7 +438,7 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
         raise RuntimeError("vendor/bin/uxor inspect did not report the consumer project accurately")
 
     if not (consumer / "vendor/xormania/php-xor").is_dir():
-        raise RuntimeError("xormania/uxor did not bring in bundled xormania/php-xor dev tooling")
+        raise RuntimeError(f"{PACKAGE_NAME} did not bring in bundled xormania/php-xor dev tooling")
     if (consumer / "mago.toml").exists():
         raise RuntimeError("xormania/php-xor mutated consumer files on composer install despite auto-setup: false")
 
@@ -530,10 +532,10 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     if mate_ref is None or mate_ref.get("status") != "completed" or not mate_ref.get("data", {}).get("content"):
         raise RuntimeError("Mate resources:read uxor://reference/FOR-AGENTS.md failed")
 
-    # Verify --no-dev install leaves zero traces of the dev-only companion and bundled php-xor packages.
+    # Verify --no-dev install omits the dev-only companion and bundled php-xor packages from vendor/.
     execute([*composer_command(), "install", "--no-dev", "--no-interaction", "--no-progress"], consumer)
     if installed.exists():
-        raise RuntimeError("xormania/uxor remained installed after composer install --no-dev")
+        raise RuntimeError(f"{PACKAGE_NAME} remained installed after composer install --no-dev")
     if (consumer / "vendor/xormania/php-xor").exists():
         raise RuntimeError("xormania/php-xor remained installed after composer install --no-dev")
 

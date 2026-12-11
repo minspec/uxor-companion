@@ -178,7 +178,7 @@ final class ReferenceBundle
             'name' => $name,
             'source' => [
                 'type' => 'uxor-authored',
-                'package' => 'xormania/uxor',
+                'package' => 'xormania/uxor-companion',
                 'path' => 'resources/workflows/'.$path,
             ],
         ] + $this->readDocument($this->workflowDirectory, $path, $offset, $limit);
@@ -235,7 +235,7 @@ final class ReferenceBundle
         }
         $path = $this->directory.'/index.json';
         if (!is_file($path) || !is_readable($path)) {
-            throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall xormania/uxor.');
+            throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall xormania/uxor-companion.');
         }
         try {
             $index = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
