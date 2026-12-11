@@ -15,7 +15,7 @@ Use the indicator component to show a number count, account status, or as a load
 ## Installation
 
 ```bash
-php bin/console ux:install indicator --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install indicator --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

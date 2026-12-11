@@ -37,7 +37,7 @@ For this example, install the [navbar](../navbar/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install nav-menu --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install nav-menu --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `navigation`

@@ -15,7 +15,7 @@ A provider login or registration card with authentication feedback and optional 
 ## Installation
 
 ```bash
-php bin/console ux:install social-login --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install social-login --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `card`, `alert`, `oauth-provider-button`

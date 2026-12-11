@@ -18,7 +18,7 @@ A password field with an accessible show/hide toggle, optional live strength met
 ## Installation
 
 ```bash
-php bin/console ux:install password-input --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install password-input --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `input`, `turbo`

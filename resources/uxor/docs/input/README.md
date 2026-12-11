@@ -51,7 +51,7 @@ For this example, install the [button](../button/README.md) and [label](../label
 ## Installation
 
 ```bash
-php bin/console ux:install input --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install input --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

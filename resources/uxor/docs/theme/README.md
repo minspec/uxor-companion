@@ -5,7 +5,7 @@ UXor's light and dark color roles, including text on solid fills, as one stylesh
 ## Installation
 
 ```bash
-php bin/console ux:install theme --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install theme --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 ## Usage

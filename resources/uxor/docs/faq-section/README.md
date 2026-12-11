@@ -19,7 +19,7 @@ An expandable frequently asked questions section built on `Accordion`, with an o
 ## Installation
 
 ```bash
-php bin/console ux:install faq-section --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install faq-section --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `accordion`, `button`

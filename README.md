@@ -28,7 +28,7 @@ composer config 'allow-plugins.xormania/php-xor' true
 Install the development package.
 
 ```sh
-composer require --dev 'xormania/uxor:^0.1.2'
+composer require --dev 'xormania/uxor:^0.1.3'
 ```
 
 <!-- package-install:end -->
@@ -54,7 +54,7 @@ All project paths and defaults are configurable in your application's `composer.
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/xormania/uxor",
-            "kit-ref": "0.3.9",
+            "kit-ref": "0.4.0",
             "component-paths": [
                 "templates/components",
                 "templates/uxor",

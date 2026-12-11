@@ -13,7 +13,7 @@ A one-click clipboard button with visual check feedback, screen-reader live anno
 ## Installation
 
 ```bash
-php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `turbo`

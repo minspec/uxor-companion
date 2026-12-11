@@ -37,7 +37,7 @@ An interactive native `<dialog>` overlay for focused prompts, forms, and details
 ## Installation
 
 ```bash
-php bin/console ux:install modal --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install modal --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `dialog`, `turbo`

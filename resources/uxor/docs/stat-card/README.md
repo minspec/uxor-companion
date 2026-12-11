@@ -15,7 +15,7 @@ A key figure with its label and, optionally, how it changed over a period.
 ## Installation
 
 ```bash
-php bin/console ux:install stat-card --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install stat-card --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

@@ -15,7 +15,7 @@ stored Markdown will be printed. CommonMark with strikethrough; raw HTML, images
 ## Installation
 
 ```bash
-php bin/console ux:install markdown-editor --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install markdown-editor --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`

@@ -9,7 +9,7 @@ The content of a 404 (or any error) page: status, title, explanation and a way b
 ## Installation
 
 ```bash
-php bin/console ux:install not-found --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install not-found --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`

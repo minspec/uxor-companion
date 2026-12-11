@@ -58,7 +58,7 @@ For this example, install the [segmented-control](../segmented-control/README.md
 ## Installation
 
 ```bash
-php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `breadcrumb`, `page-header`, `badge`, `button`, `card`, `empty-state`

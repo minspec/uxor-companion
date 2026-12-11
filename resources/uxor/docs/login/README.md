@@ -11,7 +11,7 @@ A sign-in card rendering a Symfony login form through the form theme, with the l
 ## Installation
 
 ```bash
-php bin/console ux:install login --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install login --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `card`, `alert`, `button`, `form-theme`

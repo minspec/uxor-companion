@@ -27,7 +27,7 @@ Page navigation for splitting a list or dataset across pages, with numbered link
 ## Installation
 
 ```bash
-php bin/console ux:install pagination --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install pagination --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`

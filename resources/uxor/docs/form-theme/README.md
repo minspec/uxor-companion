@@ -5,7 +5,7 @@ A Symfony form theme for labelled fields, help text and validation errors. It st
 ## Installation
 
 ```bash
-php bin/console ux:install form-theme --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install form-theme --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-field`, `input`, `select`, `textarea`, `checkbox`, `radio`, `label`, `button`

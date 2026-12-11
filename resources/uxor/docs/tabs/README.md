@@ -37,7 +37,7 @@ Tabs switch between panels on the same page. Use the arrow keys to move between 
 ## Installation
 
 ```bash
-php bin/console ux:install tabs --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install tabs --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

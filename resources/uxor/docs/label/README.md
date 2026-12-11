@@ -14,7 +14,7 @@ For this example, install the [input](../input/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install label --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install label --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

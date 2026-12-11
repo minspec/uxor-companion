@@ -12,7 +12,7 @@ The textarea component is a multi-line text field input that can be used to rece
 ## Installation
 
 ```bash
-php bin/console ux:install textarea --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install textarea --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 - **Recipes installed automatically:** `attributes`

@@ -5,7 +5,7 @@ What the kit's navigation controllers share, in one JavaScript module: marking t
 ## Installation
 
 ```bash
-php bin/console ux:install navigation --kit=https://github.com/xormania/uxor:0.3.9
+php bin/console ux:install navigation --kit=https://github.com/xormania/uxor:0.4.0
 ```
 
 ## Usage
