@@ -10,6 +10,8 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-11
+
 ### Added
 
 - All-in-one Symfony dev starter: `xormania/uxor` now requires `xormania/php-xor:^0.1` directly (bringing Mago static
@@ -45,6 +47,10 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
   `$49 / month`) in expanded API reference tables are never corrupted, and `tools/generate-reference.php` /
   `ReferenceGenerator::build()` now fail closed when Composer's autoloader or Symfony UX Toolkit parser classes are
   unavailable.
+- `uxor plan` now accepts slash-containing Git refs (such as `release/0.4.0`) in inline `extra.uxor.kit-source`
+  values, validated with `Config::isValidKitRef()`.
+- Removed unused `carthage-software/mago` entries from `config.allow-plugins` (`carthage-software/mago` is a
+  `library`, not a Composer plugin).
 - Workflow guide fixes: `crud-resource-screens` now includes `layouts` in its proposed recipe sets, and
   `settings-and-team` renders only `<twig:SectionNav:Item>` children inside `{% block settings_nav %}`.
 
@@ -101,6 +107,7 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.2...HEAD
+[0.1.2]: https://github.com/xormania/uxor-companion/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/xormania/uxor-companion/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/xormania/uxor-companion/releases/tag/0.1.0
