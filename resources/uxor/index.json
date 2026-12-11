@@ -127,6 +127,8 @@
                 "accordion/templates/components/Accordion/Trigger.html.twig": "c6d6de6e8d5a2345a1c67ce360cd98414e43ee41fce7ffbe866665886b0ab0ac"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-accordion"
                 ],
@@ -274,6 +276,8 @@
                 "alert/templates/components/Alert/Title.html.twig": "bfce416b9c5e4b3ea60a395efa783218ab8a3d6518ef24f000b49b31fb1ffeb8"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-alert"
                 ],
@@ -352,6 +356,8 @@
                 "attributes/src/UXor/Attributes/SafeAttributesExtension.php": "088539ee02f00e01aa3fffd2c6a0a34f593c1307deb3ace26cb4b6420b5a4a70"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -478,6 +484,8 @@
                 "autocomplete/templates/components/Autocomplete.html.twig": "80664f58722c0b1a3d12c4a08940ea084b059036000ab85a379a1d9fcb4383f6"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-autocomplete-sync"
                 ],
@@ -654,6 +662,8 @@
                 "avatar/templates/components/Avatar/Image.html.twig": "1746052a6cdeccbcb53ab9f9c8cd918bbcc1a42b57f5afa39be790cb1a6fccee"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-avatar"
                 ],
@@ -779,6 +789,8 @@
                 "badge/templates/components/Badge.html.twig": "b54b6cce50e6ac87d36dbdbae80c4f9c5fd2d3384c6b74e2c3e25cdedb164d9c"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -958,6 +970,8 @@
                 "billing-overview/templates/components/BillingOverview.html.twig": "d6196dd4e697759025b409d7597366be0b71d09468faa8fad63899099d69bdb6"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -1070,6 +1084,8 @@
                 "breadcrumb/templates/components/Breadcrumb/Item.html.twig": "0186a74d017cb25f57e262f87c8e220163791dea47d422315c3ba28345c18826"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -1180,6 +1196,8 @@
                 "button/templates/components/Button.html.twig": "7afed933ce261754d35fb1a4ada24ebd86b6131f6a400fb01643952d03fea0c8"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -1281,6 +1299,8 @@
                 "button-group/templates/components/ButtonGroup.html.twig": "6d3dad816d3ad2bb1d3df58a1f06bf059eed78d8f7f4a798e7d763bc52c78bec"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -1515,6 +1535,8 @@
                 "calendar/templates/components/Calendar.html.twig": "5f2b01552836e4cb3443b7e31b95370f09e803771009bf1ba69844c487e6cd68"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-calendar",
                     "uxor-calendar-display"
@@ -1657,6 +1679,8 @@
                 "card/templates/components/Card/Title.html.twig": "217883ba1ad469909774eff741ff410c791342bc751d88addc0b90218321142d"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -1837,6 +1861,8 @@
                 "chart/templates/components/Chart.html.twig": "063219f1441a71a1d5f0dd14c91840fa4263fe3c5c284790a4082f16ef37ed37"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-chart"
                 ],
@@ -1914,6 +1940,8 @@
                 "checkbox/templates/components/Checkbox.html.twig": "2dc3a7e6bb1d61998f8c03c82345a24793d6192540934be582e7ff98fdde3a00"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -2106,6 +2134,10 @@
                 "command-palette/templates/components/CommandPalette/Item.html.twig": "980f667698668e8571686cde2be742cba5a38b2944c066771da7f61e579c734f"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-command-palette"
                 ],
@@ -2258,6 +2290,10 @@
                 "confirm-dialog/templates/components/ConfirmDialog.html.twig": "fb0ceb0d6f61b0a1071ddd68bdfcf4f73fa3d566f803d03d313b4c6bc99d707c"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-confirm-dialog"
                 ],
@@ -2325,7 +2361,7 @@
             "summary": "Connected provider identities with distinct CSRF-protected POST connection and disconnection forms, and explanations for unavailable actions.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install connected-accounts --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -2406,11 +2442,16 @@
                 "connected-accounts/templates/components/ConnectedAccounts.html.twig": "cbf87c90b5ef33432758a64d9d144636e80bb1a8b30b34279e8a4759d29aff8b"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -2548,6 +2589,10 @@
                 "copy-button/templates/components/CopyButton.html.twig": "5cb5b66c4bd4e21e32dd15be00cd7116017c88b6e37b8227903b6106b824a41a"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-copy-button"
                 ],
@@ -2609,7 +2654,7 @@
             "summary": "A danger-bordered destructive action card with confirmation dialog, CSRF POST form and explicit disabled-state explanations.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install danger-zone --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -2744,12 +2789,18 @@
                 "danger-zone/templates/components/DangerZone.html.twig": "5a6010fb1b5ae5d3f38586c501dc959dccbae7c95ca1893945cbd9e688919fc8"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "confirm-dialog",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
                     "icons",
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -2802,7 +2853,7 @@
             "summary": "A dashboard home: page header, key figures, two cards and a table of recent orders.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install dashboard-home --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -2874,11 +2925,25 @@
                 "dashboard-home/templates/components/DashboardHome.html.twig": "96d82ae912d9d8b1859b2e16521c0681f284653b268dffdf237d8e255ed759d8"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "drawer",
+                    "layouts",
+                    "mobile-nav",
+                    "nav-menu",
+                    "navbar",
+                    "section-nav",
+                    "sidebar",
+                    "theme-toggle",
+                    "toast",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -3013,6 +3078,10 @@
                 "data-table/templates/components/DataTable.html.twig": "ea8e0d2521c21749aa26abebe59967e69e8db695366650344a30769162f0ec13"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-data-table"
                 ],
@@ -3110,6 +3179,11 @@
                 "data-table-live/templates/components/DataTableLive.html.twig": "a5ea82310e48f467ab70f94db99e420df722df9e4ca787ee40d32b5f7def5d48"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "data-table",
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-data-table-live"
                 ],
@@ -3197,6 +3271,95 @@
                         {
                             "name": "selection_actions",
                             "description": "The actions on the selected rows, typically buttons calling the table's own #[LiveAction]s."
+                        }
+                    ],
+                    "props": [
+                        {
+                            "name": "search",
+                            "type": "string",
+                            "description": "",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "''"
+                        },
+                        {
+                            "name": "filterValues",
+                            "type": "array<string, string>",
+                            "description": "The chosen value of each filter, by filter key (not `$filters`: Symfony's property accessor would read the filters() method instead).",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "[]"
+                        },
+                        {
+                            "name": "sort",
+                            "type": "string|null",
+                            "description": "",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "null"
+                        },
+                        {
+                            "name": "direction",
+                            "type": "string",
+                            "description": "",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "'asc'"
+                        },
+                        {
+                            "name": "page",
+                            "type": "int",
+                            "description": "",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "1"
+                        },
+                        {
+                            "name": "pageSize",
+                            "type": "int",
+                            "description": "",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "0"
+                        },
+                        {
+                            "name": "selectedIds",
+                            "type": "list<string>",
+                            "description": "The ids of the selected rows, on every page; hydrateSelectedIds() bounds what the browser sends.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "[]"
+                        },
+                        {
+                            "name": "tableId",
+                            "type": "string",
+                            "description": "The prefix of the rows' element ids, unique on the page.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "'table'"
+                        },
+                        {
+                            "name": "label",
+                            "type": "string|null",
+                            "description": "The table's accessible name, also its caption.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "null"
+                        },
+                        {
+                            "name": "pendingText",
+                            "type": "string",
+                            "description": "Local status text revealed while a query request exceeds `--uxor-loading-delay`.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "'Updating results…'"
                         }
                     ]
                 }
@@ -3352,6 +3515,12 @@
                 "date-picker/templates/form/uxor_date_picker_widget.html.twig": "5f7da144af69363e5b450241361cfa0404dcfb4cc11645af166d49830e3c2fde"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "calendar",
+                    "popover",
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-date-picker"
                 ],
@@ -3430,7 +3599,7 @@
             "summary": "Shared DialogController base class and native <dialog> entrance and exit transitions for modal, drawer, command-palette, and confirm-dialog, one JavaScript module using the Web Animations API and respecting prefers-reduced-motion.",
             "category": "Shared code",
             "type": "component",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install dialog --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [],
             "files": [
@@ -3440,11 +3609,16 @@
                 "dialog/assets/lib/uxor-dialog.js": "fa815c5cadb3cbea7cc591ddf37468d7b0a334c9cbe05fbe260279fd75e6c8f9"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -3620,6 +3794,10 @@
                 "drawer/templates/components/Drawer/Trigger.html.twig": "e1c3190ced91d80e59aed6cb5653e571505b85bf3e9d662fef04dc9ae7db648e"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-drawer"
                 ],
@@ -3892,6 +4070,10 @@
                 "dropdown/templates/components/Dropdown/Trigger.html.twig": "2e886fe41ebe046d7876effa34f627a4bc594cbd28c3ab7200d5f43f030fb1a2"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-dropdown"
                 ],
@@ -4030,6 +4212,10 @@
                 "dropzone/templates/form/uxor_dropzone_widget.html.twig": "f9d1118a7efece44ebb75bc328a6155eec953307c3e1ed83d575e5a2bd34d281"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-dropzone-assist"
                 ],
@@ -4228,6 +4414,11 @@
                 "editor/templates/form/uxor_editor_widget.html.twig": "d0677e3af306885b45bdd4c10e838f481980514c50fc2058284c0e6f139e4e3d"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "popover",
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-editor"
                 ],
@@ -4390,6 +4581,8 @@
                 "empty-state/templates/components/EmptyState.html.twig": "f202a0246baa78c7de5b7d06d5a7ccf5c886b42cbd8194c19322f41c1a2db30c"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -4443,7 +4636,7 @@
             "summary": "An expandable frequently asked questions section built on Accordion with an optional contact support prompt.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install faq-section --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -4531,11 +4724,17 @@
                 "faq-section/templates/components/FaqSection.html.twig": "3aa1d786ff4e8a78109e80a8b2efc3f14ba10bb6e368e2c48a8b961885fa2249"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "accordion"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
-                "capabilities": []
+                "capabilities": [
+                    "interactive"
+                ]
             },
             "resolved_dependencies": {
                 "recipes": [
@@ -4591,6 +4790,8 @@
                 "floating/assets/lib/uxor-floating.js": "28674ec8505e26d65b82df983f69ce7e56bdc2bc1fe444b58e27303099ffe90a"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -4622,7 +4823,7 @@
             "summary": "A card asking for an email address to send a password reset link, then confirming it was sent.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install forgot-password --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -4688,12 +4889,17 @@
                 "forgot-password/templates/components/ForgotPasswordForm.html.twig": "f09628747485bb7994091b4152d752b524afc709df4ebf72ddece397fcc67633"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
-                    "form"
+                    "form",
+                    "interactive"
                 ]
             },
             "resolved_dependencies": {
@@ -4832,6 +5038,8 @@
                 "form-field/templates/components/FormField.html.twig": "7bc6e602a639cf1efae395d2819c62408022a11b530daf20a9d1a26058ec8151"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -4884,7 +5092,7 @@
             "summary": "A create or edit screen wrapping a Symfony form in a card with header, feedback alert, Save/Cancel footer and danger slot.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install form-page --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -4994,12 +5202,17 @@
                 "form-page/templates/components/FormPage.html.twig": "948d24baec1dd7000c94c9cc6a0da873a0ed0ec09ba43a023bd2103d5c0e3f28"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
-                    "form"
+                    "form",
+                    "interactive"
                 ]
             },
             "resolved_dependencies": {
@@ -5072,6 +5285,8 @@
                 "form-theme/templates/form/uxor_layout.html.twig": "fc056fcd9b9fcbd3e09cb5177a8fe0e976f2f6bc7d53ba6c375d96b318f9ac82"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -5180,6 +5395,8 @@
                 "indicator/templates/components/Indicator.html.twig": "2a0811ec2859a95fb8a317496a3b870a28451720fed7f20252421822b709551f"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -5245,6 +5462,8 @@
                 "input/templates/components/Input.html.twig": "4f2bd732f9f9143c285a021db87aab98570aee59005aec66e27cd741de952fdb"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -5321,6 +5540,8 @@
                 "kbd/templates/components/Kbd.html.twig": "0f47c19fe62e9160cd022a7819f3354dbde42c40c6719fa5e517e79a745f14b0"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -5395,6 +5616,8 @@
                 "label/templates/components/Label.html.twig": "d17d94b128eedaf52a01654969af552f3c0182b4f021de08c0cb55fe19666061"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -5473,6 +5696,18 @@
                 "layouts/templates/layouts/settings.html.twig": "def1da91a12233d124e2e30f0af19c13c7e9e1ea1b2b66716d4876d11568a14f"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "drawer",
+                    "mobile-nav",
+                    "nav-menu",
+                    "navbar",
+                    "section-nav",
+                    "sidebar",
+                    "theme-toggle",
+                    "toast",
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-form-reset"
                 ],
@@ -5551,7 +5786,7 @@
             "summary": "A sign-in card rendering a Symfony login form through the form theme, with the last authentication error.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install login --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -5610,12 +5845,17 @@
                 "login/templates/components/LoginForm.html.twig": "c2f092143ef6dff4226c08750f2f7c4347bd5754cbc3c1189a7cd8c04c7969fa"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
-                    "form"
+                    "form",
+                    "interactive"
                 ]
             },
             "resolved_dependencies": {
@@ -5682,8 +5922,115 @@
                 {
                     "name": "MarkdownEditor",
                     "template": "templates/components/MarkdownEditor.html.twig",
-                    "props": [],
-                    "blocks": []
+                    "props": [
+                        {
+                            "name": "id",
+                            "type": "string",
+                            "description": "The textarea's id: a `FormField` label's `for` and the help and error ids (`<id>_help`, `<id>_error`) derive from it.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "''"
+                        },
+                        {
+                            "name": "name",
+                            "type": "string",
+                            "description": "The name the Markdown submits under.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "''"
+                        },
+                        {
+                            "name": "value",
+                            "type": "string",
+                            "description": "The Markdown.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "writable": true,
+                            "default": "''"
+                        },
+                        {
+                            "name": "label",
+                            "type": "string|null",
+                            "description": "The textarea's accessible name, when no label points at it.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "null"
+                        },
+                        {
+                            "name": "placeholder",
+                            "type": "string|null",
+                            "description": "A text shown while the textarea is empty.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "null"
+                        },
+                        {
+                            "name": "rows",
+                            "type": "int",
+                            "description": "The textarea's height, in lines.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "8"
+                        },
+                        {
+                            "name": "maxChars",
+                            "type": "int",
+                            "description": "The most characters the server accepts; a counter shows them.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "MarkdownRenderer::MAX_CHARS"
+                        },
+                        {
+                            "name": "counterText",
+                            "type": "string",
+                            "description": "The counter's text: `%count%` and `%max%` are replaced.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "'%count% / %max% characters'"
+                        },
+                        {
+                            "name": "toolbarLabel",
+                            "type": "string",
+                            "description": "The toolbar's accessible name.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "'Formatting'"
+                        },
+                        {
+                            "name": "pendingText",
+                            "type": "string",
+                            "description": "Local status text revealed while a preview request exceeds `--uxor-loading-delay`.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "'Preparing preview…'"
+                        },
+                        {
+                            "name": "readonly",
+                            "type": "bool",
+                            "description": "",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "false"
+                        },
+                        {
+                            "name": "disabled",
+                            "type": "bool",
+                            "description": "Whether the textarea is disabled (it does not submit).",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "false"
+                        },
+                        {
+                            "name": "previewing",
+                            "type": "bool",
+                            "description": "Whether the Preview tab is open.",
+                            "required": false,
+                            "source": "php-live-prop",
+                            "default": "false"
+                        }
+                    ],
+                    "blocks": [],
+                    "php_class": "App\\UXor\\MarkdownEditor\\MarkdownEditor"
                 }
             ],
             "files": [
@@ -5705,6 +6052,10 @@
                 "markdown-editor/templates/form/uxor_markdown_widget.html.twig": "47d111a7b34df97464a88b0464a5a62e954afc406342032feb9bf6f667f72309"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-markdown-editor"
                 ],
@@ -5847,6 +6198,11 @@
                 "mobile-nav/templates/components/MobileNav.html.twig": "b7afc2ce699887f32a7da5aaf7e792ce5287661a68a7b381d34ce51be478df31"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "drawer",
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-mobile-nav"
                 ],
@@ -6056,6 +6412,10 @@
                 "modal/templates/components/Modal/Trigger.html.twig": "a6dd30ffb2706ba8f8d9952021c6b17a5c9dadb61e1ceb4869e487fe42781cd1"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-modal"
                 ],
@@ -6219,6 +6579,8 @@
                 "nav-menu/templates/components/NavMenu/Submenu.html.twig": "b388943976b32cc3ba7e933ec363fe302204b82194dbad2899c16a8e2defe57a"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-nav-menu"
                 ],
@@ -6339,6 +6701,8 @@
                 "navbar/templates/components/Navbar.html.twig": "97b55e874f401e7ea7161a5d833d4e5307b1796ed234f9b9bca8d81bd0d2b9a1"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-navbar"
                 ],
@@ -6405,6 +6769,8 @@
                 "navigation/assets/lib/uxor-navigation.js": "f57f4774a5c326a346c4d70779f3a2570182271d1b9f47c1dce4a1bb0e1aaf6d"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -6493,6 +6859,8 @@
                 "not-found/templates/components/NotFound.html.twig": "75ed5d490daa6446e72ab452ca0f212b31a0715409a8fd1a73454fbb8965af26"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -6540,7 +6908,7 @@
             "summary": "A navbar notification bell with unread indicator, popover feed, mark-all-read POST action and automatic empty state.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install notification-center --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -6668,12 +7036,18 @@
                 "notification-center/templates/components/NotificationCenter.html.twig": "3c832c729cdeaad9b0cbaf2d2aa509029af64a957c9971278d45c3826dcc3276"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "popover",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
                     "icons",
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -6730,7 +7104,7 @@
             "summary": "Symfony OAuth2/OIDC authentication, provider adapters, expiring attempts and explicit account connections, with an authentication layout.",
             "category": "Authentication",
             "type": "component",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install oauth --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [],
             "files": [
@@ -6766,6 +7140,20 @@
                 "oauth/templates/layouts/oauth-auth.html.twig": "51729348830bec188cfc508f9e16fc1058ed7b5f18088fe151a376a8ca04ddf6"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert",
+                    "drawer",
+                    "layouts",
+                    "mobile-nav",
+                    "nav-menu",
+                    "navbar",
+                    "section-nav",
+                    "sidebar",
+                    "theme-toggle",
+                    "toast",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -6784,6 +7172,7 @@
                     "src/UXor/OAuth/RemoteIdentity.php"
                 ],
                 "capabilities": [
+                    "interactive",
                     "php-classes",
                     "turbo"
                 ]
@@ -6919,6 +7308,8 @@
                 "oauth-provider-button/templates/components/OAuthProviderButton.html.twig": "9300d1ca58f216bc0d558a4ce4cca94128f95cca9d01f570afe13b0ea295e9e4"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7042,6 +7433,8 @@
                 "onboarding-checklist/templates/components/OnboardingChecklist.html.twig": "25e1969a20231e291314b53159d2a478a876a3919ac687cfac614abce5a1ec61"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7139,6 +7532,8 @@
                 "page-header/templates/components/PageHeader.html.twig": "f4361873ac63bb8cde8ab0c01b0b0e97d56a86b8e05cd1cba9cedd2b262f426f"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7296,6 +7691,8 @@
                 "pagination/templates/components/Pagination/Previous.html.twig": "ce735cb7186f4468c4af6a88d30cdc07d23d2f2158cd458d281b46c9bf6a5bf2"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7444,6 +7841,10 @@
                 "password-input/templates/components/PasswordInput.html.twig": "8b0c247e9c940d231916444cc138ebf6fab71699e2177e1ad1e55d4c39163be8"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-password-input"
                 ],
@@ -7596,6 +7997,10 @@
                 "popover/templates/components/Popover/Trigger.html.twig": "d18ac170094fd86a6302a282f403b3fce71f591249e7a7850cce42aa248c4266"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-popover"
                 ],
@@ -7702,6 +8107,8 @@
                 "pricing-table/templates/components/PricingTable.html.twig": "d09f543e14d5a3b936f30b3f190253d98d131b8c00a5ff35b9ab9bdba35f07ce"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7817,6 +8224,8 @@
                 "progress/templates/components/Progress.html.twig": "d3e54e0fbaa6304d2361b727c8cac585695b4d3923208aff9530e682eb78a695"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7884,6 +8293,8 @@
                 "radio/templates/components/Radio.html.twig": "f6e3cff12d26d601c3b2a55526b1fdbbcaa8d33e3b0fd5aabd99b755d6516d37"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -7936,7 +8347,7 @@
             "summary": "A password reset card rendering a Symfony form through the form theme, with an expired-token state.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install reset-password --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -8038,12 +8449,17 @@
                 "reset-password/templates/components/ResetPasswordForm.html.twig": "016d8c21fd9aa85febadc420277bc94512525f6ec03a43b0b8d916aeb702961b"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
-                    "form"
+                    "form",
+                    "interactive"
                 ]
             },
             "resolved_dependencies": {
@@ -8195,6 +8611,8 @@
                 "resource-detail/templates/components/ResourceDetail.html.twig": "d4ebaa78fe723a337cf133b85486a0dbbb6026cd4180f9ffa776ae3ebab258db"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -8377,6 +8795,8 @@
                 "resource-index/templates/components/ResourceIndex.html.twig": "b5156835638c01640a753df87ea25991eac5fe19622abfced82898a4a33b9210"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -8511,6 +8931,8 @@
                 "section-nav/templates/components/SectionNav/Item.html.twig": "9a201cb09fe9d0bbe5cc38b8c3dc15c5faf53785743a2ab912b7b848a034951c"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-section-nav"
                 ],
@@ -8648,6 +9070,8 @@
                 "segmented-control/templates/components/SegmentedControl/Item.html.twig": "691d58b0b67ce2ed24f90908c12fb6f0ee1743bab047f9bd8ec414afc21f4e6b"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-segmented-control"
                 ],
@@ -8723,6 +9147,8 @@
                 "select/templates/components/Select.html.twig": "7e247dd2d3633576d99e3f5c770dff42b000f7b90cce9dfa2f24a88ea8f8e4c8"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -8777,7 +9203,7 @@
             "summary": "An API token settings card with generation form, one-time secret CopyButton reveal, active token table and ConfirmDialog revocation.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -8921,12 +9347,20 @@
                 "settings-api-tokens/templates/components/ApiTokens.html.twig": "8ed881f02bf27db0a2af2cee391219d40817e20d10aa5f8c3e969ae3fbc6733f"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert",
+                    "confirm-dialog",
+                    "copy-button",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
                     "icons",
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -8996,7 +9430,7 @@
             "summary": "A grouped notification preferences card with Toggle switches, CSRF POST saving and read-only explanations.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install settings-notifications --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -9098,11 +9532,17 @@
                 "settings-notifications/templates/components/SettingsNotifications.html.twig": "d60d6557c29581ddb97bbf455bf62631fcd7501d683a3275bddc9785ca839a34"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
-                "capabilities": []
+                "capabilities": [
+                    "interactive"
+                ]
             },
             "resolved_dependencies": {
                 "recipes": [
@@ -9152,7 +9592,7 @@
             "summary": "A password-change settings card rendering a Symfony form through the form theme.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install settings-password --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -9218,12 +9658,17 @@
                 "settings-password/templates/components/SettingsPassword.html.twig": "915cd71e575c08d0994fb8ae07e80575169a64a177b8fbe15b16fd3b57448283"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
-                    "form"
+                    "form",
+                    "interactive"
                 ]
             },
             "resolved_dependencies": {
@@ -9282,7 +9727,7 @@
             "summary": "A profile settings card: avatar, name and a Symfony form rendered through the form theme.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install settings-profile --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -9347,12 +9792,17 @@
                 "settings-profile/templates/components/SettingsProfile.html.twig": "589184d9f1267e37832ef32ee419e669e89cc362445299bdbbba28c8bf75cd98"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "avatar"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
-                    "form"
+                    "form",
+                    "interactive"
                 ]
             },
             "resolved_dependencies": {
@@ -9526,6 +9976,8 @@
                 "side-nav/templates/components/SideNav/Item.html.twig": "2336eb83755979dd24b36307b11f62af578446fc811bd6a546efafd36b4bd519"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-side-nav"
                 ],
@@ -9698,6 +10150,8 @@
                 "sidebar/templates/components/Sidebar/Item.html.twig": "68f9efb03d2414fee796ed556e63d57b14d1f4d37e1a5e4d89cb801ce5931d6e"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-sidebar"
                 ],
@@ -9802,6 +10256,8 @@
                 "signup/templates/components/SignupForm.html.twig": "b53ee69edafabc0786e141757ff4dbada8336fe26dd1c1d6d9d8be4670bc7bfd"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -9895,6 +10351,8 @@
                 "skeleton/templates/components/Skeleton.html.twig": "78a1f19be368dbf8722bbb6840a1bbceceb08ed3168ac16406dcdb2d0579564d"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -9941,7 +10399,7 @@
             "summary": "Provider login or registration choices, safe feedback and an optional password-form slot in one authentication card.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install social-login --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -10027,11 +10485,17 @@
                 "social-login/templates/components/SocialLogin.html.twig": "a0ab40212ebc95c294e6c945c3caaf363695aad52f778525ac41b20baa3907e7"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
-                "capabilities": []
+                "capabilities": [
+                    "interactive"
+                ]
             },
             "resolved_dependencies": {
                 "recipes": [
@@ -10099,6 +10563,8 @@
                 "spinner/templates/components/Spinner.html.twig": "b9f66e0566fb9cc84d9b5560cf01e36b1a13be98f0c5e70ebbe1acd51a8da68e"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -10199,6 +10665,8 @@
                 "stat-card/templates/components/StatCard.html.twig": "94c7bca6da8c99c2df2445163c2f0f7e8ebb9e4d3d331acc86793d9077c89b07"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -10375,6 +10843,8 @@
                 "stepper/templates/components/Stepper/Step.html.twig": "7e59f97b629e85687f0313679a0ae0540776d4a187399643956b8b8ed4b77694"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-stepper"
                 ],
@@ -10558,6 +11028,8 @@
                 "table/templates/components/Table/Row.html.twig": "6994622132c842c1452659f195442735e9650f54d7e8c3dba677460910fd4135"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -10715,6 +11187,8 @@
                 "tabs/templates/components/Tabs/Trigger.html.twig": "ff5edc8e96542a6542123ea8e9fe6c84cb6e83f14986b5d861177d3b4f638601"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-tabs"
                 ],
@@ -10768,7 +11242,7 @@
             "summary": "A workspace team card with invite form, member roles, last-owner protection, ConfirmDialog removal and pending invitations.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -10884,12 +11358,20 @@
                 "team-members/templates/components/TeamMembers.html.twig": "b0ebbc16bb444a2e668c3c3061d6559e0aeabafae2a8ae31ce26d7c225dfc8bb"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert",
+                    "avatar",
+                    "confirm-dialog",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
                     "icons",
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -10976,6 +11458,8 @@
                 "textarea/templates/components/Textarea.html.twig": "9ef5594b89593277ef35aae01f46d6558202c1a194809185f157da5aea53b2dd"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -11038,6 +11522,8 @@
                 "theme/assets/styles/uxor.css": "cb12eb9278731966d58b061b03b8fc19c08c8668b141513f4f0519aecf955f8a"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [
@@ -11113,6 +11599,8 @@
                 "theme-toggle/templates/components/ThemeToggle.html.twig": "4278e68a6ebb8366d732048460bc8f77837646cd80dd1c91e0bc68fe1d2cfc90"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-theme-toggle"
                 ],
@@ -11278,6 +11766,10 @@
                 "toast/templates/components/ToastRegion.html.twig": "8d30d2966d351025e73d3e1b21cb4c027c562d53861a8566e8f41cec8e5d1763"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [
+                    "turbo"
+                ],
                 "controllers": [
                     "uxor-toast"
                 ],
@@ -11361,6 +11853,8 @@
                 "toggle/templates/components/Toggle.html.twig": "e0cb192cc650bf6e3c66e623badac9c1012c67a2747e82b812c101fa4de81dae"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
@@ -11452,6 +11946,8 @@
                 "tooltip/templates/components/Tooltip.html.twig": "36241434353df3b9fb9ccb4c75d03b451027cc0ffddf79d18aaf5aae438aab63"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-tooltip"
                 ],
@@ -11521,6 +12017,8 @@
                 "turbo/assets/lib/uxor-turbo.js": "2693ec4cfa591697319520598cddb09d8e4369e834c17d90e1206ff8d88d9802"
             },
             "interaction": {
+                "ships_controller": true,
+                "delegated_interactive_recipes": [],
                 "controllers": [
                     "uxor-change-cue",
                     "uxor-ephemeral"
@@ -11565,7 +12063,7 @@
             "summary": "An application shell user menu with avatar trigger, identity header, links and CSRF-protected POST sign-out form.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install user-menu --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -11664,12 +12162,19 @@
                 "user-menu/templates/components/UserMenu.html.twig": "47214746effbf7d39503357413bd5cfab6a90198d47a6606e72d88cd080e4394"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "avatar",
+                    "dropdown",
+                    "turbo"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
                     "icons",
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -11722,7 +12227,7 @@
             "summary": "An email verification prompt card with CSRF-protected resend POST form, cooldown feedback and sign-out option.",
             "category": "Blocks",
             "type": "block",
-            "interactive": false,
+            "interactive": true,
             "install_command": "php bin/console ux:install verify-email --kit=https://github.com/xormania/uxor:0.3.9",
             "twig_components": [
                 {
@@ -11866,12 +12371,17 @@
                 "verify-email/templates/components/VerifyEmail.html.twig": "c3f90c999634c92be806825ef1509e9a8de891895383f6ded8d228115eb9e357"
             },
             "interaction": {
+                "ships_controller": false,
+                "delegated_interactive_recipes": [
+                    "alert"
+                ],
                 "controllers": [],
                 "controller_files": [],
                 "stylesheets": [],
                 "php_classes": [],
                 "capabilities": [
                     "icons",
+                    "interactive",
                     "turbo"
                 ]
             },
@@ -11988,7 +12498,7 @@
         },
         "billing-overview/README.md": {
             "path": "docs/billing-overview/README.md",
-            "sha256": "247475a8962fef16f726e0fd7f3c142374a438e06993bd624fa0441ce44779b1",
+            "sha256": "923f04e4d25bf149358332aeb95cf55edd9fefb93e5d2938e8e411a58805ae6c",
             "source_sha256": "568464b8db8d7417624375fabc890917b74236c14fff784b0a825e480a2b780e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/billing-overview/README.md"
         },
@@ -12066,13 +12576,13 @@
         },
         "dashboard-home/README.md": {
             "path": "docs/dashboard-home/README.md",
-            "sha256": "76c1ea6b5b748a2ef6e1b8e49ab4a4fc38788e02b9019659a5fc7ca286639ac8",
+            "sha256": "206fdeee95c2dace9c1314af2ecd8e5e2469e0b6b14e9427f224ed79808c1982",
             "source_sha256": "3d2739c5f805dd21deb812b9456571d33a6bf1a35213585014f580c57598a7ef",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/dashboard-home/README.md"
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "371f401307702b6b555ff26afa28368baff624b53c62458286ec1708c51a6d8b",
+            "sha256": "d2a0ee36ba67fa727bf0b4d2cf88622ac4e6f7edd093161b7c0d30efafe7d57b",
             "source_sha256": "e4daa5341a57fd32c2a9f29461fd48e24fda254b5b1335f49e90b42530ad5f6e",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/data-table-live/README.md"
         },
@@ -12222,7 +12732,7 @@
         },
         "markdown-editor/README.md": {
             "path": "docs/markdown-editor/README.md",
-            "sha256": "16e0dbcb406724724b3484f4071c385d2088156a5294e68584eb42944a872fcd",
+            "sha256": "dd5a18e90a4704f681c77935ca45bb1999dd3b0cb28e2e61f9c39682b10d85fa",
             "source_sha256": "bdd798fef23e7fb5a52e33ddacaa63f3eff8eb957f49e7b073db70386f8936ff",
             "source_url": "https://github.com/xormania/uxor/blob/0.3.9/markdown-editor/README.md"
         },

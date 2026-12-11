@@ -3,36 +3,50 @@
 Follow the consuming Symfony application's instructions, authorized task and configured runtime.
 Its copied components, configuration and business code belong to that application.
 
-Use `mate-uxor-setup` for UXor kit setup and component installation, `mate-uxor-build` to build
-features with UXor components, and `mate-uxor-verify` to verify component wiring and browser behavior.
-Use `uxor://reference/FOR-AGENTS.md` and the selected component's reference (`uxor://reference/<recipe>/README.md`)
-when selecting or adapting recipes.
+This starter bundles both UXor's offline recipe catalog/planner/doctor (`uxor_*`) and `xormania/php-xor`
+(`php_xor_*`, Mago, Serena, headless browser diagnostics, and Symfony profiler/Monolog Mate extensions, unless the
+application opted out via Composer `replace`). Drive the full workflow end to end with the bundled skills:
+
+- `mate-uxor-setup` — verify/apply Symfony prerequisites (`allow-contrib`, Twig/AssetMapper/Stimulus/Tailwind),
+  initialize Mate and `php-xor` tooling as needed, and install `theme`.
+- `mate-uxor-build` — discover blocks/recipes (`uxor_catalog`, `uxor_workflow`), plan transitive installs
+  (`uxor_plan`), inspect parsed props/slots (`uxor_component`, `uxor://reference/<recipe>/README.md`), run
+  `ux:install`, and wire CSS/importmap/Twig/controllers.
+- `mate-uxor-verify` — run `uxor_doctor` (`allInstalled: true`), verify static PHP/Symfony wiring with Mago
+  (`php-xor`), and verify live rendering, interactions, and Symfony Profiler profiles in a headless browser.
+
 Inspect installed and customized application copies before editing; reference digests identify supplied
 guidance, not application source provenance.
 
-## Discover UXor references and wiring
+## Discover UXor references, plan safely, and check wiring
 
-- Run UXor, Composer, Symfony Console and Mate in the application's actual PHP environment.
+- Run UXor, Composer, Symfony Console, `php-xor`, and Mate in the application's actual PHP environment.
 - Select `--project-root` explicitly across applications or worktrees.
 - Search `uxor_catalog` first (filter by `type=block`, `interactive`, or `capability`); `uxor://catalog` is only the
-  initial page. Use `uxor_plan` to compute exact transitive `ux:install`, Composer, importmap, CSS, and icon commands
-  for one or more recipes. Use `uxor_reference` and `uxor_workflow` with continuation offsets for bounded reads.
+  initial page. Use `uxor_plan` to compute exact transitive `ux:install`, Composer, importmap, relative CSS `@import`
+  (in theme-first order), and icon commands for one or more recipes. Check `warnings`, `kit_mismatch`, and
+  `composer_incompatible` before executing planned commands; when every requested recipe and dependency is already
+  present, `uxor_plan` emits zero `ux:install` commands so customized app files are preserved.
+- Use `uxor_reference` and `uxor_workflow` with continuation offsets for bounded reads.
 - Use `uxor_project` and `uxor_doctor` (including `allInstalled: true`) for read-only static inspection of UXor
-  runtime dependencies and documented (or `extra.uxor`-configured) asset/controller/PHP wiring. Static checks never
-  prove runtime behavior.
+  runtime dependencies and documented (or `extra.uxor`-configured) template/controller/shared-module/CSS/PHP wiring.
+  Static checks never prove runtime behavior.
 - Toolkit's `bin/console ux:install` remains the component installation path. Keep runtime UI dependencies
-  in `require` and `xormania/uxor` in `require-dev`.
+  in `require` and keep `xormania/uxor` (plus `symfony/ux-toolkit` and `xormania/php-xor`) in `require-dev`.
 
-## Optional php-xor tooling
+## Bundled php-xor tooling
 
-If `xormania/php-xor` is also installed in the application, use its Mate tools (`php_xor_*`) and
-skills (`mate-php-xor-*`) for Mago/Serena source navigation, compiled Symfony wiring, headless browser
-diagnostics, and Symfony profiler inspection.
+When `xormania/php-xor` is active in the application, use its Mate tools (`php_xor_*`), skills
+(`mate-php-xor-setup`, `mate-php-xor-build`, `mate-php-xor-verify`), `vendor/bin/php-xor-mago`,
+`vendor/bin/php-xor-browser`, and `symfony-profiler://profile/<token>` resources to close the loop with
+static analysis, headless browser diagnostics, and Symfony Profiler inspection (respecting its explicit
+`--apply` and `--trust-project-code` boundaries).
 
 ## References
 
 - Catalog, planning, and guides: `uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`,
-  `uxor://reference/INSTALL.md`, `uxor://reference/docs/GUIDE.md`, `uxor://reference/docs/APPLICATION-TESTING.md`
+  `uxor://reference/FOR-AGENTS.md`, `uxor://reference/INSTALL.md`, `uxor://reference/docs/GUIDE.md`,
+  `uxor://reference/docs/APPLICATION-TESTING.md`
 - End-to-end composition workflows: `uxor://workflows` (`crud-resource-screens`, `app-shell-dashboard`,
   `auth-and-verification`, `settings-and-team`, `rich-forms`, `customer-management`)
 - Full CLI and `extra.uxor` reference: `vendor/xormania/uxor/OPERATIONS.md`

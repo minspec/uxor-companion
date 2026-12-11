@@ -52,8 +52,10 @@
     },
     "config": {
         "allow-plugins": {
+            "carthage-software/mago": true,
+            "symfony/ai-mate-composer-plugin": true,
             "symfony/runtime": true,
-            "symfony/ai-mate-composer-plugin": true
+            "xormania/php-xor": true
         },
         "preferred-install": "dist",
         "sort-packages": true,

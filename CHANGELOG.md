@@ -10,6 +10,44 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 ## [Unreleased]
 
+### Added
+
+- All-in-one Symfony dev starter: `xormania/uxor` now requires `xormania/php-xor:^0.1` directly (bringing Mago static
+  analysis, Serena MCP/LSP wiring, headless browser diagnostics, and Symfony/Monolog Mate extensions out of the box,
+  while keeping `auto-setup: false`, zero install-time mutation, clean `--no-dev` removal, and Composer `replace`
+  opt-out for minimal setups).
+- Self-driving Mate skills (`uxor-setup`, `uxor-build`, `uxor-verify`) and `INSTRUCTIONS.md` covering Symfony
+  prerequisites, `php-xor` setup, recipe planning/wiring, Mago static analysis, headless browser checks, and Symfony
+  Profiler verification.
+- Optional `extra.uxor.kit-ref` configuration and explicit `kit_mismatch` / `warnings` diagnostics in `uxor plan`
+  whenever the application's configured `kit-source` or `kit-ref` differs from the bundled reference.
+- Composer version constraint validation (`composer_incompatible` and `composer_unverified`) in `uxor plan` via
+  `composer/semver`.
+- Bidirectional static wiring checks in `uxor doctor`: verifies recipe Twig templates (`component_template_file`) and
+  required shared `assets/lib/` / `src/UXor/` modules (such as `assets/lib/uxor-dialog.js` and
+  `SafeAttributesExtension.php`) when dependent recipes are installed.
+- Static PHP `#[LiveProp]` extraction in `tools/ReferenceGenerator.php` for concrete Live Components
+  (`MarkdownEditor`) and abstract Live Component bases (`AbstractLiveDataTable`), plus `ships_controller` and
+  `delegated_interactive_recipes` metadata so `--type=block --interactive=true` includes blocks delegating to
+  interactive primitives (such as `danger-zone` and `faq-section`).
+
+### Fixed
+
+- `uxor plan` now emits zero `ux:install` commands when every requested recipe and transitive dependency is already
+  present, preventing overwrite prompts against customized application components.
+- `uxor doctor` now verifies UXor legacy markers inside pre-0.3.8 controller files before diagnosing
+  `legacy_controller_file` or auto-selecting recipes in `--all-installed`, avoiding deletion advice on unrelated
+  app-owned Stimulus controllers such as `assets/controllers/editor_controller.js`.
+- `uxor plan` and `uxor doctor` now resolve CSS `@import` paths relative to `dirname(app-stylesheet)` and `styles-dir`,
+  and `uxor plan` orders `uxor.css` ahead of dependent component stylesheets (`uxor-editor.css`, `uxor-dropzone.css`,
+  `uxor-autocomplete.css`).
+- `tools/ReferenceGenerator.php` now uses `preg_replace_callback` so literal currency amounts (`$48,250`, `$320.00`,
+  `$49 / month`) in expanded API reference tables are never corrupted, and `tools/generate-reference.php` /
+  `ReferenceGenerator::build()` now fail closed when Composer's autoloader or Symfony UX Toolkit parser classes are
+  unavailable.
+- Workflow guide fixes: `crud-resource-screens` now includes `layouts` in its proposed recipe sets, and
+  `settings-and-team` renders only `<twig:SectionNav:Item>` children inside `{% block settings_nav %}`.
+
 ## [0.1.1] - 2026-12-09
 
 ### Added

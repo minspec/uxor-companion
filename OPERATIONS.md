@@ -27,6 +27,7 @@ Applications with custom asset pipelines or directory layouts can override every
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/xormania/uxor",
+            "kit-ref": "0.3.9",
             "component-paths": ["templates/components", "src/UXor", "assets/controllers"],
             "paths": {
                 "importmap": "importmap.php",
@@ -80,7 +81,7 @@ Find UXor component and block references.
 - `[--query QUERY]` — Component/block name, Twig tag, or intent
 - `[--category CATEGORY]` — Exact category filter
 - `[--type TYPE]` — Recipe type filter: component or block
-- `[--interactive INTERACTIVE]` — Filter Stimulus-interactive recipes: true or false
+- `[--interactive INTERACTIVE]` — Filter Stimulus-interactive recipes (direct or via interactive dependencies): true or false
 - `[--capability CAPABILITY]` — Capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets)
 - `[--limit LIMIT]` — Result limit (1–50)
 - `[--offset OFFSET]` — Result offset

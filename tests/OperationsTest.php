@@ -390,4 +390,212 @@ final class OperationsTest extends TestCase
             self::assertStringStartsWith('php ./-r1 ', $cmd);
         }
     }
+
+    public function testPlanCompletedCustomizedButtonEmitsZeroInstallCommandsAndPreservesSentinel(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        mkdir($app.'/templates/components', 0777, true);
+        mkdir($app.'/src/UXor/Attributes', 0777, true);
+        $sentinel = "<button class=\"app-custom\"><!-- customized-button-sentinel --></button>\n";
+        file_put_contents($app.'/templates/components/Button.html.twig', $sentinel);
+        file_put_contents($app.'/src/UXor/Attributes/SafeAttributesExtension.php', "<?php\n");
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('completed', $result['status']);
+        self::assertSame([], $result['data']['missing_recipes_heuristic']);
+        self::assertSame([], $result['data']['install_targets']);
+        self::assertFalse(
+            array_any($result['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install')),
+            'Completed plan must emit zero ux:install commands.',
+        );
+        self::assertSame($sentinel, file_get_contents($app.'/templates/components/Button.html.twig'));
+    }
+
+    public function testPlanKbdPresentWithMissingAttributesAndThemeCoversMissingDepsWithoutOverwritingKbd(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        mkdir($app.'/templates/components', 0777, true);
+        $sentinel = "<kbd class=\"app-custom\"><!-- customized-kbd --></kbd>\n";
+        file_put_contents($app.'/templates/components/Kbd.html.twig', $sentinel);
+
+        $result = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['kbd', 'theme']]);
+        self::assertSame('completed', $result['status']);
+        self::assertContains('kbd', $result['data']['already_present_heuristic']);
+        self::assertContains('attributes', $result['data']['missing_recipes_heuristic']);
+        self::assertContains('theme', $result['data']['missing_recipes_heuristic']);
+        self::assertContains('attributes', $result['data']['install_targets']);
+        self::assertContains('theme', $result['data']['install_targets']);
+        self::assertNotContains('kbd', $result['data']['install_targets']);
+        self::assertSame($sentinel, file_get_contents($app.'/templates/components/Kbd.html.twig'));
+    }
+
+    public function testPlanPreservesConfiguredKitSourceAndExposesSourceOrRefMismatch(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+
+        // 1. Custom fork kit-source without kit-ref: exposes mismatch and withholds guessed ux:install commands.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test/acme-uxor']],
+        ], JSON_THROW_ON_ERROR));
+        $forkNoRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('incomplete', $forkNoRef['status']);
+        self::assertSame('https://example.test/acme-uxor', $forkNoRef['data']['kit']['repository']);
+        self::assertNull($forkNoRef['data']['kit']['ref']);
+        self::assertTrue($forkNoRef['data']['kit']['source_mismatch']);
+        self::assertSame('source_mismatch', $forkNoRef['data']['kit_mismatch']['type']);
+        self::assertNotEmpty($forkNoRef['data']['warnings']);
+        self::assertFalse(array_any($forkNoRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install')));
+
+        // 2. Custom fork kit-source with explicit kit-ref: preserves configured fork and ref while warning of mismatch.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test/acme-uxor', 'kit-ref' => '0.3.8']],
+        ], JSON_THROW_ON_ERROR));
+        $forkWithRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('incomplete', $forkWithRef['status']);
+        self::assertSame('source_and_ref_mismatch', $forkWithRef['data']['kit_mismatch']['type']);
+        self::assertTrue(array_any($forkWithRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://example.test/acme-uxor:0.3.8')));
+        self::assertFalse(array_any($forkWithRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'github.com/xormania/uxor')));
+
+        // 3. Upstream repo pinned to an older ref via inline kit-source:ref.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:0.3.7']],
+        ], JSON_THROW_ON_ERROR));
+        $olderRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('incomplete', $olderRef['status']);
+        self::assertFalse($olderRef['data']['kit']['source_mismatch']);
+        self::assertTrue($olderRef['data']['kit']['ref_mismatch']);
+        self::assertSame('ref_mismatch', $olderRef['data']['kit_mismatch']['type']);
+        self::assertTrue(array_any($olderRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/xormania/uxor:0.3.7')));
+
+        // 4. Upstream repo with slash-containing inline ref (e.g. feature/new-ui): parsed consistently with kit-ref.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:feature/new-ui']],
+        ], JSON_THROW_ON_ERROR));
+        $slashRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('incomplete', $slashRef['status']);
+        self::assertSame('https://github.com/xormania/uxor', $slashRef['data']['kit']['repository']);
+        self::assertSame('feature/new-ui', $slashRef['data']['kit']['ref']);
+        self::assertFalse($slashRef['data']['kit']['source_mismatch']);
+        self::assertTrue($slashRef['data']['kit']['ref_mismatch']);
+        self::assertSame('ref_mismatch', $slashRef['data']['kit_mismatch']['type']);
+        self::assertTrue(array_any($slashRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/xormania/uxor:feature/new-ui')));
+
+        // 5. Custom fork URL with port and slash-containing inline ref vs. port-only URL without ref.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test:8443/acme-uxor:release/0.4.0']],
+        ], JSON_THROW_ON_ERROR));
+        $portAndSlashRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('https://example.test:8443/acme-uxor', $portAndSlashRef['data']['kit']['repository']);
+        self::assertSame('release/0.4.0', $portAndSlashRef['data']['kit']['ref']);
+        self::assertSame('source_and_ref_mismatch', $portAndSlashRef['data']['kit_mismatch']['type']);
+        self::assertTrue(array_any($portAndSlashRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://example.test:8443/acme-uxor:release/0.4.0')));
+
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test:8443/acme-uxor']],
+        ], JSON_THROW_ON_ERROR));
+        $portOnly = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('https://example.test:8443/acme-uxor', $portOnly['data']['kit']['repository']);
+        self::assertNull($portOnly['data']['kit']['ref']);
+        self::assertSame('source_mismatch', $portOnly['data']['kit_mismatch']['type']);
+        self::assertFalse(array_any($portOnly['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install')));
+
+        // 6. Malformed inline ref (traversal / trailing slash) is rejected and does not emit ux:install.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:../main']],
+        ], JSON_THROW_ON_ERROR));
+        $badInline = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertNull($badInline['data']['kit']['ref']);
+        self::assertTrue($badInline['data']['kit']['source_mismatch']);
+        self::assertFalse(array_any($badInline['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install')));
+    }
+
+    public function testPlanDetectsIncompatibleAndUnverifiedComposerConstraints(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+
+        // 1. Disjoint pinned constraint (3.20.0 vs ^3.24.0) is flagged as incompatible.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => [
+                'php' => '^8.4',
+                'twig/html-extra' => '3.20.0',
+            ],
+        ], JSON_THROW_ON_ERROR));
+        $pinnedOld = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['markdown-editor']]);
+        self::assertSame('incomplete', $pinnedOld['status']);
+        $incompatible = $pinnedOld['data']['dependencies']['composer_incompatible'];
+        self::assertNotEmpty($incompatible);
+        self::assertContains('twig/html-extra', array_column($incompatible, 'package'));
+        self::assertNotEmpty($pinnedOld['data']['warnings']);
+
+        // 2. Broader overlapping constraint (^3.20 vs ^3.24.0) without lock is flagged unverified.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => [
+                'php' => '^8.4',
+                'twig/html-extra' => '^3.20',
+            ],
+        ], JSON_THROW_ON_ERROR));
+        $broader = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['markdown-editor']]);
+        self::assertSame([], $broader['data']['dependencies']['composer_incompatible']);
+        self::assertContains('twig/html-extra', array_column($broader['data']['dependencies']['composer_unverified'], 'package'));
+
+        // 3. Same broader constraint with composer.lock pinned to 3.20.0 becomes incompatible.
+        file_put_contents($app.'/composer.lock', json_encode([
+            'packages' => [['name' => 'twig/html-extra', 'version' => 'v3.20.0']],
+        ], JSON_THROW_ON_ERROR));
+        $lockedOld = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['markdown-editor']]);
+        self::assertSame('incomplete', $lockedOld['status']);
+        self::assertContains('twig/html-extra', array_column($lockedOld['data']['dependencies']['composer_incompatible'], 'package'));
+
+        // 4. composer.lock updated to v3.29.0 satisfies ^3.24.0 cleanly.
+        file_put_contents($app.'/composer.lock', json_encode([
+            'packages' => [['name' => 'twig/html-extra', 'version' => 'v3.29.0']],
+        ], JSON_THROW_ON_ERROR));
+        $lockedNew = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['markdown-editor']]);
+        self::assertSame('completed', $lockedNew['status']);
+        self::assertSame([], $lockedNew['data']['dependencies']['composer_incompatible']);
+        self::assertSame([], $lockedNew['data']['dependencies']['composer_unverified']);
+    }
+
+    public function testPlanResolvesRelativeCssImportPathAndOrdersThemeFirst(): void
+    {
+        $realOps = Operations::create();
+        $app = $this->directory.'/app';
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => [
+                'uxor' => [
+                    'paths' => [
+                        'app-stylesheet' => 'assets/app.css',
+                        'styles-dir' => 'assets/styles',
+                    ],
+                ],
+            ],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($app.'/importmap.php', "<?php return [];\n");
+        mkdir($app.'/assets/styles', 0777, true);
+        file_put_contents($app.'/assets/app.css', "@import \"tailwindcss\";\n");
+
+        $plan = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['editor', 'theme']]);
+        self::assertSame('completed', $plan['status']);
+        self::assertSame(
+            ['@import "./styles/uxor.css";', '@import "./styles/uxor-editor.css";'],
+            $plan['data']['dependencies']['stylesheet_imports_missing'],
+        );
+
+        // Once both relative imports are added to assets/app.css, missing CSS imports drop to empty.
+        file_put_contents($app.'/assets/app.css', "@import \"tailwindcss\";\n@import \"./styles/uxor.css\";\n@import \"./styles/uxor-editor.css\";\n");
+        $planAfter = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['editor', 'theme']]);
+        self::assertSame([], $planAfter['data']['dependencies']['stylesheet_imports_missing']);
+    }
 }

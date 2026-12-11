@@ -9,9 +9,12 @@ declare(strict_types=1);
 
 use Xormania\UXor\Tools\ReferenceGenerator;
 
-if (is_file(dirname(__DIR__).'/vendor/autoload.php')) {
-    require dirname(__DIR__).'/vendor/autoload.php';
+$autoload = dirname(__DIR__).'/vendor/autoload.php';
+if (!is_file($autoload)) {
+    fwrite(STDERR, "Missing Composer autoloader ($autoload). Run `composer install` before generating references.\n");
+    exit(1);
 }
+require $autoload;
 require __DIR__.'/ReferenceGenerator.php';
 
 $usage = "Usage: php tools/generate-reference.php --source=<kit-checkout> [--ref=<tag or branch, default: latest in CHANGELOG.md>] [--output=<dir>] [--check]\n";

@@ -380,7 +380,9 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
                 },
                 "config": {
                     "allow-plugins": {
+                        "carthage-software/mago": True,
                         "symfony/ai-mate-composer-plugin": True,
+                        "xormania/php-xor": True,
                     },
                 },
             },
@@ -434,10 +436,42 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     ):
         raise RuntimeError("vendor/bin/uxor inspect did not report the consumer project accurately")
 
+    if not (consumer / "vendor/xormania/php-xor").is_dir():
+        raise RuntimeError("xormania/uxor did not bring in bundled xormania/php-xor dev tooling")
+    if (consumer / "mago.toml").exists():
+        raise RuntimeError("xormania/php-xor mutated consumer files on composer install despite auto-setup: false")
+
     doctor_run = execute([*uxor, "doctor", "--project-root=.", "--component=modal", "--format=json"], consumer, capture=True, allowed=(2,))
     doctor = json.loads(doctor_run.stdout)
     if doctor.get("status") != "incomplete" or doctor["data"].get("selected_component") != "modal":
         raise RuntimeError("vendor/bin/uxor doctor --component=modal did not report structured findings")
+
+    # Consumer-boundary regressions: completed customized Button emits zero ux:install commands and preserves sentinel;
+    # unrelated app-owned editor_controller.js triggers no false selection or deletion advice.
+    (consumer / "templates/components").mkdir(parents=True, exist_ok=True)
+    (consumer / "src/UXor/Attributes").mkdir(parents=True, exist_ok=True)
+    button_tpl = consumer / "templates/components/Button.html.twig"
+    button_sentinel = "<button><!-- custom-consumer-sentinel --></button>\n"
+    button_tpl.write_text(button_sentinel)
+    (consumer / "src/UXor/Attributes/SafeAttributesExtension.php").write_text("<?php\n")
+    plan_completed = json.loads(execute([*uxor, "plan", "button", "--project-root=.", "--format=json"], consumer, capture=True).stdout)
+    if plan_completed.get("status") != "completed":
+        raise RuntimeError(f"vendor/bin/uxor plan button failed: {plan_completed}")
+    if any("ux:install" in cmd for cmd in plan_completed["data"].get("commands", [])):
+        raise RuntimeError(f"Completed Button plan reissued ux:install: {plan_completed['data']['commands']}")
+    if button_tpl.read_text() != button_sentinel:
+        raise RuntimeError("Button template sentinel changed during read-only plan")
+
+    app_editor = consumer / "assets/controllers/editor_controller.js"
+    app_editor.write_text("import { Controller } from '@hotwired/stimulus';\nexport default class extends Controller {}\n")
+    batch_doctor_run = execute([*uxor, "doctor", "--project-root=.", "--all-installed", "--format=json"], consumer, capture=True, allowed=(0, 2))
+    batch_doctor = json.loads(batch_doctor_run.stdout)
+    if "editor" in batch_doctor["data"].get("detected_components", []):
+        raise RuntimeError("Unrelated app-owned editor_controller.js falsely selected UXor editor")
+    for finding in batch_doctor["data"].get("findings", []):
+        if finding.get("subject") == "assets/controllers/editor_controller.js" and finding.get("status") == "fail":
+            raise RuntimeError(f"Doctor advised removing unrelated app-owned controller: {finding}")
+    app_editor.unlink()
 
     execute([*uxor, "mate", "--version"], consumer, capture=True)
 
@@ -497,10 +531,12 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     if mate_ref is None or mate_ref.get("status") != "completed" or not mate_ref.get("data", {}).get("content"):
         raise RuntimeError("Mate resources:read uxor://reference/FOR-AGENTS.md failed")
 
-    # Verify --no-dev install leaves zero traces of the dev-only companion package.
+    # Verify --no-dev install leaves zero traces of the dev-only companion and bundled php-xor packages.
     execute([*composer_command(), "install", "--no-dev", "--no-interaction", "--no-progress"], consumer)
     if installed.exists():
         raise RuntimeError("xormania/uxor remained installed after composer install --no-dev")
+    if (consumer / "vendor/xormania/php-xor").exists():
+        raise RuntimeError("xormania/php-xor remained installed after composer install --no-dev")
 
     print(
         f"Consumer verified: {PACKAGE_NAME} ({version}) installed cleanly from dist tarball; "

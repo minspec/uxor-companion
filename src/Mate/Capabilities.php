@@ -22,7 +22,7 @@ final class Capabilities
      * @param int       $limit       Page size (1-50).
      * @param int       $offset      Pagination offset.
      * @param string    $type        Optional recipe type filter: component or block.
-     * @param bool|null $interactive Optional filter for Stimulus-powered interactive recipes.
+     * @param bool|null $interactive Optional filter for Stimulus-interactive recipes (direct or delegating to interactive dependencies).
      * @param string    $capability  Optional capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets).
      */
     #[MateTool('uxor_catalog', description: 'Find a bounded set of UXor components and page blocks with type, interactivity, and capability filters.')]

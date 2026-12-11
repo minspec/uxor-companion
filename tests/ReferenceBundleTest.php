@@ -532,6 +532,20 @@ final class ReferenceBundleTest extends TestCase
         self::assertContains('command-palette', array_column($interactive['items'], 'name'));
         self::assertNotContains('kbd', array_column($interactive['items'], 'name'));
 
+        // Blocks delegating to interactive components (e.g. danger-zone -> confirm-dialog, faq-section -> accordion)
+        // match --type=block --interactive=true, while purely static blocks stay non-interactive.
+        $interactiveBlocks = $bundle->catalog(type: 'block', interactive: true, limit: 50);
+        $interactiveBlockNames = array_column($interactiveBlocks['items'], 'name');
+        self::assertContains('danger-zone', $interactiveBlockNames);
+        self::assertContains('faq-section', $interactiveBlockNames);
+        self::assertNotContains('pricing-table', $interactiveBlockNames);
+        self::assertNotContains('billing-overview', $interactiveBlockNames);
+        $dangerZone = $bundle->component('danger-zone');
+        self::assertTrue($dangerZone['interactive']);
+        self::assertFalse($dangerZone['interaction']['ships_controller']);
+        self::assertSame([], $dangerZone['interaction']['controllers']);
+        self::assertContains('confirm-dialog', $dangerZone['interaction']['delegated_interactive_recipes']);
+
         $resourceIndex = $bundle->component('resource-index');
         self::assertSame('block', $resourceIndex['type']);
         self::assertSame('ResourceIndex', $resourceIndex['twig_components'][0]['name']);
@@ -544,6 +558,14 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringNotContainsString('::: installation', $readme);
         self::assertStringContainsString('### `<twig:ResourceIndex>`', $readme);
         self::assertStringContainsString('php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:', $readme);
+
+        // Literal currency amounts in expanded API tables are never mangled as PCRE backreferences.
+        $dashboardReadme = $bundle->document('dashboard-home/README.md')['content'];
+        self::assertStringContainsString("'$48,250'", $dashboardReadme);
+        self::assertStringContainsString("'$320.00'", $dashboardReadme);
+        self::assertStringNotContainsString("',250'", $dashboardReadme);
+        self::assertStringNotContainsString("'0.00'", $dashboardReadme);
+        self::assertStringContainsString('$49 / month', $bundle->document('billing-overview/README.md')['content']);
 
         // Expression defaults (such as random()) stay optional with default_generated: true, not required.
         $passwordInput = $bundle->component('password-input');
@@ -560,20 +582,41 @@ final class ReferenceBundleTest extends TestCase
         self::assertContains('symfony/ux-icons', $accordion['manifest']['dependencies']['composer']);
         self::assertNotContains('symfony/ux-icons:^2.20', $accordion['manifest']['dependencies']['composer']);
 
-        // App-bound Live Component base templates stay separate from directly callable twig_components.
+        // App-bound Live Component base templates stay separate from directly callable twig_components,
+        // and PHP #[LiveProp] declarations are extracted for both concrete and abstract Live Components.
         $dataTableLive = $bundle->component('data-table-live');
         self::assertSame([], $dataTableLive['twig_components']);
         self::assertSame('templates/components/DataTableLive.html.twig', $dataTableLive['app_templates'][0]['template'] ?? null);
         self::assertSame('live-component-base', $dataTableLive['app_templates'][0]['kind'] ?? null);
         self::assertSame('App\\UXor\\DataTableLive\\AbstractLiveDataTable', $dataTableLive['app_templates'][0]['base_class'] ?? null);
+        $dataTableLiveProps = array_column($dataTableLive['app_templates'][0]['props'] ?? [], null, 'name');
+        self::assertSame('array<string, string>', $dataTableLiveProps['filterValues']['type'] ?? null);
+        self::assertTrue($dataTableLiveProps['search']['writable'] ?? false);
+
         $markdownEditor = $bundle->component('markdown-editor');
         self::assertSame(['MarkdownEditor'], array_column($markdownEditor['twig_components'], 'name'));
         self::assertArrayNotHasKey('app_templates', $markdownEditor);
+        self::assertSame('App\\UXor\\MarkdownEditor\\MarkdownEditor', $markdownEditor['twig_components'][0]['php_class'] ?? null);
+        $mdProps = array_column($markdownEditor['twig_components'][0]['props'], null, 'name');
+        self::assertArrayHasKey('id', $mdProps);
+        self::assertArrayHasKey('name', $mdProps);
+        self::assertArrayHasKey('value', $mdProps);
+        self::assertTrue($mdProps['value']['writable'] ?? false);
+        $mdReadme = $bundle->document('markdown-editor/README.md')['content'];
+        self::assertStringContainsString('App\\UXor\\MarkdownEditor\\MarkdownEditor', $mdReadme);
+        self::assertStringContainsString('| `value` | `string` | `\'\'` | The Markdown. (writable LiveProp) |', $mdReadme);
 
         $workflows = $bundle->workflows();
         self::assertGreaterThanOrEqual(6, count($workflows));
         self::assertContains('crud-resource-screens', array_column($workflows, 'name'));
         self::assertContains('app-shell-dashboard', array_column($workflows, 'name'));
+
+        // Workflow accuracy checks.
+        $crudWorkflow = $bundle->workflow('crud-resource-screens')['content'];
+        self::assertStringContainsString('layouts,resource-index,resource-detail,form-page,danger-zone', $crudWorkflow);
+        $settingsWorkflow = $bundle->workflow('settings-and-team')['content'];
+        self::assertStringContainsString('{% block settings_nav %}', $settingsWorkflow);
+        self::assertStringNotContainsString('<twig:SectionNav label=', $settingsWorkflow);
 
         $workflow = $bundle->workflow('customer-management');
         self::assertStringContainsString('AbstractDataTable', $workflow['content']);
@@ -596,6 +639,139 @@ final class ReferenceBundleTest extends TestCase
                 self::assertArrayHasKey($fqcn, $installedClasses, sprintf('Workflow "%s" references nonexistent class %s', $entry['name'], $fqcn));
             }
         }
+    }
+
+    public function testGeneratorPreservesCurrencyAmountsAndExtractsLivePropsAndDelegatedInteractivity(): void
+    {
+        file_put_contents($this->source.'/docs/RECIPES.md', <<<'MD'
+# Recipes
+
+## Basic components
+
+| Install | Description |
+|---|---|
+| [`button`](../button/README.md) | A useful button. |
+| [`modal`](../modal/README.md) ✦ | Interactive modal. |
+| [`live-box`](../live-box/README.md) | PHP-backed live component. |
+
+## Blocks
+
+| Install | Description |
+|---|---|
+| [`pricing`](../pricing/README.md) | Pricing summary with currency defaults. |
+| [`confirm-panel`](../confirm-panel/README.md) | Block delegating to modal. |
+MD);
+
+        // Interactive component shipping its own Stimulus controller.
+        mkdir($this->source.'/modal/assets/controllers', 0777, true);
+        file_put_contents($this->source.'/modal/manifest.json', json_encode([
+            'name' => 'Modal',
+            'type' => 'component',
+            'copy-files' => ['assets/' => 'assets/'],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($this->source.'/modal/README.md', "# Modal\n\n::: installation\n\n::: api-reference\n");
+        file_put_contents($this->source.'/modal/assets/controllers/uxor_modal_controller.js', "export default class {}\n");
+
+        // Block with currency amounts ($48,250 and $320.00) and backslash-digit sequences in Twig props.
+        mkdir($this->source.'/pricing/templates/components', 0777, true);
+        file_put_contents($this->source.'/pricing/manifest.json', json_encode([
+            'name' => 'Pricing',
+            'type' => 'block',
+            'copy-files' => ['templates/' => 'templates/'],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($this->source.'/pricing/README.md', "# Pricing\n\n::: installation\n\n::: api-reference\n");
+        file_put_contents($this->source.'/pricing/templates/components/Pricing.html.twig', <<<'TWIG'
+{# @prop revenue string Default revenue figure ($48,250). #}
+{# @prop orderTotal string Sample order total ($320.00). #}
+{% props revenue = '$48,250', orderTotal = '$320.00' %}
+<div>{{ revenue }} / {{ orderTotal }}</div>
+TWIG);
+
+        // Block delegating to interactive modal.
+        mkdir($this->source.'/confirm-panel/templates/components', 0777, true);
+        file_put_contents($this->source.'/confirm-panel/manifest.json', json_encode([
+            'name' => 'ConfirmPanel',
+            'type' => 'block',
+            'dependencies' => ['recipe' => ['modal']],
+            'copy-files' => ['templates/' => 'templates/'],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($this->source.'/confirm-panel/README.md', "# ConfirmPanel\n\n::: installation\n\n::: api-reference\n");
+        file_put_contents($this->source.'/confirm-panel/templates/components/ConfirmPanel.html.twig', "<div></div>\n");
+
+        // Concrete PHP-backed Live Component declaring #[LiveProp] inputs.
+        mkdir($this->source.'/live-box/src/UXor/LiveBox', 0777, true);
+        mkdir($this->source.'/live-box/templates/components', 0777, true);
+        file_put_contents($this->source.'/live-box/manifest.json', json_encode([
+            'name' => 'LiveBox',
+            'type' => 'component',
+            'dependencies' => ['composer' => ['symfony/ux-live-component:^3.5']],
+            'copy-files' => ['src/' => 'src/', 'templates/' => 'templates/'],
+        ], JSON_THROW_ON_ERROR));
+        file_put_contents($this->source.'/live-box/README.md', "# LiveBox\n\n::: installation\n\n::: api-reference\n");
+        file_put_contents($this->source.'/live-box/templates/components/LiveBox.html.twig', "<div>{{ this.value }}</div>\n");
+        file_put_contents($this->source.'/live-box/src/UXor/LiveBox/LiveBox.php', <<<'PHP'
+<?php
+namespace App\UXor\LiveBox;
+
+use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
+use Symfony\UX\LiveComponent\Attribute\LiveProp;
+
+#[AsLiveComponent(name: 'LiveBox', template: 'components/LiveBox.html.twig')]
+final class LiveBox
+{
+    /** Component id. */
+    #[LiveProp]
+    public string $id = '';
+
+    /** Writable input value ($48,250). */
+    #[LiveProp(writable: true)]
+    public string $value = '$48,250';
+}
+PHP);
+
+        $built = (new ReferenceGenerator())->build($this->source);
+        $index = json_decode($built['index.json'], true, 512, JSON_THROW_ON_ERROR);
+
+        // Literal currency defaults survive Markdown directive expansion intact.
+        self::assertStringContainsString("`'$48,250'`", $built['docs/pricing/README.md']);
+        self::assertStringContainsString("`'$320.00'`", $built['docs/pricing/README.md']);
+        self::assertStringNotContainsString("',250'", $built['docs/pricing/README.md']);
+        self::assertStringNotContainsString("'0.00'", $built['docs/pricing/README.md']);
+
+        // Concrete PHP LiveProp extraction populates index.json and expanded README.
+        $liveComp = $index['components']['live-box']['twig_components'][0];
+        self::assertSame('App\\UXor\\LiveBox\\LiveBox', $liveComp['php_class']);
+        $liveProps = array_column($liveComp['props'], null, 'name');
+        self::assertSame("'$48,250'", $liveProps['value']['default']);
+        self::assertTrue($liveProps['value']['writable'] ?? false);
+        self::assertStringContainsString("`'$48,250'`", $built['docs/live-box/README.md']);
+        self::assertStringContainsString('(writable LiveProp)', $built['docs/live-box/README.md']);
+
+        // Delegated interactive block vs static block.
+        self::assertTrue($index['components']['confirm-panel']['interactive']);
+        self::assertFalse($index['components']['confirm-panel']['interaction']['ships_controller']);
+        self::assertSame(['modal'], $index['components']['confirm-panel']['interaction']['delegated_interactive_recipes']);
+        self::assertSame([], $index['components']['confirm-panel']['interaction']['controllers']);
+        self::assertFalse($index['components']['pricing']['interactive']);
+    }
+
+    public function testGenerateReferenceFailsClosedWithoutAutoloaderAndWritesNothing(): void
+    {
+        $isolated = $this->directory.'/no-vendor';
+        mkdir($isolated.'/tools', 0777, true);
+        copy(dirname(__DIR__).'/tools/generate-reference.php', $isolated.'/tools/generate-reference.php');
+        copy(dirname(__DIR__).'/tools/ReferenceGenerator.php', $isolated.'/tools/ReferenceGenerator.php');
+        $out = $isolated.'/out';
+
+        [$status, , $error] = $this->runProcess([
+            PHP_BINARY,
+            $isolated.'/tools/generate-reference.php',
+            '--source='.$this->source,
+            '--output='.$out,
+        ]);
+        self::assertSame(1, $status);
+        self::assertStringContainsString('Missing Composer autoloader', $error);
+        self::assertDirectoryDoesNotExist($out);
     }
 
     /**

@@ -15,7 +15,10 @@ final class ComponentWiring
         'dropzone' => 'dropzone_assist_controller.js',
     ];
 
-    public function findings(array $project, array $component, string $profile): array
+    /**
+     * @param array<string, array<string, mixed>> $allComponents
+     */
+    public function findings(array $project, array $component, string $profile, array $allComponents = []): array
     {
         if (!in_array($profile, ['auto', 'assetmapper', 'custom'], true)) {
             throw new \InvalidArgumentException('Asset profile must be auto, assetmapper, or custom.');
@@ -75,18 +78,71 @@ final class ComponentWiring
             );
         }
 
-        // Warn when a pre-0.3.8 controller file still sits beside the 0.3.8+ uxor_* namespace.
+        // Check Twig template files owned by the recipe so absent templates are caught when controllers survive them.
+        $ownFiles = is_array($component['files'] ?? null) ? $component['files'] : [];
+        $templateFiles = array_values(array_filter(
+            array_map('strval', $ownFiles),
+            static fn (string $file): bool => str_ends_with($file, '.twig'),
+        ));
+        if ([] === $templateFiles) {
+            foreach ([...($component['twig_components'] ?? []), ...($component['app_templates'] ?? [])] as $tplEntry) {
+                if (is_string($tplEntry['template'] ?? null) && '' !== $tplEntry['template']) {
+                    $templateFiles[] = $tplEntry['template'];
+                }
+            }
+            $templateFiles = array_values(array_unique($templateFiles));
+            sort($templateFiles, SORT_STRING);
+        }
+        foreach ($templateFiles as $templatePath) {
+            $add(
+                'component_template_file',
+                $templatePath,
+                $conventional ? null !== $this->read($root, $templatePath) : null,
+                ['file' => $templatePath, 'profile' => $profile],
+                'Restore or reinstall the missing Twig template '.$templatePath.' for '.$name.', or verify its relocated application equivalent.',
+            );
+        }
+
+        // Check shared JS modules owned directly by this recipe (e.g. assets/lib/uxor-dialog.js).
+        $checkedSharedModules = [];
+        foreach ($ownFiles as $ownFile) {
+            $ownFile = (string) $ownFile;
+            if (!str_starts_with($ownFile, 'assets/lib/')) {
+                continue;
+            }
+            $checkedSharedModules[$ownFile] = true;
+            $add(
+                'component_shared_module',
+                $ownFile,
+                $conventional ? null !== $this->read($root, $ownFile) : null,
+                ['file' => $ownFile, 'recipe' => $name, 'profile' => $profile],
+                'Restore or reinstall the shared module '.$ownFile.' from the '.$name.' recipe.',
+            );
+        }
+
+        // Only recommend removing a legacy pre-0.3.8 controller when file contents show UXor legacy markers.
         if (isset(self::LEGACY_CONTROLLERS[$name]) && is_array($component['interaction']['controller_files'] ?? null)) {
             $legacyName = self::LEGACY_CONTROLLERS[$name];
             $legacyPath = rtrim($paths['controllers_dir'], '/').'/'.$legacyName;
-            if ($conventional && null !== $this->read($root, $legacyPath) && !in_array('assets/controllers/'.$legacyName, $controllerFiles, true)) {
-                $add(
-                    'legacy_controller_file',
-                    $legacyPath,
-                    false,
-                    ['file' => $legacyPath, 'profile' => $profile],
-                    'Remove leftover pre-0.3.8 controller '.$legacyName.' after migrating to UXor 0.3.8+ uxor_* controllers.',
-                );
+            $legacyContent = $conventional ? $this->read($root, $legacyPath) : null;
+            if (null !== $legacyContent && !in_array('assets/controllers/'.$legacyName, $controllerFiles, true)) {
+                if ($this->isLegacyUxorController($name, $legacyContent)) {
+                    $add(
+                        'legacy_controller_file',
+                        $legacyPath,
+                        false,
+                        ['file' => $legacyPath, 'profile' => $profile, 'legacy_uxor_markers' => true],
+                        'Remove leftover pre-0.3.8 UXor controller '.$legacyName.' after migrating to UXor 0.3.8+ uxor_* controllers.',
+                    );
+                } else {
+                    $add(
+                        'legacy_controller_file',
+                        $legacyPath,
+                        null,
+                        ['file' => $legacyPath, 'profile' => $profile, 'legacy_uxor_markers' => false],
+                        'Verify whether '.$legacyPath.' is an application-owned Stimulus controller (which can safely coexist with UXor 0.3.8+ uxor_* controllers) rather than a leftover pre-0.3.8 UXor file; do not delete application-owned code.',
+                    );
+                }
             }
         }
 
@@ -95,10 +151,11 @@ final class ComponentWiring
             ? $component['interaction']['stylesheets']
             : (in_array($name, ['editor', 'dropzone'], true) ? ['assets/styles/uxor-'.$name.'.css'] : []);
 
+        $stylesDir = $paths['styles_dir'] ?? 'assets/styles';
         foreach ($stylesheets as $stylesheet) {
             $filename = basename((string) $stylesheet);
-            $path = rtrim($paths['styles_dir'], '/').'/'.$filename;
-            $css = $conventional ? $this->read($root, $paths['app_stylesheet']) : null;
+            $path = rtrim($stylesDir, '/').'/'.$filename;
+            $expectedRel = self::relativeStylesheetPath($paths['app_stylesheet'], $stylesDir, $filename);
             $add(
                 'component_stylesheet_file',
                 $path,
@@ -106,20 +163,21 @@ final class ComponentWiring
                 ['file' => $path, 'profile' => $profile],
                 'Check the stylesheet copied by Toolkit or its customized application equivalent.',
             );
-            $css = null === $css ? null : preg_replace('~/\*.*?\*/~s', '', $css);
-            $imported = null === $css ? null : 1 === preg_match('~@import\s+(?:url\(\s*)?[\'"](?:\./)?'.preg_quote($filename, '~').'[\'"]~', $css);
+            $imported = $conventional ? $this->hasStylesheetImport($root, $paths['app_stylesheet'], $filename, $stylesDir) : null;
             $add(
                 'component_stylesheet_import',
                 $filename,
                 $imported,
-                ['file' => $paths['app_stylesheet'], 'profile' => $profile],
-                'Import the component stylesheet after the kit stylesheet as its README describes, or verify its custom build entry point.',
+                ['file' => $paths['app_stylesheet'], 'expected_import' => sprintf('@import "%s";', $expectedRel), 'profile' => $profile],
+                sprintf('Import %s (`@import "%s";`) after the kit stylesheet as its README describes, or verify its custom build entry point.', $filename, $expectedRel),
             );
         }
 
         // Data-driven PHP class checks (e.g. src/UXor/Attributes/SafeAttributesExtension.php, src/UXor/DataTable/...).
+        $checkedPhpClasses = [];
         foreach ($component['interaction']['php_classes'] ?? [] as $phpClass) {
             $phpPath = (string) $phpClass;
+            $checkedPhpClasses[$phpPath] = true;
             $add(
                 'component_php_class',
                 $phpPath,
@@ -127,6 +185,49 @@ final class ComponentWiring
                 ['file' => $phpPath, 'profile' => $profile],
                 'Reinstall the recipe or verify the application-owned PHP class under src/UXor/ and its Symfony service registration.',
             );
+        }
+
+        // Check required shared-recipe dependencies (e.g. dialog -> assets/lib/uxor-dialog.js, attributes -> SafeAttributesExtension.php)
+        // so wholly missing shared modules are diagnosed whenever a dependent recipe is installed.
+        if ([] !== $allComponents) {
+            $depNames = is_array($component['resolved_dependencies']['recipes'] ?? null)
+                ? $component['resolved_dependencies']['recipes']
+                : (is_array($component['manifest']['dependencies']['recipe'] ?? null) ? $component['manifest']['dependencies']['recipe'] : []);
+            foreach ($depNames as $depName) {
+                $depName = (string) $depName;
+                $dep = $allComponents[$depName] ?? null;
+                if (!is_array($dep)) {
+                    continue;
+                }
+                $depFiles = is_array($dep['files'] ?? null) ? $dep['files'] : [];
+                $isSharedRecipe = 'Shared code' === ($dep['category'] ?? null)
+                    || array_any($depFiles, static fn (mixed $f): bool => is_string($f) && str_starts_with($f, 'assets/lib/'));
+                if (!$isSharedRecipe) {
+                    continue;
+                }
+                foreach ($depFiles as $depFile) {
+                    $depFile = (string) $depFile;
+                    if (str_starts_with($depFile, 'assets/lib/') && !isset($checkedSharedModules[$depFile])) {
+                        $checkedSharedModules[$depFile] = true;
+                        $add(
+                            'component_shared_module',
+                            $depFile,
+                            $conventional ? null !== $this->read($root, $depFile) : null,
+                            ['file' => $depFile, 'recipe' => $depName, 'required_by' => $name, 'profile' => $profile],
+                            sprintf('Install or restore the shared "%s" recipe (%s) required by %s.', $depName, $depFile, $name),
+                        );
+                    } elseif (str_starts_with($depFile, 'src/') && str_ends_with($depFile, '.php') && !isset($checkedPhpClasses[$depFile])) {
+                        $checkedPhpClasses[$depFile] = true;
+                        $add(
+                            'component_php_class',
+                            $depFile,
+                            $conventional ? null !== $this->read($root, $depFile) : null,
+                            ['file' => $depFile, 'recipe' => $depName, 'required_by' => $name, 'profile' => $profile],
+                            sprintf('Install or restore the shared "%s" recipe (%s) required by %s.', $depName, $depFile, $name),
+                        );
+                    }
+                }
+            }
         }
 
         if ('dropzone' === $name) {
@@ -180,7 +281,7 @@ final class ComponentWiring
     /**
      * Heuristically detects recipes whose copied files appear present in the project root.
      * When $includePartial is true (used by batch `doctor --all-installed`), any recipe with at least one
-     * copied file or leftover pre-0.3.8 controller present is returned so missing wiring is diagnosed;
+     * copied file or verified leftover pre-0.3.8 UXor controller present is returned so missing wiring is diagnosed;
      * when false (used by `plan`), all copied files must be present before treating a recipe as installed.
      * File presence never proves UXor source provenance or version.
      *
@@ -212,7 +313,8 @@ final class ComponentWiring
                 }
                 if (!$anyPresent && isset(self::LEGACY_CONTROLLERS[$name])) {
                     $legacyPath = rtrim($paths['controllers_dir'] ?? 'assets/controllers', '/').'/'.self::LEGACY_CONTROLLERS[$name];
-                    $anyPresent = null !== $this->read($root, $legacyPath);
+                    $legacyContent = $this->read($root, $legacyPath);
+                    $anyPresent = null !== $legacyContent && $this->isLegacyUxorController($name, $legacyContent);
                 }
                 if ($anyPresent) {
                     $detected[] = $name;
@@ -243,15 +345,60 @@ final class ComponentWiring
         return null === $content ? null : $this->hasLiteralKey($content, $key);
     }
 
-    public function hasStylesheetImport(string $root, string $appStylesheetPath, string $filename): ?bool
+    public static function relativeStylesheetPath(string $appStylesheet, string $stylesDir, string $filename): string
+    {
+        $fromDir = dirname(ProjectPath::relative($appStylesheet));
+        $fromParts = ('.' === $fromDir || '' === $fromDir) ? [] : explode('/', trim($fromDir, '/'));
+        $toDir = trim(ProjectPath::relative($stylesDir), '/');
+        $toParts = '' === $toDir ? [] : explode('/', $toDir);
+        $toParts[] = ltrim($filename, '/');
+
+        $common = 0;
+        $max = min(count($fromParts), count($toParts) - 1);
+        while ($common < $max && $fromParts[$common] === $toParts[$common]) {
+            ++$common;
+        }
+
+        $up = count($fromParts) - $common;
+        $remainder = array_slice($toParts, $common);
+        if (0 === $up) {
+            return './'.implode('/', $remainder);
+        }
+
+        return str_repeat('../', $up).implode('/', $remainder);
+    }
+
+    public function hasStylesheetImport(string $root, string $appStylesheetPath, string $filename, ?string $stylesDir = null): ?bool
     {
         $css = $this->read($root, $appStylesheetPath);
         if (null === $css) {
             return null;
         }
         $css = preg_replace('~/\*.*?\*/~s', '', $css) ?? $css;
+        $expectedRel = self::relativeStylesheetPath($appStylesheetPath, $stylesDir ?? dirname($appStylesheetPath), $filename);
+        $pattern = str_starts_with($expectedRel, './')
+            ? '(?:\./)?'.preg_quote(substr($expectedRel, 2), '~')
+            : preg_quote($expectedRel, '~');
 
-        return 1 === preg_match('~@import\s+(?:url\(\s*)?[\'"](?:\./)?'.preg_quote($filename, '~').'[\'"]~', $css);
+        return 1 === preg_match('~@import\s+(?:url\(\s*)?[\'"]'.$pattern.'[\'"]~', $css);
+    }
+
+    private function isLegacyUxorController(string $recipe, string $content): bool
+    {
+        if (str_contains($content, 'uxor-turbo.js')
+            || str_contains($content, 'uxor-dialog.js')
+            || str_contains($content, 'uxor-floating.js')
+            || str_contains($content, 'uxor-pending.js')) {
+            return true;
+        }
+
+        return match ($recipe) {
+            'modal' => str_contains($content, 'uxor.modal.') || (str_contains($content, 'SHOWN_AS_MODAL') && str_contains($content, 'data-closing')),
+            'data-table' => str_contains($content, 'isPromotedFrameCache') && str_contains($content, 'turbo:submit-start'),
+            'editor' => str_contains($content, '@tiptap/core') || str_contains($content, 'uxor-editor'),
+            'dropzone' => str_contains($content, 'symfony--ux-dropzone--dropzone') || str_contains($content, 'data-dropzone-slot'),
+            default => false,
+        };
     }
 
     /** @param array<string, string> $paths */

@@ -11,9 +11,10 @@ final class ProjectDoctor
     }
 
     /**
-     * @param list<array<string, mixed>> $components Zero, one, or multiple resolved component entries to check.
+     * @param list<array<string, mixed>>          $components    Zero, one, or multiple resolved component entries to check.
+     * @param array<string, array<string, mixed>> $allComponents Optional full recipe index used to verify missing shared-code dependencies.
      */
-    public function findings(array $project, ?array $component = null, string $assetProfile = '', array $components = []): array
+    public function findings(array $project, ?array $component = null, string $assetProfile = '', array $components = [], array $allComponents = []): array
     {
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         $paths = $project['config']['paths'] ?? [
@@ -64,11 +65,44 @@ final class ProjectDoctor
 
         $targets = [] !== $components ? $components : (null !== $component ? [$component] : []);
         if ([] !== $targets) {
+            $directKeys = [];
+            $sharedIndexByKey = [];
+            $componentFindings = [];
             foreach ($targets as $target) {
-                $findings = [...$findings, ...$this->wiring->findings($project, $target, $effectiveProfile)];
+                foreach ($this->wiring->findings($project, $target, $effectiveProfile, $allComponents) as $finding) {
+                    $key = $finding['check']."\0".$finding['subject'];
+                    $requiredBy = $finding['evidence']['required_by'] ?? null;
+                    if (is_string($requiredBy)) {
+                        if (isset($directKeys[$key])) {
+                            continue;
+                        }
+                        if (isset($sharedIndexByKey[$key])) {
+                            $idx = $sharedIndexByKey[$key];
+                            $existing = $componentFindings[$idx]['evidence']['required_by'] ?? [];
+                            $list = is_array($existing) ? $existing : [$existing];
+                            if (!in_array($requiredBy, $list, true)) {
+                                $list[] = $requiredBy;
+                                sort($list, SORT_STRING);
+                                $componentFindings[$idx]['evidence']['required_by'] = $list;
+                            }
+                            continue;
+                        }
+                        $finding['evidence']['required_by'] = [$requiredBy];
+                        $sharedIndexByKey[$key] = count($componentFindings);
+                        $componentFindings[] = $finding;
+                        continue;
+                    }
+                    if (isset($sharedIndexByKey[$key])) {
+                        $componentFindings[$sharedIndexByKey[$key]] = $finding;
+                        unset($sharedIndexByKey[$key]);
+                    } else {
+                        $componentFindings[] = $finding;
+                    }
+                    $directKeys[$key] = true;
+                }
             }
 
-            return $findings;
+            return [...$findings, ...$componentFindings];
         }
 
         $findings[] = [

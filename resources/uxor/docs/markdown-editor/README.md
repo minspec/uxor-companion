@@ -145,4 +145,20 @@ deeper than 20 levels and more than 500 emphasis markers on a line are kept as t
 
 ### `<twig:MarkdownEditor>`
 
-No declared props or blocks (`templates/components/MarkdownEditor.html.twig`).
+PHP-backed Live Component: `App\UXor\MarkdownEditor\MarkdownEditor` (`#[LiveProp]` inputs).
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `''` | The textarea's id: a `FormField` label's `for` and the help and error ids (`<id>_help`, `<id>_error`) derive from it. |
+| `name` | `string` | `''` | The name the Markdown submits under. |
+| `value` | `string` | `''` | The Markdown. (writable LiveProp) |
+| `label` | `string\|null` | `null` | The textarea's accessible name, when no label points at it. |
+| `placeholder` | `string\|null` | `null` | A text shown while the textarea is empty. |
+| `rows` | `int` | `8` | The textarea's height, in lines. |
+| `maxChars` | `int` | `MarkdownRenderer::MAX_CHARS` | The most characters the server accepts; a counter shows them. |
+| `counterText` | `string` | `'%count% / %max% characters'` | The counter's text: `%count%` and `%max%` are replaced. |
+| `toolbarLabel` | `string` | `'Formatting'` | The toolbar's accessible name. |
+| `pendingText` | `string` | `'Preparing preview…'` | Local status text revealed while a preview request exceeds `--uxor-loading-delay`. |
+| `readonly` | `bool` | `false` |  |
+| `disabled` | `bool` | `false` | Whether the textarea is disabled (it does not submit). |
+| `previewing` | `bool` | `false` | Whether the Preview tab is open. |

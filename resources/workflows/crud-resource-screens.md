@@ -6,10 +6,11 @@ Read this guide through `uxor://workflow/crud-resource-screens` or `vendor/bin/u
 
 ## Recipes to install
 
-Run `uxor_plan` with `resource-index,resource-detail,form-page,danger-zone` plus either `data-table` (Turbo Frame server table) or `data-table-live` (Live Component with bulk selection and instant filtering):
+Run `uxor_plan` with `layouts,resource-index,resource-detail,form-page,danger-zone` plus either `data-table` (Turbo Frame server table) or `data-table-live` (Live Component with bulk selection and instant filtering):
 
 | Screen | Recipe | Twig component |
 | --- | --- | --- |
+| Application shell (`layouts/app.html.twig`) | `layouts` | `{% extends 'layouts/app.html.twig' %}` |
 | Collection index + empty state | `resource-index` | `<twig:ResourceIndex>` |
 | Resource show + responsive aside | `resource-detail` | `<twig:ResourceDetail>` |
 | Create / edit Symfony form screen | `form-page` | `<twig:FormPage>` |

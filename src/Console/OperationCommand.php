@@ -37,7 +37,7 @@ final class OperationCommand extends Command
             $this->addOption('query', null, InputOption::VALUE_REQUIRED, 'Component/block name, Twig tag, or intent', '')
                 ->addOption('category', null, InputOption::VALUE_REQUIRED, 'Exact category filter', '')
                 ->addOption('type', null, InputOption::VALUE_REQUIRED, 'Recipe type filter: component or block', '')
-                ->addOption('interactive', null, InputOption::VALUE_REQUIRED, 'Filter Stimulus-interactive recipes: true or false', '')
+                ->addOption('interactive', null, InputOption::VALUE_REQUIRED, 'Filter Stimulus-interactive recipes (direct or via interactive dependencies): true or false', '')
                 ->addOption('capability', null, InputOption::VALUE_REQUIRED, 'Capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets)', '')
                 ->addOption('limit', null, InputOption::VALUE_REQUIRED, 'Result limit (1–50)', 10)
                 ->addOption('offset', null, InputOption::VALUE_REQUIRED, 'Result offset', 0);

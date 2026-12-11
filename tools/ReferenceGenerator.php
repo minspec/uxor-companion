@@ -66,6 +66,12 @@ final class ReferenceGenerator
     /** @return array<string, string> Paths relative to the generated bundle directory, sorted, with their bytes. */
     public function build(string $source, ?string $ref = null): array
     {
+        if (!class_exists(ComponentDocParser::class) || !class_exists(PropsDeclarationParser::class)) {
+            throw new RuntimeException(
+                'Missing required Symfony UX Toolkit parser classes (ComponentDocParser / PropsDeclarationParser). Run `composer install` before generating schema v3 references.',
+            );
+        }
+
         $ref ??= self::releaseRef($source);
         if (!preg_match('~^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9._-]+)*$~D', $ref) || str_contains($ref, '..') || strlen($ref) > 100) {
             throw new RuntimeException('Use a tag or branch name of the kit repository as --ref (default: the latest version in CHANGELOG.md).');
@@ -129,8 +135,8 @@ final class ReferenceGenerator
             throw new RuntimeException('UXor catalog and recipe manifest directories do not match.');
         }
 
-        $docParser = class_exists(ComponentDocParser::class) ? new ComponentDocParser() : null;
-        $propsParser = class_exists(PropsDeclarationParser::class) ? new PropsDeclarationParser() : null;
+        $docParser = new ComponentDocParser();
+        $propsParser = new PropsDeclarationParser();
 
         /** @var array<string, array<string, mixed>> $manifests */
         $manifests = [];
@@ -200,13 +206,27 @@ final class ReferenceGenerator
             }
         }
 
+        $scannedByRecipe = [];
+        $ownInteractive = [];
+        foreach ($names as $name) {
+            $scanned = $this->scanRecipeFiles($root, $name, $manifests[$name], $resolvedDeps[$name], $read, $docParser, $propsParser);
+            $scannedByRecipe[$name] = $scanned;
+            $ownInteractive[$name] = $catalog[$name]['interactive'] || [] !== $scanned['controllers'];
+        }
+
         $components = [];
         foreach ($names as $name) {
             $manifest = $manifests[$name];
-            $scanned = $this->scanRecipeFiles($root, $name, $manifest, $resolvedDeps[$name], $read, $docParser, $propsParser);
+            $scanned = $scannedByRecipe[$name];
             $blocksUsing = array_keys($usedInBlocks[$name] ?? []);
             sort($blocksUsing, SORT_STRING);
-            $interactive = $catalog[$name]['interactive'] || [] !== $scanned['controllers'];
+            $shipsController = $ownInteractive[$name];
+            $delegatedInteractive = array_values(array_filter(
+                $resolvedDeps[$name]['recipes'],
+                static fn (string $dep): bool => $ownInteractive[$dep] ?? false,
+            ));
+            sort($delegatedInteractive, SORT_STRING);
+            $interactive = $shipsController || [] !== $delegatedInteractive;
             if ($interactive) {
                 $scanned['capabilities']['interactive'] = true;
             }
@@ -223,6 +243,8 @@ final class ReferenceGenerator
                 'files' => $scanned['files'],
                 'source_files_sha256' => $scanned['source_files_sha256'],
                 'interaction' => [
+                    'ships_controller' => $shipsController,
+                    'delegated_interactive_recipes' => $delegatedInteractive,
                     'controllers' => $scanned['controllers'],
                     'controller_files' => $scanned['controller_files'],
                     'stylesheets' => $scanned['stylesheets'],
@@ -375,8 +397,8 @@ final class ReferenceGenerator
         array $manifest,
         array $resolved,
         callable $read,
-        ?ComponentDocParser $docParser,
-        ?PropsDeclarationParser $propsParser,
+        ComponentDocParser $docParser,
+        PropsDeclarationParser $propsParser,
     ): array {
         $files = [];
         $sourceHashes = [];
@@ -429,10 +451,14 @@ final class ReferenceGenerator
             }
         }
 
-        // First pass: read copied files and inspect PHP classes for concrete #[AsLiveComponent] bindings and abstract base classes.
+        // First pass: read copied files and inspect PHP classes for concrete #[AsLiveComponent] bindings,
+        // abstract base classes, and statically declared #[LiveProp] inputs.
         $fileBytes = [];
-        $concreteLiveTemplates = [];
+        /** @var array<string, array{class: string, props: list<array<string, mixed>>}> $concreteLiveMeta */
+        $concreteLiveMeta = [];
         $abstractBaseClass = null;
+        /** @var list<array<string, mixed>> $abstractBaseProps */
+        $abstractBaseProps = [];
         foreach ($allEntries as [$kitRelative, $destRelative]) {
             $bytes = $read($kitRelative);
             $fileBytes[$kitRelative] = $bytes;
@@ -448,13 +474,23 @@ final class ReferenceGenerator
             }
             $ns = preg_match('/^\s*namespace\s+([^;]+);/m', $code, $nsMatch) ? trim($nsMatch[1]) : '';
             if (preg_match('/#\[AsLiveComponent\b([^\]]*)\]/s', $code, $attrMatch)) {
+                $templatePath = null;
+                $classShort = preg_match('/\bclass\s+([A-Za-z_]\w*)/', $code, $clsMatch) ? $clsMatch[1] : null;
                 if (preg_match('/template\s*:\s*[\'"]([^\'"]+)[\'"]/', $attrMatch[1], $tplMatch)) {
-                    $concreteLiveTemplates['templates/'.ltrim($tplMatch[1], '/')] = true;
-                } elseif (preg_match('/\bclass\s+([A-Za-z_]\w*)/', $code, $clsMatch)) {
-                    $concreteLiveTemplates['templates/components/'.$clsMatch[1].'.html.twig'] = true;
+                    $templatePath = 'templates/'.ltrim($tplMatch[1], '/');
+                } elseif (null !== $classShort) {
+                    $templatePath = 'templates/components/'.$classShort.'.html.twig';
+                }
+                if (null !== $templatePath && null !== $classShort) {
+                    $fqcn = '' !== $ns ? $ns.'\\'.$classShort : $classShort;
+                    $concreteLiveMeta[$templatePath] = [
+                        'class' => $fqcn,
+                        'props' => self::extractPhpLiveProps($bytes),
+                    ];
                 }
             } elseif (preg_match('/\babstract\s+class\s+([A-Za-z_]\w*)/', $code, $absMatch)) {
                 $abstractBaseClass = '' !== $ns ? $ns.'\\'.$absMatch[1] : $absMatch[1];
+                $abstractBaseProps = self::extractPhpLiveProps($bytes);
             }
         }
 
@@ -488,7 +524,7 @@ final class ReferenceGenerator
                     $capabilities['form'] = true;
                 }
 
-                $declaration = $propsParser?->parse($bytes);
+                $declaration = $propsParser->parse($bytes);
                 $hasDefaultByName = [];
                 if (null !== $declaration) {
                     foreach ($declaration->props as $declared) {
@@ -498,45 +534,58 @@ final class ReferenceGenerator
 
                 $props = [];
                 $blocks = [];
-                if (null !== $docParser) {
-                    $doc = $docParser->parse($bytes);
-                    foreach ($doc->blocks as $block) {
-                        $blocks[] = [
-                            'name' => $block->name,
-                            'description' => $block->description,
-                        ];
-                    }
-                    if ($isLiveRecipe && null === $declaration && !isset($concreteLiveTemplates[$destRelative]) && null !== $abstractBaseClass) {
-                        $appTemplates[] = [
-                            'template' => $destRelative,
-                            'kind' => 'live-component-base',
-                            'base_class' => $abstractBaseClass,
-                            'blocks' => $blocks,
-                        ];
-                        continue;
-                    }
-                    foreach ($doc->props as $prop) {
-                        $hasDefault = $hasDefaultByName[$prop->name] ?? (null !== $prop->default);
-                        $entry = [
-                            'name' => $prop->name,
-                            'type' => $prop->type,
-                            'description' => $prop->description,
-                            'required' => !$hasDefault,
-                        ];
-                        if (null !== $prop->default) {
-                            $entry['default'] = $prop->default;
-                        } elseif ($hasDefault) {
-                            $entry['default_generated'] = true;
-                        }
-                        $props[] = $entry;
-                    }
+                $doc = $docParser->parse($bytes);
+                foreach ($doc->blocks as $block) {
+                    $blocks[] = [
+                        'name' => $block->name,
+                        'description' => $block->description,
+                    ];
                 }
-                $twigComponents[] = [
+                if ($isLiveRecipe && null === $declaration && !isset($concreteLiveMeta[$destRelative]) && null !== $abstractBaseClass) {
+                    $appTemplate = [
+                        'template' => $destRelative,
+                        'kind' => 'live-component-base',
+                        'base_class' => $abstractBaseClass,
+                        'blocks' => $blocks,
+                    ];
+                    if ([] !== $abstractBaseProps) {
+                        $appTemplate['props'] = $abstractBaseProps;
+                    }
+                    $appTemplates[] = $appTemplate;
+                    continue;
+                }
+                foreach ($doc->props as $prop) {
+                    $hasDefault = $hasDefaultByName[$prop->name] ?? (null !== $prop->default);
+                    $entry = [
+                        'name' => $prop->name,
+                        'type' => $prop->type,
+                        'description' => $prop->description,
+                        'required' => !$hasDefault,
+                    ];
+                    if (null !== $prop->default) {
+                        $entry['default'] = $prop->default;
+                    } elseif ($hasDefault) {
+                        $entry['default_generated'] = true;
+                    }
+                    $props[] = $entry;
+                }
+
+                $twigEntry = [
                     'name' => $componentName,
                     'template' => $destRelative,
                     'props' => $props,
                     'blocks' => $blocks,
                 ];
+                if (isset($concreteLiveMeta[$destRelative])) {
+                    $twigEntry['php_class'] = $concreteLiveMeta[$destRelative]['class'];
+                    $existingNames = array_fill_keys(array_column($props, 'name'), true);
+                    foreach ($concreteLiveMeta[$destRelative]['props'] as $phpProp) {
+                        if (!isset($existingNames[$phpProp['name']])) {
+                            $twigEntry['props'][] = $phpProp;
+                        }
+                    }
+                }
+                $twigComponents[] = $twigEntry;
             }
         }
 
@@ -573,8 +622,230 @@ final class ReferenceGenerator
     }
 
     /**
+     * Statically extracts public #[LiveProp] properties from a PHP component class without booting PHP code.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function extractPhpLiveProps(string $phpSource): array
+    {
+        $tokens = token_get_all($phpSource);
+        $count = count($tokens);
+        $props = [];
+
+        $inClass = false;
+        $braceDepth = 0;
+        $pendingDoc = null;
+        $hasLiveProp = false;
+        $livePropWritable = false;
+
+        for ($i = 0; $i < $count; ++$i) {
+            $token = $tokens[$i];
+            if (is_array($token) && (\T_WHITESPACE === $token[0] || \T_COMMENT === $token[0])) {
+                continue;
+            }
+
+            if (!$inClass) {
+                if (is_array($token) && \T_CLASS === $token[0]) {
+                    $inClass = true;
+                }
+                continue;
+            }
+
+            if ('{' === $token || (is_array($token) && (\T_CURLY_OPEN === $token[0] || \T_DOLLAR_OPEN_CURLY_BRACES === $token[0]))) {
+                ++$braceDepth;
+                if (1 === $braceDepth) {
+                    $pendingDoc = null;
+                    $hasLiveProp = false;
+                    $livePropWritable = false;
+                }
+                continue;
+            }
+            if ('}' === $token) {
+                --$braceDepth;
+                if ($braceDepth <= 0) {
+                    break;
+                }
+                if (1 === $braceDepth) {
+                    $pendingDoc = null;
+                    $hasLiveProp = false;
+                    $livePropWritable = false;
+                }
+                continue;
+            }
+            if (1 !== $braceDepth) {
+                continue;
+            }
+
+            if (is_array($token) && \T_DOC_COMMENT === $token[0]) {
+                $pendingDoc = $token[1];
+                continue;
+            }
+
+            if (is_array($token) && \T_ATTRIBUTE === $token[0]) {
+                $attrText = '';
+                $bracketDepth = 1;
+                $parenDepth = 0;
+                for ($j = $i + 1; $j < $count; ++$j) {
+                    $next = $tokens[$j];
+                    $text = is_array($next) ? $next[1] : $next;
+                    if ('[' === $text) {
+                        ++$bracketDepth;
+                    } elseif (']' === $text) {
+                        --$bracketDepth;
+                        if (0 === $bracketDepth) {
+                            $i = $j;
+                            break;
+                        }
+                    } elseif ('(' === $text) {
+                        ++$parenDepth;
+                    } elseif (')' === $text) {
+                        --$parenDepth;
+                    }
+                    $attrText .= $text;
+                }
+                if (1 === preg_match('/(?:^|,|\s)(?:\\\\?Symfony\\\\UX\\\\LiveComponent\\\\Attribute\\\\)?LiveProp\b(.*)/s', $attrText, $lpMatch)) {
+                    $hasLiveProp = true;
+                    if (1 === preg_match('/\bwritable\s*:\s*true\b/i', $lpMatch[1])) {
+                        $livePropWritable = true;
+                    }
+                }
+                continue;
+            }
+
+            if (is_array($token) && \T_PUBLIC === $token[0] && $hasLiveProp) {
+                $typeParts = [];
+                $propName = null;
+                $defaultExpr = null;
+                $aborted = false;
+                for ($j = $i + 1; $j < $count; ++$j) {
+                    $next = $tokens[$j];
+                    if (is_array($next) && (\T_WHITESPACE === $next[0] || \T_COMMENT === $next[0] || \T_DOC_COMMENT === $next[0])) {
+                        continue;
+                    }
+                    if (is_array($next) && in_array($next[0], [\T_FUNCTION, \T_CONST, \T_STATIC], true)) {
+                        $aborted = true;
+                        $i = $j;
+                        break;
+                    }
+                    if (is_array($next) && \T_READONLY === $next[0]) {
+                        continue;
+                    }
+                    if (is_array($next) && \T_VARIABLE === $next[0]) {
+                        $propName = ltrim($next[1], '$');
+                        // Scan for optional default expression until ';'
+                        $foundEquals = false;
+                        $exprParts = [];
+                        for ($k = $j + 1; $k < $count; ++$k) {
+                            $tail = $tokens[$k];
+                            if (';' === $tail) {
+                                $i = $k;
+                                break;
+                            }
+                            if (!$foundEquals) {
+                                if ('=' === $tail) {
+                                    $foundEquals = true;
+                                }
+                                continue;
+                            }
+                            if (is_array($tail) && (\T_COMMENT === $tail[0] || \T_DOC_COMMENT === $tail[0])) {
+                                continue;
+                            }
+                            $exprParts[] = is_array($tail) ? $tail[1] : $tail;
+                        }
+                        if ($foundEquals) {
+                            $defaultExpr = trim((string) preg_replace('/\s+/', ' ', implode('', $exprParts)));
+                        }
+                        break;
+                    }
+                    $typeParts[] = is_array($next) ? $next[1] : $next;
+                }
+
+                if (!$aborted && null !== $propName) {
+                    $phpType = trim(implode('', $typeParts));
+                    if (str_starts_with($phpType, '?')) {
+                        $phpType = substr($phpType, 1).'|null';
+                    }
+                    [$docDescription, $docVarType] = self::parsePhpDocBlock($pendingDoc);
+                    $finalType = '' !== $docVarType && ('array' === $phpType || '' === $phpType || 'mixed' === $phpType)
+                        ? $docVarType
+                        : ('' !== $phpType ? $phpType : 'mixed');
+                    $entry = [
+                        'name' => $propName,
+                        'type' => $finalType,
+                        'description' => $docDescription,
+                        'required' => null === $defaultExpr,
+                        'source' => 'php-live-prop',
+                    ];
+                    if ($livePropWritable) {
+                        $entry['writable'] = true;
+                    }
+                    if (null !== $defaultExpr) {
+                        $entry['default'] = $defaultExpr;
+                    }
+                    $props[] = $entry;
+                }
+
+                $pendingDoc = null;
+                $hasLiveProp = false;
+                $livePropWritable = false;
+                continue;
+            }
+
+            if (';' === $token || (is_array($token) && in_array($token[0], [\T_FUNCTION, \T_CONST, \T_PROTECTED, \T_PRIVATE, \T_USE], true))) {
+                $pendingDoc = null;
+                $hasLiveProp = false;
+                $livePropWritable = false;
+            }
+        }
+
+        return $props;
+    }
+
+    /** @return array{string, string} [description, @var type] */
+    private static function parsePhpDocBlock(?string $doc): array
+    {
+        if (null === $doc || '' === trim($doc)) {
+            return ['', ''];
+        }
+        $body = preg_replace('/^\/\*\*|\*\/$/', '', trim($doc)) ?? '';
+        $descLines = [];
+        $varType = '';
+        foreach (explode("\n", $body) as $line) {
+            $cleaned = trim((string) preg_replace('/^\s*\*\s?/', '', $line));
+            if ('' === $cleaned) {
+                continue;
+            }
+            if (1 === preg_match('/^@var\s+(.+)$/', $cleaned, $m)) {
+                $rawVar = trim($m[1]);
+                $depth = 0;
+                $len = strlen($rawVar);
+                $end = $len;
+                for ($idx = 0; $idx < $len; ++$idx) {
+                    $ch = $rawVar[$idx];
+                    if ('<' === $ch || '{' === $ch || '(' === $ch) {
+                        ++$depth;
+                    } elseif ('>' === $ch || '}' === $ch || ')' === $ch) {
+                        $depth = max(0, $depth - 1);
+                    } elseif (0 === $depth && (' ' === $ch || "\t" === $ch)) {
+                        $end = $idx;
+                        break;
+                    }
+                }
+                $varType = trim(substr($rawVar, 0, $end));
+                continue;
+            }
+            if (str_starts_with($cleaned, '@')) {
+                continue;
+            }
+            $descLines[] = $cleaned;
+        }
+
+        return [trim(implode(' ', $descLines)), $varType];
+    }
+
+    /**
      * Expands Toolkit `::: installation` and `::: api-reference` directives offline so agents reading
-     * bundled READMEs see the exact pinned install command, dependencies, and parsed Twig props/blocks.
+     * bundled READMEs see the exact pinned install command, dependencies, and parsed Twig/PHP props & blocks.
      *
      * @param array<string, mixed> $component
      */
@@ -602,31 +873,44 @@ final class ReferenceGenerator
         }
         $installBlock = implode("\n", $installLines);
 
-        $content = (string) preg_replace(
+        $content = (string) preg_replace_callback(
             '/^::: installation[ \t]*(?=\r?$)(?:(\r?\n)\1[^\r\n]* <!-- recipe-source-note -->(?=\r?$))?/m',
-            $installBlock,
+            static fn (): string => $installBlock,
             $content,
         );
+
+        $renderPropsTable = static function (array $props): array {
+            $rows = ['| Prop | Type | Default | Description |', '| --- | --- | --- | --- |'];
+            foreach ($props as $prop) {
+                $default = $prop['required']
+                    ? '_required_'
+                    : (!empty($prop['default_generated']) ? '_generated_' : '`'.self::escapeTableCell((string) ($prop['default'] ?? '')).'`');
+                $desc = trim((string) ($prop['description'] ?? ''));
+                if (!empty($prop['writable'])) {
+                    $desc = '' !== $desc ? $desc.' (writable LiveProp)' : 'Writable LiveProp.';
+                }
+                $rows[] = sprintf(
+                    '| `%s` | `%s` | %s | %s |',
+                    self::escapeTableCell((string) $prop['name']),
+                    self::escapeTableCell((string) $prop['type']),
+                    $default,
+                    self::escapeTableCell($desc),
+                );
+            }
+            $rows[] = '';
+
+            return $rows;
+        };
 
         $apiBlocks = [];
         foreach ($component['twig_components'] ?? [] as $twigComponent) {
             $section = ['### `<twig:'.$twigComponent['name'].'>`', ''];
-            if ([] !== ($twigComponent['props'] ?? [])) {
-                $section[] = '| Prop | Type | Default | Description |';
-                $section[] = '| --- | --- | --- | --- |';
-                foreach ($twigComponent['props'] as $prop) {
-                    $default = $prop['required']
-                        ? '_required_'
-                        : (!empty($prop['default_generated']) ? '_generated_' : '`'.self::escapeTableCell((string) ($prop['default'] ?? '')).'`');
-                    $section[] = sprintf(
-                        '| `%s` | `%s` | %s | %s |',
-                        self::escapeTableCell($prop['name']),
-                        self::escapeTableCell($prop['type']),
-                        $default,
-                        self::escapeTableCell($prop['description']),
-                    );
-                }
+            if (is_string($twigComponent['php_class'] ?? null) && '' !== $twigComponent['php_class']) {
+                $section[] = sprintf('PHP-backed Live Component: `%s` (`#[LiveProp]` inputs).', $twigComponent['php_class']);
                 $section[] = '';
+            }
+            if ([] !== ($twigComponent['props'] ?? [])) {
+                $section = [...$section, ...$renderPropsTable($twigComponent['props'])];
             }
             if ([] !== ($twigComponent['blocks'] ?? [])) {
                 $section[] = '| Block | Description |';
@@ -658,6 +942,9 @@ final class ReferenceGenerator
                 );
                 $section[] = '';
             }
+            if ([] !== ($appTemplate['props'] ?? [])) {
+                $section = [...$section, ...$renderPropsTable($appTemplate['props'])];
+            }
             if ([] !== ($appTemplate['blocks'] ?? [])) {
                 $section[] = '| Block | Description |';
                 $section[] = '| --- | --- |';
@@ -677,7 +964,11 @@ final class ReferenceGenerator
             ? implode("\n\n", $apiBlocks)
             : 'No Twig component API reference declared for `'.$name.'`.';
 
-        return (string) preg_replace('/^::: api-reference[ \t]*$/m', $apiReplacement, $content);
+        return (string) preg_replace_callback(
+            '/^::: api-reference[ \t]*$/m',
+            static fn (): string => $apiReplacement,
+            $content,
+        );
     }
 
     private static function escapeTableCell(string $value): string
