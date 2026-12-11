@@ -10,6 +10,20 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-11
+
+### Changed
+
+- Synchronized bundled offline UXor kit references (`resources/uxor/`) with published `xormania/uxor` `0.4.0`
+  (`inputs_sha256` `7e2fb36bccc2034a0ea00fdb511eb543a42aed53200f41a7e0d64bc8c7e6e422`): picks up the `dashboard-home`
+  `turbo` recipe dependency (so `uxor plan dashboard-home` resolves `turbo` and `symfony/ux-turbo:^3.5`
+  automatically), the two-lane Quick Start across `README.md`, `INSTALL.md`, and `FOR-AGENTS.md`, updated `NOTICE`
+  attribution, and `0.4.0`-pinned documentation links and install commands.
+- Updated active `extra.uxor.kit-ref` configuration examples in `README.md` and `OPERATIONS.md` from `0.3.9` to
+  `0.4.0`.
+- Updated the `dev/app` consumer harness lockfile (`dev/app/composer.lock`) from `xormania/php-xor` `0.1.0` to `0.1.1`
+  (and `byte-kitsune/mago-symfony-wiring` `v1.3.0` to `v1.3.1`).
+
 ## [0.1.2] - 2026-12-11
 
 ### Added
@@ -107,7 +121,8 @@ releases from `xormania/uxor-companion` use independent versioning starting at `
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.2...HEAD
+[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.3...HEAD
+[0.1.3]: https://github.com/xormania/uxor-companion/compare/0.1.2...0.1.3
 [0.1.2]: https://github.com/xormania/uxor-companion/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/xormania/uxor-companion/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/xormania/uxor-companion/releases/tag/0.1.0
