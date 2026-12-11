@@ -441,7 +441,7 @@ final class InstallPlanner
     /** @return array{string, ?string} */
     private static function parseKitSource(string $source): array
     {
-        if (1 === preg_match('~^(https?://[^/]+/.+?):([^:/\s]+)$~', $source, $match)) {
+        if (1 === preg_match('~^(https?://[^/]+/.+?):([^:\s]+)$~', $source, $match) && Config::isValidKitRef($match[2])) {
             return [$match[1], $match[2]];
         }
 

@@ -58,6 +58,8 @@ final class ConfigTest extends TestCase
             ['extra' => ['uxor' => ['asset-profile' => 'webpack']]],
             ['extra' => ['uxor' => ['component-paths' => ['not-a-list' => 'templates']]]],
             ['extra' => ['uxor' => ['kit-ref' => '../main']]],
+            ['extra' => ['uxor' => ['kit-ref' => 'feature/']]],
+            ['extra' => ['uxor' => ['kit-ref' => 'feature//new-ui']]],
             ['extra' => ['uxor' => ['kit-ref' => '-rf']]],
             ['extra' => ['uxor' => ['kit-ref' => '0.3.9; rm -rf /']]],
             ['extra' => ['uxor' => ['kit-ref' => '']]],

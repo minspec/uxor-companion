@@ -38,9 +38,18 @@ final readonly class Config
         if (!in_array($this->assetProfile, ['auto', 'assetmapper', 'custom'], true)) {
             throw new \InvalidArgumentException('extra.uxor.asset-profile must be auto, assetmapper, or custom.');
         }
-        if (null !== $this->kitRef && ('' === $this->kitRef || str_contains($this->kitRef, '..') || 1 !== preg_match('/^[A-Za-z0-9][A-Za-z0-9._\/-]{0,127}$/D', $this->kitRef))) {
+        if (null !== $this->kitRef && !self::isValidKitRef($this->kitRef)) {
             throw new \InvalidArgumentException('extra.uxor.kit-ref must be a valid Git tag, branch, or commit SHA.');
         }
+    }
+
+    public static function isValidKitRef(string $ref): bool
+    {
+        return '' !== $ref
+            && !str_contains($ref, '..')
+            && !str_contains($ref, '//')
+            && !str_ends_with($ref, '/')
+            && 1 === preg_match('/^[A-Za-z0-9][A-Za-z0-9._\/-]{0,127}$/D', $ref);
     }
 
     public static function fromComposer(array $composer): self

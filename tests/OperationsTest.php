@@ -472,6 +472,51 @@ final class OperationsTest extends TestCase
         self::assertTrue($olderRef['data']['kit']['ref_mismatch']);
         self::assertSame('ref_mismatch', $olderRef['data']['kit_mismatch']['type']);
         self::assertTrue(array_any($olderRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/xormania/uxor:0.3.7')));
+
+        // 4. Upstream repo with slash-containing inline ref (e.g. feature/new-ui): parsed consistently with kit-ref.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:feature/new-ui']],
+        ], JSON_THROW_ON_ERROR));
+        $slashRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('incomplete', $slashRef['status']);
+        self::assertSame('https://github.com/xormania/uxor', $slashRef['data']['kit']['repository']);
+        self::assertSame('feature/new-ui', $slashRef['data']['kit']['ref']);
+        self::assertFalse($slashRef['data']['kit']['source_mismatch']);
+        self::assertTrue($slashRef['data']['kit']['ref_mismatch']);
+        self::assertSame('ref_mismatch', $slashRef['data']['kit_mismatch']['type']);
+        self::assertTrue(array_any($slashRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/xormania/uxor:feature/new-ui')));
+
+        // 5. Custom fork URL with port and slash-containing inline ref vs. port-only URL without ref.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test:8443/acme-uxor:release/0.4.0']],
+        ], JSON_THROW_ON_ERROR));
+        $portAndSlashRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('https://example.test:8443/acme-uxor', $portAndSlashRef['data']['kit']['repository']);
+        self::assertSame('release/0.4.0', $portAndSlashRef['data']['kit']['ref']);
+        self::assertSame('source_and_ref_mismatch', $portAndSlashRef['data']['kit_mismatch']['type']);
+        self::assertTrue(array_any($portAndSlashRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://example.test:8443/acme-uxor:release/0.4.0')));
+
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test:8443/acme-uxor']],
+        ], JSON_THROW_ON_ERROR));
+        $portOnly = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertSame('https://example.test:8443/acme-uxor', $portOnly['data']['kit']['repository']);
+        self::assertNull($portOnly['data']['kit']['ref']);
+        self::assertSame('source_mismatch', $portOnly['data']['kit_mismatch']['type']);
+        self::assertFalse(array_any($portOnly['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install')));
+
+        // 6. Malformed inline ref (traversal / trailing slash) is rejected and does not emit ux:install.
+        file_put_contents($app.'/composer.json', json_encode([
+            'require' => ['php' => '^8.4'],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:../main']],
+        ], JSON_THROW_ON_ERROR));
+        $badInline = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
+        self::assertNull($badInline['data']['kit']['ref']);
+        self::assertTrue($badInline['data']['kit']['source_mismatch']);
+        self::assertFalse(array_any($badInline['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install')));
     }
 
     public function testPlanDetectsIncompatibleAndUnverifiedComposerConstraints(): void
