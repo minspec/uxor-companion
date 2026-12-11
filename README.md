@@ -28,7 +28,7 @@ composer config 'allow-plugins.xormania/php-xor' true
 Install the development package.
 
 ```sh
-composer require --dev 'xormania/uxor:^0.1.1'
+composer require --dev 'xormania/uxor:^0.1.2'
 ```
 
 <!-- package-install:end -->
