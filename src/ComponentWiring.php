@@ -7,14 +7,6 @@ namespace Minspec\UXor;
 /** Static checks for the documented (or configured) installation layout, never a runtime health verdict. */
 final class ComponentWiring
 {
-    /** Legacy pre-0.3.8 controller filenames retained solely to flag stale upgrades cleanly. */
-    private const LEGACY_CONTROLLERS = [
-        'modal' => 'flowbite_modal_controller.js',
-        'data-table' => 'data_table_controller.js',
-        'editor' => 'editor_controller.js',
-        'dropzone' => 'dropzone_assist_controller.js',
-    ];
-
     /**
      * @param array<string, array<string, mixed>> $allComponents
      */
@@ -61,10 +53,9 @@ final class ComponentWiring
             );
         }
 
-        // Data-driven controller checks from Schema v3 index (with legacy fallback for synthetic v2 fixtures).
         $controllerFiles = is_array($component['interaction']['controller_files'] ?? null)
             ? $component['interaction']['controller_files']
-            : (isset(self::LEGACY_CONTROLLERS[$name]) ? ['assets/controllers/'.self::LEGACY_CONTROLLERS[$name]] : []);
+            : [];
 
         foreach ($controllerFiles as $controllerFile) {
             $basename = basename((string) $controllerFile);
@@ -120,36 +111,9 @@ final class ComponentWiring
             );
         }
 
-        // Only recommend removing a legacy pre-0.3.8 controller when file contents show UXor legacy markers.
-        if (isset(self::LEGACY_CONTROLLERS[$name]) && is_array($component['interaction']['controller_files'] ?? null)) {
-            $legacyName = self::LEGACY_CONTROLLERS[$name];
-            $legacyPath = rtrim($paths['controllers_dir'], '/').'/'.$legacyName;
-            $legacyContent = $conventional ? $this->read($root, $legacyPath) : null;
-            if (null !== $legacyContent && !in_array('assets/controllers/'.$legacyName, $controllerFiles, true)) {
-                if ($this->isLegacyUxorController($name, $legacyContent)) {
-                    $add(
-                        'legacy_controller_file',
-                        $legacyPath,
-                        false,
-                        ['file' => $legacyPath, 'profile' => $profile, 'legacy_uxor_markers' => true],
-                        'Remove leftover pre-0.3.8 UXor controller '.$legacyName.' after migrating to UXor 0.3.8+ uxor_* controllers.',
-                    );
-                } else {
-                    $add(
-                        'legacy_controller_file',
-                        $legacyPath,
-                        null,
-                        ['file' => $legacyPath, 'profile' => $profile, 'legacy_uxor_markers' => false],
-                        'Verify whether '.$legacyPath.' is an application-owned Stimulus controller (which can safely coexist with UXor 0.3.8+ uxor_* controllers) rather than a leftover pre-0.3.8 UXor file; do not delete application-owned code.',
-                    );
-                }
-            }
-        }
-
-        // Data-driven stylesheet checks from Schema v3 index (with fallback for v2 fixtures).
         $stylesheets = is_array($component['interaction']['stylesheets'] ?? null)
             ? $component['interaction']['stylesheets']
-            : (in_array($name, ['editor', 'dropzone'], true) ? ['assets/styles/uxor-'.$name.'.css'] : []);
+            : [];
 
         $stylesDir = $paths['styles_dir'] ?? 'assets/styles';
         foreach ($stylesheets as $stylesheet) {
@@ -281,8 +245,8 @@ final class ComponentWiring
     /**
      * Heuristically detects recipes whose copied files appear present in the project root.
      * When $includePartial is true (used by batch `doctor --all-installed`), any recipe with at least one
-     * copied file or verified leftover pre-0.3.8 UXor controller present is returned so missing wiring is diagnosed;
-     * when false (used by `plan`), all copied files must be present before treating a recipe as installed.
+     * copied file present is returned so missing wiring is diagnosed; when false (used by `plan`), all copied
+     * files must be present before treating a recipe as installed.
      * File presence never proves UXor source provenance or version.
      *
      * @param array<string, array<string, mixed>> $components
@@ -310,11 +274,6 @@ final class ComponentWiring
                         $anyPresent = true;
                         break;
                     }
-                }
-                if (!$anyPresent && isset(self::LEGACY_CONTROLLERS[$name])) {
-                    $legacyPath = rtrim($paths['controllers_dir'] ?? 'assets/controllers', '/').'/'.self::LEGACY_CONTROLLERS[$name];
-                    $legacyContent = $this->read($root, $legacyPath);
-                    $anyPresent = null !== $legacyContent && $this->isLegacyUxorController($name, $legacyContent);
                 }
                 if ($anyPresent) {
                     $detected[] = $name;
@@ -381,24 +340,6 @@ final class ComponentWiring
             : preg_quote($expectedRel, '~');
 
         return 1 === preg_match('~@import\s+(?:url\(\s*)?[\'"]'.$pattern.'[\'"]~', $css);
-    }
-
-    private function isLegacyUxorController(string $recipe, string $content): bool
-    {
-        if (str_contains($content, 'uxor-turbo.js')
-            || str_contains($content, 'uxor-dialog.js')
-            || str_contains($content, 'uxor-floating.js')
-            || str_contains($content, 'uxor-pending.js')) {
-            return true;
-        }
-
-        return match ($recipe) {
-            'modal' => str_contains($content, 'uxor.modal.') || (str_contains($content, 'SHOWN_AS_MODAL') && str_contains($content, 'data-closing')),
-            'data-table' => str_contains($content, 'isPromotedFrameCache') && str_contains($content, 'turbo:submit-start'),
-            'editor' => str_contains($content, '@tiptap/core') || str_contains($content, 'uxor-editor'),
-            'dropzone' => str_contains($content, 'symfony--ux-dropzone--dropzone') || str_contains($content, 'data-dropzone-slot'),
-            default => false,
-        };
     }
 
     /** @param array<string, string> $paths */

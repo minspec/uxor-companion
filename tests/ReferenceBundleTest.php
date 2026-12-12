@@ -30,7 +30,7 @@ final class ReferenceBundleTest extends TestCase
         $this->output = $this->directory.'/bundle';
         $files = [
             'manifest.json' => json_encode(['name' => 'UXor fixture', 'homepage' => ReferenceGenerator::REPOSITORY, 'license' => 'MIT'], JSON_THROW_ON_ERROR),
-            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[LegacyBundle](packages/uxor/resources/uxor/docs/docs/GUIDE.md)\n[LegacyExtra](packages/uxor/resources/uxor/docs/docs/EXTRA.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<p align=\"center\">\n  <img src=\"icon.svg\" width=\"72\" alt=\"UXor\">\n  <a href=\"tools/example.php#example\">Source HTML</a>\n  <a href=\"INSTALL.md\">Bundled HTML</a>\n  <a href=\"https://example.com/\">External HTML</a>\n  <a href=\"#fixture\">Fragment HTML</a>\n</p>\nInline code `<a href=\"missing.html\">` and `<img src=\"missing.png\">` stay untouched.\n\n```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```\n<https://raw.githubusercontent.com/minspec/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/minspec/uxor/blob/1.0.0/CHANGELOG.md)\n",
+            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<p align=\"center\">\n  <img src=\"icon.svg\" width=\"72\" alt=\"UXor\">\n  <a href=\"tools/example.php#example\">Source HTML</a>\n  <a href=\"INSTALL.md\">Bundled HTML</a>\n  <a href=\"https://example.com/\">External HTML</a>\n  <a href=\"#fixture\">Fragment HTML</a>\n</p>\nInline code `<a href=\"missing.html\">` and `<img src=\"missing.png\">` stay untouched.\n\n```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```\n<https://raw.githubusercontent.com/minspec/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/minspec/uxor/blob/1.0.0/CHANGELOG.md)\n",
             'FOR-AGENTS.md' => "# Agents\n\n[Usage](docs/GUIDE.md)\n[Tools](tools)\n",
             'INSTALL.md' => "# Install\n",
             'docs/GUIDE.md' => "# Guide\n\n[Component](../button/README.md)\n",
@@ -116,8 +116,6 @@ final class ReferenceBundleTest extends TestCase
 
         // A copied document stays a relative link; any other file of the repository is linked at the ref.
         self::assertStringContainsString('[Local](button/README.md)', $files['docs/README.md']);
-        self::assertStringContainsString('[LegacyBundle](docs/GUIDE.md)', $files['docs/README.md']);
-        self::assertStringContainsString('[LegacyExtra]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/docs/EXTRA.md)', $files['docs/README.md']);
         self::assertStringContainsString('[Source]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/tools/example.php#example)', $files['docs/README.md']);
         self::assertStringContainsString('![Logo](https://raw.githubusercontent.com/minspec/uxor/1.4.0/icon.svg)', $files['docs/README.md']);
         self::assertStringContainsString('<img src="https://raw.githubusercontent.com/minspec/uxor/1.4.0/icon.svg" width="72" alt="UXor">', $files['docs/README.md']);

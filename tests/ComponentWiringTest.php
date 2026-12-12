@@ -64,14 +64,6 @@ final class ComponentWiringTest extends TestCase
         self::assertSame('pass', $this->findingStatus($findings, 'component_stylesheet_import', 'uxor-editor.css'));
         self::assertSame('pass', $this->findingStatus($findings, 'component_php_class', 'src/UXor/Editor/EditorType.php'));
         self::assertSame('unknown', $this->findingStatus($findings, 'component_runtime_verification', 'editor'));
-
-        // A leftover pre-0.3.8 UXor controller (identified by UXor/Tiptap markers) triggers a migration failure.
-        file_put_contents(
-            $this->root.'/assets/controllers/editor_controller.js',
-            "import { Controller } from '@hotwired/stimulus';\nimport { Editor } from '@tiptap/core';\nexport default class extends Controller {}\n",
-        );
-        $legacyFindings = $this->findings($component);
-        self::assertSame('fail', $this->findingStatus($legacyFindings, 'legacy_controller_file', 'assets/controllers/editor_controller.js'));
     }
 
     public function testConfiguredCustomAssetPathsAreUsedWithoutCollisions(): void
@@ -232,7 +224,7 @@ final class ComponentWiringTest extends TestCase
         self::assertSame('fail', $this->findingStatus($missingDialog['data']['findings'], 'component_shared_module', 'assets/lib/uxor-dialog.js'));
     }
 
-    public function testUnrelatedAppOwnedEditorControllerIsNotSelectedOrAdvisedForDeletion(): void
+    public function testUnrelatedAppOwnedEditorControllerIsIgnored(): void
     {
         file_put_contents(
             $this->root.'/assets/controllers/editor_controller.js',
@@ -248,21 +240,15 @@ final class ComponentWiringTest extends TestCase
         $batch = json_decode($command->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
         self::assertNotContains('editor', $batch['data']['detected_components']);
         foreach ($batch['data']['findings'] as $finding) {
-            self::assertNotSame('legacy_controller_file', $finding['check']);
-            self::assertStringNotContainsString('Remove leftover', (string) ($finding['suggested_action'] ?? ''));
+            self::assertNotSame('assets/controllers/editor_controller.js', $finding['subject'] ?? null);
         }
 
-        // Even when --component=editor is requested explicitly, an unrelated app-owned editor_controller.js
-        // is reported as unknown provenance, never as a failure advising deletion.
+        // Explicitly checking --component=editor only checks the Schema v3 uxor_editor_controller.js path.
         $explicitFindings = $this->findings((new ReferenceBundle())->component('editor'));
-        $legacy = array_values(array_filter(
-            $explicitFindings,
-            static fn (array $f): bool => 'legacy_controller_file' === $f['check'] && 'assets/controllers/editor_controller.js' === $f['subject'],
-        ));
-        self::assertCount(1, $legacy);
-        self::assertSame('unknown', $legacy[0]['status']);
-        self::assertFalse($legacy[0]['evidence']['legacy_uxor_markers']);
-        self::assertStringContainsString('do not delete application-owned code', (string) $legacy[0]['suggested_action']);
+        foreach ($explicitFindings as $finding) {
+            self::assertNotSame('assets/controllers/editor_controller.js', $finding['subject'] ?? null);
+        }
+        self::assertSame('fail', $this->findingStatus($explicitFindings, 'component_controller_file', 'assets/controllers/uxor_editor_controller.js'));
     }
 
     public function testStylesheetImportResolvesRelativePathsAcrossDirectories(): void

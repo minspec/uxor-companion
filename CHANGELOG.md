@@ -35,6 +35,12 @@ starting at `0.1.0`.
   `minspec/symple`), alongside the explicit 4-package `^1.0@beta` alternative for applications keeping
   `"minimum-stability": "stable"`.
 
+### Removed
+
+- Dropped pre-`0.3.8` legacy controller diagnostics (`LEGACY_CONTROLLERS` / `legacy_controller_file`), Schema v2
+  reference index fallbacks (`ReferenceBundle` now requires Schema v3), and pre-split `packages/uxor/` link-rewrite
+  compatibility code in `tools/ReferenceGenerator.php`.
+
 ## [0.1.3] - 2026-12-11
 
 ### Changed

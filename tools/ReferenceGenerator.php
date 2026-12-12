@@ -1049,18 +1049,6 @@ final class ReferenceGenerator
                 }
             }
             $resolved = implode('/', $parts);
-            // Pre-split kit releases (<= 0.3.7) link into packages/uxor/resources/uxor/docs/ from root guides.
-            // Resolve indexed documents locally inside the bundle and other real kit docs at the pinned ref.
-            $bundlePrefix = 'packages/uxor/resources/uxor/docs/';
-            if (str_starts_with($resolved, $bundlePrefix)) {
-                $key = substr($resolved, strlen($bundlePrefix));
-                if (isset($selected[$key])) {
-                    return str_repeat('../', substr_count($path, '/')).$key.$suffix;
-                }
-                if (file_exists($root.'/'.$key)) {
-                    return self::REPOSITORY.'/'.(is_dir($root.'/'.$key) ? 'tree' : 'blob').'/'.$ref.'/'.$key.$suffix;
-                }
-            }
             if (isset($selected[$resolved])) {
                 return $target;
             }

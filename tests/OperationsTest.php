@@ -28,10 +28,10 @@ final class OperationsTest extends TestCase
         $text = "# Modal\nAccessible café dialog.\n";
         file_put_contents($this->directory.'/references/docs/modal/README.md', $text);
         file_put_contents($this->directory.'/references/index.json', json_encode([
-            'schema_version' => 2,
+            'schema_version' => 3,
             'source' => [
                 'repository' => 'https://github.com/minspec/uxor',
-                'ref' => '0.3.7',
+                'ref' => '0.4.0',
                 'inputs_sha256' => str_repeat('a', 64),
                 'manifest_sha256' => str_repeat('b', 64),
                 'license' => 'MIT',
@@ -41,6 +41,11 @@ final class OperationsTest extends TestCase
                     'summary' => 'Accessible dialog',
                     'category' => 'overlay',
                     'manifest' => ['name' => 'modal'],
+                    'interaction' => [
+                        'controller_files' => ['assets/controllers/uxor_modal_controller.js'],
+                        'stylesheets' => [],
+                        'php_classes' => [],
+                    ],
                     'documentation' => 'modal/README.md',
                     'source_url' => 'https://example.test/modal',
                 ],

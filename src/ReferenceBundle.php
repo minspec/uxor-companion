@@ -242,7 +242,7 @@ final class ReferenceBundle
         } catch (\JsonException $e) {
             throw new \RuntimeException('The UXor reference index is invalid.', 0, $e);
         }
-        if (!is_array($index) || !in_array($index['schema_version'] ?? null, [2, 3], true) || !is_array($index['source'] ?? null)
+        if (!is_array($index) || 3 !== ($index['schema_version'] ?? null) || !is_array($index['source'] ?? null)
             || !is_string($index['source']['ref'] ?? null)
             || 1 !== preg_match('/^[a-f0-9]{64}$/D', (string) ($index['source']['inputs_sha256'] ?? ''))
             || !is_array($index['components'] ?? null) || !is_array($index['documents'] ?? null)) {
