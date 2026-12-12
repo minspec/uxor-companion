@@ -1,6 +1,6 @@
 ---
 name: contributing-theme-sync
-description: Use when updating the shared static documentation theme or website generator across Xormania repositories.
+description: Use when updating the shared static documentation theme or website generator across Minspec repositories.
 ---
 
 # Sync the shared documentation website theme

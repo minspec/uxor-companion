@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 use Symfony\Component\Filesystem\Filesystem;
-use Xormania\Website\Website;
+use Minspec\Website\Website;
 
 $autoload = __DIR__.'/../vendor/autoload.php';
 if (!is_file($autoload)) {

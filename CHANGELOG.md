@@ -1,24 +1,45 @@
 # Changelog
 
-All notable changes to `xormania/uxor-companion` (formerly `xormania/uxor`) are documented in this file.
+All notable changes to `minspec/uxor-companion` (formerly `xormania/uxor`) are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions use [Semantic Versioning](https://semver.org/)'s `X.Y.Z` format as Git tags, without a `v`.
 
 Pre-split history for `xormania/uxor` releases `0.3.0` through `0.3.7` is preserved in the kit repository's
-[0.3.7 changelog](https://github.com/xormania/uxor/blob/0.3.7/CHANGELOG.md). Standalone companion releases
-from `xormania/uxor-companion` (published as `xormania/uxor` through `0.1.3`) use independent versioning
+[0.3.7 changelog](https://github.com/minspec/uxor/blob/0.3.7/CHANGELOG.md). Standalone companion releases
+from `minspec/uxor-companion` (published as `xormania/uxor` through `0.1.3`) use independent versioning
 starting at `0.1.0`.
 
 ## [Unreleased]
 
 ### Changed
 
-- Renamed the Composer/Packagist package from `xormania/uxor` to `xormania/uxor-companion` so the package name
-  matches the `xormania/uxor-companion` GitHub repository and stays distinct from the `xormania/uxor` Symfony UX
-  Toolkit kit repository (the PHP namespace `Xormania\UXor\` and CLI executable `bin/uxor` remain unchanged).
-- Clarified `--no-dev` production behavior (omits development packages and binaries while `config.allow-plugins`
-  and stability settings remain in `composer.json`) and documented why `minimum-stability: beta` is recommended
-  alongside the package-scoped `^1.0@beta` alternative for projects keeping `"minimum-stability": "stable"`.
+- Migrated the GitHub organization, Composer package, PHP namespaces, upstream kit reference, and bundled
+  developer-tooling dependency to `minspec`:
+  - Renamed the Composer/Packagist package from `xormania/uxor` to `minspec/uxor-companion`
+    (`https://github.com/minspec/uxor-companion`, `https://minspec.github.io/uxor-companion/`), keeping the
+    `bin/uxor` executable unchanged.
+  - Renamed PHP namespaces from `Xormania\UXor\` / `Xormania\UXor\Tests\` / `Xormania\UXor\Tools\` to
+    `Minspec\UXor\` / `Minspec\UXor\Tests\` / `Minspec\UXor\Tools\` (and `website/` to
+    `minspec/uxor-companion-website` under `Minspec\Website\`).
+  - Updated the default upstream UXor kit repository from `https://github.com/xormania/uxor` to
+    `https://github.com/minspec/uxor` across `Config`, `ReferenceGenerator`, `.github/workflows/sync-kit.yml`,
+    and documentation.
+  - Updated the bundled developer-tooling dependency from `xormania/php-xor:^0.1` to `minspec/symple:^0.2`
+    (`allow-plugins.minspec/symple`, `extra.symple.auto-setup: false`, `vendor/bin/symple*`, `symple_*` tools,
+    and `mate-symple-*` skills).
+- Clarified `--no-dev` production behavior across documentation and package checks (`composer install --no-dev`
+  omits development packages and binaries from production installs while `config.allow-plugins` and stability
+  settings remain in `composer.json` and can be removed if dropping the package).
+- Documented why `minimum-stability: beta` paired with `prefer-stable: true` is recommended while Symfony AI
+  Mate 1.x is in beta (four `symfony/ai-*` `1.0.0-BETA1` packages across `minspec/uxor-companion` and
+  `minspec/symple`), alongside the explicit 4-package `^1.0@beta` alternative for applications keeping
+  `"minimum-stability": "stable"`.
+
+### Removed
+
+- Dropped pre-`0.3.8` legacy controller diagnostics (`LEGACY_CONTROLLERS` / `legacy_controller_file`), Schema v2
+  reference index fallbacks (`ReferenceBundle` now requires Schema v3), and pre-split `packages/uxor/` link-rewrite
+  compatibility code in `tools/ReferenceGenerator.php`.
 
 ## [0.1.3] - 2026-12-11
 
@@ -131,8 +152,8 @@ starting at `0.1.0`.
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/xormania/uxor-companion/compare/0.1.3...HEAD
-[0.1.3]: https://github.com/xormania/uxor-companion/compare/0.1.2...0.1.3
-[0.1.2]: https://github.com/xormania/uxor-companion/compare/0.1.1...0.1.2
-[0.1.1]: https://github.com/xormania/uxor-companion/compare/0.1.0...0.1.1
-[0.1.0]: https://github.com/xormania/uxor-companion/releases/tag/0.1.0
+[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.1.3...HEAD
+[0.1.3]: https://github.com/minspec/uxor-companion/compare/0.1.2...0.1.3
+[0.1.2]: https://github.com/minspec/uxor-companion/compare/0.1.1...0.1.2
+[0.1.1]: https://github.com/minspec/uxor-companion/compare/0.1.0...0.1.1
+[0.1.0]: https://github.com/minspec/uxor-companion/releases/tag/0.1.0

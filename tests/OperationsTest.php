@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Tests;
+namespace Minspec\UXor\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Mate\Encoding\ResponseEncoder;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
-use Xormania\UXor\Console\Application;
-use Xormania\UXor\Mate\Capabilities;
-use Xormania\UXor\Operations;
-use Xormania\UXor\ProjectDoctor;
-use Xormania\UXor\ProjectInspector;
-use Xormania\UXor\ReferenceBundle;
+use Minspec\UXor\Console\Application;
+use Minspec\UXor\Mate\Capabilities;
+use Minspec\UXor\Operations;
+use Minspec\UXor\ProjectDoctor;
+use Minspec\UXor\ProjectInspector;
+use Minspec\UXor\ReferenceBundle;
 
 final class OperationsTest extends TestCase
 {
@@ -28,10 +28,10 @@ final class OperationsTest extends TestCase
         $text = "# Modal\nAccessible café dialog.\n";
         file_put_contents($this->directory.'/references/docs/modal/README.md', $text);
         file_put_contents($this->directory.'/references/index.json', json_encode([
-            'schema_version' => 2,
+            'schema_version' => 3,
             'source' => [
-                'repository' => 'https://github.com/xormania/uxor',
-                'ref' => '0.3.7',
+                'repository' => 'https://github.com/minspec/uxor',
+                'ref' => '0.4.0',
                 'inputs_sha256' => str_repeat('a', 64),
                 'manifest_sha256' => str_repeat('b', 64),
                 'license' => 'MIT',
@@ -41,6 +41,11 @@ final class OperationsTest extends TestCase
                     'summary' => 'Accessible dialog',
                     'category' => 'overlay',
                     'manifest' => ['name' => 'modal'],
+                    'interaction' => [
+                        'controller_files' => ['assets/controllers/uxor_modal_controller.js'],
+                        'stylesheets' => [],
+                        'php_classes' => [],
+                    ],
                     'documentation' => 'modal/README.md',
                     'source_url' => 'https://example.test/modal',
                 ],
@@ -105,8 +110,8 @@ final class OperationsTest extends TestCase
         self::assertSame(0, $tester->execute(['name' => 'customer-management', '--limit' => 12, '--format' => 'json']));
         $page = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame('uxor-authored', $page['data']['source']['type']);
-        self::assertSame('xormania/uxor-companion', $page['data']['source']['package']);
-        self::assertSame('xormania/uxor-companion', $page['reference']['package']);
+        self::assertSame('minspec/uxor-companion', $page['data']['source']['package']);
+        self::assertSame('minspec/uxor-companion', $page['reference']['package']);
         self::assertArrayNotHasKey('uxor', $page['reference']);
         self::assertSame(hash_file('sha256', $this->directory.'/workflows/customer-management.md'), $page['data']['sha256']);
         self::assertTrue($page['data']['truncated']);
@@ -125,9 +130,11 @@ final class OperationsTest extends TestCase
         self::assertSame('require-dev', $result['data']['packages']['symfony/ux-turbo']['declared_in']);
         self::assertNull($result['data']['packages']['symfony/ux-turbo']['installed_version']);
         self::assertSame('v3.5.1', $result['data']['packages']['symfony/ux-turbo']['locked_version']);
-        self::assertArrayHasKey('xormania/uxor-companion', $result['data']['packages']);
+        self::assertArrayHasKey('minspec/uxor-companion', $result['data']['packages']);
         self::assertArrayNotHasKey('xormania/uxor', $result['data']['packages']);
-        self::assertArrayHasKey('xormania/php-xor', $result['data']['packages']);
+        self::assertArrayNotHasKey('xormania/uxor-companion', $result['data']['packages']);
+        self::assertArrayHasKey('minspec/symple', $result['data']['packages']);
+        self::assertArrayNotHasKey('xormania/php-xor', $result['data']['packages']);
         self::assertSame('unknown', $result['data']['component_evidence']['provenance']);
         mkdir($this->directory.'/app/vendor/composer', 0777, true);
         file_put_contents($this->directory.'/app/vendor/composer/installed.json', json_encode(['packages' => [['name' => 'symfony/ux-turbo', 'version' => 'v3.5.0']]], JSON_THROW_ON_ERROR));
@@ -463,33 +470,33 @@ final class OperationsTest extends TestCase
         self::assertSame('incomplete', $forkWithRef['status']);
         self::assertSame('source_and_ref_mismatch', $forkWithRef['data']['kit_mismatch']['type']);
         self::assertTrue(array_any($forkWithRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://example.test/acme-uxor:0.3.8')));
-        self::assertFalse(array_any($forkWithRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'github.com/xormania/uxor')));
+        self::assertFalse(array_any($forkWithRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'github.com/minspec/uxor')));
 
         // 3. Upstream repo pinned to an older ref via inline kit-source:ref.
         file_put_contents($app.'/composer.json', json_encode([
             'require' => ['php' => '^8.4'],
-            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:0.3.7']],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/minspec/uxor:0.3.7']],
         ], JSON_THROW_ON_ERROR));
         $olderRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
         self::assertSame('incomplete', $olderRef['status']);
         self::assertFalse($olderRef['data']['kit']['source_mismatch']);
         self::assertTrue($olderRef['data']['kit']['ref_mismatch']);
         self::assertSame('ref_mismatch', $olderRef['data']['kit_mismatch']['type']);
-        self::assertTrue(array_any($olderRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/xormania/uxor:0.3.7')));
+        self::assertTrue(array_any($olderRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/minspec/uxor:0.3.7')));
 
         // 4. Upstream repo with slash-containing inline ref (e.g. feature/new-ui): parsed consistently with kit-ref.
         file_put_contents($app.'/composer.json', json_encode([
             'require' => ['php' => '^8.4'],
-            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:feature/new-ui']],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/minspec/uxor:feature/new-ui']],
         ], JSON_THROW_ON_ERROR));
         $slashRef = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
         self::assertSame('incomplete', $slashRef['status']);
-        self::assertSame('https://github.com/xormania/uxor', $slashRef['data']['kit']['repository']);
+        self::assertSame('https://github.com/minspec/uxor', $slashRef['data']['kit']['repository']);
         self::assertSame('feature/new-ui', $slashRef['data']['kit']['ref']);
         self::assertFalse($slashRef['data']['kit']['source_mismatch']);
         self::assertTrue($slashRef['data']['kit']['ref_mismatch']);
         self::assertSame('ref_mismatch', $slashRef['data']['kit_mismatch']['type']);
-        self::assertTrue(array_any($slashRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/xormania/uxor:feature/new-ui')));
+        self::assertTrue(array_any($slashRef['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, '--kit=https://github.com/minspec/uxor:feature/new-ui')));
 
         // 5. Custom fork URL with port and slash-containing inline ref vs. port-only URL without ref.
         file_put_contents($app.'/composer.json', json_encode([
@@ -515,7 +522,7 @@ final class OperationsTest extends TestCase
         // 6. Malformed inline ref (traversal / trailing slash) is rejected and does not emit ux:install.
         file_put_contents($app.'/composer.json', json_encode([
             'require' => ['php' => '^8.4'],
-            'extra' => ['uxor' => ['kit-source' => 'https://github.com/xormania/uxor:../main']],
+            'extra' => ['uxor' => ['kit-source' => 'https://github.com/minspec/uxor:../main']],
         ], JSON_THROW_ON_ERROR));
         $badInline = $realOps->run('plan', ['project_root' => $app, 'recipes' => ['button']]);
         self::assertNull($badInline['data']['kit']['ref']);

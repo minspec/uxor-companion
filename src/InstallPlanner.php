@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 use Composer\Semver\Intervals;
 use Composer\Semver\Semver;
@@ -48,7 +48,8 @@ final class InstallPlanner
         [$parsedRepo, $inlineRef] = self::parseKitSource($configuredSourceRaw);
         $effectiveRepository = rtrim($parsedRepo, '/');
         $explicitRef = $configuredRefOption ?? $inlineRef;
-        $sourceMismatch = $effectiveRepository !== $bundledRepository;
+        $sourceMismatch = $effectiveRepository !== $bundledRepository
+            && $effectiveRepository !== rtrim(Config::DEFAULT_KIT_SOURCE, '/');
         $refMismatch = null !== $explicitRef && $explicitRef !== $bundledRef;
         $effectiveRef = $sourceMismatch ? $explicitRef : ($explicitRef ?? $bundledRef);
 

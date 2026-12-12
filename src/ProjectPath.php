@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 /** Project-relative path validation without following symlinks. */
 final class ProjectPath

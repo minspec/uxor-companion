@@ -1,6 +1,6 @@
 ---
 name: contributing-sync-kit
-description: Use when updating bundled UXor references in resources/uxor/ from a published xormania/uxor kit release.
+description: Use when updating bundled UXor references in resources/uxor/ from a published minspec/uxor kit release.
 ---
 
 # Sync bundled UXor kit references
@@ -9,7 +9,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and [CONTRIBUTING.md](../../../CONTRIBUTI
 
 ## Procedure
 
-1. Source only from a published `xormania/uxor` release tag (`X.Y.Z`), never an untagged branch.
+1. Source only from a published `minspec/uxor` release tag (`X.Y.Z`), never an untagged branch.
 2. Export or check out the tagged kit commit cleanly and run:
    `php tools/generate-reference.php --source=<kit-dir> --ref=<X.Y.Z>`.
 3. Verify the generated bundle matches with `php tools/generate-reference.php --source=<kit-dir> --ref=<X.Y.Z> --check`

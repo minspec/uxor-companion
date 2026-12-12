@@ -1,6 +1,6 @@
 ---
 name: uxor-setup
-description: Use to prepare a Symfony application for UXor end to end: verify and apply Symfony prerequisites, initialize Mate and php-xor tooling, install the UXor theme and requested recipes, and verify static wiring.
+description: Use to prepare a Symfony application for UXor end to end: verify and apply Symfony prerequisites, initialize Mate and symple tooling, install the UXor theme and requested recipes, and verify static wiring.
 ---
 
 # Set up UXor in a Symfony application
@@ -23,12 +23,12 @@ and customized components.
      `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`,
      and `symfonycasts/tailwind-bundle` (run `php bin/console tailwind:init` keeping Tailwind v4 when Tailwind is
      not yet initialized).
-   - Keep `xormania/uxor-companion`, `xormania/php-xor`, and `symfony/ux-toolkit` strictly in `require-dev`.
-4. **Initialize Mate and bundled `php-xor` tooling when needed:**
+   - Keep `minspec/uxor-companion`, `minspec/symple`, and `symfony/ux-toolkit` strictly in `require-dev`.
+4. **Initialize Mate and bundled `symple` tooling when needed:**
    - Ensure Mate discovery is active (`vendor/bin/mate init` / `vendor/bin/mate discover --composer` if
      `mate/extensions.php` is absent).
-   - When `xormania/php-xor` is installed (the default with `xormania/uxor-companion`; `auto-setup: false` keeps install
-     read-only), inspect readiness with `php_xor_environment` and follow `mate-php-xor-setup` (`php_xor_setup`,
+   - When `minspec/symple` is installed (the default with `minspec/uxor-companion`; `auto-setup: false` keeps install
+     read-only), inspect readiness with `symple_environment` and follow `mate-symple-setup` (`symple_setup`,
      applying with `--apply` only for authorized writes) to enable Mago static analysis, Serena, headless browser
      diagnostics, and Symfony Profiler defaults.
 5. **Plan and install `theme` (plus initial recipes):**
@@ -50,5 +50,5 @@ and customized components.
 ## References
 
 - `uxor://reference/FOR-AGENTS.md`, `uxor://reference/INSTALL.md`, `uxor://reference/<recipe>/README.md`
-- `mate-php-xor-setup` (for Mago, Serena, headless browser diagnostics, and Symfony Profiler setup)
+- `mate-symple-setup` (for Mago, Serena, headless browser diagnostics, and Symfony Profiler setup)
 - Report the selected application/runtime, changes made, checks actually run, and any unresolved steps.

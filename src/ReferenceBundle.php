@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 /** Reads only the versioned files declared by the shipped reference index. */
 final class ReferenceBundle
@@ -178,7 +178,7 @@ final class ReferenceBundle
             'name' => $name,
             'source' => [
                 'type' => 'uxor-authored',
-                'package' => 'xormania/uxor-companion',
+                'package' => 'minspec/uxor-companion',
                 'path' => 'resources/workflows/'.$path,
             ],
         ] + $this->readDocument($this->workflowDirectory, $path, $offset, $limit);
@@ -235,14 +235,14 @@ final class ReferenceBundle
         }
         $path = $this->directory.'/index.json';
         if (!is_file($path) || !is_readable($path)) {
-            throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall xormania/uxor-companion.');
+            throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall minspec/uxor-companion.');
         }
         try {
             $index = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
         } catch (\JsonException $e) {
             throw new \RuntimeException('The UXor reference index is invalid.', 0, $e);
         }
-        if (!is_array($index) || !in_array($index['schema_version'] ?? null, [2, 3], true) || !is_array($index['source'] ?? null)
+        if (!is_array($index) || 3 !== ($index['schema_version'] ?? null) || !is_array($index['source'] ?? null)
             || !is_string($index['source']['ref'] ?? null)
             || 1 !== preg_match('/^[a-f0-9]{64}$/D', (string) ($index['source']['inputs_sha256'] ?? ''))
             || !is_array($index['components'] ?? null) || !is_array($index['documents'] ?? null)) {

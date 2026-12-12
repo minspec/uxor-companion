@@ -1,6 +1,6 @@
 # Customer workflow harness (`dev/`)
 
-`dev/app/` is an independent Symfony application that consumes `xormania/uxor-companion` from the repository root,
+`dev/app/` is an independent Symfony application that consumes `minspec/uxor-companion` from the repository root,
 installs the pinned UXor kit recipes from `resources/uxor/index.json`, and verifies static wiring, Playwright
 E2E behavior under strict CSP, and `--no-dev` production rendering.
 

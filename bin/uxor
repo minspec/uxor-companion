@@ -15,4 +15,4 @@ if (null === $autoload || !is_file($autoload)) {
 }
 require $autoload;
 
-exit((new Xormania\UXor\Console\Application())->run());
+exit((new Minspec\UXor\Console\Application())->run());

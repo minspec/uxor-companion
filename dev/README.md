@@ -1,6 +1,6 @@
 # Customer workflow harness
 
-`dev/` is a repository-only verification harness for `xormania/uxor-companion`, exercised through an
+`dev/` is a repository-only verification harness for `minspec/uxor-companion`, exercised through an
 independent Symfony consumer in `dev/app/`. It is excluded from exported Composer archives (`.gitattributes`) and
 enforced by `tools/check-package.py`.
 
@@ -8,12 +8,12 @@ enforced by `tools/check-package.py`.
 
 | Path | Purpose |
 |---|---|
-| `dev/app/` | Independent Symfony application installing `xormania/uxor-companion` from `../..` in `require-dev` as `dev-main`. |
+| `dev/app/` | Independent Symfony application installing `minspec/uxor-companion` from `../..` in `require-dev` as `dev-main`. |
 | `dev/workflow-recipes.json` | UXor recipes installed into `dev/app/` (`theme`, `data-table`, `modal`, `toast`, `form-theme`). |
-| `dev/install-uxor.py` | Exports the pinned `xormania/uxor` kit ref from `resources/uxor/index.json` (or `--kit-source` / `UXOR_KIT_SOURCE`), installs recipes through Symfony UX Toolkit without `--force`, builds assets, and writes `dev/app/var/workflow-uxor.json`. |
+| `dev/install-uxor.py` | Exports the pinned `minspec/uxor` kit ref from `resources/uxor/index.json` (or `--kit-source` / `UXOR_KIT_SOURCE`), installs recipes through Symfony UX Toolkit without `--force`, builds assets, and writes `dev/app/var/workflow-uxor.json`. |
 | `dev/e2e/customer-workflow.spec.mjs` | Playwright browser suite verifying strict CSP (`'strict-dynamic'`), Turbo Frame/Stream search, sort, pagination, Back/Forward history, HTTP 422 modal validation, focus restoration, and non-JS form fallback. |
 | `dev/check-workflow.sh` | Runs the complete end-to-end check: Composer install, recipe install, `vendor/bin/uxor inspect` and `doctor` static wiring checks, Playwright suite, `composer install --no-dev`, and production runtime verification. |
-| `dev/check-workflow-runtime.php` | Boots `App\Kernel('prod', false)` after `composer install --no-dev` and proves `/customers` renders with neither `xormania/uxor-companion` nor `symfony/ux-toolkit` installed. |
+| `dev/check-workflow-runtime.php` | Boots `App\Kernel('prod', false)` after `composer install --no-dev` and proves `/customers` renders with neither `minspec/uxor-companion`, `minspec/symple`, nor `symfony/ux-toolkit` installed. |
 
 ## Running locally
 
@@ -25,7 +25,7 @@ Node.js (CI uses Node 26).
 bash dev/check-workflow.sh
 ```
 
-To test against a local checkout of `xormania/uxor` without cloning from GitHub, set `UXOR_KIT_SOURCE`:
+To test against a local checkout of `minspec/uxor` without cloning from GitHub, set `UXOR_KIT_SOURCE`:
 
 ```sh
 UXOR_KIT_SOURCE=/path/to/uxor bash dev/check-workflow.sh

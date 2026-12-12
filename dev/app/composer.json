@@ -1,5 +1,5 @@
 {
-    "name": "xormania/uxor-development-app",
+    "name": "minspec/uxor-development-app",
     "description": "Independent Symfony consumer used to verify UXor's companion package and customer workflow",
     "type": "project",
     "license": "MIT",
@@ -30,7 +30,7 @@
         "twig/html-extra": "^3.29"
     },
     "require-dev": {
-        "xormania/uxor-companion": "dev-main"
+        "minspec/uxor-companion": "dev-main"
     },
     "repositories": [
         {
@@ -40,7 +40,7 @@
                 "symlink": true,
                 "reference": "none",
                 "versions": {
-                    "xormania/uxor-companion": "dev-main"
+                    "minspec/uxor-companion": "dev-main"
                 }
             }
         }
@@ -52,9 +52,9 @@
     },
     "config": {
         "allow-plugins": {
+            "minspec/symple": true,
             "symfony/ai-mate-composer-plugin": true,
-            "symfony/runtime": true,
-            "xormania/php-xor": true
+            "symfony/runtime": true
         },
         "preferred-install": "dist",
         "sort-packages": true,

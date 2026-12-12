@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Console;
+namespace Minspec\UXor\Console;
 
 use Symfony\Component\Console\Application as BaseApplication;
 use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Xormania\UXor\Operations;
+use Minspec\UXor\Operations;
 
 final class Application extends BaseApplication
 {

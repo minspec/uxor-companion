@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 final class ProjectInspector
 {
@@ -17,8 +17,8 @@ final class ProjectInspector
         'symfony/asset-mapper',
         'symfony/ai-mate',
         'symfony/ai-symfony-mate-extension',
-        'xormania/uxor-companion',
-        'xormania/php-xor',
+        'minspec/uxor-companion',
+        'minspec/symple',
     ];
 
     public function inspect(string $directory): array

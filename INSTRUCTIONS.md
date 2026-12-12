@@ -3,24 +3,24 @@
 Follow the consuming Symfony application's instructions, authorized task and configured runtime.
 Its copied components, configuration and business code belong to that application.
 
-This starter bundles both UXor's offline recipe catalog/planner/doctor (`uxor_*`) and `xormania/php-xor`
-(`php_xor_*`, Mago, Serena, headless browser diagnostics, and Symfony profiler/Monolog Mate extensions, unless the
+This starter bundles both UXor's offline recipe catalog/planner/doctor (`uxor_*`) and `minspec/symple`
+(`symple_*`, Mago, Serena, headless browser diagnostics, and Symfony profiler/Monolog Mate extensions, unless the
 application opted out via Composer `replace`). Drive the full workflow end to end with the bundled skills:
 
 - `mate-uxor-setup` — verify/apply Symfony prerequisites (`allow-contrib`, Twig/AssetMapper/Stimulus/Tailwind),
-  initialize Mate and `php-xor` tooling as needed, and install `theme`.
+  initialize Mate and `symple` tooling as needed, and install `theme`.
 - `mate-uxor-build` — discover blocks/recipes (`uxor_catalog`, `uxor_workflow`), plan transitive installs
   (`uxor_plan`), inspect parsed props/slots (`uxor_component`, `uxor://reference/<recipe>/README.md`), run
   `ux:install`, and wire CSS/importmap/Twig/controllers.
 - `mate-uxor-verify` — run `uxor_doctor` (`allInstalled: true`), verify static PHP/Symfony wiring with Mago
-  (`php-xor`), and verify live rendering, interactions, and Symfony Profiler profiles in a headless browser.
+  (`symple`), and verify live rendering, interactions, and Symfony Profiler profiles in a headless browser.
 
 Inspect installed and customized application copies before editing; reference digests identify supplied
 guidance, not application source provenance.
 
 ## Discover UXor references, plan safely, and check wiring
 
-- Run UXor, Composer, Symfony Console, `php-xor`, and Mate in the application's actual PHP environment.
+- Run UXor, Composer, Symfony Console, `symple`, and Mate in the application's actual PHP environment.
 - Select `--project-root` explicitly across applications or worktrees.
 - Search `uxor_catalog` first (filter by `type=block`, `interactive`, or `capability`); `uxor://catalog` is only the
   initial page. Use `uxor_plan` to compute exact transitive `ux:install`, Composer, importmap, relative CSS `@import`
@@ -32,13 +32,13 @@ guidance, not application source provenance.
   runtime dependencies and documented (or `extra.uxor`-configured) template/controller/shared-module/CSS/PHP wiring.
   Static checks never prove runtime behavior.
 - Toolkit's `bin/console ux:install` remains the component installation path. Keep runtime UI dependencies
-  in `require` and keep `xormania/uxor-companion` (plus `symfony/ux-toolkit` and `xormania/php-xor`) in `require-dev`.
+  in `require` and keep `minspec/uxor-companion` (plus `symfony/ux-toolkit` and `minspec/symple`) in `require-dev`.
 
-## Bundled php-xor tooling
+## Bundled symple tooling
 
-When `xormania/php-xor` is active in the application, use its Mate tools (`php_xor_*`), skills
-(`mate-php-xor-setup`, `mate-php-xor-build`, `mate-php-xor-verify`), `vendor/bin/php-xor-mago`,
-`vendor/bin/php-xor-browser`, and `symfony-profiler://profile/<token>` resources to close the loop with
+When `minspec/symple` is active in the application, use its Mate tools (`symple_*`), skills
+(`mate-symple-setup`, `mate-symple-build`, `mate-symple-verify`), `vendor/bin/symple-mago`,
+`vendor/bin/symple-browser`, and `symfony-profiler://profile/<token>` resources to close the loop with
 static analysis, headless browser diagnostics, and Symfony Profiler inspection (respecting its explicit
 `--apply` and `--trust-project-code` boundaries).
 
@@ -49,4 +49,4 @@ static analysis, headless browser diagnostics, and Symfony Profiler inspection (
   `uxor://reference/docs/APPLICATION-TESTING.md`
 - End-to-end composition workflows: `uxor://workflows` (`crud-resource-screens`, `app-shell-dashboard`,
   `auth-and-verification`, `settings-and-team`, `rich-forms`, `customer-management`)
-- Full CLI and `extra.uxor` reference: `vendor/xormania/uxor-companion/OPERATIONS.md`
+- Full CLI and `extra.uxor` reference: `vendor/minspec/uxor-companion/OPERATIONS.md`

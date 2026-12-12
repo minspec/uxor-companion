@@ -1,6 +1,6 @@
 ---
 name: contributing-release
-description: Use when preparing a xormania/uxor-companion release or checking what merging a release PR triggers.
+description: Use when preparing a minspec/uxor-companion release in minspec/uxor-companion or checking what merging a release PR triggers.
 ---
 
 # Prepare a release
@@ -10,7 +10,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and [CONTRIBUTING.md](../../../CONTRIBUTI
 ## Procedure
 
 1. Confirm the release version (`X.Y.Z`) and timing with the maintainer — never invent a version number.
-2. Confirm `resources/uxor/` is synced to the target published `xormania/uxor` kit release (`contributing-sync-kit`).
+2. Confirm `resources/uxor/` is synced to the target published `minspec/uxor` kit release (`contributing-sync-kit`).
 3. Move `CHANGELOG.md` entries under `## [Unreleased]` into `## [X.Y.Z]` and update compare links.
 4. Run `composer run docs:generate`, `composer run docs:check`, `composer test`, website build/tests,
    `python3 tools/check-package.py --consumer --target-version X.Y.Z`, and

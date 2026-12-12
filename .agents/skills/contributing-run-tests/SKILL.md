@@ -1,6 +1,6 @@
 ---
 name: contributing-run-tests
-description: Use before running tests or verification checks locally in xormania/uxor-companion.
+description: Use before running tests or verification checks locally in minspec/uxor-companion.
 ---
 
 # Run the checks a change needs

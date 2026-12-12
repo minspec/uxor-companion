@@ -1,4 +1,4 @@
-# Contributing to `xormania/uxor-companion`
+# Contributing to `minspec/uxor-companion`
 
 Use feature branches (`type/short-topic`) and pull requests against `main`. Commit and pull request titles
 follow `type(scope): verb and outcome` with an optional scope and at most 72 characters.
@@ -7,10 +7,10 @@ follow `type(scope): verb and outcome` with an optional scope and at most 72 cha
 
 | Path | Responsibility | Shipped in archive |
 | --- | --- | --- |
-| `src/` | Package implementation (`Xormania\UXor\`), CLI (`src/Console/`), and Mate tools (`src/Mate/`) | Yes |
+| `src/` | Package implementation (`Minspec\UXor\`), CLI (`src/Console/`), and Mate tools (`src/Mate/`) | Yes |
 | `bin/uxor` | Companion CLI executable | Yes |
 | `config/services.php` | Symfony AI Mate container wiring | Yes |
-| `resources/uxor/` | Generated offline catalog, manifests, and kit docs from `xormania/uxor` | Yes |
+| `resources/uxor/` | Generated offline catalog, manifests, and kit docs from `minspec/uxor` | Yes |
 | `resources/workflows/` | Package-authored composition workflows (`customer-management.md`) | Yes |
 | `skills/` | Symfony AI Mate skills (`uxor-setup`, `uxor-build`, `uxor-verify`) | Yes |
 | `README.md`, `OPERATIONS.md`, `INSTRUCTIONS.md`, `LICENSE`, `NOTICE`, `composer.json` | Shipped package documentation, metadata, and legal attribution | Yes |
@@ -51,7 +51,7 @@ bash dev/check-workflow.sh
 
 ## Syncing bundled kit references and generated guides
 
-Regenerate `resources/uxor/` from a tagged checkout of `https://github.com/xormania/uxor`:
+Regenerate `resources/uxor/` from a tagged checkout of `https://github.com/minspec/uxor`:
 
 ```sh
 php tools/generate-reference.php --source=/path/to/uxor --ref=0.3.7
@@ -81,7 +81,9 @@ denylist independent of `.gitattributes`:
   declares valid `autoload.psr-4`, `bin`, and `extra.ai-mate` entries.
 - With `--consumer`, installs the exported dist tarball via Composer into a throwaway consumer project,
   exercises every `vendor/bin/uxor` command and Mate discovery/validation/tool call, and confirms
-  `composer install --no-dev` omits the companion and bundled `xormania/php-xor` packages from `vendor/`.
+  `composer install --no-dev` omits the companion and bundled `minspec/symple` packages and binaries from
+  production installs (while `config.allow-plugins` and stability settings remain in `composer.json` and can
+  be removed if dropping the package).
 
 ## Commit and pull request attribution
 

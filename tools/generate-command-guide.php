@@ -5,8 +5,8 @@ declare(strict_types=1);
 
 use Symfony\Component\Console\Application as SymfonyApplication;
 use Symfony\Component\Console\Input\InputDefinition;
-use Xormania\UXor\Console\Application;
-use Xormania\UXor\Tools\PackageInstallGuide;
+use Minspec\UXor\Console\Application;
+use Minspec\UXor\Tools\PackageInstallGuide;
 
 $arguments = array_slice($argv, 1);
 $usage = <<<'HELP'

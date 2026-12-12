@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed path-aware CI lane classifier for xormania/uxor-companion.
+"""Fail-closed path-aware CI lane classifier for minspec/uxor-companion.
 
 Always selects `lint` and `test`. Selects `archive_consumer=false` only for
 `pull_request` events whose diff against a verified ancestor base commit is

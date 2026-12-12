@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exported Composer archive of xormania/uxor-companion and optional real consumer installation.
+"""Verify the exported Composer archive of minspec/uxor-companion and optional real consumer installation.
 
 The archive is `git archive HEAD` (or `--revision`), checked against an explicit allowlist and
 denylist kept independent of `.gitattributes` so this script is the oracle for what the export
@@ -25,8 +25,8 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_NAME = "xormania/uxor-companion"
-UPSTREAM = "https://github.com/xormania/uxor-companion.git"
+PACKAGE_NAME = "minspec/uxor-companion"
+UPSTREAM = "https://github.com/minspec/uxor-companion.git"
 RELEASE_NUMBER = r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}"
 COMMIT_SHA = r"(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})"
 
@@ -380,8 +380,8 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
                 },
                 "config": {
                     "allow-plugins": {
+                        "minspec/symple": True,
                         "symfony/ai-mate-composer-plugin": True,
-                        "xormania/php-xor": True,
                     },
                 },
             },
@@ -437,10 +437,10 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     ):
         raise RuntimeError("vendor/bin/uxor inspect did not report the consumer project accurately")
 
-    if not (consumer / "vendor/xormania/php-xor").is_dir():
-        raise RuntimeError(f"{PACKAGE_NAME} did not bring in bundled xormania/php-xor dev tooling")
+    if not (consumer / "vendor/minspec/symple").is_dir():
+        raise RuntimeError(f"{PACKAGE_NAME} did not bring in bundled minspec/symple dev tooling")
     if (consumer / "mago.toml").exists():
-        raise RuntimeError("xormania/php-xor mutated consumer files on composer install despite auto-setup: false")
+        raise RuntimeError("minspec/symple mutated consumer files on composer install despite auto-setup: false")
 
     doctor_run = execute([*uxor, "doctor", "--project-root=.", "--component=modal", "--format=json"], consumer, capture=True, allowed=(2,))
     doctor = json.loads(doctor_run.stdout)
@@ -532,12 +532,12 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     if mate_ref is None or mate_ref.get("status") != "completed" or not mate_ref.get("data", {}).get("content"):
         raise RuntimeError("Mate resources:read uxor://reference/FOR-AGENTS.md failed")
 
-    # Verify --no-dev install omits the dev-only companion and bundled php-xor packages from vendor/.
+    # Verify --no-dev install omits the dev-only companion and bundled symple packages from vendor/.
     execute([*composer_command(), "install", "--no-dev", "--no-interaction", "--no-progress"], consumer)
     if installed.exists():
         raise RuntimeError(f"{PACKAGE_NAME} remained installed after composer install --no-dev")
-    if (consumer / "vendor/xormania/php-xor").exists():
-        raise RuntimeError("xormania/php-xor remained installed after composer install --no-dev")
+    if (consumer / "vendor/minspec/symple").exists():
+        raise RuntimeError("minspec/symple remained installed after composer install --no-dev")
 
     print(
         f"Consumer verified: {PACKAGE_NAME} ({version}) installed cleanly from dist tarball; "

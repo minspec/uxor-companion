@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Console;
+namespace Minspec\UXor\Console;
 
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use Xormania\UXor\Operations;
+use Minspec\UXor\Operations;
 
 final class OperationCommand extends Command
 {
