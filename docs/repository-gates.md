@@ -1,8 +1,8 @@
 # Repository release gates
 
 The active `main` ruleset
-[28813281](https://github.com/xormania/uxor-companion/rules/28813281) protects
-the default branch of `xormania/uxor-companion`.
+[28813281](https://github.com/minspec/uxor-companion/rules/28813281) protects
+the default branch of `minspec/uxor-companion`.
 
 The stable status contexts required on `main` are:
 
@@ -25,7 +25,7 @@ An administrator can configure ruleset `28813281` in the GitHub UI or inspect it
 REST API:
 
 ```sh
-gh api repos/xormania/uxor-companion/rulesets/28813281
+gh api repos/minspec/uxor-companion/rulesets/28813281
 ```
 
 Official references:

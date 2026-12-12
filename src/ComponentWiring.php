@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 /** Static checks for the documented (or configured) installation layout, never a runtime health verdict. */
 final class ComponentWiring

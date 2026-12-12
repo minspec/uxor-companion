@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 /**
  * Per-application UXor companion configuration loaded from composer.json extra.uxor.
@@ -10,7 +10,7 @@ namespace Xormania\UXor;
  */
 final readonly class Config
 {
-    public const DEFAULT_KIT_SOURCE = 'https://github.com/xormania/uxor';
+    public const DEFAULT_KIT_SOURCE = 'https://github.com/minspec/uxor';
     public const DEFAULT_COMPONENT_PATHS = [
         'templates/components',
         'templates/uxor',

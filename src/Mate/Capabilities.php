@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Mate;
+namespace Minspec\UXor\Mate;
 
 use Symfony\AI\Mate\Attribute\MateResource;
 use Symfony\AI\Mate\Attribute\MateResourceTemplate;
 use Symfony\AI\Mate\Attribute\MateTool;
 use Symfony\AI\Mate\Encoding\ResponseEncoder;
-use Xormania\UXor\Operations;
+use Minspec\UXor\Operations;
 
 final class Capabilities
 {

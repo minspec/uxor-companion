@@ -3,11 +3,11 @@
 
 declare(strict_types=1);
 
-// Generates the package's bundled references (resources/uxor/) from a local checkout of xormania/uxor.
+// Generates the package's bundled references (resources/uxor/) from a local checkout of minspec/uxor.
 // --check regenerates into a temporary directory and compares it with the bundle byte for byte: it lists the stale
 // files and fails, and never changes the bundle.
 
-use Xormania\UXor\Tools\ReferenceGenerator;
+use Minspec\UXor\Tools\ReferenceGenerator;
 
 $autoload = dirname(__DIR__).'/vendor/autoload.php';
 if (!is_file($autoload)) {

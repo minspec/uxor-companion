@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Tests;
+namespace Minspec\UXor\Tests;
 
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Console\Tester\CommandTester;
-use Xormania\UXor\Console\Application;
-use Xormania\UXor\Mate\Capabilities;
-use Xormania\UXor\Operations;
-use Xormania\UXor\ReferenceBundle;
-use Xormania\UXor\Tools\PackageInstallGuide;
-use Xormania\UXor\Tools\ReferenceGenerator;
+use Minspec\UXor\Console\Application;
+use Minspec\UXor\Mate\Capabilities;
+use Minspec\UXor\Operations;
+use Minspec\UXor\ReferenceBundle;
+use Minspec\UXor\Tools\PackageInstallGuide;
+use Minspec\UXor\Tools\ReferenceGenerator;
 
 require_once dirname(__DIR__).'/tools/ReferenceGenerator.php';
 require_once dirname(__DIR__).'/tools/PackageInstallGuide.php';
@@ -30,14 +30,14 @@ final class ReferenceBundleTest extends TestCase
         $this->output = $this->directory.'/bundle';
         $files = [
             'manifest.json' => json_encode(['name' => 'UXor fixture', 'homepage' => ReferenceGenerator::REPOSITORY, 'license' => 'MIT'], JSON_THROW_ON_ERROR),
-            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[LegacyBundle](packages/uxor/resources/uxor/docs/docs/GUIDE.md)\n[LegacyExtra](packages/uxor/resources/uxor/docs/docs/EXTRA.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<p align=\"center\">\n  <img src=\"icon.svg\" width=\"72\" alt=\"UXor\">\n  <a href=\"tools/example.php#example\">Source HTML</a>\n  <a href=\"INSTALL.md\">Bundled HTML</a>\n  <a href=\"https://example.com/\">External HTML</a>\n  <a href=\"#fixture\">Fragment HTML</a>\n</p>\nInline code `<a href=\"missing.html\">` and `<img src=\"missing.png\">` stay untouched.\n\n```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```\n<https://raw.githubusercontent.com/xormania/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/xormania/uxor/blob/1.0.0/CHANGELOG.md)\n",
+            'README.md' => "# Fixture\n\n[Local](button/README.md)\n[LegacyBundle](packages/uxor/resources/uxor/docs/docs/GUIDE.md)\n[LegacyExtra](packages/uxor/resources/uxor/docs/docs/EXTRA.md)\n[Source](tools/example.php#example)\n![Logo](icon.svg)\n<p align=\"center\">\n  <img src=\"icon.svg\" width=\"72\" alt=\"UXor\">\n  <a href=\"tools/example.php#example\">Source HTML</a>\n  <a href=\"INSTALL.md\">Bundled HTML</a>\n  <a href=\"https://example.com/\">External HTML</a>\n  <a href=\"#fixture\">Fragment HTML</a>\n</p>\nInline code `<a href=\"missing.html\">` and `<img src=\"missing.png\">` stay untouched.\n\n```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```\n<https://raw.githubusercontent.com/minspec/uxor/main/FOR-AGENTS.md>\n[Release](https://github.com/minspec/uxor/blob/1.0.0/CHANGELOG.md)\n",
             'FOR-AGENTS.md' => "# Agents\n\n[Usage](docs/GUIDE.md)\n[Tools](tools)\n",
             'INSTALL.md' => "# Install\n",
             'docs/GUIDE.md' => "# Guide\n\n[Component](../button/README.md)\n",
             'docs/EXTRA.md' => "# Extra\n",
             'docs/RECIPES.md' => "# Recipes\n\n## Basic components\n\n| Install | Description |\n|---|---|\n| [`button`](../button/README.md) | A useful button. |\n",
             'docs/PROJECT-AGENTS-SNIPPET.md' => "# Project guidance\n",
-            'docs/APPLICATION-TESTING.md' => "# Application tests\n\n[Patterns](https://github.com/xormania/uxor/blob/main/docs/TESTING.md)\n",
+            'docs/APPLICATION-TESTING.md' => "# Application tests\n\n[Patterns](https://github.com/minspec/uxor/blob/main/docs/TESTING.md)\n",
             'LICENSE' => "MIT fixture license\n",
             'NOTICE' => "Fixture notice\n",
             'button/manifest.json' => '{"name":"Button","type":"component","dependencies":{"composer":["symfony/ux-twig-component:^3.5"]}}',
@@ -119,8 +119,8 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString('[LegacyBundle](docs/GUIDE.md)', $files['docs/README.md']);
         self::assertStringContainsString('[LegacyExtra]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/docs/EXTRA.md)', $files['docs/README.md']);
         self::assertStringContainsString('[Source]('.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/tools/example.php#example)', $files['docs/README.md']);
-        self::assertStringContainsString('![Logo](https://raw.githubusercontent.com/xormania/uxor/1.4.0/icon.svg)', $files['docs/README.md']);
-        self::assertStringContainsString('<img src="https://raw.githubusercontent.com/xormania/uxor/1.4.0/icon.svg" width="72" alt="UXor">', $files['docs/README.md']);
+        self::assertStringContainsString('![Logo](https://raw.githubusercontent.com/minspec/uxor/1.4.0/icon.svg)', $files['docs/README.md']);
+        self::assertStringContainsString('<img src="https://raw.githubusercontent.com/minspec/uxor/1.4.0/icon.svg" width="72" alt="UXor">', $files['docs/README.md']);
         self::assertStringContainsString('<a href="'.ReferenceGenerator::REPOSITORY.'/blob/1.4.0/tools/example.php#example">Source HTML</a>', $files['docs/README.md']);
         self::assertStringContainsString('<a href="INSTALL.md">Bundled HTML</a>', $files['docs/README.md']);
         self::assertStringContainsString('<a href="https://example.com/">External HTML</a>', $files['docs/README.md']);
@@ -128,15 +128,15 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString('Inline code `<a href="missing.html">` and `<img src="missing.png">` stay untouched.', $files['docs/README.md']);
         self::assertStringContainsString("```html\n<a href=\"missing.html\">Example</a>\n<img src=\"missing.png\" alt=\"Example\">\n```", $files['docs/README.md']);
         self::assertStringContainsString('[Tools]('.ReferenceGenerator::REPOSITORY.'/tree/1.4.0/tools)', $files['docs/FOR-AGENTS.md']);
-        self::assertStringContainsString('<https://raw.githubusercontent.com/xormania/uxor/1.4.0/FOR-AGENTS.md>', $files['docs/README.md']);
+        self::assertStringContainsString('<https://raw.githubusercontent.com/minspec/uxor/1.4.0/FOR-AGENTS.md>', $files['docs/README.md']);
         // A link to a fixed tag is kept as written.
-        self::assertStringContainsString('[Release](https://github.com/xormania/uxor/blob/1.0.0/CHANGELOG.md)', $files['docs/README.md']);
+        self::assertStringContainsString('[Release](https://github.com/minspec/uxor/blob/1.0.0/CHANGELOG.md)', $files['docs/README.md']);
 
         // An explicit ref pins links that follow a moving branch without changing inputs_sha256.
         $tagged = $generator->build($this->source, '2.0.0');
-        self::assertStringContainsString('<https://raw.githubusercontent.com/xormania/uxor/2.0.0/FOR-AGENTS.md>', $tagged['docs/README.md']);
+        self::assertStringContainsString('<https://raw.githubusercontent.com/minspec/uxor/2.0.0/FOR-AGENTS.md>', $tagged['docs/README.md']);
         self::assertStringContainsString('/blob/2.0.0/tools/example.php#example', $tagged['docs/README.md']);
-        self::assertStringContainsString('<img src="https://raw.githubusercontent.com/xormania/uxor/2.0.0/icon.svg" width="72" alt="UXor">', $tagged['docs/README.md']);
+        self::assertStringContainsString('<img src="https://raw.githubusercontent.com/minspec/uxor/2.0.0/icon.svg" width="72" alt="UXor">', $tagged['docs/README.md']);
         self::assertStringContainsString('<a href="'.ReferenceGenerator::REPOSITORY.'/blob/2.0.0/tools/example.php#example">Source HTML</a>', $tagged['docs/README.md']);
         self::assertSame($index['source']['inputs_sha256'], json_decode($tagged['index.json'], true)['source']['inputs_sha256']);
     }
@@ -208,7 +208,7 @@ final class ReferenceBundleTest extends TestCase
     {
         $template = "# Companion\n\n<!-- package-install:start -->\n<!-- package-install:end -->\n";
         $package = [
-            'name' => 'xormania/uxor-companion',
+            'name' => 'minspec/uxor-companion',
             'type' => 'library',
             'minimum-stability' => 'beta',
             'prefer-stable' => true,
@@ -228,11 +228,11 @@ final class ReferenceBundleTest extends TestCase
 
         $rendered = PackageInstallGuide::render($template, $package, $lock, '1.4.0');
         self::assertSame(1, substr_count($rendered, 'composer require --dev'));
-        self::assertStringContainsString("composer require --dev 'xormania/uxor-companion:^1.4.0'\n", $rendered);
+        self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'\n", $rendered);
         self::assertStringContainsString("composer config minimum-stability 'beta'", $rendered);
         self::assertStringContainsString('composer config prefer-stable true', $rendered);
         self::assertStringContainsString("composer config 'allow-plugins.vendor/example-plugin' true", $rendered);
-        self::assertStringNotContainsString('allow-plugins.xormania/uxor-companion', $rendered);
+        self::assertStringNotContainsString('allow-plugins.minspec/uxor-companion', $rendered);
         self::assertStringNotContainsString('allow-plugins.vendor/dev-plugin', $rendered);
         self::assertStringNotContainsString('vendor/experimental:', $rendered);
         self::assertStringNotContainsString('vendor/stable:', $rendered);
@@ -281,7 +281,7 @@ final class ReferenceBundleTest extends TestCase
         $after = (string) file_get_contents($readmePath);
         self::assertStringContainsString("composer require --dev 'example/renamed:^", $after);
         self::assertStringContainsString('>=8.5', $after);
-        self::assertStringNotContainsString('xormania/uxor-companion:^', $after);
+        self::assertStringNotContainsString('minspec/uxor-companion:^', $after);
         self::assertSame(0, $this->runProcess([PHP_BINARY, $script, '--check'])[0]);
     }
 
@@ -425,17 +425,17 @@ final class ReferenceBundleTest extends TestCase
         // Repository-only live-site endpoints inside bundle:omit markers are stripped and HEAD links pin to the release ref.
         file_put_contents(
             $this->source.'/README.md',
-            "# Fixture\n\n[Contrib](https://github.com/xormania/uxor/blob/HEAD/CONTRIBUTING.md)\n\n"
-            ."<!-- bundle:omit:start -->\nLatest: [llms](https://xormania.github.io/uxor/llms.txt) · [recipes](https://xormania.github.io/uxor/recipes.json)\n<!-- bundle:omit:end -->\n",
+            "# Fixture\n\n[Contrib](https://github.com/minspec/uxor/blob/HEAD/CONTRIBUTING.md)\n\n"
+            ."<!-- bundle:omit:start -->\nLatest: [llms](https://minspec.github.io/uxor/llms.txt) · [recipes](https://minspec.github.io/uxor/recipes.json)\n<!-- bundle:omit:end -->\n",
         );
         $built = $generator->build($this->source);
-        self::assertStringContainsString('[Contrib](https://github.com/xormania/uxor/blob/1.4.0/CONTRIBUTING.md)', $built['docs/README.md']);
+        self::assertStringContainsString('[Contrib](https://github.com/minspec/uxor/blob/1.4.0/CONTRIBUTING.md)', $built['docs/README.md']);
         self::assertStringNotContainsString('llms.txt', $built['docs/README.md']);
         self::assertStringNotContainsString('recipes.json', $built['docs/README.md']);
 
         // Unversioned agent-instruction URLs outside bundle:omit must fail bundle generation.
         foreach (['llms.txt', 'llms-full.txt', 'recipes.json'] as $endpoint) {
-            file_put_contents($this->source.'/README.md', "# Fixture\n\n[Index](https://xormania.github.io/uxor/{$endpoint})\n");
+            file_put_contents($this->source.'/README.md', "# Fixture\n\n[Index](https://minspec.github.io/uxor/{$endpoint})\n");
             try {
                 $generator->build($this->source);
                 self::fail("Expected unversioned {$endpoint} link to be rejected.");
@@ -451,14 +451,18 @@ final class ReferenceBundleTest extends TestCase
         $index = json_decode((string) file_get_contents($root.'/index.json'), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame(ReferenceGenerator::SCHEMA_VERSION, $index['schema_version']);
         self::assertArrayNotHasKey('revision', $index['source']);
-        self::assertSame(ReferenceGenerator::REPOSITORY, $index['source']['repository']);
+        $repository = (string) ($index['source']['repository'] ?? '');
+        self::assertMatchesRegularExpression('~^https://github\.com/[a-z0-9-]+/uxor$~', $repository);
         self::assertMatchesRegularExpression('/^\d+\.\d+\.\d+$/', $index['source']['ref']);
+        if (version_compare($index['source']['ref'], '0.4.1', '>=')) {
+            self::assertSame(ReferenceGenerator::REPOSITORY, $repository);
+        }
         self::assertSame(self::inputsDigest($index), $index['source']['inputs_sha256']);
         self::assertSame($index['source'], (new ReferenceBundle($root))->metadata());
         self::assertNotEmpty($index['components']);
         foreach ($index['components'] as $name => $component) {
             self::assertArrayHasKey($component['documentation'], $index['documents'], $name);
-            self::assertSame(ReferenceGenerator::REPOSITORY.'/tree/'.$index['source']['ref'].'/'.$name, $component['source_url']);
+            self::assertSame($repository.'/tree/'.$index['source']['ref'].'/'.$name, $component['source_url']);
             foreach ($component['manifest']['dependencies']['recipe'] ?? [] as $dependency) {
                 self::assertArrayHasKey($dependency, $index['components'], $name.' -> '.$dependency);
             }
@@ -468,18 +472,18 @@ final class ReferenceBundleTest extends TestCase
             $path = $root.'/'.$document['path'];
             self::assertFileExists($path);
             self::assertSame($document['sha256'], hash_file('sha256', $path), $key);
-            self::assertSame(ReferenceGenerator::REPOSITORY.'/blob/'.$index['source']['ref'].'/'.$key, $document['source_url']);
+            self::assertSame($repository.'/blob/'.$index['source']['ref'].'/'.$key, $document['source_url']);
             if (!str_ends_with($path, '.md')) {
                 continue;
             }
             $markdown = (string) file_get_contents($path);
             self::assertDoesNotMatchRegularExpression(
-                '~https://xormania\.github\.io/uxor/(?:llms(?:-full)?\.txt|recipes\.json)\b~i',
+                '~https://[a-z0-9-]+\.github\.io/uxor/(?:llms(?:-full)?\.txt|recipes\.json)\b~i',
                 $markdown,
                 $key.' must not advertise unversioned agent-instruction endpoints in the version-pinned bundle',
             );
             self::assertDoesNotMatchRegularExpression(
-                '~https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/~',
+                '~https://(?:raw\.githubusercontent\.com/[a-z0-9-]+/uxor/|github\.com/[a-z0-9-]+/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/~',
                 $markdown,
                 $key.' must pin repository links to the release ref',
             );
@@ -557,7 +561,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringNotContainsString('::: api-reference', $readme);
         self::assertStringNotContainsString('::: installation', $readme);
         self::assertStringContainsString('### `<twig:ResourceIndex>`', $readme);
-        self::assertStringContainsString('php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:', $readme);
+        self::assertStringContainsString('php bin/console ux:install resource-index --kit='.$bundle->metadata()['repository'].':', $readme);
 
         // Literal currency amounts in expanded API tables are never mangled as PCRE backreferences.
         $dashboardReadme = $bundle->document('dashboard-home/README.md')['content'];

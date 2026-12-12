@@ -26,7 +26,7 @@ Applications with custom asset pipelines or directory layouts can override every
     "extra": {
         "uxor": {
             "asset-profile": "auto",
-            "kit-source": "https://github.com/xormania/uxor",
+            "kit-source": "https://github.com/minspec/uxor",
             "kit-ref": "0.4.0",
             "component-paths": ["templates/components", "src/UXor", "assets/controllers"],
             "paths": {
@@ -45,7 +45,7 @@ Applications with custom asset pipelines or directory layouts can override every
 
 ## Maintainer: syncing bundled references and generated guides
 
-The bundled reference snapshot in `resources/uxor/` is generated from a local checkout of the `xormania/uxor` kit repository:
+The bundled reference snapshot in `resources/uxor/` is generated from a local checkout of the `minspec/uxor` kit repository:
 
 ```sh
 php tools/generate-reference.php --source=/path/to/uxor

@@ -129,14 +129,14 @@ class AttributionTests(unittest.TestCase):
                 sha256_dir,
                 "HEAD",
                 proposed,
-                "xormania/uxor-companion",
+                "minspec/uxor-companion",
                 "https://api.github.test",
                 "fixture-token",
             )
         self.assertEqual(findings, [])
         self.assertEqual(count, 2)
         fetched.assert_called_once_with(
-            "xormania/uxor-companion",
+            "minspec/uxor-companion",
             proposed,
             "https://api.github.test",
             "fixture-token",
@@ -158,7 +158,7 @@ class AttributionTests(unittest.TestCase):
         }
 
         def fetch(repository, sha, api_url, token):
-            self.assertEqual(repository, "xormania/uxor-companion")
+            self.assertEqual(repository, "minspec/uxor-companion")
             self.assertEqual(api_url, "https://api.github.test/api/v3")
             self.assertEqual(token, "fixture-token")
             return responses[sha]
@@ -168,7 +168,7 @@ class AttributionTests(unittest.TestCase):
                 self.root,
                 "HEAD",
                 head,
-                "xormania/uxor-companion",
+                "minspec/uxor-companion",
                 "https://api.github.test/api/v3/",
                 "fixture-token",
             )
@@ -188,14 +188,14 @@ class AttributionTests(unittest.TestCase):
                 self.root,
                 "HEAD",
                 proposed,
-                "xormania/uxor-companion",
+                "minspec/uxor-companion",
                 "https://api.github.test",
                 "fixture-token",
             )
         self.assertEqual(findings, [])
         self.assertEqual(count, 2)
         fetched.assert_called_once_with(
-            "xormania/uxor-companion",
+            "minspec/uxor-companion",
             proposed,
             "https://api.github.test",
             "fixture-token",
@@ -210,7 +210,7 @@ class AttributionTests(unittest.TestCase):
                 self.root,
                 "HEAD",
                 proposed,
-                "xormania/uxor-companion",
+                "minspec/uxor-companion",
                 "https://api.github.test",
                 "fixture-token",
             )
@@ -234,20 +234,20 @@ class AttributionTests(unittest.TestCase):
                     self.root,
                     "HEAD",
                     proposed,
-                    "xormania/uxor-companion",
+                    "minspec/uxor-companion",
                     "https://api.github.test",
                     "fixture-token",
                 )
 
     def test_github_history_requires_strict_head_repository_and_api_origin(self):
         cases = (
-            ("short", "xormania/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
-            ("a" * 39, "xormania/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
-            ("a" * 41, "xormania/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
-            ("a" * 63, "xormania/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
-            ("a" * 65, "xormania/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
-            ("d" * 64, "xormania/uxor-companion/extra", "https://api.github.test", "OWNER/REPOSITORY"),
-            ("d" * 64, "xormania/uxor-companion", "http://api.github.test", "HTTPS API origin"),
+            ("short", "minspec/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
+            ("a" * 39, "minspec/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
+            ("a" * 41, "minspec/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
+            ("a" * 63, "minspec/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
+            ("a" * 65, "minspec/uxor-companion", "https://api.github.test", "40-character SHA-1 or 64-character SHA-256"),
+            ("d" * 64, "minspec/uxor-companion/extra", "https://api.github.test", "OWNER/REPOSITORY"),
+            ("d" * 64, "minspec/uxor-companion", "http://api.github.test", "HTTPS API origin"),
         )
         for head, repository, api_url, diagnostic in cases:
             with self.subTest(head=head, diagnostic=diagnostic), self.assertRaisesRegex(
@@ -276,7 +276,7 @@ class AttributionTests(unittest.TestCase):
                 self.root,
                 "HEAD",
                 proposed,
-                "xormania/uxor-companion",
+                "minspec/uxor-companion",
                 "https://api.github.test",
                 "fixture-token",
             )
@@ -285,7 +285,7 @@ class AttributionTests(unittest.TestCase):
     def test_github_commit_request_keeps_token_on_fixed_api_url(self):
         proposed = "d" * 64
         url = (
-            "https://api.github.test/api/v3/repos/xormania/uxor-companion/"
+            "https://api.github.test/api/v3/repos/minspec/uxor-companion/"
             f"git/commits/{proposed}"
         )
         response = mock.MagicMock()
@@ -296,7 +296,7 @@ class AttributionTests(unittest.TestCase):
         opener.open.return_value = response
         with mock.patch.object(attribution.urllib.request, "build_opener", return_value=opener) as build_opener:
             payload = attribution._fetch_github_commit(
-                "xormania/uxor-companion",
+                "minspec/uxor-companion",
                 proposed,
                 "https://api.github.test/api/v3",
                 "fixture-token",

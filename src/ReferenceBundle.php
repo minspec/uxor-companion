@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor;
+namespace Minspec\UXor;
 
 /** Reads only the versioned files declared by the shipped reference index. */
 final class ReferenceBundle
@@ -178,7 +178,7 @@ final class ReferenceBundle
             'name' => $name,
             'source' => [
                 'type' => 'uxor-authored',
-                'package' => 'xormania/uxor-companion',
+                'package' => 'minspec/uxor-companion',
                 'path' => 'resources/workflows/'.$path,
             ],
         ] + $this->readDocument($this->workflowDirectory, $path, $offset, $limit);
@@ -235,7 +235,7 @@ final class ReferenceBundle
         }
         $path = $this->directory.'/index.json';
         if (!is_file($path) || !is_readable($path)) {
-            throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall xormania/uxor-companion.');
+            throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall minspec/uxor-companion.');
         }
         try {
             $index = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);

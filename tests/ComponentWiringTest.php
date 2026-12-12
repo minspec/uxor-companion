@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Tests;
+namespace Minspec\UXor\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
-use Xormania\UXor\ComponentWiring;
-use Xormania\UXor\Console\Application;
-use Xormania\UXor\ProjectInspector;
-use Xormania\UXor\ReferenceBundle;
+use Minspec\UXor\ComponentWiring;
+use Minspec\UXor\Console\Application;
+use Minspec\UXor\ProjectInspector;
+use Minspec\UXor\ReferenceBundle;
 
 final class ComponentWiringTest extends TestCase
 {

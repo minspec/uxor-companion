@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Tools;
+namespace Minspec\UXor\Tools;
 
 /** Render the application install command from the same release metadata Composer resolves. */
 final class PackageInstallGuide

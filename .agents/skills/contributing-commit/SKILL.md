@@ -1,6 +1,6 @@
 ---
 name: contributing-commit
-description: Use before committing a change or opening, stacking, or updating a pull request in xormania/uxor-companion.
+description: Use before committing a change or opening, stacking, or updating a pull request in minspec/uxor-companion.
 ---
 
 # Commit and open a pull request

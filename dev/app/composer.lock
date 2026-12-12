@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "058bd1efcd068154df5d2fd4e63ddc64",
+    "content-hash": "76699353429f796a65e81bc8800969d7",
     "packages": [
         {
             "name": "composer/semver",
@@ -6427,6 +6427,172 @@
             "time": "2025-09-14T11:18:39+00:00"
         },
         {
+            "name": "minspec/symple",
+            "version": "0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/minspec/symple.git",
+                "reference": "a6ac43af068472cfd73d0a5d8e854036936dc3e1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/minspec/symple/zipball/a6ac43af068472cfd73d0a5d8e854036936dc3e1",
+                "reference": "a6ac43af068472cfd73d0a5d8e854036936dc3e1",
+                "shasum": ""
+            },
+            "require": {
+                "byte-kitsune/mago-symfony-wiring": "1.3.1",
+                "carthage-software/mago": "1.61.0",
+                "composer": "^2.8.2",
+                "composer-plugin-api": "^2.1",
+                "composer/composer": "^2.11.4",
+                "php": ">=8.4",
+                "symfony/ai-mate": "^1.0.0-BETA1",
+                "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
+                "symfony/ai-monolog-mate-extension": "^1.0.0-BETA1",
+                "symfony/ai-symfony-mate-extension": "^1.0.0-BETA1",
+                "symfony/console": "^7.4 || ^8.0",
+                "symfony/debug-pack": "^1.1",
+                "symfony/maker-bundle": "^1.68",
+                "symfony/process": "^7.4 || ^8.0",
+                "symfony/yaml": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^13.4",
+                "symfony/filesystem": "^7.4 || ^8.0"
+            },
+            "bin": [
+                "bin/symple",
+                "bin/symple-mago",
+                "bin/symple-browser"
+            ],
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Minspec\\Symple\\Composer\\Plugin",
+                "ai-mate": {
+                    "skills": [
+                        "skills"
+                    ],
+                    "includes": [
+                        "config/services.php"
+                    ],
+                    "scan-dirs": [
+                        "src/Mate"
+                    ],
+                    "instructions": "INSTRUCTIONS.md"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Minspec\\Symple\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "xor"
+                }
+            ],
+            "description": "Configurable Symfony AI and development tooling: Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and profiler/Maker/Mate workflows.",
+            "homepage": "https://minspec.github.io/symple/",
+            "keywords": [
+                "ai-mate",
+                "mago",
+                "php",
+                "playwright",
+                "profiler",
+                "serena",
+                "symfony"
+            ],
+            "support": {
+                "issues": "https://github.com/minspec/symple/issues",
+                "source": "https://github.com/minspec/symple"
+            },
+            "time": "2026-12-12T00:19:34+00:00"
+        },
+        {
+            "name": "minspec/uxor-companion",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../.."
+            },
+            "require": {
+                "composer/semver": "^3.4",
+                "minspec/symple": "^0.2",
+                "php": ">=8.4",
+                "symfony/ai-mate": "^1.0.0-BETA1",
+                "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
+                "symfony/console": "^7.4 || ^8.0",
+                "symfony/http-client": "^7.4 || ^8.0",
+                "symfony/ux-toolkit": "^3.8"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^13.4",
+                "symfony/filesystem": "^7.4 || ^8.0"
+            },
+            "bin": [
+                "bin/uxor"
+            ],
+            "type": "library",
+            "extra": {
+                "ai-mate": {
+                    "scan-dirs": [
+                        "src/Mate"
+                    ],
+                    "includes": [
+                        "config/services.php"
+                    ],
+                    "instructions": "INSTRUCTIONS.md",
+                    "skills": [
+                        "skills"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Minspec\\UXor\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Minspec\\UXor\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "docs:check": [
+                    "@php tools/generate-command-guide.php --check"
+                ],
+                "docs:generate": [
+                    "@php tools/generate-command-guide.php"
+                ],
+                "test": [
+                    "@php vendor/bin/phpunit -c phpunit.xml.dist"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "minspec"
+                }
+            ],
+            "description": "All-in-one UXor Symfony dev starter: offline component catalog, planner, wiring checks, Mate tools/skills, and symple developer tooling.",
+            "homepage": "https://minspec.github.io/uxor-companion/",
+            "support": {
+                "issues": "https://github.com/minspec/uxor-companion/issues",
+                "source": "https://github.com/minspec/uxor-companion"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "monolog/monolog",
             "version": "3.13.0",
             "source": {
@@ -8192,16 +8358,16 @@
         },
         {
             "name": "symfony/ux-toolkit",
-            "version": "v3.8.0",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ux-toolkit.git",
-                "reference": "20ea8a832e386c5c31e5e2be2393277835f3d9a3"
+                "reference": "20a64bfaa667082793014dafb54166a228a797f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ux-toolkit/zipball/20ea8a832e386c5c31e5e2be2393277835f3d9a3",
-                "reference": "20ea8a832e386c5c31e5e2be2393277835f3d9a3",
+                "url": "https://api.github.com/repos/symfony/ux-toolkit/zipball/20a64bfaa667082793014dafb54166a228a797f0",
+                "reference": "20a64bfaa667082793014dafb54166a228a797f0",
                 "shasum": ""
             },
             "require": {
@@ -8284,7 +8450,7 @@
                 "ui"
             ],
             "support": {
-                "source": "https://github.com/symfony/ux-toolkit/tree/v3.8.0"
+                "source": "https://github.com/symfony/ux-toolkit/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -8304,7 +8470,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T08:18:10+00:00"
+            "time": "2026-12-10T09:30:22+00:00"
         },
         {
             "name": "symfony/web-profiler-bundle",
@@ -8393,169 +8559,12 @@
                 }
             ],
             "time": "2026-12-07T18:36:22+00:00"
-        },
-        {
-            "name": "xormania/php-xor",
-            "version": "0.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/xormania/php-xor.git",
-                "reference": "53a091f6c6c651b6b75ae9f4fd3d1c5e1334b166"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/xormania/php-xor/zipball/53a091f6c6c651b6b75ae9f4fd3d1c5e1334b166",
-                "reference": "53a091f6c6c651b6b75ae9f4fd3d1c5e1334b166",
-                "shasum": ""
-            },
-            "require": {
-                "byte-kitsune/mago-symfony-wiring": "1.3.1",
-                "carthage-software/mago": "1.61.0",
-                "composer": "^2.8.2",
-                "composer-plugin-api": "^2.1",
-                "composer/composer": "^2.11.4",
-                "php": ">=8.4",
-                "symfony/ai-mate": "^1.0.0-BETA1",
-                "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
-                "symfony/ai-monolog-mate-extension": "^1.0.0-BETA1",
-                "symfony/ai-symfony-mate-extension": "^1.0.0-BETA1",
-                "symfony/console": "^7.4 || ^8.0",
-                "symfony/debug-pack": "^1.1",
-                "symfony/maker-bundle": "^1.68",
-                "symfony/process": "^7.4 || ^8.0",
-                "symfony/yaml": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^13.4",
-                "symfony/filesystem": "^7.4 || ^8.0"
-            },
-            "bin": [
-                "bin/php-xor",
-                "bin/php-xor-mago",
-                "bin/php-xor-browser"
-            ],
-            "type": "composer-plugin",
-            "extra": {
-                "class": "Xormania\\PhpXor\\Composer\\Plugin",
-                "ai-mate": {
-                    "skills": [
-                        "skills"
-                    ],
-                    "includes": [
-                        "config/services.php"
-                    ],
-                    "scan-dirs": [
-                        "src/Mate"
-                    ],
-                    "instructions": "INSTRUCTIONS.md"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Xormania\\PhpXor\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "xormania"
-                }
-            ],
-            "description": "Configurable Symfony AI and development tooling: Mago static analysis, Serena MCP/LSP, headless browser diagnostics, and profiler/Maker/Mate workflows.",
-            "homepage": "https://xormania.github.io/php-xor/",
-            "support": {
-                "issues": "https://github.com/xormania/php-xor/issues",
-                "source": "https://github.com/xormania/php-xor"
-            },
-            "time": "2026-12-11T13:19:19+00:00"
-        },
-        {
-            "name": "xormania/uxor-companion",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "../.."
-            },
-            "require": {
-                "composer/semver": "^3.4",
-                "php": ">=8.4",
-                "symfony/ai-mate": "^1.0.0-BETA1",
-                "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
-                "symfony/console": "^7.4 || ^8.0",
-                "symfony/http-client": "^7.4 || ^8.0",
-                "symfony/ux-toolkit": "^3.8",
-                "xormania/php-xor": "^0.1"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^13.4",
-                "symfony/filesystem": "^7.4 || ^8.0"
-            },
-            "bin": [
-                "bin/uxor"
-            ],
-            "type": "library",
-            "extra": {
-                "ai-mate": {
-                    "scan-dirs": [
-                        "src/Mate"
-                    ],
-                    "includes": [
-                        "config/services.php"
-                    ],
-                    "instructions": "INSTRUCTIONS.md",
-                    "skills": [
-                        "skills"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Xormania\\UXor\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Xormania\\UXor\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "docs:check": [
-                    "@php tools/generate-command-guide.php --check"
-                ],
-                "docs:generate": [
-                    "@php tools/generate-command-guide.php"
-                ],
-                "test": [
-                    "@php vendor/bin/phpunit -c phpunit.xml.dist"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "xormania"
-                }
-            ],
-            "description": "All-in-one UXor Symfony dev starter: offline component catalog, planner, wiring checks, Mate tools/skills, and php-xor developer tooling.",
-            "homepage": "https://xormania.github.io/uxor-companion/",
-            "support": {
-                "issues": "https://github.com/xormania/uxor-companion/issues",
-                "source": "https://github.com/xormania/uxor-companion"
-            },
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
         }
     ],
     "aliases": [],
     "minimum-stability": "beta",
     "stability-flags": {
-        "xormania/uxor-companion": 20
+        "minspec/uxor-companion": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

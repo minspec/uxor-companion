@@ -1,18 +1,18 @@
 {
     "name": "UXor Companion",
-    "package": "xormania/uxor-companion",
+    "package": "minspec/uxor-companion",
     "kicker": "UXor Composer Companion",
-    "hero_title": "xormania/uxor-companion",
+    "hero_title": "minspec/uxor-companion",
     "title": "All-in-One UXor Starter, Mate Tools & Diagnostics",
-    "description": "All-in-one Symfony UXor dev starter providing offline UXor recipe search, installation planning, wiring diagnostics, self-driving Mate skills, and xormania/php-xor tooling.",
-    "hero_lead": "One composer require --dev gives your Symfony application and coding agents an offline UXor recipe catalog, installation planner, static wiring checks, self-driving Mate skills, and xormania/php-xor (Mago, Serena, headless browser, and profiler tooling) — with zero runtime lock-in.",
-    "og_image_alt": "xormania/uxor-companion — UXor Composer Companion for Symfony",
-    "repository": "https://github.com/xormania/uxor-companion",
-    "packagist": "https://packagist.org/packages/xormania/uxor-companion",
+    "description": "All-in-one Symfony UXor dev starter providing offline UXor recipe search, installation planning, wiring diagnostics, self-driving Mate skills, and minspec/symple tooling.",
+    "hero_lead": "One composer require --dev gives your Symfony application and coding agents an offline UXor recipe catalog, installation planner, static wiring checks, self-driving Mate skills, and minspec/symple (Mago, Serena, headless browser, and profiler tooling) — with zero runtime lock-in.",
+    "og_image_alt": "minspec/uxor-companion — UXor Composer Companion for Symfony",
+    "repository": "https://github.com/minspec/uxor-companion",
+    "packagist": "https://packagist.org/packages/minspec/uxor-companion",
     "license_url": "https://opensource.org/licenses/MIT",
     "runtime_platform": "Symfony / Composer",
     "programming_languages": ["PHP", "Twig", "Markdown"],
-    "keywords": "xormania/uxor-companion, UXor, Symfony UX Toolkit, Symfony AI Mate, Composer dev package, offline recipe catalog, component wiring diagnostics",
+    "keywords": "minspec/uxor-companion, UXor, Symfony UX Toolkit, Symfony AI Mate, Composer dev package, offline recipe catalog, component wiring diagnostics",
     "badges": [
         "PHP 8.4+",
         "Composer Library",
@@ -26,24 +26,24 @@
         { "slug": "changelog", "label": "Changelog" }
     ],
     "site_nav": [
-        { "label": "UXor Kit", "url": "https://xormania.github.io/uxor/" }
+        { "label": "UXor Kit", "url": "https://minspec.github.io/uxor/" }
     ],
     "hero_actions": [
         { "label": "Get started", "slug": "install" },
         { "label": "CLI & operations", "slug": "docs", "secondary": true },
-        { "label": "Browse UXor kit", "url": "https://xormania.github.io/uxor/", "secondary": true }
+        { "label": "Browse UXor kit", "url": "https://minspec.github.io/uxor/", "secondary": true }
     ],
     "install": {
         "heading": "Install in a Symfony app",
-        "intro": "Add `xormania/uxor-companion` as a development dependency. It installs no plugin hooks of its own, keeps `xormania/php-xor` at `auto-setup: false` by default, modifies no application files on install, and `--no-dev` omits all development packages and binaries from production installs (leaving only `allow-plugins` and stability config in `composer.json`).",
-        "command": "composer require --dev xormania/uxor-companion",
+        "intro": "Add `minspec/uxor-companion` as a development dependency. It installs no plugin hooks of its own, keeps `minspec/symple` at `auto-setup: false` by default, modifies no application files on install, and `--no-dev` omits all development packages and binaries from production installs (leaving only `allow-plugins` and stability config in `composer.json`).",
+        "command": "composer require --dev minspec/uxor-companion",
         "followup": "Inspect your project right away with `vendor/bin/uxor inspect --format=json` and `vendor/bin/uxor doctor --format=json`, or let your coding agent drive setup, build, and verification through Symfony AI Mate (`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`)."
     },
     "at_a_glance": {
         "heading": "At a glance",
-        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://xormania.github.io/uxor/) and bundles [xormania/php-xor](https://xormania.github.io/php-xor/) by default (opt out via Composer `replace` if desired).",
+        "intro": "The companion package is distributed separately from the [UXor Symfony UX Toolkit kit](https://minspec.github.io/uxor/) and bundles [minspec/symple](https://minspec.github.io/symple/) by default (opt out via Composer `replace` if desired).",
         "items": [
-            { "term": "Package", "value": "`xormania/uxor-companion` (`type: library`)" },
+            { "term": "Package", "value": "`minspec/uxor-companion` (`type: library`)" },
             { "term": "PHP", "value": "PHP 8.4+" },
             { "term": "CLI", "value": "`vendor/bin/uxor` (`catalog`, `component`, `plan`, `reference`, `workflow`, `inspect`, `doctor`, `mate`)" },
             { "term": "Mate tools", "value": "`uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`" },
@@ -69,25 +69,25 @@
             "description": "Run `vendor/bin/uxor doctor` or `uxor_doctor` to verify installed UXor templates, Stimulus controllers, shared JS modules, Tailwind imports, and Turbo wiring statically."
         },
         {
-            "title": "Self-driving Mate skills + php-xor",
+            "title": "Self-driving Mate skills + symple",
             "slug": "instructions",
-            "description": "Ships focused `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` skills paired with `xormania/php-xor` for Mago static analysis, headless browser checks, and Symfony Profiler verification."
+            "description": "Ships focused `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` skills paired with `minspec/symple` for Mago static analysis, headless browser checks, and Symfony Profiler verification."
         }
     ],
     "ecosystem": [
         {
             "title": "UXor Toolkit Kit",
-            "url": "https://xormania.github.io/uxor/",
+            "url": "https://minspec.github.io/uxor/",
             "description": "89 Symfony UX Toolkit Twig components, page blocks, layouts, Tailwind CSS v4 themes, and Stimulus controllers."
         },
         {
-            "title": "php-xor",
-            "url": "https://xormania.github.io/php-xor/",
+            "title": "symple",
+            "url": "https://minspec.github.io/symple/",
             "description": "Bundled generic PHP and Symfony dev tooling (Mago, Serena, headless browser diagnostics, and Symfony/Monolog Mate tools)."
         },
         {
             "title": "UXor Demo App",
-            "url": "https://xormania.github.io/uxor-demo-app/",
+            "url": "https://minspec.github.io/uxor-demo-app/",
             "description": "Live demo application showing UXor recipes working together."
         }
     ],
@@ -96,7 +96,7 @@
             "section": "Getting started",
             "file": "README.md",
             "title": "Install & overview",
-            "description": "Install xormania/uxor-companion in a Symfony project, explore the CLI and Mate tools, and see how it pairs with the UXor kit."
+            "description": "Install minspec/uxor-companion in a Symfony project, explore the CLI and Mate tools, and see how it pairs with the UXor kit."
         },
         "docs": {
             "section": "Getting started",
@@ -114,7 +114,7 @@
             "section": "Reference",
             "file": "CHANGELOG.md",
             "title": "Changelog",
-            "description": "Release history and notable changes for xormania/uxor-companion."
+            "description": "Release history and notable changes for minspec/uxor-companion."
         },
         "customer-workflow": {
             "section": "Workflows & skills",

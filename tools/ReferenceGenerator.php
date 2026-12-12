@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Tools;
+namespace Minspec\UXor\Tools;
 
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
@@ -14,14 +14,14 @@ use Symfony\UX\Toolkit\Component\PropsDeclarationParser;
 /**
  * Maintainer-only export of UXor kit catalog, manifests and documentation into resources/uxor/.
  *
- * Reads the canonical kit inputs from any local checkout of xormania/uxor (passed via --source),
+ * Reads the canonical kit inputs from any local checkout of minspec/uxor (passed via --source),
  * never relying on Git or checkout state: the output depends on the input bytes only, so the
  * index records their digest (`source.inputs_sha256`) and the release ref its repository links
  * use (`source.ref`), never a commit SHA.
  */
 final class ReferenceGenerator
 {
-    public const REPOSITORY = 'https://github.com/xormania/uxor';
+    public const REPOSITORY = 'https://github.com/minspec/uxor';
     public const SCHEMA_VERSION = 3;
 
     /** Kit documents bundled alongside every recipe README. */
@@ -1011,10 +1011,10 @@ final class ReferenceGenerator
 
     private function assertNoUnversionedAgentLinks(string $content, string $path): void
     {
-        if (preg_match('~https://xormania\.github\.io/uxor/(?:llms(?:-full)?\.txt|recipes\.json)\b~i', $content, $match)) {
+        if (preg_match('~https://minspec\.github\.io/uxor/(?:llms(?:-full)?\.txt|recipes\.json)\b~i', $content, $match)) {
             throw new RuntimeException('Unversioned agent-instruction link is forbidden in bundled reference '.$path.': '.$match[0]);
         }
-        if (preg_match('~https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/[^\s<>\)]+~', $content, $match)) {
+        if (preg_match('~https://(?:raw\.githubusercontent\.com/minspec/uxor/|github\.com/minspec/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/[^\s<>\)]+~', $content, $match)) {
             throw new RuntimeException('Moving-branch repository link is forbidden in bundled reference '.$path.': '.$match[0]);
         }
     }
@@ -1028,7 +1028,7 @@ final class ReferenceGenerator
     private function rewriteLinks(string $content, string $path, string $root, string $ref, array $selected): string
     {
         $rewrite = function (string $target, bool $image = false) use ($path, $root, $ref, $selected): string {
-            $target = preg_replace('~^(https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/))(?:main|master|dev|HEAD)/~', '${1}'.$ref.'/', $target);
+            $target = preg_replace('~^(https://(?:raw\.githubusercontent\.com/minspec/uxor/|github\.com/minspec/uxor/(?:blob|tree)/))(?:main|master|dev|HEAD)/~', '${1}'.$ref.'/', $target);
             if ('' === $target || preg_match('~^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)~', $target)) {
                 return $target;
             }
@@ -1068,7 +1068,7 @@ final class ReferenceGenerator
                 throw new RuntimeException('Source documentation link target is missing: '.$path.' -> '.$target);
             }
             if ($image && is_file($root.'/'.$resolved)) {
-                return 'https://raw.githubusercontent.com/xormania/uxor/'.$ref.'/'.$resolved.$suffix;
+                return 'https://raw.githubusercontent.com/minspec/uxor/'.$ref.'/'.$resolved.$suffix;
             }
 
             return self::REPOSITORY.'/'.(is_dir($root.'/'.$resolved) ? 'tree' : 'blob').'/'.$ref.'/'.$resolved.$suffix;
@@ -1078,7 +1078,7 @@ final class ReferenceGenerator
         $content = preg_replace_callback('/^(\s*\[[^\]\n]+\]:\s*)(\S+)/m', static fn (array $match): string => $match[1].$rewrite($match[2]), $content);
         $content = $this->rewriteHtmlLinks($content, $rewrite);
 
-        return preg_replace_callback('~https://(?:raw\.githubusercontent\.com/xormania/uxor/|github\.com/xormania/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/[^\s<>)"\']+~', static fn (array $match): string => $rewrite($match[0]), $content);
+        return preg_replace_callback('~https://(?:raw\.githubusercontent\.com/minspec/uxor/|github\.com/minspec/uxor/(?:blob|tree)/)(?:main|master|dev|HEAD)/[^\s<>)"\']+~', static fn (array $match): string => $rewrite($match[0]), $content);
     }
 
     /**

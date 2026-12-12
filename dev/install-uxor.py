@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Install the workflow's components from xormania/uxor through Symfony UX Toolkit, then build assets.
+"""Install the workflow's components from minspec/uxor through Symfony UX Toolkit, then build assets.
 
 By default, clones the pinned kit ref from resources/uxor/index.json (e.g. 0.3.7) and exports it with
 `git archive` as a local Toolkit kit (`uxor-candidate`). Supply `--kit-source <path>` or set
-`UXOR_KIT_SOURCE` to export from a local xormania/uxor Git checkout without network cloning.
+`UXOR_KIT_SOURCE` to export from a local minspec/uxor Git checkout without network cloning.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ KITS = APP / 'vendor/symfony/ux-toolkit/kits'
 RECIPES = json.loads(Path(__file__).with_name('workflow-recipes.json').read_text(encoding='utf-8'))
 MARKER = APP / 'var/workflow-uxor.json'
 SAFE_REF = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$')
-DEFAULT_REPOSITORY = 'https://github.com/xormania/uxor'
+DEFAULT_REPOSITORY = 'https://github.com/minspec/uxor'
 
 
 def ensure_secret() -> None:
@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         '--kit-source',
         default=os.environ.get('UXOR_KIT_SOURCE'),
-        help='Optional local xormania/uxor Git checkout path (defaults to UXOR_KIT_SOURCE env var or cloning GitHub)',
+        help='Optional local minspec/uxor Git checkout path (defaults to UXOR_KIT_SOURCE env var or cloning GitHub)',
     )
     parser.add_argument(
         '--ref',

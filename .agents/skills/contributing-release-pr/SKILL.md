@@ -1,6 +1,6 @@
 ---
 name: contributing-release-pr
-description: Use when drafting, updating, or finalizing a release/X.Y.Z pull request into main for xormania/uxor-companion.
+description: Use when drafting, updating, or finalizing a release/X.Y.Z pull request into main for minspec/uxor-companion.
 ---
 
 # Draft a release pull request
@@ -14,7 +14,7 @@ untouched; the release PR writes the `## [X.Y.Z]` section once right before merg
 1. **Confirm the target version (`X.Y.Z`) with the maintainer.** Never invent a version number or tag format
    (bare `X.Y.Z`, no `v` prefix). Standalone releases from this repository use independent versioning
    (starting at `0.1.0`).
-2. **Confirm bundled kit references are synced** (`contributing-sync-kit`) to the target published `xormania/uxor`
+2. **Confirm bundled kit references are synced** (`contributing-sync-kit`) to the target published `minspec/uxor`
    kit release before drafting the final release commit.
 3. **Create or update the release branch off `main`:**
    - Branch `release/X.Y.Z` from `origin/main`.
@@ -39,9 +39,9 @@ untouched; the release PR writes the `## [X.Y.Z]` section once right before merg
    - `tools/release-plan.sh --dry-run --ref HEAD --expect X.Y.Z`
    - `python3 scripts/check_attribution.py --audit --head HEAD`
 6. **Update the Draft PR description** with:
-   - Summary of changes included in `X.Y.Z` (including the synced `xormania/uxor` kit version in `resources/uxor/index.json`),
+   - Summary of changes included in `X.Y.Z` (including the synced `minspec/uxor` kit version in `resources/uxor/index.json`),
    - Exact output of `tools/release-plan.sh --dry-run --ref HEAD --expect X.Y.Z`,
    - Verification results (noting any checks delegated to CI),
    - Post-merge reminder: merging to `main` runs `CI` -> `Release` (archive check, tag `X.Y.Z`, GitHub Release,
-     Packagist auto-sync) -> `Pages` (`https://xormania.github.io/uxor-companion/`).
+     Packagist auto-sync) -> `Pages` (`https://minspec.github.io/uxor-companion/`).
 7. **Keep the PR in Draft** until the maintainer asks to mark it ready. Never approve or merge your own PR.

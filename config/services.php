@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use Xormania\UXor\ComponentWiring;
-use Xormania\UXor\Mate\Capabilities;
-use Xormania\UXor\Operations;
-use Xormania\UXor\ProjectDoctor;
-use Xormania\UXor\ProjectInspector;
-use Xormania\UXor\ReferenceBundle;
+use Minspec\UXor\ComponentWiring;
+use Minspec\UXor\Mate\Capabilities;
+use Minspec\UXor\Operations;
+use Minspec\UXor\ProjectDoctor;
+use Minspec\UXor\ProjectInspector;
+use Minspec\UXor\ReferenceBundle;
 
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();

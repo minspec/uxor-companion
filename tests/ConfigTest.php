@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Tests;
+namespace Minspec\UXor\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Xormania\UXor\Config;
+use Minspec\UXor\Config;
 
 final class ConfigTest extends TestCase
 {

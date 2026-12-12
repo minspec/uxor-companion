@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xormania\UXor\Console;
+namespace Minspec\UXor\Console;
 
 use Composer\Autoload\ClassLoader;
 use Composer\InstalledVersions;
