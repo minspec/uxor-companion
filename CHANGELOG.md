@@ -11,6 +11,8 @@ starting at `0.1.0`.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 ### Changed
 
 - Migrated the GitHub organization, Composer package, PHP namespaces, upstream kit reference, and bundled
@@ -34,6 +36,8 @@ starting at `0.1.0`.
   Mate 1.x is in beta (four `symfony/ai-*` `1.0.0-BETA1` packages across `minspec/uxor-companion` and
   `minspec/symple`), alongside the explicit 4-package `^1.0@beta` alternative for applications keeping
   `"minimum-stability": "stable"`.
+- Updated the `dev/app` consumer harness lockfile (`dev/app/composer.lock`) to `minspec/symple` `0.2.0` and
+  `symfony/ux-twig-component` `3.9.0`.
 
 ### Removed
 
@@ -152,7 +156,8 @@ starting at `0.1.0`.
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.1.3...HEAD
+[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/minspec/uxor-companion/compare/0.1.3...0.2.0
 [0.1.3]: https://github.com/minspec/uxor-companion/compare/0.1.2...0.1.3
 [0.1.2]: https://github.com/minspec/uxor-companion/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/minspec/uxor-companion/compare/0.1.0...0.1.1
