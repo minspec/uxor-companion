@@ -28,7 +28,7 @@ composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true
 Install the development package.
 
 ```sh
-composer require --dev 'minspec/uxor-companion:^0.1.3'
+composer require --dev 'minspec/uxor-companion:^0.2.0'
 ```
 
 <!-- package-install:end -->
