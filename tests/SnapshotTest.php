@@ -83,7 +83,7 @@ final class SnapshotTest extends TestCase
         $owned = $this->root.'/app/templates/Button.html.twig';
         (new Filesystem())->dumpFile($owned, 'Customized button');
         self::assertSame('failed', $this->cli('catalog', exit: 1)['status']);
-        self::assertSame('failed', $mate->catalogResource()['status']);
+        self::assertSame('failed', ResponseEncoder::decode($mate->catalogResource())['untrusted_data']['status']);
         self::assertFileDoesNotExist($this->root.'/app/.uxor');
         $workflow = $mate->workflowResource('customer-management');
         self::assertSame('completed', $workflow['status']);
@@ -95,12 +95,12 @@ final class SnapshotTest extends TestCase
         self::assertSame($workflow, $mate->workflowResource('customer-management'));
         $plan = ResponseEncoder::decode($mate->plan('button'))['untrusted_data'];
         self::assertSame(['example/fixture:^1.0'], $plan['data']['dependencies']['composer_required']);
-        self::assertSame("# Snapshot button\n", $mate->nestedReference('button', 'README.md')['data']['content']);
-        self::assertSame('Snapshot button.', $mate->catalog()['data']['items'][0]['summary']);
+        self::assertSame("# Snapshot button\n", ResponseEncoder::decode($mate->nestedReference('button', 'README.md'))['untrusted_data']['data']['content']);
+        self::assertSame('Snapshot button.', ResponseEncoder::decode($mate->catalog())['untrusted_data']['data']['items'][0]['summary']);
         foreach ([
-            'catalog' => [[], $mate->catalogResource()],
-            'component' => [['name' => 'button'], $mate->component('button')],
-            'reference' => [['path' => 'button/README.md'], $mate->readReference('button/README.md')],
+            'catalog' => [[], ResponseEncoder::decode($mate->catalogResource())['untrusted_data']],
+            'component' => [['name' => 'button'], ResponseEncoder::decode($mate->component('button'))['untrusted_data']],
+            'reference' => [['path' => 'button/README.md'], ResponseEncoder::decode($mate->readReference('button/README.md'))['untrusted_data']],
             'inspect' => [[], ResponseEncoder::decode($mate->project())['untrusted_data']],
             'plan' => [['recipes' => ['button']], $plan],
             'doctor' => [['--component' => 'button'], ResponseEncoder::decode($mate->doctor('button'))['untrusted_data']],
@@ -115,10 +115,11 @@ final class SnapshotTest extends TestCase
         }
 
         file_put_contents($this->root.'/app/'.$cache, 'damaged');
-        self::assertSame('failed', $mate->catalog()['status']);
+        self::assertSame('failed', ResponseEncoder::decode($mate->catalog())['untrusted_data']['status']);
         file_put_contents($this->root.'/app/composer.json', '{}');
-        self::assertSame($bundledRef, $mate->catalog()['reference']['uxor']['ref']);
-        self::assertArrayNotHasKey('snapshot', $mate->catalog()['reference']);
+        $reference = ResponseEncoder::decode($mate->catalog())['untrusted_data']['reference'];
+        self::assertSame($bundledRef, $reference['uxor']['ref']);
+        self::assertArrayNotHasKey('snapshot', $reference);
     }
 
     public static function invalidImports(): iterable

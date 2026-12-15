@@ -16,6 +16,11 @@ final class Capabilities
     {
     }
 
+    private function projectResult(string $operation, array $arguments = []): string
+    {
+        return ResponseEncoder::encodeUntrusted($this->operations->run($operation, ['project_root' => $this->projectRoot] + $arguments));
+    }
+
     /**
      * @param string    $query       Component/block name, Twig tag, or intent filter; empty lists the catalog.
      * @param string    $category    Exact category filter (e.g. Blocks, Basic components, Forms).
@@ -34,21 +39,21 @@ final class Capabilities
         string $type = '',
         ?bool $interactive = null,
         string $capability = '',
-    ): array {
-        return $this->operations->run('catalog', ['project_root' => $this->projectRoot] + compact('query', 'category', 'limit', 'offset', 'type', 'interactive', 'capability'));
+    ): string {
+        return $this->projectResult('catalog', compact('query', 'category', 'limit', 'offset', 'type', 'interactive', 'capability'));
     }
 
     /** @param string $name Exact component or block name from uxor_catalog. */
     #[MateTool('uxor_component', description: 'Inspect one UXor component or block: parsed Twig props/blocks, controllers, transitive dependencies, and documentation URI.')]
-    public function component(string $name): array
+    public function component(string $name): string
     {
-        return $this->operations->run('component', ['project_root' => $this->projectRoot] + compact('name'));
+        return $this->projectResult('component', compact('name'));
     }
 
     #[MateTool('uxor_project', description: 'Inspect the bound application packages, configuration paths and component-file evidence without booting it.')]
     public function project(): string
     {
-        return ResponseEncoder::encodeUntrusted($this->operations->run('inspect', ['project_root' => $this->projectRoot]));
+        return $this->projectResult('inspect');
     }
 
     /**
@@ -58,11 +63,10 @@ final class Capabilities
     #[MateTool('uxor_plan', description: 'Resolve transitive dependencies and compute exact read-only ux:install, Composer, importmap, CSS, and icon commands for requested UXor recipes/blocks.')]
     public function plan(string $recipes, string $assetProfile = ''): string
     {
-        return ResponseEncoder::encodeUntrusted($this->operations->run('plan', [
-            'project_root' => $this->projectRoot,
+        return $this->projectResult('plan', [
             'recipes' => $recipes,
             'asset_profile' => $assetProfile,
-        ]));
+        ]);
     }
 
     /**
@@ -73,16 +77,15 @@ final class Capabilities
     #[MateTool('uxor_doctor', description: 'Check UXor runtime dependency placement and static asset/controller/PHP wiring for one component or all installed recipes.')]
     public function doctor(string $component = '', string $assetProfile = '', bool $allInstalled = false): string
     {
-        return ResponseEncoder::encodeUntrusted($this->operations->run('doctor', [
-            'project_root' => $this->projectRoot,
+        return $this->projectResult('doctor', [
             'component' => $component,
             'asset_profile' => $assetProfile,
             'all_installed' => $allInstalled,
-        ]));
+        ]);
     }
 
     #[MateResource('uxor://catalog', name: 'UXor catalog', mimeType: 'application/json')]
-    public function catalogResource(): array
+    public function catalogResource(): string
     {
         return $this->catalog();
     }
@@ -95,28 +98,28 @@ final class Capabilities
 
     /** @param string $path Exact indexed reference path, e.g. INSTALL.md or modal/README.md. */
     #[MateResourceTemplate('uxor://reference/{path}', name: 'UXor reference', mimeType: 'application/json')]
-    public function reference(string $path): array
+    public function reference(string $path): string
     {
-        return $this->operations->run('reference', ['project_root' => $this->projectRoot] + compact('path'));
+        return $this->readReference($path);
     }
 
     #[MateResourceTemplate('uxor://reference/{directory}/{file}', name: 'UXor component or guide reference', mimeType: 'application/json')]
-    public function nestedReference(string $directory, string $file): array
+    public function nestedReference(string $directory, string $file): string
     {
         return $this->reference($directory.'/'.$file);
     }
 
     #[MateResourceTemplate('uxor://reference/{directory}/{subdirectory}/{file}', name: 'UXor nested guide reference', mimeType: 'application/json')]
-    public function deeplyNestedReference(string $directory, string $subdirectory, string $file): array
+    public function deeplyNestedReference(string $directory, string $subdirectory, string $file): string
     {
         return $this->reference($directory.'/'.$subdirectory.'/'.$file);
     }
 
     /** @param string $path Exact reference key; use next_offset to continue a truncated document. */
-    #[MateTool('uxor_reference', description: 'Read a bounded page of a bundled UXor reference with continuation offsets.')]
-    public function readReference(string $path, int $offset = 0, int $limit = 12000): array
+    #[MateTool('uxor_reference', description: 'Read a bounded page of an offline UXor reference with continuation offsets.')]
+    public function readReference(string $path, int $offset = 0, int $limit = 12000): string
     {
-        return $this->operations->run('reference', ['project_root' => $this->projectRoot] + compact('path', 'offset', 'limit'));
+        return $this->projectResult('reference', compact('path', 'offset', 'limit'));
     }
 
     /** @param string $name Workflow name (see uxor://workflows; e.g. crud-resource-screens, app-shell-dashboard, customer-management). */
