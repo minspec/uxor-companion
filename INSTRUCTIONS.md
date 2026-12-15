@@ -24,6 +24,9 @@ guidance, not application source provenance.
   or the [installation guide](https://minspec.github.io/uxor-companion/install/). The documents under
   `uxor://reference/` describe the active snapshot or bundled kit release. Older kit snapshots can give outdated Composer
   commands for Companion.
+- Symple 0.2.1 sets up development tools and Mate by default. If automatic setup would conflict with
+  application instructions, use `composer config --json extra.symple.auto-setup false` in the application
+  before installation or upgrade. Respect existing opt-outs and review generated files before using them.
 - Run UXor, Composer, Symfony Console, `symple`, and Mate in the application's actual PHP environment.
 - Select `--project-root` explicitly across applications or worktrees.
 - Search `uxor_catalog` first (filter by `type=block`, `interactive`, or `capability`); `uxor://catalog` is only the

@@ -24,7 +24,7 @@ final class ComponentWiringTest extends TestCase
         $this->root = sys_get_temp_dir().'/uxor-wiring-'.bin2hex(random_bytes(8));
         mkdir($this->root.'/assets/styles', 0777, true);
         mkdir($this->root.'/assets/controllers', 0777, true);
-        file_put_contents($this->root.'/composer.json', json_encode(['require' => ['symfony/asset-mapper' => '^7.4']], JSON_THROW_ON_ERROR));
+        file_put_contents($this->root.'/composer.json', json_encode(['require' => ['symfony/asset-mapper' => '^8.2']], JSON_THROW_ON_ERROR));
         file_put_contents($this->root.'/importmap.php', "<?php return [];\n");
         file_put_contents($this->root.'/assets/styles/app.css', '/* @import "./uxor-editor.css"; */');
     }
@@ -74,7 +74,7 @@ final class ComponentWiringTest extends TestCase
         mkdir($this->root.'/ui/controllers', 0777, true);
         mkdir($this->root.'/ui/styles', 0777, true);
         file_put_contents($this->root.'/composer.json', json_encode([
-            'require' => ['symfony/asset-mapper' => '^7.4'],
+            'require' => ['symfony/asset-mapper' => '^8.2'],
             'extra' => [
                 'uxor' => [
                     'paths' => [
@@ -311,7 +311,7 @@ final class ComponentWiringTest extends TestCase
     public function testStylesheetImportResolvesRelativePathsAcrossDirectories(): void
     {
         file_put_contents($this->root.'/composer.json', json_encode([
-            'require' => ['symfony/asset-mapper' => '^7.4'],
+            'require' => ['symfony/asset-mapper' => '^8.2'],
             'extra' => [
                 'uxor' => [
                     'paths' => [

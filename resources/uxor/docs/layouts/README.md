@@ -5,11 +5,11 @@ Page layouts to extend: an app shell with sidebar, navbar with its menu, and mob
 ## Installation
 
 ```bash
-php bin/console ux:install layouts --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install layouts --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `theme-toggle`, `toast`, `sidebar`, `navbar`, `page-header`, `section-nav`, `mobile-nav`, `nav-menu`, `turbo`
-- **Composer packages:** `symfony/asset-mapper`, `symfony/ux-turbo:^3.5`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/asset-mapper:^8.2`, `symfony/ux-turbo:^3.9`
 
 ## Usage
 

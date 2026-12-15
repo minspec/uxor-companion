@@ -16,11 +16,11 @@ The badge component can be used to complement other elements such as buttons or 
 ## Installation
 
 ```bash
-php bin/console ux:install badge --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install badge --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`
-- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -101,7 +101,7 @@ You can also use badges as anchor elements to link to another page.
 
 You can also use [SVG icons](https://ux.symfony.com/icons) inside the badge elements.
 
-For this example, install Symfony UX Icons with `composer require symfony/ux-icons`.
+For this example, install Symfony UX Icons with `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <div class="flex flex-wrap justify-center gap-4">

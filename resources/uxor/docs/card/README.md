@@ -17,11 +17,11 @@ Use these responsive card components to show data entries and information to you
 ## Installation
 
 ```bash
-php bin/console ux:install card --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install card --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -45,7 +45,7 @@ php bin/console ux:install card --kit=https://github.com/minspec/uxor:0.4.1
 
 Use the following example of a card element if you also want to have an action button.
 
-For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons`.
+For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <twig:Card class="max-w-sm">
@@ -70,7 +70,7 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 Use this alternative styled card with an image for features, blog posts, and more.
 
-For this example, install the [badge](../badge/README.md) and [button](../button/README.md) recipes and run `composer require symfony/ux-icons`.
+For this example, install the [badge](../badge/README.md) and [button](../button/README.md) recipes and run `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <twig:Card class="max-w-sm">

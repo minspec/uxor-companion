@@ -19,15 +19,15 @@ An email verification prompt card with target address, feedback alert, CSRF-prot
 ## Installation
 
 ```bash
-php bin/console ux:install verify-email --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install verify-email --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `button`, `card`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-icons:^3.9`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-Render inside `layouts/auth.html.twig` after registration or when an unverified user visits a protected route. Both resending and signing out submit native POST forms with CSRF tokens (with different default hidden input names: `resendTokenName = '_token'` vs `logoutTokenName = '_csrf_token'`). The logout form sets `data-turbo="false" data-turbo-prefetch="false"`, and its hidden input carries `data-controller="csrf-protection"` so Symfony 7.4/8.x stateless `logout` tokens work out of the box. Pass `path('app_logout')` rather than `logout_path()` or `logout_url()` (which append `?_csrf_token=...` to the URL), and pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
+Render inside `layouts/auth.html.twig` after registration or when an unverified user visits a protected route. Both resending and signing out submit native POST forms with CSRF tokens (with different default hidden input names: `resendTokenName = '_token'` vs `logoutTokenName = '_csrf_token'`). The logout form sets `data-turbo="false" data-turbo-prefetch="false"`, and its hidden input carries `data-controller="csrf-protection"` so Symfony 8.2 stateless `logout` tokens work out of the box. Pass `path('app_logout')` rather than `logout_path()` or `logout_url()` (which append `?_csrf_token=...` to the URL), and pass `feedback` as a controller variable rather than reading `app.flashes` (since `layouts/base.html.twig` already drains `app.flashes` into toasts).
 
 ```twig
 {% extends 'layouts/auth.html.twig' %}

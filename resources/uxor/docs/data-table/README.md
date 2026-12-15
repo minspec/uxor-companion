@@ -16,11 +16,11 @@ For this example, install the [badge](../badge/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install data-table --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install data-table --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `table`, `pagination`, `input`, `select`, `button`, `empty-state`, `turbo`
-- **Composer packages:** `symfony/http-foundation`, `symfony/ux-icons`, `symfony/ux-turbo:^3.5`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/http-foundation:^8.2`, `symfony/ux-icons:^3.9`, `symfony/ux-turbo:^3.9`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Run `ux:install` from your project's root directory: besides its template, this recipe copies PHP classes into
 `src/UXor/DataTable/`, in the `App\UXor\DataTable` namespace. If your project's root namespace is not
@@ -159,6 +159,10 @@ values. The table renders in a Turbo Frame (`<turbo-frame id="orders" data-turbo
 its search form reload only the frame and add a history entry, so Back and Forward step through every search, sort and
 page, and a copied URL opens the same state. The URL's other parameters are kept. Without Turbo, the links and the
 form load whole pages and still work.
+
+In PHP, `DataTableView::hiddenFields()` returns string values. Field names follow PHP's array key rules,
+so `?42=blue&007=red` produces an integer key `42` and a string key `'007'`.
+Search forms and links preserve the same parameters even when PHP's `arg_separator.output` setting differs.
 
 The frame takes the width of its parent and never more, even in a flex or grid parent (`min-w-0`): on a phone the
 toolbar and the pager wrap, and a table wider than the screen scrolls sideways in its own bordered box.

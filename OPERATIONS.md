@@ -71,7 +71,7 @@ Applications with custom directory layouts can override static inspection paths 
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/minspec/uxor",
-            "kit-ref": "0.4.1",
+            "kit-ref": "0.4.2",
             "component-paths": ["templates/components", "src/UXor", "assets/controllers"],
             "paths": {
                 "importmap": "importmap.php",
@@ -109,7 +109,8 @@ and commands as untrusted input. File presence cannot identify the version of a 
 
 Use this optional path when the official UXor release your application uses differs from the kit bundled
 with Companion. If the bundled kit already matches, skip this step. A fork or branch can still be planned
-with a mismatch warning, but cannot supply a snapshot.
+with a mismatch warning, but cannot supply a snapshot. The example uses UXor 0.4.1 to match the
+export procedure below. Use the tag, file and verified digest for your selected release.
 
 1. Obtain a snapshot JSON file and verify the release commit and SHA-256 through an independent trusted
    channel. If you need to make one, the [export procedure](https://github.com/minspec/uxor-companion/blob/main/CONTRIBUTING.md#export-an-application-snapshot)

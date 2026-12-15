@@ -165,8 +165,8 @@ final class OperationsTest extends TestCase
         $app = $this->directory.'/app';
         $filesystem = new Filesystem();
         $filesystem->dumpFile($app.'/composer.json', json_encode(['require' => [
-            'symfony/twig-bundle' => '^7.4',
-            'symfony/ux-twig-component' => '^3.5',
+            'symfony/twig-bundle' => '^8.2',
+            'symfony/ux-twig-component' => '^3.9',
         ]], JSON_THROW_ON_ERROR));
         $filesystem->dumpFile($app.'/bin/console', '');
         $tester = new CommandTester((new Application($this->operations))->find('doctor'));

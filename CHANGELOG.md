@@ -11,26 +11,51 @@ starting at `0.1.0`.
 
 ## [Unreleased]
 
-### Changed
-
-- The build skill checks existing Symfony features and UXor block inputs before recommending custom code.
-  The authentication workflow shows how to reuse the form blocks for username-based setup and sign-in.
-
-### Fixed
-
-- Mate wraps catalog, component and reference results in `untrusted_data`, including the catalog
-  and reference resources. The direct CLI output is unchanged.
-- Catalog and component install commands now follow the same project settings as the planner.
-  Lookups report when the offline metadata describes a different kit. To resolve a mismatch,
-  import a release snapshot with `uxor snapshot:import`. CLI and Mate keep using the pinned
-  application references across Composer reinstalls. Ordinary lookups stay offline.
-- The bundled catalog, planner and Mate references now use the same `minspec/uxor` 0.4.1 release
-  by default. Updating Companion preserves application pins and previously copied recipes.
+## [0.2.1] - 2026-12-15
 
 ### Added
 
-- Doctor and Mate now explain which unknown checks need prerequisites, manual review, a selected
-  recipe or runtime verification. Existing finding statuses and CLI exit codes are unchanged.
+- `uxor snapshot:import` verifies an official kit snapshot against the application's release and
+  SHA-256 pins. CLI and Mate read the same offline references from `.uxor/references/` across
+  Composer reinstalls. Reimport the verified file on a fresh checkout.
+- Doctor groups unknown checks by prerequisite, manual review, applicability and pending runtime
+  verification. Read `data.unknown_counts` for the totals and `suggested_action` on each unknown
+  finding for the next step. Failed or unknown checks still return exit code 2.
+
+### Changed
+
+- Companion 0.2.1 requires Symfony `^8.2` and Symfony UX Toolkit `^3.9`. The install command
+  requires `symfony/twig-bundle:^8.2` and `symfony/ux-twig-component:^3.9` at runtime.
+- Recipe guides and installation plans include Composer requirements declared in the kit's
+  root manifest, even for recipes that declare no Composer packages of their own.
+- Companion now requires Symple 0.2.1 or later in the 0.2 series. Symple runs development setup
+  and Mate discovery by default. To keep manual setup,
+  run `composer config --json extra.symple.auto-setup false` in the application before installing
+  or updating. The plugin respects an existing opt-out. Review changes to root instructions,
+  installed skills and development configuration after Composer runs.
+- **For Mate integrations**, decode catalog, component and reference results under `untrusted_data`,
+  including the catalog and reference resources. Read `untrusted_data.status` and
+  `untrusted_data.data` before using suggested commands. Direct CLI and workflow responses
+  still expose `status` and `data` at the top level.
+- Catalog, component and reference now accept `--project-root`. Catalog and component install
+  commands honor the same project settings as the planner. When the selected source or release
+  differs from the available metadata, lookups report `incomplete` and the CLI exits 2. Check
+  `data.kit.metadata_matches` before using dependency information. Set an explicit revision for
+  a custom source to get install commands.
+- The build skill checks existing Symfony features and UXor block inputs before recommending custom
+  code. The authentication workflow shows how to reuse form blocks for username setup and sign-in.
+
+### Fixed
+
+- The bundled catalog and guides now use the published `minspec/uxor` 0.4.2 kit. Updating
+  Companion preserves explicit application pins and previously copied recipes.
+- The install guide puts runtime dependencies first so a fresh Symfony Flex application can boot
+  after `composer install --no-dev`. It limits beta allowances to four Mate packages and covers
+  initialization and discovery before the first Mate lookup.
+- The setup and verification skill descriptions now parse as YAML after installation. Review local
+  overrides for those two skills when upgrading.
+- Stimulus detection recognizes both `assets/stimulus_bootstrap.js` and `assets/bootstrap.js`.
+  If both exist, set `extra.uxor.paths.bootstrap-js` to the one the application imports.
 
 ## [0.2.0] - 2026-12-13
 
@@ -177,7 +202,8 @@ starting at `0.1.0`.
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/minspec/uxor-companion/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/minspec/uxor-companion/compare/0.1.3...0.2.0
 [0.1.3]: https://github.com/minspec/uxor-companion/compare/0.1.2...0.1.3
 [0.1.2]: https://github.com/minspec/uxor-companion/compare/0.1.1...0.1.2

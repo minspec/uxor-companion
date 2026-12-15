@@ -5,10 +5,11 @@ The shared `DialogController` lifecycle and native `<dialog>` entrance and exit 
 ## Installation
 
 ```bash
-php bin/console ux:install dialog --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install dialog --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `turbo`
+- **Composer packages:** `symfony/framework-bundle:^8.2`
 
 ## Usage
 

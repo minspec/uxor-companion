@@ -369,13 +369,39 @@ def consumer_setup(revision: str) -> tuple[dict, str]:
     return read_json("tools/consumer-requirements.json"), read_json("website/site.json")["install"]["command"]
 
 
+def check_initial_setup(app: Path, php: str, *, automatic: bool) -> None:
+    """Verify the initial install before running any manual Mate initialization or discovery."""
+    paths = ("mago.toml", ".symple", "mate/config.php", "mate/extensions.php")
+    if not automatic:
+        for path in (*paths, "AGENTS.md", "CLAUDE.md", ".agents/skills", ".claude/skills"):
+            if (app / path).exists():
+                raise RuntimeError(f"Setup created {path} in a fresh application with automatic setup disabled")
+        return
+
+    for path in paths:
+        present = (app / path).is_dir() if path == ".symple" else (app / path).is_file()
+        if not present:
+            raise RuntimeError(f"Missing {path} after automatic Symple setup")
+    execute([php, str(ROOT / "tools/check-skill-headers.php"), *SKILL_NAMES], app)
+    result = execute(
+        [php, "vendor/bin/mate", "tools:call", "uxor_catalog", "--query=kbd", "--format=json"],
+        app,
+        capture=True,
+    )
+    catalog = operation_result(result.stdout, "catalog")
+    if not catalog or catalog.get("status") != "completed" or not any(
+        item["name"] == "kbd" for item in catalog["data"]["items"]
+    ):
+        raise RuntimeError("Automatic Mate discovery did not provide the UXor keyboard shortcut lookup")
+
+
 def check_flex_install(archive: Path, temporary: Path, version: str, requirements: dict, command: str) -> None:
     """Run the documented application setup, then boot a separate clean production install."""
     dev = temporary / "skeleton"
     prod = temporary / "production"
     php = os.environ.get("PHP_BIN", "php")
     composer = [*composer_command(), "--no-interaction"]
-    execute([*composer, "create-project", "symfony/skeleton:7.4.*", dev.name, "--no-progress"], temporary)
+    execute([*composer, "create-project", "symfony/skeleton:8.2.*", dev.name, "--no-progress"], temporary)
 
     # Resolve Companion from the exact archive under test, including unreleased dev-candidate builds.
     manifest = dev / "composer.json"
@@ -396,8 +422,12 @@ def check_flex_install(archive: Path, temporary: Path, version: str, requirement
     project = json.loads(manifest.read_text())
     if project.get("minimum-stability", "stable") != "stable":
         raise RuntimeError("The application must keep Composer's stable default")
-    if not set(requirements["require"]).issubset(project["require"]) or PACKAGE_NAME not in project["require-dev"]:
-        raise RuntimeError("The application must keep runtime bundles in require and Companion in require-dev")
+    for requirement in requirements["require"]:
+        name, _, constraint = requirement.partition(":")
+        if name not in project["require"] or (constraint and project["require"][name] != constraint):
+            raise RuntimeError(f"The application must keep {requirement} in require")
+    if PACKAGE_NAME not in project["require-dev"]:
+        raise RuntimeError("The application must keep Companion in require-dev")
     if not requirements["require-dev"].items() <= project["require-dev"].items():
         raise RuntimeError("Expected the documented package-specific Mate beta allowances")
     lock = json.loads((dev / "composer.lock").read_text())
@@ -407,6 +437,11 @@ def check_flex_install(archive: Path, temporary: Path, version: str, requirement
         raise RuntimeError(f"Expected development tools in packages-dev: {sorted(missing)}")
     if packages[PACKAGE_NAME]["dist"]["url"] != archive.as_uri():
         raise RuntimeError("The Flex application did not lock the tested archive")
+    if "auto-setup" in project.get("extra", {}).get("symple", {}):
+        raise RuntimeError("The published installation must exercise Symple's default setup policy")
+    # Historical Companion archives can still resolve Symple 0.2.0, whose default was manual.
+    symple_version = packages["minspec/symple"]["version"].removeprefix("v")
+    check_initial_setup(dev, php, automatic=symple_version != "0.2.0")
 
     (dev / "templates/components").mkdir(exist_ok=True)
     (dev / "templates/components/Ready.html.twig").write_text("<p>Production ready</p>\n")
@@ -465,6 +500,7 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
             {
                 "name": "example/uxor-consumer",
                 "type": "project",
+                "extra": {"symple": {"auto-setup": False}},
                 "repositories": [archive_repository(archive, version=version)],
                 "require": {
                     "php": ">=8.4",
@@ -535,8 +571,7 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
 
     if not (consumer / "vendor/minspec/symple").is_dir():
         raise RuntimeError(f"{PACKAGE_NAME} did not bring in bundled minspec/symple dev tooling")
-    if (consumer / "mago.toml").exists():
-        raise RuntimeError("minspec/symple mutated consumer files on composer install despite auto-setup: false")
+    check_initial_setup(consumer, php, automatic=False)
 
     doctor_run = execute([*uxor, "doctor", "--project-root=.", "--component=modal", "--format=json"], consumer, capture=True, allowed=(2,))
     doctor = json.loads(doctor_run.stdout)
@@ -570,12 +605,13 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
             raise RuntimeError(f"Doctor advised removing unrelated app-owned controller: {finding}")
     app_editor.unlink()
 
-    execute([*uxor, "mate", "--version"], consumer, capture=True)
-
-    # Verify Symfony AI Mate extension, skills, tools, and resources.
+    # Follow the manual path only after checking that the opt-out left the consumer untouched.
     mate = [php, "vendor/bin/mate"]
-    if not (consumer / "mate/extensions.php").is_file():
-        execute([*mate, "discover", "--no-interaction"], consumer, capture=True)
+    execute([*mate, "init", "--no-interaction"], consumer, capture=True)
+    execute([*composer_command(), "dump-autoload", "--no-interaction"], consumer, capture=True)
+    execute([*mate, "discover", "--no-interaction"], consumer, capture=True)
+    execute([*composer_command(), "update", "--lock", "--no-interaction", "--no-progress"], consumer, capture=True)
+    execute([*uxor, "mate", "--version"], consumer, capture=True)
 
     extensions_output = execute([*mate, "debug:extensions"], consumer, capture=True).stdout
     if PACKAGE_NAME not in extensions_output:

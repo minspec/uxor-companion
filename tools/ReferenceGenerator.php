@@ -154,7 +154,8 @@ final class ReferenceGenerator
             $manifestHashes[$name] = hash('sha256', $manifestSource);
         }
 
-        // Compute transitive dependency graph and reverse block usage.
+        // Toolkit applies kit-wide Composer requirements before resolving each recipe.
+        $kitComposer = $kit['dependencies']['composer'] ?? [];
         $resolvedDeps = [];
         foreach ($names as $name) {
             $visited = [];
@@ -174,7 +175,7 @@ final class ReferenceGenerator
             $recipes = array_keys($visited);
             sort($recipes, SORT_STRING);
 
-            $composer = [];
+            $composer = array_fill_keys($kitComposer, true);
             $importmap = [];
             foreach ([$name, ...$recipes] as $depName) {
                 foreach ($manifests[$depName]['dependencies']['composer'] ?? [] as $pkg) {
@@ -278,7 +279,7 @@ final class ReferenceGenerator
             if (str_ends_with($path, '.md')) {
                 $content = $this->stripBundleOmitted($original);
                 if (preg_match('/^([a-z0-9-]+)\/README\.md$/', $path, $readmeMatch) && isset($components[$readmeMatch[1]])) {
-                    $content = $this->expandDirectives($content, $readmeMatch[1], $components[$readmeMatch[1]]);
+                    $content = $this->expandDirectives($content, $readmeMatch[1], $components[$readmeMatch[1]], $kitComposer);
                 }
                 $content = $this->rewriteLinks($content, $path, $root, $ref, $selected);
                 $this->assertNoUnversionedAgentLinks($content, $path);
@@ -849,7 +850,7 @@ final class ReferenceGenerator
      *
      * @param array<string, mixed> $component
      */
-    private function expandDirectives(string $content, string $name, array $component): string
+    private function expandDirectives(string $content, string $name, array $component, array $kitComposer): string
     {
         $installLines = [
             '```bash',
@@ -861,8 +862,9 @@ final class ReferenceGenerator
         if ([] !== ($deps['recipe'] ?? [])) {
             $bullets[] = '- **Recipes installed automatically:** `'.implode('`, `', $deps['recipe']).'`';
         }
-        if ([] !== ($deps['composer'] ?? [])) {
-            $bullets[] = '- **Composer packages:** `'.implode('`, `', $deps['composer']).'`';
+        $composer = array_unique([...$kitComposer, ...($deps['composer'] ?? [])]);
+        if ([] !== $composer) {
+            $bullets[] = '- **Composer packages:** `'.implode('`, `', $composer).'`';
         }
         if ([] !== ($deps['importmap'] ?? [])) {
             $bullets[] = '- **Importmap packages:** `'.implode('`, `', $deps['importmap']).'`';

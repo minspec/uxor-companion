@@ -11,11 +11,11 @@ An opinionated OAuth2/OIDC sign-in journey using Symfony Security, with Google, 
 ## Installation
 
 ```bash
-php bin/console ux:install oauth --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install oauth --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `social-login`, `connected-accounts`, `layouts`
-- **Composer packages:** `symfony/security-bundle`, `symfony/security-csrf`, `symfony/cache`, `league/oauth2-client:^2.9`, `league/oauth2-github:^3.1`, `league/oauth2-google:^5.0`, `league/oauth2-facebook:^2.2`, `firebase/php-jwt:^7.2`, `guzzlehttp/guzzle:^7.8`, `guzzlehttp/psr7:^2.6`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/security-bundle:^8.2`, `symfony/security-csrf:^8.2`, `symfony/cache:^8.2`, `league/oauth2-client:^2.9`, `league/oauth2-github:^3.1`, `league/oauth2-google:^5.0`, `league/oauth2-facebook:^2.2`, `firebase/php-jwt:^7.2`, `guzzlehttp/guzzle:^7.8`, `guzzlehttp/psr7:^2.6`
 
 ## Usage
 
@@ -98,7 +98,7 @@ page, put your existing Symfony login form in `SocialLogin`'s `content` block, a
 ## User and account contract
 
 `RemoteIdentity` carries `provider`, stable `subject`, nullable `email`, `emailVerified`, `displayName` and a nullable
-HTTPS `avatarUrl`. Tokens are exchanged and used server-side; they are never handed to Twig or stored as user identity.
+HTTPS `avatarUrl` (set with `withAvatarUrl()`). Tokens are exchanged and used server-side; they are never handed to Twig or stored as user identity.
 The default integration does not retain access or refresh tokens after authentication.
 
 Your `IdentityStoreInterface` implementation provides these methods:

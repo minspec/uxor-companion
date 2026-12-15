@@ -7,12 +7,14 @@
 - **Full Symfony dev tooling (`minspec/symple`):** Mago static analysis, Serena MCP/LSP wiring, headless browser diagnostics, and Symfony debug/profiler/Monolog Mate extensions out of the box.
 
 Symfony UX Toolkit copies selected recipes into your application. You own and customize the copies.
-Companion is a development library with no plugin hooks of its own. Symfony Flex can still configure
-packages and edit your application during installation. Review the resulting diff.
+Companion is a development library with no Composer plugin hooks of its own. Symfony Flex and
+Symple can configure your application during installation. Review the resulting diff.
 
 ## Install
 
-Run these commands from the Symfony application root. On a fresh Symfony 7.4 skeleton, Flex registers
+Companion 0.2.1 requires Symfony `^8.2` and Symfony UX Toolkit `^3.9`.
+
+Run these commands from the Symfony application root. On a fresh Symfony 8.2 skeleton, Flex registers
 TwigBundle, TwigComponentBundle and MonologBundle for all environments. Install those runtime dependencies
 first. Otherwise the development cache clear can fail on a missing `property_accessor`, and a clean
 production installation can fail loading TwigBundle or MonologBundle. In an existing app, keep compatible
@@ -22,15 +24,35 @@ Review the Symfony AI Mate Composer plugin and [Symple](https://github.com/minsp
 approving them. Mate 1.x is in beta. Only the four named Mate packages get beta allowances in the root
 `require-dev` section, so the application keeps `minimum-stability: stable`.
 
+### Choose automatic or manual setup before installing
+
+Starting with Symple 0.2.1, its Composer plugin sets up development tools, initializes Mate
+and discovers extensions by default. This can create `mago.toml`, `.symple/` and `mate/`, update
+`composer.json` and `composer.lock`, install skills and edit `AGENTS.md` and `CLAUDE.md`.
+Automatic setup does not grant persistent trust to execute project code.
+
+**To opt out**, run this command **before** the installation below or before upgrading Symple.
+Choose manual setup to preserve your own root instructions or configure a different Docker host path.
+
+```sh
+composer config --json extra.symple.auto-setup false
+```
+
+This keeps the development tools available and skips Symple's automatic setup and Mate discovery.
+It leaves existing files in place. Flex can still apply its recipes. For automatic setup, leave
+the setting unset and continue with the installation.
+
+### Install the development package
+
 <!-- package-install:start -->
 
 Requires PHP `>=8.4`.
 
 ```sh
-composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle &&
+composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle &&
 composer config 'allow-plugins.minspec/symple' true &&
 composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true &&
-composer require --dev 'minspec/uxor-companion:^0.2.0' \
+composer require --dev 'minspec/uxor-companion:^0.2.1' \
     'symfony/ai-mate:^1.0@beta' \
     'symfony/ai-mate-composer-plugin:^1.0@beta' \
     'symfony/ai-monolog-mate-extension:^1.0@beta' \
@@ -39,8 +61,8 @@ composer require --dev 'minspec/uxor-companion:^0.2.0' \
 
 <!-- package-install:end -->
 
-Symple defaults to `extra.symple.auto-setup: false`. To keep its plugin inactive, set
-`allow-plugins.minspec/symple` to `false`. To omit Symple entirely, add
+To disable the Symple plugin entirely, replace its approval above with
+`composer config allow-plugins.minspec/symple false`. To omit Symple entirely, add
 `"replace": {"minspec/symple": "*"}` to the application's `composer.json` before installation and leave
 out its plugin approval and the two Mate extension packages.
 
@@ -67,18 +89,45 @@ until you remove them.
 
 ### Check the development tools
 
-Back in your development checkout, run `vendor/bin/uxor catalog --query=kbd --format=json`.
-If Mate is configured, also check its catalog tool. On a fresh installation, initialize Mate and run
-discovery first. Preserve application guidance before doing so. Discovery and subsequent Composer installs
-can update `AGENTS.md`, `CLAUDE.md` and installed skills. Review each diff.
+After automatic setup, compare these two lookups in the application's PHP environment.
+Both should find the keyboard shortcut component.
+
+```sh
+vendor/bin/uxor catalog --query=kbd --format=json
+vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json
+```
+
+With manual setup, the direct catalog command works independently of Mate.
+Preview tool configuration with `vendor/bin/symple setup`. Before initializing Mate in a project
+with existing root instructions, follow [Symple's onboarding guide](https://minspec.github.io/symple/onboarding/#discover-mate-tools-without-changing-root-instructions).
+On a fresh project where Mate may manage the instructions, run the following sequence before
+the first Mate lookup. Review the resulting changes.
 
 ```sh
 vendor/bin/mate init -n
 composer dump-autoload
 vendor/bin/mate discover
 composer update --lock
-vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json
 ```
+
+## Upgrading from 0.2.0
+
+- Symple 0.2.0 required an explicit opt-in. If you prefer the previous manual workflow,
+  [opt out before updating](#choose-automatic-or-manual-setup-before-installing). An existing
+  explicit `false` setting stays in effect.
+- The 0.2.1 setup targets UXor 0.4.2 and Symple 0.2.1. Check the installed versions with
+  `composer show minspec/uxor-companion` and `composer show minspec/symple`. The kit has its own
+  release number. Read `data.kit.bundled_ref` in the inspection result to see which catalog shipped.
+- Keep your application's chosen kit release and any customized recipes. After updating Companion,
+  run `vendor/bin/uxor inspect --format=json`. Compare `data.kit.ref` with `data.kit.metadata_ref`
+  and check `data.kit.metadata_matches` before using dependency information. A mismatch now makes
+  lookups exit 2. [Review the selected kit](OPERATIONS.md#check-the-selected-kit-before-installing)
+  before changing a pin.
+- For scripts that read Mate catalog, component or reference results, switch to
+  [`untrusted_data.status` and `untrusted_data.data`](OPERATIONS.md#reading-mate-responses).
+  Direct CLI JSON still exposes `status` and `data` at the top level.
+- If you worked around the old skill descriptions, compare your overrides with the updated setup
+  and verification skills. Review any generated instruction changes when running Mate discovery.
 
 ## Configure (`extra.uxor`)
 
@@ -90,7 +139,7 @@ All project paths and defaults are configurable in your application's `composer.
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/minspec/uxor",
-            "kit-ref": "0.4.1",
+            "kit-ref": "0.4.2",
             "component-paths": [
                 "templates/components",
                 "templates/uxor",

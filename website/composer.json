@@ -7,7 +7,7 @@
         "php": ">=8.4",
         "ext-mbstring": "*",
         "league/commonmark": "^2.8",
-        "symfony/filesystem": "^8.1",
+        "symfony/filesystem": "^8.2",
         "twig/twig": "^3.29"
     },
     "require-dev": {

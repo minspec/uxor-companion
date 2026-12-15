@@ -13,11 +13,11 @@ File uploads with [Symfony UX Dropzone](https://symfony.com/bundles/ux-dropzone/
 ## Installation
 
 ```bash
-php bin/console ux:install dropzone --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install dropzone --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`
-- **Composer packages:** `symfony/ux-dropzone:^3.8`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/ux-dropzone:^3.9`, `symfony/ux-icons:^3.9`, `symfony/ux-twig-component:^3.9`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Then:
 
@@ -293,9 +293,9 @@ wrapper) or on an element around it:
 ### Content Security Policy
 
 The markup has no `style` attribute and no inline handler. UX Dropzone shows and hides its parts with the `hidden`
-attribute, and shows an image preview as a background image set through the CSSOM, which a policy allows. From
-UX Dropzone 3.8 the preview of a PNG, a JPEG or another non-SVG image is a `blob:` object URL and the preview of an
-SVG a `data:` URL: the policy's `img-src` needs `blob:` and `data:`, for example
+attribute, and shows an image preview as a background image set through the CSSOM. UX Dropzone uses a
+`blob:` object URL to preview a PNG, a JPEG or another non-SVG image and a `data:` URL for an SVG.
+Allow both schemes in `img-src`, for example
 `img-src 'self' data: blob:`. A `display` class on one of those parts would keep it shown
 without the theme's base styles, which hide every `[hidden]` element: the template leaves them off. A changed copy
 of the template keeps it so: the preview starts with the `hidden` attribute, never a `hidden` class, which UX

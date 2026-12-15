@@ -15,11 +15,11 @@ sanitizes the same set, so what the toolbar makes is all a field ever stores.
 ## Installation
 
 ```bash
-php bin/console ux:install editor --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install editor --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-theme`, `popover`, `button`, `input`, `label`
-- **Composer packages:** `symfony/form`, `symfony/html-sanitizer`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/form:^8.2`, `symfony/html-sanitizer:^8.2`, `symfony/ux-icons:^3.9`, `symfony/ux-twig-component:^3.9`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 - **Importmap packages:** `@tiptap/core`, `@tiptap/extension-blockquote`, `@tiptap/extension-bold`, `@tiptap/extension-code`, `@tiptap/extension-document`, `@tiptap/extension-hard-break`, `@tiptap/extension-heading`, `@tiptap/extension-horizontal-rule`, `@tiptap/extension-italic`, `@tiptap/extension-link`, `@tiptap/extension-list`, `@tiptap/extension-paragraph`, `@tiptap/extension-strike`, `@tiptap/extension-text`, `@tiptap/extension-underline`, `@tiptap/extensions`
 
 Then:
