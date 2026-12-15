@@ -43,6 +43,26 @@ Applications with custom asset pipelines or directory layouts can override every
 }
 ```
 
+## Review Mate skill overrides after an upgrade
+
+Run `vendor/bin/mate skills:list` to see which skills the application overrides. For each override, compare
+`mate/skills/<name>/SKILL.md` with `vendor/minspec/uxor-companion/skills/<name>/SKILL.md`. Keep any project
+instructions you still need. After editing an override, run `vendor/bin/mate skills:install` to refresh both
+`.agents/skills/` and `.claude/skills/`.
+
+If an override only fixed a YAML description, you can return that skill to Mate after upgrading to the
+corrected package. Run only the reset commands for the overrides you want to retire.
+
+```sh
+vendor/bin/mate skills:reset uxor-setup
+vendor/bin/mate skills:reset uxor-verify
+vendor/bin/mate skills:validate
+```
+
+Reset keeps the local copy in `mate/skills/` and rebuilds the installed skill from the package. Confirm that
+your client lists `mate-uxor-setup` and `mate-uxor-verify`. Mate's own validation can pass even when a YAML
+parser rejects a description.
+
 ## Maintainer: syncing bundled references and generated guides
 
 The bundled reference snapshot in `resources/uxor/` is generated from a local checkout of the `minspec/uxor` kit repository:

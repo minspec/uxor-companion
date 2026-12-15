@@ -486,15 +486,7 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     if PACKAGE_NAME not in extensions_output:
         raise RuntimeError(f"vendor/bin/mate debug:extensions did not list {PACKAGE_NAME}:\n{extensions_output}")
 
-    execute([*mate, "skills:validate"], consumer, capture=True)
-    skills_payload = json.loads(execute([*mate, "skills:list", "--format=json"], consumer, capture=True).stdout)
-    listed_skills = sorted(
-        skill["original_name"]
-        for skill in skills_payload.get("skills", [])
-        if skill.get("package") == PACKAGE_NAME
-    )
-    if listed_skills != sorted(SKILL_NAMES):
-        raise RuntimeError(f"Mate skills:list reported {listed_skills}; expected {sorted(SKILL_NAMES)}")
+    check_mate_skills(consumer, mate)
 
     tools_payload = json.loads(execute([*mate, "tools:list", "--format=json"], consumer, capture=True).stdout)
     owned_tools = sorted(
@@ -569,6 +561,41 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
         f"all CLI commands, {len(MATE_TOOLS)} Mate tools, {len(SKILL_NAMES)} skills, and --no-dev removal passed.",
         flush=True,
     )
+
+
+def check_mate_skills(consumer: Path, mate: list[str]) -> None:
+    """Check both installed mirrors and the lifecycle of a consumer override."""
+    execute([*mate, "skills:validate"], consumer, capture=True)
+    skills_payload = json.loads(execute([*mate, "skills:list", "--format=json"], consumer, capture=True).stdout)
+    listed_skills = sorted(
+        (skill["original_name"], skill["installed_name"], skill["mode"])
+        for skill in skills_payload.get("skills", [])
+        if skill.get("package") == PACKAGE_NAME
+    )
+    expected = sorted((name, f"mate-{name}", "managed") for name in SKILL_NAMES)
+    if listed_skills != expected:
+        raise RuntimeError(f"Mate skills:list reported {listed_skills}; expected {expected}")
+
+    # Read the generated files with the consumer's YAML parser as well as Mate.
+    check_headers = [mate[0], str(ROOT / "tools/check-skill-headers.php"), *SKILL_NAMES]
+    execute(check_headers, consumer)
+
+    # A project override survives discovery. Handing it back restores the packaged
+    # skill in both mirrors and leaves the project's own copy available for review.
+    execute([*mate, "skills:override", "uxor-setup"], consumer, capture=True)
+    override = consumer / "mate/skills/uxor-setup/SKILL.md"
+    note = "Project-specific setup instructions."
+    customized = override.read_text() + f"\n{note}\n"
+    override.write_text(customized)
+    execute([*mate, "discover", "--no-interaction"], consumer, capture=True)
+    mirrors = [consumer / root / "skills/mate-uxor-setup/SKILL.md" for root in (".agents", ".claude")]
+    if override.read_text() != customized or not all(note in path.read_text() for path in mirrors):
+        raise RuntimeError("Mate discovery did not preserve the project's setup override")
+    execute([*mate, "skills:reset", "uxor-setup"], consumer, capture=True)
+    if override.read_text() != customized or any(note in path.read_text() for path in mirrors):
+        raise RuntimeError("Mate reset did not retire the setup override while preserving the project copy")
+    execute(check_headers, consumer)
+    execute([*mate, "skills:validate"], consumer, capture=True)
 
 
 def main(argv: list[str] | None = None) -> int:
