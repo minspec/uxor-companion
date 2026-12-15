@@ -21,7 +21,7 @@ A destructive-action card pairing a danger-bordered warning, a native `<dialog>`
 ## Installation
 
 ```bash
-php bin/console ux:install danger-zone --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install danger-zone --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `card`, `confirm-dialog`

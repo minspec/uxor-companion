@@ -31,7 +31,7 @@ A grouped notification-preferences card with accessible `Toggle` switches, CSRF-
 ## Installation
 
 ```bash
-php bin/console ux:install settings-notifications --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install settings-notifications --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `button`, `card`, `toggle`

@@ -19,7 +19,7 @@ An email verification prompt card with target address, feedback alert, CSRF-prot
 ## Installation
 
 ```bash
-php bin/console ux:install verify-email --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install verify-email --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `button`, `card`

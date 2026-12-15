@@ -5,7 +5,7 @@ The positioning that `dropdown`, `popover` (and so `date-picker`) and `tooltip` 
 ## Installation
 
 ```bash
-php bin/console ux:install floating --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install floating --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 ## Usage

@@ -13,7 +13,7 @@ A provider sign-in link that starts the application's OAuth flow with a full bro
 ## Installation
 
 ```bash
-php bin/console ux:install oauth-provider-button --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install oauth-provider-button --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`

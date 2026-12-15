@@ -21,7 +21,7 @@ Use the skeleton component to indicate a loading status with placeholder element
 ## Installation
 
 ```bash
-php bin/console ux:install skeleton --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install skeleton --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

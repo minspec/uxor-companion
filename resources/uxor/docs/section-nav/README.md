@@ -20,7 +20,7 @@ Vertical tabs that navigate: one link per page of a group of pages (settings, an
 ## Installation
 
 ```bash
-php bin/console ux:install section-nav --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install section-nav --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `navigation`

@@ -20,7 +20,7 @@ A workspace setup card with an automatic completion `Progress` bar, ordered step
 ## Installation
 
 ```bash
-php bin/console ux:install onboarding-checklist --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install onboarding-checklist --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `badge`, `button`, `card`, `progress`

@@ -405,7 +405,8 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
         if (installed / forbidden).exists():
             raise RuntimeError(f"Development-only path present in installed package: {forbidden}")
 
-    expected_inputs = json.loads((installed / "resources/uxor/index.json").read_text())["source"]["inputs_sha256"]
+    source = json.loads((installed / "resources/uxor/index.json").read_text())["source"]
+    expected_inputs = source["inputs_sha256"]
     uxor = [php, "vendor/bin/uxor"]
 
     # Verify all CLI commands on the installed package.
@@ -524,6 +525,30 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     )
     if mate_project is None or mate_project.get("status") != "completed" or mate_project["data"].get("root") != str(consumer.resolve()):
         raise RuntimeError("Mate tools:call uxor_project did not inspect the consumer project root")
+
+    # With no application pin, the bundled snapshot and the default planner must agree.
+    plan = json.loads(execute([*uxor, "plan", "kbd", "--format=json"], consumer, capture=True).stdout)
+    mate_plan = operation_result(
+        execute([*mate, "tools:call", "uxor_plan", "--recipes=kbd", "--format=json"], consumer, capture=True).stdout,
+        "plan",
+    )
+    install = operation_result(
+        execute([*mate, "resources:read", "uxor://reference/INSTALL.md", "--format=json"], consumer, capture=True).stdout,
+        "reference",
+    )
+    for result in (inspect, mate_project, catalog, mate_catalog, plan, mate_plan, reference, install):
+        if result is None or result.get("status") != "completed" or result["reference"]["uxor"] != source:
+            raise RuntimeError("CLI and Mate must report the installed UXor reference source")
+    repository = inspect["data"]["config"]["kit_source"]
+    if source["repository"] != repository or inspect["data"]["config"]["kit_ref"] is not None:
+        raise RuntimeError("The bundled kit must match the default repository of an unpinned consumer")
+    command = f"php bin/console ux:install kbd --kit={repository}:{source['ref']}"
+    for listing, planned in ((catalog, plan), (mate_catalog, mate_plan)):
+        kbd = next(item for item in listing["data"]["items"] if item["name"] == "kbd")
+        if kbd["install_command"] != command or command not in planned["data"]["commands"]:
+            raise RuntimeError(f"Expected both catalog and plan to recommend {command}")
+    if not install["data"]["content"].startswith(reference["data"]["content"]):
+        raise RuntimeError("Mate and CLI returned different installation guides")
 
     mate_ref = operation_result(
         execute([*mate, "resources:read", "uxor://reference/FOR-AGENTS.md", "--format=json"], consumer, capture=True).stdout,

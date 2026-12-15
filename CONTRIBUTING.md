@@ -54,8 +54,8 @@ bash dev/check-workflow.sh
 Regenerate `resources/uxor/` from a tagged checkout of `https://github.com/minspec/uxor`:
 
 ```sh
-php tools/generate-reference.php --source=/path/to/uxor --ref=0.3.7
-php tools/generate-reference.php --source=/path/to/uxor --ref=0.3.7 --check
+php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.1
+php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.1 --check
 ```
 
 `ReferenceGenerator` reads only input file bytes (never Git state or commits), strips repository-only

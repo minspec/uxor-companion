@@ -17,7 +17,7 @@ Charts drawn with Symfony UX Chart.js in the theme's colors, light and dark, eac
 ## Installation
 
 ```bash
-php bin/console ux:install chart --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install chart --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `theme`

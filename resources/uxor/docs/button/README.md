@@ -18,7 +18,7 @@ Use a button to submit a form or trigger an action. Set `as="a"` and supply `hre
 ## Installation
 
 ```bash
-php bin/console ux:install button --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install button --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

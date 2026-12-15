@@ -31,7 +31,7 @@ A multi-step progress indicator supporting horizontal and vertical layouts, comp
 ## Installation
 
 ```bash
-php bin/console ux:install stepper --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install stepper --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

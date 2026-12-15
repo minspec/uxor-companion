@@ -11,7 +11,7 @@ A dashboard home: page header, key figures, two cards and a table of recent orde
 ## Installation
 
 ```bash
-php bin/console ux:install dashboard-home --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install dashboard-home --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `layouts`, `page-header`, `stat-card`, `card`, `progress`, `table`, `badge`, `turbo`

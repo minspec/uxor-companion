@@ -23,7 +23,7 @@ An application shell account menu: avatar trigger, identity header, navigation l
 ## Installation
 
 ```bash
-php bin/console ux:install user-menu --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install user-menu --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `avatar`, `button`, `dropdown`

@@ -28,7 +28,7 @@ Vertically stacked disclosure sections that expand and collapse in place, with W
 ## Installation
 
 ```bash
-php bin/console ux:install accordion --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install accordion --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`
