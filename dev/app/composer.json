@@ -65,7 +65,6 @@
     "extra": {
         "uxor": {
             "paths": {
-                "bootstrap-js": "assets/stimulus_bootstrap.js",
                 "app-stylesheet": "assets/styles/workflow.css"
             }
         }

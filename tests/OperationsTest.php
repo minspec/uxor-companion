@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Minspec\UXor\Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Mate\Encoding\ResponseEncoder;
 use Symfony\Component\Console\Tester\ApplicationTester;
@@ -154,6 +155,80 @@ final class OperationsTest extends TestCase
         self::assertSame('symfony/ux-turbo', $failures[0]['subject']);
         self::assertGreaterThan(0, $result['data']['counts']['unknown']);
         self::assertSame([], $result['changes']);
+    }
+
+    public static function stimulusBootstraps(): iterable
+    {
+        $legacy = 'assets/bootstrap.js';
+        $flex = 'assets/stimulus_bootstrap.js';
+        $custom = 'frontend/start.js';
+
+        yield 'legacy' => [[$legacy], null, '', $legacy, 'pass'];
+        yield 'current Flex' => [[$flex], null, '', $flex, 'pass'];
+        yield 'both present' => [[$legacy, $flex], null, 'assetmapper', null, 'unknown'];
+        yield 'neither present' => [[], null, '', null, 'unknown'];
+        yield 'explicit default resolves ambiguity' => [[$legacy, $flex], $legacy, '', $legacy, 'pass'];
+        yield 'explicit default missing' => [[$flex], $legacy, '', $legacy, 'unknown'];
+        yield 'explicit relocated' => [[$legacy, $custom], $custom, '', $custom, 'pass'];
+        yield 'explicit relocated missing' => [[$legacy, $flex], $custom, '', $custom, 'unknown'];
+        yield 'custom profile' => [[$flex], null, 'custom', $legacy, 'unknown'];
+        yield 'custom profile with override' => [[$custom], $custom, 'custom', $custom, 'pass'];
+    }
+
+    #[DataProvider('stimulusBootstraps')]
+    public function testDoctorSelectsTheSameStimulusBootstrapForCliAndMate(
+        array $files,
+        ?string $override,
+        string $profile,
+        ?string $expected,
+        string $status,
+    ): void {
+        $app = $this->directory.'/app';
+        $filesystem = new Filesystem();
+        foreach ($files as $file) {
+            $filesystem->dumpFile($app.'/'.$file, '// Static file presence only.');
+        }
+        if (null !== $override) {
+            $filesystem->dumpFile($app.'/composer.json', json_encode([
+                'extra' => ['uxor' => ['paths' => ['bootstrap-js' => $override]]],
+            ], JSON_THROW_ON_ERROR));
+        }
+
+        $tester = new CommandTester((new Application($this->operations))->find('doctor'));
+        self::assertSame(2, $tester->execute(['--project-root' => $app, '--asset-profile' => $profile, '--format' => 'json']));
+        $cli = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
+        $mate = new Capabilities($this->operations, $app);
+        self::assertSame($cli, ResponseEncoder::decode($mate->doctor(assetProfile: $profile))['untrusted_data']);
+        $setup = array_column(array_filter($cli['data']['findings'], static fn (array $finding): bool => 'setup_file' === $finding['check']), null, 'subject');
+        self::assertCount(4, $setup);
+        $bootstrap = $setup[$expected ?? 'Stimulus bootstrap'];
+        self::assertSame($status, $bootstrap['status']);
+        self::assertSame($expected, (new ProjectInspector())->inspect($app, $profile)['config']['paths']['bootstrap_js']);
+        if ('unknown' === $status) {
+            self::assertStringContainsString('extra.uxor.paths.bootstrap-js', $bootstrap['suggested_action']);
+        }
+        if (null === $expected) {
+            self::assertSame(['assets/bootstrap.js', 'assets/stimulus_bootstrap.js'], $bootstrap['evidence']['candidates']);
+            self::assertSame(2 === count($files), $bootstrap['evidence']['ambiguous']);
+        } else {
+            self::assertSame($expected, $bootstrap['evidence']['file']);
+            self::assertSame('pass' === $status, $bootstrap['evidence']['exists']);
+        }
+    }
+
+    public function testExplicitProfileCanOverrideProjectCustomProfile(): void
+    {
+        $app = $this->directory.'/app';
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($app.'/composer.json', json_encode(['extra' => ['uxor' => ['asset-profile' => 'custom']]], JSON_THROW_ON_ERROR));
+        $filesystem->dumpFile($app.'/assets/stimulus_bootstrap.js', '');
+
+        $mate = new Capabilities($this->operations, $app);
+        $config = ResponseEncoder::decode($mate->project())['untrusted_data']['data']['config'];
+        self::assertSame('assets/bootstrap.js', $config['paths']['bootstrap_js']);
+        $doctor = ResponseEncoder::decode($mate->doctor(assetProfile: 'assetmapper'))['untrusted_data'];
+        $statuses = array_column($doctor['data']['findings'], 'status', 'subject');
+        self::assertSame('pass', $statuses['assets/stimulus_bootstrap.js']);
     }
 
     public function testInvalidRootAndMalformedProjectAreStructuredCliErrors(): void

@@ -18,7 +18,7 @@ final class ProjectDoctor
     {
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         $paths = $project['config']['paths'] ?? [
-            'bootstrap_js' => 'assets/bootstrap.js',
+            'bootstrap_js' => Config::DEFAULT_BOOTSTRAP_JS,
             'controllers_json' => 'assets/controllers.json',
             'app_stylesheet' => 'assets/styles/app.css',
             'console' => 'bin/console',
@@ -47,19 +47,30 @@ final class ProjectDoctor
                     : 'Check whether the selected UXor workflow uses this package or a supported alternative; declare runtime dependencies explicitly.'),
             ];
         }
-        foreach ([
-            $paths['bootstrap_js'],
-            $paths['controllers_json'],
-            $paths['app_stylesheet'],
-            $paths['console'],
-        ] as $path) {
+        foreach (['bootstrap_js', 'controllers_json', 'app_stylesheet', 'console'] as $key) {
+            $path = $paths[$key];
+            if ('bootstrap_js' === $key && null === $path) {
+                $ambiguous = array_any(Config::STIMULUS_BOOTSTRAPS, static fn (string $file): bool => $project['configuration'][$file]);
+                $findings[] = [
+                    'check' => 'setup_file',
+                    'subject' => 'Stimulus bootstrap',
+                    'status' => 'unknown',
+                    'evidence' => ['candidates' => Config::STIMULUS_BOOTSTRAPS, 'ambiguous' => $ambiguous],
+                    'suggested_action' => $ambiguous
+                        ? 'Both Stimulus bootstraps exist. Set extra.uxor.paths.bootstrap-js to the file imported by the application entrypoint.'
+                        : 'No conventional Stimulus bootstrap found. Check the Flex recipe or set extra.uxor.paths.bootstrap-js.',
+                ];
+                continue;
+            }
             $present = $project['configuration'][$path] ?? false;
             $findings[] = [
                 'check' => 'setup_file',
                 'subject' => $path,
                 'status' => $present ? 'pass' : 'unknown',
                 'evidence' => ['file' => $path, 'exists' => $present],
-                'suggested_action' => $present ? null : 'Read uxor://reference/INSTALL.md or configure extra.uxor.paths for this application.',
+                'suggested_action' => $present ? null : ('bootstrap_js' === $key
+                    ? 'Check the Stimulus file or correct extra.uxor.paths.bootstrap-js.'
+                    : 'Read uxor://reference/INSTALL.md or configure extra.uxor.paths for this application.'),
             ];
         }
 

@@ -11,6 +11,8 @@ namespace Minspec\UXor;
 final readonly class Config
 {
     public const DEFAULT_KIT_SOURCE = 'https://github.com/minspec/uxor';
+    public const DEFAULT_BOOTSTRAP_JS = 'assets/bootstrap.js';
+    public const STIMULUS_BOOTSTRAPS = [self::DEFAULT_BOOTSTRAP_JS, 'assets/stimulus_bootstrap.js'];
     public const DEFAULT_COMPONENT_PATHS = [
         'templates/components',
         'templates/uxor',
@@ -31,7 +33,7 @@ final readonly class Config
         public string $controllersJson = 'assets/controllers.json',
         public string $stylesDir = 'assets/styles',
         public string $appStylesheet = 'assets/styles/app.css',
-        public string $bootstrapJs = 'assets/bootstrap.js',
+        public string $bootstrapJs = self::DEFAULT_BOOTSTRAP_JS,
         public string $console = 'bin/console',
         public ?string $kitRef = null,
     ) {
@@ -100,7 +102,7 @@ final readonly class Config
             controllersJson: self::pathOption($paths, 'controllers-json', 'assets/controllers.json'),
             stylesDir: self::pathOption($paths, 'styles-dir', 'assets/styles'),
             appStylesheet: self::pathOption($paths, 'app-stylesheet', 'assets/styles/app.css'),
-            bootstrapJs: self::pathOption($paths, 'bootstrap-js', 'assets/bootstrap.js'),
+            bootstrapJs: self::pathOption($paths, 'bootstrap-js', self::DEFAULT_BOOTSTRAP_JS),
             console: self::pathOption($paths, 'console', 'bin/console'),
             kitRef: $kitRef,
         );

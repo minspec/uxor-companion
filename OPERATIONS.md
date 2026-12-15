@@ -19,7 +19,17 @@ Exit codes: `0` completed, `1` failed/invalid input, `2` incomplete (`doctor` fo
 
 ## Configuration (`extra.uxor`)
 
-Applications with custom asset pipelines or directory layouts can override every static inspection path in `composer.json`:
+Leave `extra.uxor.paths.bootstrap-js` unset for a conventional Stimulus installation. With `auto` or `assetmapper`,
+`inspect` reports whichever of `assets/bootstrap.js` and `assets/stimulus_bootstrap.js` exists in
+`data.config.paths.bootstrap_js`. When both or neither exist, that value is `null` and `doctor` reports one
+`unknown` finding listing both candidates. If both exist, set `extra.uxor.paths.bootstrap-js` to the file
+imported by your application's JavaScript entrypoint.
+
+An explicit path always wins, even if it is missing. The `custom` profile keeps the configured path or
+the original `assets/bootstrap.js` default. A passing file check confirms static presence only.
+Verify that the controller connects in the browser.
+
+Applications with custom directory layouts can override static inspection paths in `composer.json`.
 
 ```json
 {
@@ -35,7 +45,7 @@ Applications with custom asset pipelines or directory layouts can override every
                 "controllers-json": "assets/controllers.json",
                 "styles-dir": "assets/styles",
                 "app-stylesheet": "assets/styles/app.css",
-                "bootstrap-js": "assets/bootstrap.js",
+                "bootstrap-js": "frontend/start.js",
                 "console": "bin/console"
             }
         }
