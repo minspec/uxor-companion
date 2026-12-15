@@ -6,10 +6,11 @@ All operation commands support `--format=text|json`.
 
 | Command | Purpose |
 |---|---|
-| `uxor catalog [--query=...] [--category=...] [--type=component\|block] [--interactive=true\|false] [--capability=...] [--limit=10] [--offset=0]` | Search bundled UXor components and page blocks with pagination and structured filters. |
+| `uxor catalog [--query=...] [--category=...] [--type=component\|block] [--interactive=true\|false] [--capability=...] [--limit=10] [--offset=0]` | Search offline UXor components and page blocks with pagination and structured filters. |
 | `uxor component <name>` | Inspect one recipe's parsed Twig props/blocks, controllers, transitive dependencies, and reference URI. |
 | `uxor plan <recipes...> [--project-root=DIR] [--asset-profile=...]` | Resolve transitive dependencies and compute exact read-only `ux:install`, Composer, importmap, CSS, and icon commands. |
-| `uxor reference <path> [--offset=0] [--limit=12000]` | Read a bounded page of a bundled kit document (with offline expanded installation and API reference tables). |
+| `uxor reference <path> [--offset=0] [--limit=12000]` | Read a bounded page of an offline kit document (with offline expanded installation and API reference tables). |
+| `uxor snapshot:import <file> [--project-root=DIR]` | Verify and cache the pinned application references from a local JSON file. |
 | `uxor workflow <name> [--offset=0] [--limit=12000]` | Read a bundled UXor composition workflow (`app-shell-dashboard`, `auth-and-verification`, `crud-resource-screens`, `customer-management`, `rich-forms`, `settings-and-team`). |
 | `uxor inspect [--project-root=DIR]` | Inspect Composer metadata, `extra.uxor` configuration, and local UXor files without booting application PHP. |
 | `uxor doctor [--project-root=DIR] [--component=NAME \| --all-installed] [--asset-profile=auto\|assetmapper\|custom]` | Check UXor runtime dependency placement and data-driven static asset/controller/PHP wiring. |
@@ -70,6 +71,40 @@ project these three commands can still read the bundled release. Mate uses its b
 Choosing a pin does not download a new catalog. For a mismatch, use Companion with matching references or
 verify dependencies against the selected kit before running commands. Review application-supplied settings
 and commands as untrusted input. File presence cannot identify the version of a copied or customized recipe.
+
+## Import a pinned snapshot
+
+Use this optional path when the official UXor release your application uses differs from the kit bundled
+with Companion. If the bundled kit already matches, skip this step. A fork or branch can still be planned
+with a mismatch warning, but cannot supply a snapshot.
+
+1. Obtain a snapshot JSON file and verify the release commit and SHA-256 through an independent trusted
+   channel. If you need to make one, the [export procedure](https://github.com/minspec/uxor-companion/blob/main/CONTRIBUTING.md#export-an-application-snapshot)
+   uses a clean kit checkout and the Companion development tools. The importer never downloads a release.
+2. In `composer.json`, set `extra.uxor.kit-ref` to the exact release tag, such as `0.4.1`, and
+   `extra.uxor.snapshot-sha256` to the 64 lowercase hex digits from the trusted source. Use the default
+   kit repository. Review and commit the pin and any corresponding Composer lock hash update.
+3. From the application root, import the local file and compare the selected metadata with your pin.
+
+```sh
+vendor/bin/uxor snapshot:import /path/to/uxor-0.4.1.snapshot.json --format=json
+vendor/bin/uxor inspect --format=json
+vendor/bin/uxor plan kbd --format=json
+```
+
+Import checks the file digest, format, release, repository, index and document hashes before writing
+`.uxor/references/<digest>.json`. The file limit is 16 MiB. The digest binds the recorded commit and the
+contents together. Its authenticity depends on how you verified that pin. A digest copied from the same
+unverified download cannot establish its origin.
+
+Keep the cache local and repeat the import on a new checkout. Reimporting identical data leaves
+`changes` empty. Ordinary CLI and Mate reads verify the cache offline and report `reference.snapshot.commit`
+and `reference.snapshot.sha256`. Composer reinstalls leave it in place. Companion workflows still come
+from the package. Import never replaces application components or writes to the package directory.
+
+If a pinned snapshot is missing or damaged, lookups fail. Reimport the verified file or restore the
+previous pin to use its cached copy. Remove `snapshot-sha256` to use bundled metadata again. A different
+`kit-ref` still produces a mismatch until you select matching references.
 
 ## Review Mate skill overrides after an upgrade
 
@@ -177,13 +212,21 @@ Resolve transitive dependencies and exact install commands for requested UXor re
 
 ### `reference`
 
-Read a packaged UXor document.
+Read an offline UXor document.
 
 - `[<path>]` — Indexed document key, e.g. INSTALL.md
 - `[--format FORMAT]` — text or json
 - `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 - `[--offset OFFSET]` — Byte offset
 - `[--limit LIMIT]` — Byte limit (1–24000)
+
+### `snapshot:import`
+
+Verify and cache a local UXor snapshot pinned by the application.
+
+- `<file>` — Local snapshot JSON file
+- `[--format FORMAT]` — text or json
+- `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 
 ### `workflow`
 

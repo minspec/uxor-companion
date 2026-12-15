@@ -643,6 +643,8 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
     if mate_ref is None or mate_ref.get("status") != "completed" or not mate_ref.get("data", {}).get("content"):
         raise RuntimeError("Mate resources:read uxor://reference/FOR-AGENTS.md failed")
 
+    check_snapshot_reinstall(consumer, installed, uxor, source)
+
     # Verify --no-dev install omits the dev-only companion and bundled symple packages from vendor/.
     execute([*composer_command(), "install", "--no-dev", "--no-interaction", "--no-progress"], consumer)
     if installed.exists():
@@ -655,6 +657,31 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
         f"all CLI commands, {len(MATE_TOOLS)} Mate tools, {len(SKILL_NAMES)} skills, and --no-dev removal passed.",
         flush=True,
     )
+
+
+def check_snapshot_reinstall(consumer: Path, installed: Path, uxor: list[str], source: dict) -> None:
+    """Exercise the shipped importer with a local fixture and a real package reinstall."""
+    bundle = installed / "resources/uxor"
+    files = {path.relative_to(bundle).as_posix(): path.read_text() for path in bundle.rglob("*") if path.is_file()}
+    artifact = consumer.parent / "test.snapshot.json"
+    artifact.write_text(json.dumps({"format": 1, "commit": "a" * 40, "files": files}))
+    digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    manifest = consumer / "composer.json"
+    original = manifest.read_bytes()
+    config = json.loads(original)
+    config.setdefault("extra", {})["uxor"] = {"kit-ref": source["ref"], "snapshot-sha256": digest}
+    manifest.write_text(json.dumps(config))
+    try:
+        imported = json.loads(execute([*uxor, "snapshot:import", str(artifact), "--format=json"], consumer, capture=True).stdout)
+        if imported["changes"] != [f".uxor/references/{digest}.json"]:
+            raise RuntimeError("Snapshot import did not report the expected cache file")
+        artifact.unlink()
+        execute([*composer_command(), "reinstall", PACKAGE_NAME, "--no-interaction", "--no-progress"], consumer)
+        plan = json.loads(execute([*uxor, "plan", "kbd", "--format=json"], consumer, capture=True).stdout)
+        if plan["reference"]["snapshot"]["sha256"] != digest or not plan["data"]["kit"]["metadata_matches"]:
+            raise RuntimeError("The reinstalled package did not read the pinned application snapshot")
+    finally:
+        manifest.write_bytes(original)
 
 
 def check_mate_skills(consumer: Path, mate: list[str]) -> None:

@@ -22,7 +22,7 @@ guidance, not application source provenance.
 
 - For Companion installation, follow the installed package's `vendor/minspec/uxor-companion/README.md`
   or the [installation guide](https://minspec.github.io/uxor-companion/install/). The documents under
-  `uxor://reference/` describe the bundled kit release. Older kit snapshots can give outdated Composer
+  `uxor://reference/` describe the active snapshot or bundled kit release. Older kit snapshots can give outdated Composer
   commands for Companion.
 - Run UXor, Composer, Symfony Console, `symple`, and Mate in the application's actual PHP environment.
 - Select `--project-root` explicitly across applications or worktrees.
