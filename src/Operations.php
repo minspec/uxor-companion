@@ -116,8 +116,9 @@ final class Operations
         $allComponents = $this->references->components();
         $selected = '' === $component ? null : $this->references->component($component);
         $detectedNames = null;
-        $batch = [];
+        $batch = null;
         if ($allInstalled) {
+            $batch = [];
             $detectedNames = $this->doctor->detectInstalledRecipes($project, $allComponents);
             foreach ($detectedNames as $name) {
                 $batch[] = $this->references->component($name);
@@ -125,15 +126,26 @@ final class Operations
         }
         $findings = $this->doctor->findings($project, $selected, $effectiveProfile, $batch, $allComponents);
         $counts = array_count_values(array_column($findings, 'status'));
+        $unknownCounts = array_count_values(array_column($findings, 'unknown_reason'));
 
         $payload = [
             'status' => ($counts['unknown'] ?? 0) > 0 ? 'incomplete' : 'completed',
-            'summary' => sprintf('%d failed checks; %d checks need project-specific verification.', $counts['fail'] ?? 0, $counts['unknown'] ?? 0),
+            'summary' => sprintf(
+                '%d passed, %d failed, %d unknown (%d for prerequisite review, %d for manual review, %d not applicable, %d pending runtime verification).',
+                $counts['pass'] ?? 0,
+                $counts['fail'] ?? 0,
+                $counts['unknown'] ?? 0,
+                $unknownCounts['prerequisite'] ?? 0,
+                $unknownCounts['manual_review'] ?? 0,
+                $unknownCounts['not_applicable'] ?? 0,
+                $unknownCounts['runtime_pending'] ?? 0,
+            ),
             'project' => ['root' => $project['root'], 'php_binary' => $project['php_binary']],
             'selected_component' => '' === $component ? null : $component,
             'asset_profile' => $effectiveProfile,
             'findings' => $findings,
             'counts' => $counts,
+            'unknown_counts' => $unknownCounts,
         ];
         if (null !== $detectedNames) {
             $payload['detected_components'] = $detectedNames;

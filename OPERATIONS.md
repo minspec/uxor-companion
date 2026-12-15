@@ -15,7 +15,29 @@ All operation commands support `--format=text|json`.
 | `uxor doctor [--project-root=DIR] [--component=NAME \| --all-installed] [--asset-profile=auto\|assetmapper\|custom]` | Check UXor runtime dependency placement and data-driven static asset/controller/PHP wiring. |
 | `uxor mate <args...>` | Forward a command to the application's installed Symfony AI Mate CLI. |
 
-Exit codes: `0` completed, `1` failed/invalid input, `2` incomplete (`doctor` found failures or runtime unknowns).
+Exit codes: `0` completed, `1` failed/invalid input, `2` incomplete (including failed or unknown doctor checks).
+
+## Doctor results
+
+Run `vendor/bin/uxor doctor --all-installed --format=json` or call `uxor_doctor` with `allInstalled: true`.
+The CLI returns 2 when a check fails **or** remains unknown. With Mate, read the tool payload even when the
+Mate command exits successfully. Check `data.counts.fail` first, then `data.unknown_counts`. Absent counts
+mean zero. Each unknown finding has an `unknown_reason` and a `suggested_action`.
+
+| Reason | What to do next |
+| --- | --- |
+| `prerequisite` | Check an undeclared runtime dependency or missing setup file. Confirm the workflow needs it before installing anything. |
+| `manual_review` | Inspect ambiguous paths, custom assets or other wiring the static checks could not resolve. |
+| `not_applicable` | No recipe was selected or detected. Choose an installed recipe with `--component` or install one first. |
+| `runtime_pending` | Use a served page to verify the recipe's rendering and behavior. Doctor does not boot the app or run a browser. |
+
+For example, a working theme can have zero failures and one pending runtime check. Verify its computed
+styles on a real page. A missing controller in a conventional layout still counts as a failure even when
+runtime checks are pending. To review both from a saved CLI response, run the following with jq.
+
+```sh
+jq '.data.findings[] | select(.status != "pass") | {subject, status, unknown_reason, suggested_action}' doctor.json
+```
 
 ## Configuration (`extra.uxor`)
 

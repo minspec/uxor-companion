@@ -11,10 +11,10 @@ final class ProjectDoctor
     }
 
     /**
-     * @param list<array<string, mixed>>          $components    Zero, one, or multiple resolved component entries to check.
+     * @param list<array<string, mixed>>|null     $components    Detected component entries, or null if detection was not requested.
      * @param array<string, array<string, mixed>> $allComponents Optional full recipe index used to verify missing shared-code dependencies.
      */
-    public function findings(array $project, ?array $component = null, string $assetProfile = '', array $components = [], array $allComponents = []): array
+    public function findings(array $project, ?array $component = null, string $assetProfile = '', ?array $components = null, array $allComponents = []): array
     {
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         $paths = $project['config']['paths'] ?? [
@@ -33,7 +33,7 @@ final class ProjectDoctor
         ] as $name) {
             $package = $project['packages'][$name];
             $placement = $package['declared_in'];
-            $findings[] = [
+            $finding = [
                 'check' => 'runtime_dependency',
                 'subject' => $name,
                 'status' => 'require' === $placement ? 'pass' : ('require-dev' === $placement ? 'fail' : 'unknown'),
@@ -44,8 +44,13 @@ final class ProjectDoctor
                 ],
                 'suggested_action' => 'require' === $placement ? null : ('require-dev' === $placement
                     ? 'Declare this application runtime dependency in require, then verify a no-dev install.'
-                    : 'Check whether the selected UXor workflow uses this package or a supported alternative; declare runtime dependencies explicitly.'),
+                    : 'Check whether the selected UXor workflow uses this package or a supported alternative. Declare runtime dependencies explicitly.'),
             ];
+            if ('unknown' === $finding['status']) {
+                $finding['unknown_reason'] = 'custom' === $effectiveProfile && 'symfony/asset-mapper' === $name
+                    ? 'manual_review' : 'prerequisite';
+            }
+            $findings[] = $finding;
         }
         foreach (['bootstrap_js', 'controllers_json', 'app_stylesheet', 'console'] as $key) {
             $path = $paths[$key];
@@ -55,6 +60,7 @@ final class ProjectDoctor
                     'check' => 'setup_file',
                     'subject' => 'Stimulus bootstrap',
                     'status' => 'unknown',
+                    'unknown_reason' => $ambiguous ? 'manual_review' : 'prerequisite',
                     'evidence' => ['candidates' => Config::STIMULUS_BOOTSTRAPS, 'ambiguous' => $ambiguous],
                     'suggested_action' => $ambiguous
                         ? 'Both Stimulus bootstraps exist. Set extra.uxor.paths.bootstrap-js to the file imported by the application entrypoint.'
@@ -63,7 +69,7 @@ final class ProjectDoctor
                 continue;
             }
             $present = $project['configuration'][$path] ?? false;
-            $findings[] = [
+            $finding = [
                 'check' => 'setup_file',
                 'subject' => $path,
                 'status' => $present ? 'pass' : 'unknown',
@@ -72,15 +78,24 @@ final class ProjectDoctor
                     ? 'Check the Stimulus file or correct extra.uxor.paths.bootstrap-js.'
                     : 'Read uxor://reference/INSTALL.md or configure extra.uxor.paths for this application.'),
             ];
+            if (!$present) {
+                $finding['unknown_reason'] = 'custom' === $effectiveProfile && 'console' !== $key
+                    ? 'manual_review' : 'prerequisite';
+            }
+            $findings[] = $finding;
         }
 
-        $targets = [] !== $components ? $components : (null !== $component ? [$component] : []);
+        $targets = $components ?: (null !== $component ? [$component] : []);
         if ([] !== $targets) {
             $directKeys = [];
             $sharedIndexByKey = [];
             $componentFindings = [];
             foreach ($targets as $target) {
                 foreach ($this->wiring->findings($project, $target, $effectiveProfile, $allComponents) as $finding) {
+                    if ('unknown' === $finding['status']) {
+                        $finding['unknown_reason'] = 'component_runtime_verification' === $finding['check']
+                            ? 'runtime_pending' : 'manual_review';
+                    }
                     $key = $finding['check']."\0".$finding['subject'];
                     $requiredBy = $finding['evidence']['required_by'] ?? null;
                     if (is_string($requiredBy)) {
@@ -120,8 +135,11 @@ final class ProjectDoctor
             'check' => 'component_wiring',
             'subject' => 'installed UXor components',
             'status' => 'unknown',
+            'unknown_reason' => 'not_applicable',
             'evidence' => ['files_sampled' => count($project['component_evidence']['files']), 'application_executed' => false],
-            'suggested_action' => 'Select a component with --component (or pass --all-installed) for documented static wiring checks, read its README, then verify the actual application workflow.',
+            'suggested_action' => null === $components
+                ? 'Select a component with --component or pass --all-installed for static wiring checks.'
+                : 'No recipes detected. Install a recipe or select a known recipe with --component to check a custom layout.',
         ];
 
         return $findings;

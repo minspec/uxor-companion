@@ -135,6 +135,8 @@ All project paths and defaults are configurable in your application's `composer.
    vendor/bin/uxor inspect --format=json
    vendor/bin/uxor doctor --all-installed --format=json
    ```
+   Doctor can exit with code 2 even when no static checks failed. Read `data.counts.fail` and
+   `data.unknown_counts` to separate setup work from [pending runtime checks](OPERATIONS.md#doctor-results).
 4. Read any bundled composition workflow guide (`crud-resource-screens`, `app-shell-dashboard`, `auth-and-verification`, `settings-and-team`, `rich-forms`, `customer-management`):
    ```sh
    vendor/bin/uxor workflow crud-resource-screens --format=json
