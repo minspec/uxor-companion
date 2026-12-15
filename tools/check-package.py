@@ -360,18 +360,20 @@ def discard_passed_scenario(*paths: Path) -> None:
             shutil.rmtree(path)
 
 
-def consumer_requirements() -> dict:
-    """Application dependencies shared with the generated README example."""
-    return json.loads((ROOT / "tools/consumer-requirements.json").read_text())
+def consumer_setup(revision: str) -> tuple[dict, str]:
+    """Read both applications' inputs from the same revision as the exported package."""
+    def read_json(path: str) -> dict:
+        return json.loads(execute(["git", "show", f"{revision}:{path}"], ROOT, capture=True).stdout)
+
+    return read_json("tools/consumer-requirements.json"), read_json("website/site.json")["install"]["command"]
 
 
-def check_flex_install(archive: Path, temporary: Path, version: str, revision: str) -> None:
+def check_flex_install(archive: Path, temporary: Path, version: str, requirements: dict, command: str) -> None:
     """Run the documented application setup, then boot a separate clean production install."""
     dev = temporary / "skeleton"
     prod = temporary / "production"
     php = os.environ.get("PHP_BIN", "php")
     composer = [*composer_command(), "--no-interaction"]
-    requirements = consumer_requirements()
     execute([*composer, "create-project", "symfony/skeleton:7.4.*", dev.name, "--no-progress"], temporary)
 
     # Resolve Companion from the exact archive under test, including unreleased dev-candidate builds.
@@ -382,8 +384,7 @@ def check_flex_install(archive: Path, temporary: Path, version: str, revision: s
 
     # Run the steps published by this revision without a shell. Only a dev
     # candidate needs a different selector from the published release range.
-    site = json.loads(execute(["git", "show", f"{revision}:website/site.json"], ROOT, capture=True).stdout)
-    for step in site["install"]["command"].split(" && "):
+    for step in command.split(" && "):
         args = shlex.split(step)
         if args[:2] not in (["composer", "require"], ["composer", "config"]):
             raise RuntimeError("Expected Composer require or config in the generated installation steps")
@@ -449,7 +450,7 @@ when@test:
     print("Flex verified: clean production install rendered a Twig component (HTTP 200), without dev tools or routes.")
 
 
-def check_consumer(archive: Path, temporary: Path, version: str) -> None:
+def check_consumer(archive: Path, temporary: Path, version: str, mate_requirements: dict) -> None:
     """Install the exported archive via Composer into a throwaway consumer and verify CLI + Mate."""
     php = os.environ.get("PHP_BIN", "php")
     consumer = temporary / "consumer"
@@ -469,7 +470,7 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
                 },
                 "require-dev": {
                     PACKAGE_NAME: version,
-                    **consumer_requirements()["require-dev"],
+                    **mate_requirements,
                 },
                 "config": {
                     "allow-plugins": {
@@ -689,9 +690,10 @@ def main(argv: list[str] | None = None) -> int:
         count = check_archive(archive, revision)
         print(f"Package archive verified for {PACKAGE_NAME}: {count} regular files; development files excluded.", flush=True)
         if arguments.consumer:
-            check_consumer(archive, temporary, target)
+            requirements, command = consumer_setup(revision)
+            check_consumer(archive, temporary, target, requirements["require-dev"])
             discard_passed_scenario(temporary / "consumer")
-            check_flex_install(archive, temporary, target, revision)
+            check_flex_install(archive, temporary, target, requirements, command)
     except BaseException:
         print(f"Failed package check retained for inspection: {temporary}", file=sys.stderr)
         raise

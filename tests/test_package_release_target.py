@@ -1,6 +1,7 @@
 """Package release target resolution, SHA-256 revision handling, and release-plan dry-run checks."""
 
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -15,6 +16,25 @@ SPEC.loader.exec_module(package)
 
 
 class ReleaseTargetTest(unittest.TestCase):
+    def test_installation_inputs_come_from_the_selected_tree_even_when_checkout_differs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            subprocess.run(["git", "init", "--quiet"], cwd=repo, check=True)
+            requirements = {"require": ["app/runtime"], "require-dev": {"app/tool": "^1.0@beta"}}
+            command = "composer require app/runtime && composer require --dev 'app/tool:^1.0@beta'"
+            policy = repo / "tools/consumer-requirements.json"
+            site = repo / "website/site.json"
+            for path, value in ((policy, requirements), (site, {"install": {"command": command}})):
+                path.parent.mkdir()
+                path.write_text(json.dumps(value))
+            subprocess.run(["git", "add", "tools", "website"], cwd=repo, check=True)
+            selected = subprocess.check_output(["git", "write-tree"], cwd=repo, text=True).strip()
+
+            policy.write_text('{"require": ["app/checkout-only"], "require-dev": {}}')
+            site.write_text('{"install": {"command": "composer require app/checkout-only"}}')
+            with patch.object(package, "ROOT", repo):
+                self.assertEqual((requirements, command), package.consumer_setup(selected))
+
     def target(self, heading, published, requested=None):
         changelog = f"## [Unreleased]\n\n- A subsequent change\n\n## [{heading}] - 2026-11-21\n"
         with patch.object(package, "published_commit", return_value=published):
