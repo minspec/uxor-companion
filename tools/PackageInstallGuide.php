@@ -53,7 +53,11 @@ final class PackageInstallGuide
             }
         }
 
-        $commands = ['composer require '.implode(' ', $consumer['require']), ...$settings];
+        $runtime = array_map(
+            static fn (string $requirement): string => str_contains($requirement, ':') ? escapeshellarg($requirement) : $requirement,
+            $consumer['require'],
+        );
+        $commands = ['composer require '.implode(' ', $runtime), ...$settings];
         $install = 'composer require --dev '.escapeshellarg($package['name'].':^'.$release);
         foreach ($consumer['require-dev'] as $name => $constraint) {
             $install .= ($multiline ? " \\\n    " : ' ').escapeshellarg($name.':'.$constraint);

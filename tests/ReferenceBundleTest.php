@@ -230,7 +230,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'", $rendered);
         self::assertStringNotContainsString('minimum-stability', $rendered);
         self::assertStringNotContainsString('prefer-stable', $rendered);
-        $runtime = 'composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle';
+        $runtime = "composer require symfony/twig-bundle 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle";
         self::assertStringContainsString($runtime, $rendered);
         self::assertLessThan(strpos($rendered, 'composer require --dev'), strpos($rendered, $runtime));
         self::assertSame(4, substr_count($rendered, '@beta'));

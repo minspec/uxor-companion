@@ -422,8 +422,12 @@ def check_flex_install(archive: Path, temporary: Path, version: str, requirement
     project = json.loads(manifest.read_text())
     if project.get("minimum-stability", "stable") != "stable":
         raise RuntimeError("The application must keep Composer's stable default")
-    if not set(requirements["require"]).issubset(project["require"]) or PACKAGE_NAME not in project["require-dev"]:
-        raise RuntimeError("The application must keep runtime bundles in require and Companion in require-dev")
+    for requirement in requirements["require"]:
+        name, _, constraint = requirement.partition(":")
+        if name not in project["require"] or (constraint and project["require"][name] != constraint):
+            raise RuntimeError(f"The application must keep {requirement} in require")
+    if PACKAGE_NAME not in project["require-dev"]:
+        raise RuntimeError("The application must keep Companion in require-dev")
     if not requirements["require-dev"].items() <= project["require-dev"].items():
         raise RuntimeError("Expected the documented package-specific Mate beta allowances")
     lock = json.loads((dev / "composer.lock").read_text())

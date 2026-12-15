@@ -1,7 +1,7 @@
 {
     "require": [
         "symfony/twig-bundle",
-        "symfony/ux-twig-component",
+        "symfony/ux-twig-component:^3.9",
         "symfony/monolog-bundle"
     ],
     "require-dev": {
