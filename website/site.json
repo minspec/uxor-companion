@@ -35,8 +35,8 @@
     ],
     "install": {
         "heading": "Install in a Symfony app",
-        "intro": "Follow the [installation guide](https://minspec.github.io/uxor-companion/install/) first. Install the runtime bundles and review both Composer plugins before approving them. These four Mate allowances keep Composer’s stable default.",
-        "command": "composer require --dev minspec/uxor-companion 'symfony/ai-mate:^1.0@beta' 'symfony/ai-mate-composer-plugin:^1.0@beta' 'symfony/ai-monolog-mate-extension:^1.0@beta' 'symfony/ai-symfony-mate-extension:^1.0@beta'",
+        "intro": "On a fresh Symfony skeleton, review the PHP requirements and both Composer plugins in the [installation guide](https://minspec.github.io/uxor-companion/install/) before running this sequence. It installs the runtime bundles first and keeps Composer’s stable default.",
+        "command": "composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle && composer config 'allow-plugins.minspec/symple' true && composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true && composer require --dev 'minspec/uxor-companion:^0.2.0' 'symfony/ai-mate:^1.0@beta' 'symfony/ai-mate-composer-plugin:^1.0@beta' 'symfony/ai-monolog-mate-extension:^1.0@beta' 'symfony/ai-symfony-mate-extension:^1.0@beta'",
         "followup": "Run `vendor/bin/uxor inspect --format=json` in development and verify a separate clean production installation with `composer install --no-dev`."
     },
     "at_a_glance": {

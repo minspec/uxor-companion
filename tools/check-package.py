@@ -17,6 +17,7 @@ import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -364,7 +365,7 @@ def consumer_requirements() -> dict:
     return json.loads((ROOT / "tools/consumer-requirements.json").read_text())
 
 
-def check_flex_install(archive: Path, temporary: Path, version: str) -> None:
+def check_flex_install(archive: Path, temporary: Path, version: str, revision: str) -> None:
     """Run the documented application setup, then boot a separate clean production install."""
     dev = temporary / "skeleton"
     prod = temporary / "production"
@@ -378,17 +379,25 @@ def check_flex_install(archive: Path, temporary: Path, version: str) -> None:
     project = json.loads(manifest.read_text())
     project["repositories"] = [archive_repository(archive, version=version)]
     manifest.write_text(json.dumps(project, indent=4) + "\n")
-    execute([*composer, "require", "--no-progress", *requirements["require"]], dev)
-    for plugin in ("symfony/ai-mate-composer-plugin", "minspec/symple"):
-        execute([*composer, "config", f"allow-plugins.{plugin}", "true"], dev)
-    mate = [f"{name}:{constraint}" for name, constraint in requirements["require-dev"].items()]
-    execute([*composer, "require", "--dev", "--no-progress", f"{PACKAGE_NAME}:{version}", *mate], dev)
+
+    # Run the steps published by this revision without a shell. Only a dev
+    # candidate needs a different selector from the published release range.
+    site = json.loads(execute(["git", "show", f"{revision}:website/site.json"], ROOT, capture=True).stdout)
+    for step in site["install"]["command"].split(" && "):
+        args = shlex.split(step)
+        if args[:2] not in (["composer", "require"], ["composer", "config"]):
+            raise RuntimeError("Expected Composer require or config in the generated installation steps")
+        if version == "dev-candidate":
+            args = [f"{PACKAGE_NAME}:{version}" if arg.startswith(f"{PACKAGE_NAME}:") else arg for arg in args]
+        execute([*composer, *args[1:]], dev)
 
     project = json.loads(manifest.read_text())
     if project.get("minimum-stability", "stable") != "stable":
         raise RuntimeError("The application must keep Composer's stable default")
     if not set(requirements["require"]).issubset(project["require"]) or PACKAGE_NAME not in project["require-dev"]:
         raise RuntimeError("The application must keep runtime bundles in require and Companion in require-dev")
+    if not requirements["require-dev"].items() <= project["require-dev"].items():
+        raise RuntimeError("Expected the documented package-specific Mate beta allowances")
     lock = json.loads((dev / "composer.lock").read_text())
     packages = {entry["name"]: entry for entry in lock["packages-dev"]}
     tools = {PACKAGE_NAME, "minspec/symple", "symfony/ai-mate", "symfony/ux-toolkit", "carthage-software/mago"}
@@ -682,7 +691,7 @@ def main(argv: list[str] | None = None) -> int:
         if arguments.consumer:
             check_consumer(archive, temporary, target)
             discard_passed_scenario(temporary / "consumer")
-            check_flex_install(archive, temporary, target)
+            check_flex_install(archive, temporary, target, revision)
     except BaseException:
         print(f"Failed package check retained for inspection: {temporary}", file=sys.stderr)
         raise

@@ -27,9 +27,9 @@ approving them. Mate 1.x is in beta. Only the four named Mate packages get beta 
 Requires PHP `>=8.4`.
 
 ```sh
-composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle
-composer config 'allow-plugins.minspec/symple' true
-composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true
+composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle &&
+composer config 'allow-plugins.minspec/symple' true &&
+composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true &&
 composer require --dev 'minspec/uxor-companion:^0.2.0' \
     'symfony/ai-mate:^1.0@beta' \
     'symfony/ai-mate-composer-plugin:^1.0@beta' \

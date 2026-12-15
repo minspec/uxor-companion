@@ -15,12 +15,17 @@ and customized components.
 2. **Inspect before changing anything:** call `uxor_project` (or `vendor/bin/uxor inspect --format=json`) to read
    declared/locked/installed packages, `extra.uxor` path or `kit-source`/`kit-ref` overrides, and existing local
    UXor files without booting application code.
-3. **Verify and apply missing Symfony prerequisites** (see `uxor://reference/INSTALL.md`):
+3. **Verify and apply missing Symfony prerequisites.**
+   - Follow `vendor/minspec/uxor-companion/README.md` for Companion's Composer requirements and plugin
+     approvals. Use `uxor://reference/INSTALL.md` for the bundled kit's recipes. Its Companion commands
+     may predate the installed package.
+   - Check `config/bundles.php`. When Flex enables MonologBundle in production, keep
+     `symfony/monolog-bundle` in `require` so a clean production install can load it.
    - Enable Symfony Flex contrib recipes before installing UXor Composer dependencies so
      `tales-from-a-dev/twig-tailwind-extra`'s bundle registers automatically:
      `composer config extra.symfony.allow-contrib true`.
    - Ensure required runtime UI packages are declared in `require` (never `require-dev`):
-     `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`,
+     `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`, `symfony/ux-turbo`,
      and `symfonycasts/tailwind-bundle` (run `php bin/console tailwind:init` keeping Tailwind v4 when Tailwind is
      not yet initialized).
    - Keep `minspec/uxor-companion`, `minspec/symple`, and `symfony/ux-toolkit` strictly in `require-dev`.
