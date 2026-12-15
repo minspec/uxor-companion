@@ -288,17 +288,31 @@ final class OperationsTest extends TestCase
 
     public function testMateCapabilitiesMatchOperationsContract(): void
     {
-        $mate = new Capabilities($this->operations, $this->directory.'/app');
-        self::assertSame($this->operations->run('catalog'), $mate->catalogResource());
-        self::assertSame($this->operations->run('catalog', ['query' => 'dialog']), $mate->catalog('dialog'));
-        self::assertSame($this->operations->run('component', ['name' => 'modal']), $mate->component('modal'));
-        self::assertSame($this->operations->run('reference', ['path' => 'modal/README.md']), $mate->nestedReference('modal', 'README.md'));
-        self::assertSame($this->operations->run('reference', ['path' => 'modal/README.md', 'offset' => 0, 'limit' => 8]), $mate->readReference('modal/README.md', 0, 8));
+        $root = $this->directory.'/app';
+        file_put_contents($root.'/composer.json', json_encode([
+            'extra' => ['uxor' => ['kit-source' => 'https://example.test/project-kit', 'kit-ref' => 'preview']],
+        ], JSON_THROW_ON_ERROR));
+        $mate = new Capabilities($this->operations, $root);
+        foreach ([
+            ['catalog', [], $mate->catalogResource()],
+            ['catalog', ['query' => 'dialog'], $mate->catalog('dialog')],
+            ['component', ['name' => 'modal'], $mate->component('modal')],
+            ['reference', ['path' => 'modal/README.md'], $mate->nestedReference('modal', 'README.md')],
+            ['reference', ['path' => 'modal/README.md', 'offset' => 0, 'limit' => 8], $mate->readReference('modal/README.md', 0, 8)],
+            ['reference', ['path' => 'missing.md'], $mate->reference('missing.md')],
+            ['reference', ['path' => 'docs/other/missing.md'], $mate->deeplyNestedReference('docs', 'other', 'missing.md')],
+            ['doctor', ['component' => 'modal', 'asset_profile' => 'custom'], $mate->doctor('modal', 'custom')],
+        ] as [$operation, $arguments, $response]) {
+            $expected = $this->operations->run($operation, ['project_root' => $root] + $arguments);
+            self::assertIsString($response, $operation);
+            self::assertSame([
+                '_security_notice' => ResponseEncoder::UNTRUSTED_NOTICE,
+                'untrusted_data' => $expected,
+            ], ResponseEncoder::decode($response), $operation);
+        }
+
         self::assertSame($this->operations->run('workflow', ['name' => 'customer-management']), $mate->workflowResource('customer-management'));
-        self::assertSame(
-            $this->operations->run('doctor', ['project_root' => $this->directory.'/app', 'component' => 'modal', 'asset_profile' => 'custom']),
-            ResponseEncoder::decode($mate->doctor('modal', 'custom'))['untrusted_data'],
-        );
+        self::assertSame($this->operations->run('workflows'), $mate->workflowsResource());
     }
 
     public function testInspectRejectsComponentPathsWithSymlinkedAncestorsOrSubdirectories(): void

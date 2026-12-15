@@ -6,6 +6,7 @@ namespace Minspec\UXor\Tests;
 
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Symfony\AI\Mate\Encoding\ResponseEncoder;
 use Symfony\Component\Console\Tester\CommandTester;
 use Minspec\UXor\Console\Application;
 use Minspec\UXor\Mate\Capabilities;
@@ -317,14 +318,14 @@ final class ReferenceBundleTest extends TestCase
 
         foreach (['INSTALL.md', 'FOR-AGENTS.md', 'docs/GUIDE.md', 'docs/APPLICATION-TESTING.md'] as $path) {
             $segments = explode('/', $path);
-            $resource = 1 === count($segments)
+            $resource = ResponseEncoder::decode(1 === count($segments)
                 ? $mate->reference($segments[0])
-                : $mate->nestedReference($segments[0], $segments[1]);
+                : $mate->nestedReference($segments[0], $segments[1]))['untrusted_data'];
             self::assertSame('completed', $resource['status'], $path);
             self::assertSame($path, $resource['data']['path']);
             self::assertSame($index['documents'][$path]['sha256'], $resource['data']['sha256']);
 
-            $toolRead = $mate->readReference($path, 0, 512);
+            $toolRead = ResponseEncoder::decode($mate->readReference($path, 0, 512))['untrusted_data'];
             self::assertSame('completed', $toolRead['status'], $path);
             self::assertSame($index['documents'][$path]['sha256'], $toolRead['data']['sha256']);
 

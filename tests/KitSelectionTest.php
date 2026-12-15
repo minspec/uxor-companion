@@ -72,15 +72,21 @@ final class KitSelectionTest extends TestCase
         $expected = null === $target ? null : "php 'tools/custom console' ux:install kbd --kit=".$target;
         $status = null === $reason ? 'completed' : 'incomplete';
 
-        $catalog = $mate->catalog('kbd');
+        $catalog = ResponseEncoder::decode($mate->catalog('kbd'))['untrusted_data'];
+        $component = ResponseEncoder::decode($mate->component('kbd'))['untrusted_data'];
         self::assertSame($status, $catalog['status']);
         self::assertSame($expected, array_column($catalog['data']['items'], null, 'name')['kbd']['install_command']);
-        self::assertSame($expected, $mate->component('kbd')['data']['install_command']);
+        self::assertSame($expected, $component['data']['install_command']);
         $commands = array_filter($plan['data']['commands'], static fn (string $cmd): bool => str_contains($cmd, 'ux:install kbd '));
         self::assertSame(null === $expected ? [] : [$expected], array_values($commands));
 
-        foreach ([$catalog, $mate->catalogResource(), $mate->component('kbd'), $mate->readReference('INSTALL.md'),
-            $mate->reference('INSTALL.md'), ResponseEncoder::decode($mate->project())['untrusted_data'], $plan] as $result) {
+        foreach ([
+            $catalog, $component, $plan,
+            ResponseEncoder::decode($mate->catalogResource())['untrusted_data'],
+            ResponseEncoder::decode($mate->readReference('INSTALL.md'))['untrusted_data'],
+            ResponseEncoder::decode($mate->reference('INSTALL.md'))['untrusted_data'],
+            ResponseEncoder::decode($mate->project())['untrusted_data'],
+        ] as $result) {
             self::assertSame($status, $result['status']);
             self::assertSame($reason, $result['data']['kit_mismatch']['type'] ?? null);
             self::assertSame($plan['data']['kit'], $result['data']['kit']);

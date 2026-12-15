@@ -18,6 +18,8 @@ starting at `0.1.0`.
 
 ### Fixed
 
+- Mate wraps catalog, component and reference results in `untrusted_data`, including the catalog
+  and reference resources. The direct CLI output is unchanged.
 - Catalog and component install commands now follow the same project settings as the planner.
   Lookups report when the offline metadata describes a different kit. To resolve a mismatch,
   import a release snapshot with `uxor snapshot:import`. CLI and Mate keep using the pinned

@@ -260,15 +260,16 @@ def execute(
 
 
 def operation_result(payload, operation: str):
-    """Find the public operation envelope inside Mate's transport encoding."""
+    """Require the Mate untrusted-data envelope around a project operation."""
     if isinstance(payload, str):
         try:
             payload = json.loads(payload)
         except json.JSONDecodeError:
             return None
     if isinstance(payload, dict):
-        if payload.get("operation") == operation:
-            return payload
+        result = payload.get("untrusted_data")
+        if isinstance(result, dict) and result.get("operation") == operation and payload.get("_security_notice"):
+            return result
         children = payload.values()
     elif isinstance(payload, list):
         children = payload
@@ -604,6 +605,17 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
         or mate_catalog.get("reference", {}).get("uxor", {}).get("inputs_sha256") != expected_inputs
     ):
         raise RuntimeError("Mate tools:call uxor_catalog did not return the expected bundled kbd entry")
+
+    for command, operation in (
+        (["tools:call", "uxor_component", "--name=kbd"], "component"),
+        (["tools:call", "uxor_reference", "--path=INSTALL.md"], "reference"),
+        (["resources:read", "uxor://catalog"], "catalog"),
+        (["resources:read", "uxor://reference/kbd/README.md"], "reference"),
+    ):
+        response = execute([*mate, *command, "--format=json"], consumer, capture=True)
+        result = operation_result(response.stdout, operation)
+        if result is None or result.get("status") != "completed":
+            raise RuntimeError(f"Mate {command[1]} did not wrap its result as untrusted data")
 
     mate_project = operation_result(
         execute([*mate, "tools:call", "uxor_project", "--format=json"], consumer, capture=True).stdout,
