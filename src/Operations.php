@@ -107,7 +107,7 @@ final class Operations
 
     private function diagnose(string $root, string $component, string $assetProfile, bool $allInstalled): array
     {
-        $project = $this->inspector->inspect($root);
+        $project = $this->inspector->inspect($root, $assetProfile);
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         if ('' !== $component && $allInstalled) {
             throw new \InvalidArgumentException('Use either --component or --all-installed, not both.');

@@ -69,7 +69,6 @@ All project paths and defaults are configurable in your application's `composer.
                 "controllers-json": "assets/controllers.json",
                 "styles-dir": "assets/styles",
                 "app-stylesheet": "assets/styles/app.css",
-                "bootstrap-js": "assets/bootstrap.js",
                 "console": "bin/console"
             }
         }
@@ -80,6 +79,8 @@ All project paths and defaults are configurable in your application's `composer.
 - `asset-profile`: `auto` (detects AssetMapper + `importmap.php`), `assetmapper`, or `custom` (keeps asset-pipeline requirements unverified instead of failing or emitting `importmap:require`).
 - `kit-source` / `kit-ref`: pin a custom fork or specific kit release tag; `uxor plan` preserves your configured source/ref and warns whenever it differs from the bundled offline reference.
 - `paths`: relocate any AssetMapper or Symfony path without colliding with non-standard project layouts.
+- Leave `paths.bootstrap-js` unset to detect `assets/bootstrap.js` or `assets/stimulus_bootstrap.js` with
+  `auto` or `assetmapper`. If both exist, [specify the path your entrypoint imports](OPERATIONS.md#configuration-extrauxor).
 
 ## Use with Symfony UX Toolkit
 

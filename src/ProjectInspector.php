@@ -21,7 +21,7 @@ final class ProjectInspector
         'minspec/symple',
     ];
 
-    public function inspect(string $directory): array
+    public function inspect(string $directory, string $assetProfile = ''): array
     {
         $root = $this->root($directory);
         $composer = $this->readJson($root.'/composer.json');
@@ -44,6 +44,8 @@ final class ProjectInspector
             ];
         }
 
+        $profile = '' !== $assetProfile ? $assetProfile : $config->assetProfile;
+        $detectBootstrap = 'custom' !== $profile && !isset($composer['extra']['uxor']['paths']['bootstrap-js']);
         $configuration = [];
         foreach ([
             $config->console,
@@ -53,7 +55,7 @@ final class ProjectInspector
             'config/packages/twig_component.yaml',
             'config/packages/ux_turbo.yaml',
             $config->importmap,
-            $config->bootstrapJs,
+            ...($detectBootstrap ? Config::STIMULUS_BOOTSTRAPS : [$config->bootstrapJs]),
             $config->controllersJson,
             $config->appStylesheet,
             'mate/config.php',
@@ -61,6 +63,12 @@ final class ProjectInspector
             $bin.'/mate',
         ] as $path) {
             $configuration[$path] = is_file($root.'/'.$path);
+        }
+
+        $settings = $config->toArray();
+        if ($detectBootstrap) {
+            $present = array_values(array_filter(Config::STIMULUS_BOOTSTRAPS, static fn (string $path): bool => $configuration[$path]));
+            $settings['paths']['bootstrap_js'] = 1 === count($present) ? $present[0] : null;
         }
 
         $files = [];
@@ -74,7 +82,7 @@ final class ProjectInspector
             'php_version' => PHP_VERSION,
             'vendor_directory' => $vendor,
             'bin_directory' => $bin,
-            'config' => $config->toArray(),
+            'config' => $settings,
             'packages' => $packages,
             'installed_metadata_available' => null !== $installed,
             'configuration' => $configuration,
