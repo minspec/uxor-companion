@@ -1,6 +1,6 @@
 ---
 name: uxor-verify
-description: Use to close the verification loop for UXor features: static wiring checks via uxor_doctor, Mago static analysis, headless browser rendering/interaction verification, and Symfony Profiler inspection.
+description: "Use to close the verification loop for UXor features: static wiring checks via uxor_doctor, Mago static analysis, headless browser rendering/interaction verification, and Symfony Profiler inspection."
 ---
 
 # Verify UXor components and interactions

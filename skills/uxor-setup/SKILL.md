@@ -1,6 +1,6 @@
 ---
 name: uxor-setup
-description: Use to prepare a Symfony application for UXor end to end: verify and apply Symfony prerequisites, initialize Mate and symple tooling, install the UXor theme and requested recipes, and verify static wiring.
+description: "Use to prepare a Symfony application for UXor end to end: verify and apply Symfony prerequisites, initialize Mate and symple tooling, install the UXor theme and requested recipes, and verify static wiring."
 ---
 
 # Set up UXor in a Symfony application
