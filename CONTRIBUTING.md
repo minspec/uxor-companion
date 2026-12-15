@@ -146,3 +146,12 @@ configuration. It is a convenience, not an enforcement boundary; the history aud
    runs a read-only consumer check for the release commit, creates the annotated `X.Y.Z` tag, publishes
    the GitHub Release with that commit's changelog notes, and calls `.github/workflows/pages.yml` to deploy
    the documentation website for that release.
+
+Only publishing the newest release triggers Pages. Ordinary merges and publishing missing GitHub
+Releases for older tags leave the site unchanged.
+
+To rebuild the latest published stable release, run
+`gh workflow run pages.yml --repo minspec/uxor-companion --ref main`. The workflow builds the tagged
+commit and checks the release and tag again before deploying. Verify that
+[release.json](https://minspec.github.io/uxor-companion/release.json) reports the release number
+in both `version` and `ref`, and the tagged commit in `commit`.
