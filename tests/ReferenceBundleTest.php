@@ -226,9 +226,19 @@ final class ReferenceBundleTest extends TestCase
 
         $rendered = PackageInstallGuide::render($template, $package, $lock, '1.4.0');
         self::assertSame(1, substr_count($rendered, 'composer require --dev'));
-        self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'\n", $rendered);
-        self::assertStringContainsString("composer config minimum-stability 'beta'", $rendered);
-        self::assertStringContainsString('composer config prefer-stable true', $rendered);
+        self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'", $rendered);
+        self::assertStringNotContainsString('minimum-stability', $rendered);
+        self::assertStringNotContainsString('prefer-stable', $rendered);
+        $runtime = 'composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle';
+        self::assertStringContainsString($runtime, $rendered);
+        self::assertLessThan(strpos($rendered, 'composer require --dev'), strpos($rendered, $runtime));
+        $site = json_decode(file_get_contents(dirname(__DIR__).'/website/site.json'), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(4, substr_count($site['install']['command'], '@beta'));
+        self::assertSame(4, substr_count($rendered, '@beta'));
+        foreach (['ai-mate', 'ai-mate-composer-plugin', 'ai-monolog-mate-extension', 'ai-symfony-mate-extension'] as $mate) {
+            self::assertStringContainsString("'symfony/$mate:^1.0@beta'", $rendered);
+            self::assertStringContainsString("'symfony/$mate:^1.0@beta'", $site['install']['command']);
+        }
         self::assertStringContainsString("composer config 'allow-plugins.vendor/example-plugin' true", $rendered);
         self::assertStringNotContainsString('allow-plugins.minspec/uxor-companion', $rendered);
         self::assertStringNotContainsString('allow-plugins.vendor/dev-plugin', $rendered);
@@ -236,7 +246,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringNotContainsString('vendor/stable:', $rendered);
         self::assertStringContainsString('Requires PHP `>=8.4`.', $rendered);
 
-        // Switching to composer-plugin, stable minimum-stability, prefer-stable=false, and composer constraint updates output.
+        // A plugin needs its own approval. Project stability choices stay with the consumer.
         $stablePlugin = $package;
         $stablePlugin['name'] = 'example/renamed';
         $stablePlugin['type'] = 'composer-plugin';
@@ -249,7 +259,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringNotContainsString('minimum-stability', $updated);
         self::assertStringNotContainsString('prefer-stable', $updated);
         self::assertStringContainsString("composer config 'allow-plugins.example/renamed' true", $updated);
-        self::assertStringContainsString("composer require --dev 'example/renamed:^2.0.0'\n", $updated);
+        self::assertStringContainsString("composer require --dev 'example/renamed:^2.0.0'", $updated);
 
         // Lock-free fallback still discovers allowed plugins declared in require without leaking dev plugins.
         $noLockPackage = $package;
@@ -858,6 +868,7 @@ PHP);
         foreach ([
             'tools/generate-command-guide.php',
             'tools/PackageInstallGuide.php',
+            'tools/consumer-requirements.json',
             'OPERATIONS.md',
             'README.md',
             'CHANGELOG.md',

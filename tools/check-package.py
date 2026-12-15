@@ -5,6 +5,7 @@ The archive is `git archive HEAD` (or `--revision`), checked against an explicit
 denylist kept independent of `.gitattributes` so this script is the oracle for what the export
 rules must produce. With `--consumer`, installs the exported tarball via Composer into a
 throwaway consumer project and exercises both `vendor/bin/uxor` and `vendor/bin/mate`.
+A separate Symfony skeleton checks the documented Flex setup and a clean production boot.
 """
 
 from __future__ import annotations
@@ -239,10 +240,13 @@ def check_archive(archive: Path, revision: str) -> int:
     return sum(entry.isfile() for entry in paths.values())
 
 
-def execute(arguments: list[str], cwd: Path, *, capture: bool = False, allowed: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
+def execute(
+    arguments: list[str], cwd: Path, *, capture: bool = False, allowed: tuple[int, ...] = (0,), env: dict | None = None
+) -> subprocess.CompletedProcess:
     result = subprocess.run(
         arguments,
         cwd=cwd,
+        env=env,
         text=True,
         stdout=subprocess.PIPE if capture else None,
         stderr=subprocess.PIPE if capture else None,
@@ -355,6 +359,87 @@ def discard_passed_scenario(*paths: Path) -> None:
             shutil.rmtree(path)
 
 
+def consumer_requirements() -> dict:
+    """Application dependencies shared with the generated README example."""
+    return json.loads((ROOT / "tools/consumer-requirements.json").read_text())
+
+
+def check_flex_install(archive: Path, temporary: Path, version: str) -> None:
+    """Run the documented application setup, then boot a separate clean production install."""
+    dev = temporary / "skeleton"
+    prod = temporary / "production"
+    php = os.environ.get("PHP_BIN", "php")
+    composer = [*composer_command(), "--no-interaction"]
+    requirements = consumer_requirements()
+    execute([*composer, "create-project", "symfony/skeleton:7.4.*", dev.name, "--no-progress"], temporary)
+
+    # Resolve Companion from the exact archive under test, including unreleased dev-candidate builds.
+    manifest = dev / "composer.json"
+    project = json.loads(manifest.read_text())
+    project["repositories"] = [archive_repository(archive, version=version)]
+    manifest.write_text(json.dumps(project, indent=4) + "\n")
+    execute([*composer, "require", "--no-progress", *requirements["require"]], dev)
+    for plugin in ("symfony/ai-mate-composer-plugin", "minspec/symple"):
+        execute([*composer, "config", f"allow-plugins.{plugin}", "true"], dev)
+    mate = [f"{name}:{constraint}" for name, constraint in requirements["require-dev"].items()]
+    execute([*composer, "require", "--dev", "--no-progress", f"{PACKAGE_NAME}:{version}", *mate], dev)
+
+    project = json.loads(manifest.read_text())
+    if project.get("minimum-stability", "stable") != "stable":
+        raise RuntimeError("The application must keep Composer's stable default")
+    if not set(requirements["require"]).issubset(project["require"]) or PACKAGE_NAME not in project["require-dev"]:
+        raise RuntimeError("The application must keep runtime bundles in require and Companion in require-dev")
+    lock = json.loads((dev / "composer.lock").read_text())
+    packages = {entry["name"]: entry for entry in lock["packages-dev"]}
+    tools = {PACKAGE_NAME, "minspec/symple", "symfony/ai-mate", "symfony/ux-toolkit", "carthage-software/mago"}
+    if missing := tools.difference(packages):
+        raise RuntimeError(f"Expected development tools in packages-dev: {sorted(missing)}")
+    if packages[PACKAGE_NAME]["dist"]["url"] != archive.as_uri():
+        raise RuntimeError("The Flex application did not lock the tested archive")
+
+    (dev / "templates/components").mkdir(exist_ok=True)
+    (dev / "templates/components/Ready.html.twig").write_text("<p>Production ready</p>\n")
+    (dev / "templates/ready.html.twig").write_text("<twig:Ready />\n")
+    (dev / "config/routes/ready.yaml").write_text(r"""ready:
+    path: /ready
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults: { template: ready.html.twig }
+
+when@test:
+    test_only:
+        path: /test-only
+        controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+        defaults: { template: ready.html.twig }
+""")
+    execute([php, "bin/console", "debug:router", "test_only", "--env=test"], dev, capture=True)
+    execute([php, "bin/console", "debug:router", "_profiler_home", "--env=dev"], dev, capture=True)
+
+    # Bring Flex's registrations and scripts across, never the dev vendor tree, cache or compiled assets.
+    prod.mkdir()
+    for path in ("composer.json", "composer.lock", "symfony.lock"):
+        shutil.copyfile(dev / path, prod / path)
+    for path in ("bin", "config", "src", "templates"):
+        shutil.copytree(dev / path, prod / path)
+    (prod / "public").mkdir()
+    shutil.copyfile(dev / "public/index.php", prod / "public/index.php")
+    (prod / ".env").write_text("DEFAULT_URI=http://localhost\n")
+    env = dict(os.environ, APP_ENV="prod", APP_DEBUG="0")
+    execute([*composer, "install", "--no-dev", "--no-progress"], prod, env=env)
+    execute([php, "bin/console", "cache:warmup"], prod, env=env)
+    execute([php, "bin/console", "lint:container"], prod, env=env)
+    execute([php, "bin/console", "lint:twig", "templates"], prod, env=env)
+    installed = json.loads((prod / "vendor/composer/installed.json").read_text())["packages"]
+    leaked = {entry["name"] for entry in installed}.intersection(packages)
+    if leaked:
+        raise RuntimeError(f"Development packages leaked into production: {sorted(leaked)}")
+    for name in ("uxor", "mate", "mago", "symple", "symple-browser", "symple-mago"):
+        if (prod / "vendor/bin" / name).exists():
+            raise RuntimeError(f"Development executable leaked into production: {name}")
+    execute([php, str(ROOT / "tools/check-production.php")], prod, env=env, capture=True)
+    execute([php, "vendor/bin/uxor", "inspect", "--format=json"], dev, capture=True)
+    print("Flex verified: clean production install rendered a Twig component (HTTP 200), without dev tools or routes.")
+
+
 def check_consumer(archive: Path, temporary: Path, version: str) -> None:
     """Install the exported archive via Composer into a throwaway consumer and verify CLI + Mate."""
     php = os.environ.get("PHP_BIN", "php")
@@ -369,14 +454,13 @@ def check_consumer(archive: Path, temporary: Path, version: str) -> None:
             {
                 "name": "example/uxor-consumer",
                 "type": "project",
-                "minimum-stability": "beta",
-                "prefer-stable": True,
                 "repositories": [archive_repository(archive, version=version)],
                 "require": {
                     "php": ">=8.4",
                 },
                 "require-dev": {
                     PACKAGE_NAME: version,
+                    **consumer_requirements()["require-dev"],
                 },
                 "config": {
                     "allow-plugins": {
@@ -551,7 +635,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--consumer",
         action="store_true",
-        help="Install the exported archive tarball into a throwaway consumer project and exercise CLI + Mate",
+        help="Test the archive with CLI and Mate, then verify a clean Symfony production install",
     )
     parser.add_argument(
         "--print-target",
@@ -598,6 +682,7 @@ def main(argv: list[str] | None = None) -> int:
         if arguments.consumer:
             check_consumer(archive, temporary, target)
             discard_passed_scenario(temporary / "consumer")
+            check_flex_install(archive, temporary, target)
     except BaseException:
         print(f"Failed package check retained for inspection: {temporary}", file=sys.stderr)
         raise
