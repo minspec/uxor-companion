@@ -15,6 +15,10 @@ enforced by `tools/check-package.py`.
 | `dev/check-workflow.sh` | Runs the complete end-to-end check: Composer install, recipe install, `vendor/bin/uxor inspect` and `doctor` static wiring checks, Playwright suite, `composer install --no-dev`, and production runtime verification. |
 | `dev/check-workflow-runtime.php` | Boots `App\Kernel('prod', false)` after `composer install --no-dev` and proves `/customers` renders with neither `minspec/uxor-companion`, `minspec/symple`, nor `symfony/ux-toolkit` installed. |
 
+The reusable application opts out of Symple's automatic setup via `extra.symple.auto-setup: false`
+so repeated checks leave its tooling configuration and root instructions alone. The fresh Flex
+application in `python3 tools/check-package.py --consumer` exercises the default instead.
+
 ## Running locally
 
 Requirements: PHP 8.4+ (`ctype`, `iconv`, `intl`, `mbstring`, `pdo_sqlite`, `zip`), Composer 2, Python 3, Git, and

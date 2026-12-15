@@ -22,6 +22,10 @@ starting at `0.1.0`.
 
 ### Changed
 
+- Symple 0.2.1 runs development setup and Mate discovery by default. To keep manual setup,
+  run `composer config --json extra.symple.auto-setup false` in the application before installing
+  or updating. The plugin respects an existing opt-out. Review changes to root instructions,
+  installed skills and development configuration after Composer runs.
 - **For Mate integrations**, decode catalog, component and reference results under `untrusted_data`,
   including the catalog and reference resources. Read `untrusted_data.status` and
   `untrusted_data.data` before using suggested commands. Direct CLI and workflow responses

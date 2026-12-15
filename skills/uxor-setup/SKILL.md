@@ -17,8 +17,11 @@ and customized components.
    UXor files without booting application code.
 3. **Verify and apply missing Symfony prerequisites.**
    - Follow `vendor/minspec/uxor-companion/README.md` for Companion's Composer requirements and plugin
-     approvals. Use `uxor://reference/INSTALL.md` for the bundled kit's recipes. Its Companion commands
-     may predate the installed package.
+     approvals. Symple 0.2.1 runs setup and Mate discovery by default. If the application needs manual
+     setup or maintains its own root instructions, run `composer config --json extra.symple.auto-setup false`
+     before installing or updating. Preserve an explicit opt-out.
+   - Use `uxor://reference/INSTALL.md` for the bundled kit's recipes. Its Companion commands may predate
+     the installed package.
    - Check `config/bundles.php`. When Flex enables MonologBundle in production, keep
      `symfony/monolog-bundle` in `require` so a clean production install can load it.
    - Enable Symfony Flex contrib recipes before installing UXor Composer dependencies so
@@ -29,13 +32,13 @@ and customized components.
      and `symfonycasts/tailwind-bundle` (run `php bin/console tailwind:init` keeping Tailwind v4 when Tailwind is
      not yet initialized).
    - Keep `minspec/uxor-companion`, `minspec/symple`, and `symfony/ux-toolkit` strictly in `require-dev`.
-4. **Initialize Mate and Symple when needed.**
-   - Review the configuration changes made by Flex. Preserve the application's instructions before initializing
-     Mate. Follow the discovery steps in `vendor/minspec/uxor-companion/README.md`. Discovery and subsequent
-     Composer installs can update `AGENTS.md`, `CLAUDE.md` and installed skills. Review the diff.
-   - Companion includes `minspec/symple` by default. With `extra.symple.auto-setup: false`, Symple waits for
-     explicit setup. Inspect readiness with `symple_environment` and follow `mate-symple-setup`. Preview the
-     plan with `symple_setup` and use `--apply` only for authorized writes.
+4. **Check Mate and Symple.**
+   - Review the changes made by Flex, Symple and Mate, including `AGENTS.md`, `CLAUDE.md` and installed
+     skills. Verify discovery with `vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json`.
+   - For a manual installation, follow the discovery steps in `vendor/minspec/uxor-companion/README.md`
+     only when authorized. Inspect readiness with `vendor/bin/symple environment --format=json` and
+     follow `mate-symple-setup` when available. Preview changes with `vendor/bin/symple setup` and use
+     `--apply` only for authorized writes.
 5. **Plan and install `theme` (plus initial recipes):**
    - Call `uxor_plan` with `theme` (and any initially requested recipes from `uxor_catalog`). Check `warnings`,
      `kit_mismatch`, and `dependencies.composer_incompatible` before executing commands.

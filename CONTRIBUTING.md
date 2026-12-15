@@ -26,6 +26,10 @@ follow `type(scope): verb and outcome` with an optional scope and at most 72 cha
 
 Requires PHP `>=8.4`, Composer 2, and Python 3.12+.
 
+Both this checkout and the reusable `dev/app` fixture set `extra.symple.auto-setup` to `false`
+to keep local development configuration and instructions unchanged during dependency installs.
+Symple reads the root application's setting only. Consumers do not inherit this checkout's opt-out.
+
 ```sh
 composer update --no-interaction --no-progress
 composer validate --strict
@@ -104,8 +108,10 @@ denylist independent of `.gitattributes`:
 - With `--consumer`, installs the exported dist tarball via Composer into a throwaway consumer project,
   exercises every `vendor/bin/uxor` command and Mate discovery/validation/tool call, and confirms
   `composer install --no-dev` omits the companion and bundled `minspec/symple` packages and binaries from
-  production installs. The same check runs the generated installation steps on a fresh Symfony 7.4 Flex
-  skeleton. For an unreleased build it replaces only Companion's version selector with `dev-candidate`. A separate
+  production installs. The first consumer opts out of automatic setup and checks manual discovery.
+  A fresh Symfony 7.4 Flex skeleton runs the generated commands with the default settings and checks
+  that Symple 0.2.1 and later make the catalog available through Mate without manual initialization.
+  For an unreleased build it replaces only Companion's version selector with `dev-candidate`. A separate
   production tree installs from the resulting lock file, warms the cache, lints services and Twig templates,
   and checks a component response (HTTP 200), absent test and profiler routes (404), and absent dev tools.
 

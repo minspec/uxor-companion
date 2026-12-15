@@ -67,6 +67,9 @@
             "paths": {
                 "app-stylesheet": "assets/styles/workflow.css"
             }
+        },
+        "symple": {
+            "auto-setup": false
         }
     },
     "minimum-stability": "beta",
