@@ -12,8 +12,8 @@ $arguments = array_slice($argv, 1);
 $usage = <<<'HELP'
     Usage: php tools/generate-command-guide.php [--check]
 
-    Generate the CLI command reference in OPERATIONS.md and the Composer install snippet in README.md.
-    With --check, report stale guides and exit with status 1 without writing to either file.
+    Generate the CLI reference in OPERATIONS.md and the installation steps in README.md and website/site.json.
+    With --check, report stale guides and exit with status 1 without writing files.
     HELP;
 if (['--help'] === $arguments || ['-h'] === $arguments) {
     fwrite(STDOUT, $usage."\n");
@@ -71,28 +71,12 @@ foreach ($commands as $name => $command) {
 $offset = $start + strlen($begin);
 $updatedOperations = substr_replace($guide, "\n\n".implode("\n", $lines)."\n", $offset, $stop - $offset);
 
-$release = null;
-$changelogPath = $root.'/CHANGELOG.md';
-if (is_file($changelogPath)) {
-    $changelog = $readFile($changelogPath);
-    if (preg_match('~^## \[(\d+\.\d+\.\d+)\]~m', $changelog, $match)) {
-        $release = $match[1];
-    }
-}
-if (null === $release) {
-    $indexPath = $root.'/resources/uxor/index.json';
-    if (is_file($indexPath)) {
-        $index = json_decode($readFile($indexPath), true, flags: JSON_THROW_ON_ERROR);
-        $candidate = $index['source']['ref'] ?? null;
-        if (is_string($candidate) && 1 === preg_match('/^\d+\.\d+\.\d+$/D', $candidate)) {
-            $release = $candidate;
-        }
-    }
-}
-if (null === $release) {
-    fwrite(STDERR, "Cannot determine package release version from CHANGELOG.md or resources/uxor/index.json.\n");
+// Companion and the bundled kit have independent release numbers.
+if (!preg_match('~^## \[(\d+\.\d+\.\d+)\]~m', $readFile($root.'/CHANGELOG.md'), $match)) {
+    fwrite(STDERR, "Cannot determine the Companion release from CHANGELOG.md.\n");
     exit(1);
 }
+$release = $match[1];
 
 $readmeFile = $root.'/README.md';
 $composer = json_decode($readFile($root.'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
@@ -100,9 +84,25 @@ $lockPath = $root.'/composer.lock';
 $lock = is_file($lockPath) ? json_decode($readFile($lockPath), true, flags: JSON_THROW_ON_ERROR) : null;
 $updatedReadme = PackageInstallGuide::render($readFile($readmeFile), $composer, $lock, $release);
 
+$siteFile = $root.'/website/site.json';
+$siteJson = $readFile($siteFile);
+$site = json_decode($siteJson, true, flags: JSON_THROW_ON_ERROR);
+// Preserve the formatting of the repository-specific navigation and guides.
+$flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
+$updatedSite = str_replace(
+    json_encode($site['install']['command'], $flags),
+    json_encode(PackageInstallGuide::command($composer, $lock, $release), $flags),
+    $siteJson,
+    $count,
+);
+if (1 !== $count) {
+    throw new RuntimeException('Expected one install command in website/site.json.');
+}
+
 $targets = [
     'CLI command reference' => [$operationsFile, $updatedOperations],
     'package install guide' => [$readmeFile, $updatedReadme],
+    'website install command' => [$siteFile, $updatedSite],
 ];
 
 $status = 0;

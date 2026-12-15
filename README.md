@@ -1,47 +1,82 @@
 # UXor Composer Companion (`minspec/uxor-companion`)
 
-`minspec/uxor-companion` is the all-in-one Symfony development starter for the [UXor Symfony UX Toolkit kit](https://github.com/minspec/uxor). One `composer require --dev` gives you and your coding agent:
+`minspec/uxor-companion` is the all-in-one Symfony development starter for the [UXor Symfony UX Toolkit kit](https://github.com/minspec/uxor). Use it to find recipes, plan installations and check your Symfony application.
 
 - **UXor offline catalog, planner & doctor:** all 89 recipes and 24 page blocks, release-pinned offline references, composition workflows, transitive `uxor plan` resolution, and static `uxor doctor` wiring checks.
 - **Self-driving Symfony AI Mate tools & skills:** `mate-uxor-setup`, `mate-uxor-build`, and `mate-uxor-verify` so you can describe the screen or feature you want without manually stitching commands.
 - **Full Symfony dev tooling (`minspec/symple`):** Mago static analysis, Serena MCP/LSP wiring, headless browser diagnostics, and Symfony debug/profiler/Monolog Mate extensions out of the box.
 
-Symfony UX Toolkit copies selected recipes into your application, where you own and customize them. This package (`type: library`) stays strictly in `require-dev`, installs no Composer plugin hooks of its own, and does **not** mutate application files on `composer install` (`minspec/symple` also keeps `extra.symple.auto-setup: false` by default). `composer install --no-dev` omits all development packages and binaries from production installs, while `config.allow-plugins` and stability settings remain in `composer.json` (and can be removed if you drop the package).
+Symfony UX Toolkit copies selected recipes into your application. You own and customize the copies.
+Companion is a development library with no plugin hooks of its own. Symfony Flex can still configure
+packages and edit your application during installation. Review the resulting diff.
 
 ## Install
 
-This release integrates with Symfony AI Mate 1.x while 1.x is in beta: `minspec/uxor-companion` requires `symfony/ai-mate` and `symfony/ai-mate-composer-plugin` at `^1.0.0-BETA1`, and bundled `minspec/symple` also requires `symfony/ai-monolog-mate-extension` and `symfony/ai-symfony-mate-extension` at `^1.0.0-BETA1`. Because Composer only applies stability flags from the root `composer.json`, `minimum-stability: beta` paired with `prefer-stable: true` keeps stable releases everywhere else without pinning those four transitive packages directly, and allowing the dev plugins (`minspec/symple` and `symfony/ai-mate-composer-plugin`) enables automatic Mate tool/skill discovery and `symple` tooling.
+Run these commands from the Symfony application root. On a fresh Symfony 7.4 skeleton, Flex registers
+TwigBundle, TwigComponentBundle and MonologBundle for all environments. Install those runtime dependencies
+first. Otherwise the development cache clear can fail on a missing `property_accessor`, and a clean
+production installation can fail loading TwigBundle or MonologBundle. In an existing app, keep compatible
+requirements in place and check `config/bundles.php` before adding Monolog.
+
+Review the Symfony AI Mate Composer plugin and [Symple](https://github.com/minspec/symple) before
+approving them. Mate 1.x is in beta. Only the four named Mate packages get beta allowances in the root
+`require-dev` section, so the application keeps `minimum-stability: stable`.
 
 <!-- package-install:start -->
 
 Requires PHP `>=8.4`.
 
-For a fresh application or a noninteractive install, apply these project settings first.
-
 ```sh
-composer config minimum-stability 'beta'
-composer config prefer-stable true
-composer config 'allow-plugins.minspec/symple' true
-composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true
-```
-
-Install the development package.
-
-```sh
-composer require --dev 'minspec/uxor-companion:^0.2.0'
+composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle &&
+composer config 'allow-plugins.minspec/symple' true &&
+composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true &&
+composer require --dev 'minspec/uxor-companion:^0.2.0' \
+    'symfony/ai-mate:^1.0@beta' \
+    'symfony/ai-mate-composer-plugin:^1.0@beta' \
+    'symfony/ai-monolog-mate-extension:^1.0@beta' \
+    'symfony/ai-symfony-mate-extension:^1.0@beta'
 ```
 
 <!-- package-install:end -->
 
-- **Zero install-time mutation:** `minspec/symple` keeps `extra.symple.auto-setup: false` by default, so `composer require --dev` never edits your application files.
-- **Production `--no-dev` boundary:** `composer install --no-dev` omits `minspec/uxor-companion`, `minspec/symple`, Symfony AI Mate, Mago, and Symfony UX Toolkit packages and binaries from production installs; `config.allow-plugins` and stability settings remain in `composer.json` (and can be removed if you drop the package).
-- **Keeping `minimum-stability: stable`:** if you prefer not to set project-wide `minimum-stability: beta`, require all four beta Mate packages explicitly in `require-dev` (`symfony/ai-mate:^1.0@beta`, `symfony/ai-mate-composer-plugin:^1.0@beta`, `symfony/ai-monolog-mate-extension:^1.0@beta`, `symfony/ai-symfony-mate-extension:^1.0@beta`) alongside `minspec/uxor-companion` — or only `symfony/ai-mate:^1.0@beta` and `symfony/ai-mate-composer-plugin:^1.0@beta` when opting out of `minspec/symple`.
-- **Minimalist opt-out:** if you only want the UXor catalog, planner, doctor, and UXor Mate tools without `minspec/symple`, add `"replace": {"minspec/symple": "*"}` to your application's `composer.json` (or deny `"minspec/symple": false` in `config.allow-plugins` to keep its plugin inactive).
+Symple defaults to `extra.symple.auto-setup: false`. To keep its plugin inactive, set
+`allow-plugins.minspec/symple` to `false`. To omit Symple entirely, add
+`"replace": {"minspec/symple": "*"}` to the application's `composer.json` before installation and leave
+out its plugin approval and the two Mate extension packages.
 
-Once installed, tell your coding agent what screen or feature to build — its bundled Mate skills (`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`) handle Symfony prerequisites, recipe planning, installation, wiring, static analysis, and browser/profiler verification. Or verify the bundled catalog directly:
+### Verify a production install
+
+Use a separate clean checkout with the resulting `composer.lock`, `symfony.lock`, Flex configuration and
+application sources. Supply the application's production environment settings. Start without `vendor/`,
+cache or compiled assets and keep Composer scripts enabled.
 
 ```sh
-vendor/bin/uxor catalog --query=kbd --format=json
+(
+    set -e
+    export APP_ENV=prod APP_DEBUG=0
+    composer install --no-dev --no-interaction
+    php bin/console cache:warmup
+    php bin/console lint:container
+    php bin/console lint:twig templates
+)
+```
+
+Request a page that renders a Twig component and check for HTTP 200 and the expected markup.
+The development packages and binaries should be absent. Plugin approvals remain in `composer.json`
+until you remove them.
+
+### Check the development tools
+
+Back in your development checkout, run `vendor/bin/uxor catalog --query=kbd --format=json`.
+If Mate is configured, also check its catalog tool. On a fresh installation, initialize Mate and run
+discovery first. Preserve application guidance before doing so. Discovery and subsequent Composer installs
+can update `AGENTS.md`, `CLAUDE.md` and installed skills. Review each diff.
+
+```sh
+vendor/bin/mate init -n
+composer dump-autoload
+vendor/bin/mate discover
+composer update --lock
 vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json
 ```
 
@@ -107,7 +142,7 @@ All project paths and defaults are configurable in your application's `composer.
 
 ## Mate tools, resources, and skills
 
-Mate discovers this package automatically via `extra.ai-mate`:
+Mate uses `extra.ai-mate` to discover the package after initialization.
 
 - **Tools:** `uxor_catalog`, `uxor_component`, `uxor_plan`, `uxor_reference`, `uxor_workflow`, `uxor_project`, `uxor_doctor`
 - **Resources:** `uxor://catalog`, `uxor://workflows`, `uxor://reference/{path}`, `uxor://workflow/{name}`

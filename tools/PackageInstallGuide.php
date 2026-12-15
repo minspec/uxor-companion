@@ -15,13 +15,22 @@ final class PackageInstallGuide
             throw new \RuntimeException('The package README needs one ordered pair of package-install markers.');
         }
 
+        $requirements = 'Requires PHP `'.$package['require']['php'].'`';
+        if (isset($package['require']['composer'])) {
+            $requirements .= ' and Composer `'.$package['require']['composer'].'`';
+        }
+        $command = self::command($package, $lock, $release, multiline: true);
+        $block = "\n\n".$requirements.".\n\n```sh\n".$command."\n```\n\n";
+
+        return substr($markdown, 0, strpos($markdown, $start) + strlen($start)).$block.substr($markdown, strpos($markdown, $end));
+    }
+
+    public static function command(array $package, ?array $lock, string $release, bool $multiline = false): string
+    {
+        // Composer ignores the library's stability policy in consumers. The application
+        // opts in to beta releases only for the Mate packages required by this starter.
+        $consumer = json_decode(file_get_contents(__DIR__.'/consumer-requirements.json'), true, flags: JSON_THROW_ON_ERROR);
         $settings = [];
-        if ('stable' !== ($package['minimum-stability'] ?? 'stable')) {
-            $settings[] = 'composer config minimum-stability '.escapeshellarg($package['minimum-stability']);
-        }
-        if (true === ($package['prefer-stable'] ?? false)) {
-            $settings[] = 'composer config prefer-stable true';
-        }
         if ('composer-plugin' === ($package['type'] ?? null)) {
             $settings[] = 'composer config '.escapeshellarg('allow-plugins.'.$package['name']).' true';
         }
@@ -44,17 +53,13 @@ final class PackageInstallGuide
             }
         }
 
-        $requirements = 'Requires PHP `'.$package['require']['php'].'`';
-        if (isset($package['require']['composer'])) {
-            $requirements .= ' and Composer `'.$package['require']['composer'].'`';
+        $commands = ['composer require '.implode(' ', $consumer['require']), ...$settings];
+        $install = 'composer require --dev '.escapeshellarg($package['name'].':^'.$release);
+        foreach ($consumer['require-dev'] as $name => $constraint) {
+            $install .= ($multiline ? " \\\n    " : ' ').escapeshellarg($name.':'.$constraint);
         }
-        $block = "\n\n".$requirements.".\n\n";
-        if ([] !== $settings) {
-            $block .= "For a fresh application or a noninteractive install, apply these project settings first.\n\n```sh\n"
-                .implode("\n", $settings)."\n```\n\n";
-        }
-        $block .= "Install the development package.\n\n```sh\ncomposer require --dev ".escapeshellarg($package['name'].':^'.$release)."\n```\n\n";
+        $commands[] = $install;
 
-        return substr($markdown, 0, strpos($markdown, $start) + strlen($start)).$block.substr($markdown, strpos($markdown, $end));
+        return implode($multiline ? " &&\n" : ' && ', $commands);
     }
 }

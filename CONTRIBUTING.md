@@ -62,8 +62,10 @@ php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.1 --check
 `<!-- bundle:omit:start/end -->` sections, rewrites relative links to release-pinned URLs, and rejects
 missing targets, symlinks, unversioned agent endpoints, and moving-branch links.
 
-Regenerate `OPERATIONS.md`'s CLI command reference and `README.md`'s install snippet whenever CLI options,
-`composer.json` requirements, stability/plugin settings, or the release version change:
+Regenerate the CLI reference in `OPERATIONS.md` and installation steps in `README.md` and
+`website/site.json` whenever CLI options, `composer.json` requirements, plugin settings,
+`tools/consumer-requirements.json`, or the Companion release version change. The website publishes
+the generated command on the home page, in `catalog.json` and in `llms.txt`.
 
 ```sh
 composer run docs:generate
@@ -82,8 +84,10 @@ denylist independent of `.gitattributes`:
 - With `--consumer`, installs the exported dist tarball via Composer into a throwaway consumer project,
   exercises every `vendor/bin/uxor` command and Mate discovery/validation/tool call, and confirms
   `composer install --no-dev` omits the companion and bundled `minspec/symple` packages and binaries from
-  production installs (while `config.allow-plugins` and stability settings remain in `composer.json` and can
-  be removed if dropping the package).
+  production installs. The same check runs the generated installation steps on a fresh Symfony 7.4 Flex
+  skeleton. For an unreleased build it replaces only Companion's version selector with `dev-candidate`. A separate
+  production tree installs from the resulting lock file, warms the cache, lints services and Twig templates,
+  and checks a component response (HTTP 200), absent test and profiler routes (404), and absent dev tools.
 
 ## Commit and pull request attribution
 

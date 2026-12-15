@@ -5,7 +5,7 @@
     "hero_title": "minspec/uxor-companion",
     "title": "All-in-One UXor Starter, Mate Tools & Diagnostics",
     "description": "All-in-one Symfony UXor dev starter providing offline UXor recipe search, installation planning, wiring diagnostics, self-driving Mate skills, and minspec/symple tooling.",
-    "hero_lead": "One composer require --dev gives your Symfony application and coding agents an offline UXor recipe catalog, installation planner, static wiring checks, self-driving Mate skills, and minspec/symple (Mago, Serena, headless browser, and profiler tooling) — with zero runtime lock-in.",
+    "hero_lead": "Give your Symfony application an offline UXor recipe catalog, installation planner, static wiring checks, Mate skills and Symple development tools.",
     "og_image_alt": "minspec/uxor-companion — UXor Composer Companion for Symfony",
     "repository": "https://github.com/minspec/uxor-companion",
     "packagist": "https://packagist.org/packages/minspec/uxor-companion",
@@ -35,9 +35,9 @@
     ],
     "install": {
         "heading": "Install in a Symfony app",
-        "intro": "Add `minspec/uxor-companion` as a development dependency. It installs no plugin hooks of its own, keeps `minspec/symple` at `auto-setup: false` by default, modifies no application files on install, and `--no-dev` omits all development packages and binaries from production installs (leaving only `allow-plugins` and stability config in `composer.json`).",
-        "command": "composer require --dev minspec/uxor-companion",
-        "followup": "Inspect your project right away with `vendor/bin/uxor inspect --format=json` and `vendor/bin/uxor doctor --format=json`, or let your coding agent drive setup, build, and verification through Symfony AI Mate (`mate-uxor-setup`, `mate-uxor-build`, `mate-uxor-verify`)."
+        "intro": "On a fresh Symfony skeleton, review the PHP requirements and both Composer plugins in the [installation guide](https://minspec.github.io/uxor-companion/install/) before running this sequence. It installs the runtime bundles first and keeps Composer’s stable default.",
+        "command": "composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle && composer config 'allow-plugins.minspec/symple' true && composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true && composer require --dev 'minspec/uxor-companion:^0.2.0' 'symfony/ai-mate:^1.0@beta' 'symfony/ai-mate-composer-plugin:^1.0@beta' 'symfony/ai-monolog-mate-extension:^1.0@beta' 'symfony/ai-symfony-mate-extension:^1.0@beta'",
+        "followup": "Run `vendor/bin/uxor inspect --format=json` in development and verify a separate clean production installation with `composer install --no-dev`."
     },
     "at_a_glance": {
         "heading": "At a glance",

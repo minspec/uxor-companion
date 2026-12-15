@@ -226,9 +226,16 @@ final class ReferenceBundleTest extends TestCase
 
         $rendered = PackageInstallGuide::render($template, $package, $lock, '1.4.0');
         self::assertSame(1, substr_count($rendered, 'composer require --dev'));
-        self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'\n", $rendered);
-        self::assertStringContainsString("composer config minimum-stability 'beta'", $rendered);
-        self::assertStringContainsString('composer config prefer-stable true', $rendered);
+        self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'", $rendered);
+        self::assertStringNotContainsString('minimum-stability', $rendered);
+        self::assertStringNotContainsString('prefer-stable', $rendered);
+        $runtime = 'composer require symfony/twig-bundle symfony/ux-twig-component symfony/monolog-bundle';
+        self::assertStringContainsString($runtime, $rendered);
+        self::assertLessThan(strpos($rendered, 'composer require --dev'), strpos($rendered, $runtime));
+        self::assertSame(4, substr_count($rendered, '@beta'));
+        foreach (['ai-mate', 'ai-mate-composer-plugin', 'ai-monolog-mate-extension', 'ai-symfony-mate-extension'] as $mate) {
+            self::assertStringContainsString("'symfony/$mate:^1.0@beta'", $rendered);
+        }
         self::assertStringContainsString("composer config 'allow-plugins.vendor/example-plugin' true", $rendered);
         self::assertStringNotContainsString('allow-plugins.minspec/uxor-companion', $rendered);
         self::assertStringNotContainsString('allow-plugins.vendor/dev-plugin', $rendered);
@@ -236,7 +243,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringNotContainsString('vendor/stable:', $rendered);
         self::assertStringContainsString('Requires PHP `>=8.4`.', $rendered);
 
-        // Switching to composer-plugin, stable minimum-stability, prefer-stable=false, and composer constraint updates output.
+        // A plugin needs its own approval. Project stability choices stay with the consumer.
         $stablePlugin = $package;
         $stablePlugin['name'] = 'example/renamed';
         $stablePlugin['type'] = 'composer-plugin';
@@ -249,7 +256,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringNotContainsString('minimum-stability', $updated);
         self::assertStringNotContainsString('prefer-stable', $updated);
         self::assertStringContainsString("composer config 'allow-plugins.example/renamed' true", $updated);
-        self::assertStringContainsString("composer require --dev 'example/renamed:^2.0.0'\n", $updated);
+        self::assertStringContainsString("composer require --dev 'example/renamed:^2.0.0'", $updated);
 
         // Lock-free fallback still discovers allowed plugins declared in require without leaking dev plugins.
         $noLockPackage = $package;
@@ -261,6 +268,8 @@ final class ReferenceBundleTest extends TestCase
         // End-to-end check via generate-command-guide.php on a fixture copy.
         [$fixtureRoot, $script] = $this->copyGuideFixture();
         $readmePath = $fixtureRoot.'/README.md';
+        $sitePath = $fixtureRoot.'/website/site.json';
+        $siteBefore = file_get_contents($sitePath);
         $before = file_get_contents($readmePath);
         self::assertIsString($before);
         $manifestPath = $fixtureRoot.'/composer.json';
@@ -272,7 +281,9 @@ final class ReferenceBundleTest extends TestCase
         [$status, , $error] = $this->runProcess([PHP_BINARY, $script, '--check']);
         self::assertSame(1, $status, $error);
         self::assertStringContainsString('Stale package install guide', $error);
+        self::assertStringContainsString('Stale website install command', $error);
         self::assertSame($before, file_get_contents($readmePath), 'check leaves README.md intact');
+        self::assertSame($siteBefore, file_get_contents($sitePath), 'check leaves site.json intact');
 
         [$status, , $error] = $this->runProcess([PHP_BINARY, $script]);
         self::assertSame(0, $status, $error);
@@ -280,7 +291,20 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString("composer require --dev 'example/renamed:^", $after);
         self::assertStringContainsString('>=8.5', $after);
         self::assertStringNotContainsString('minspec/uxor-companion:^', $after);
+        $site = json_decode(file_get_contents($sitePath), true, flags: JSON_THROW_ON_ERROR);
+        $command = $site['install']['command'];
+        self::assertStringStartsWith($runtime.' && composer config ', $command);
+        self::assertStringContainsString(" && composer require --dev 'example/renamed:^", $command);
+        self::assertSame(4, substr_count($command, '@beta'));
+        self::assertStringContainsString($command, str_replace([" \\\n    ", "\n"], ' ', $after));
         self::assertSame(0, $this->runProcess([PHP_BINARY, $script, '--check'])[0]);
+
+        // A kit tag cannot supply the Composer package version.
+        file_put_contents($fixtureRoot.'/CHANGELOG.md', "# Changelog\n\n## [Unreleased]\n");
+        [$status, , $error] = $this->runProcess([PHP_BINARY, $script]);
+        self::assertSame(1, $status, $error);
+        self::assertStringContainsString('Cannot determine the Companion release', $error);
+        self::assertSame($after, file_get_contents($readmePath));
     }
 
     public function testInstalledCliAndMateReadBothPackageGuides(): void
@@ -854,10 +878,13 @@ PHP);
         $root = dirname(__DIR__);
         $fixture = $this->directory.'/guide-fixture';
         mkdir($fixture.'/tools', 0777, true);
+        mkdir($fixture.'/website', 0777, true);
         mkdir($fixture.'/resources/uxor', 0777, true);
         foreach ([
             'tools/generate-command-guide.php',
             'tools/PackageInstallGuide.php',
+            'tools/consumer-requirements.json',
+            'website/site.json',
             'OPERATIONS.md',
             'README.md',
             'CHANGELOG.md',

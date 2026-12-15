@@ -15,22 +15,27 @@ and customized components.
 2. **Inspect before changing anything:** call `uxor_project` (or `vendor/bin/uxor inspect --format=json`) to read
    declared/locked/installed packages, `extra.uxor` path or `kit-source`/`kit-ref` overrides, and existing local
    UXor files without booting application code.
-3. **Verify and apply missing Symfony prerequisites** (see `uxor://reference/INSTALL.md`):
+3. **Verify and apply missing Symfony prerequisites.**
+   - Follow `vendor/minspec/uxor-companion/README.md` for Companion's Composer requirements and plugin
+     approvals. Use `uxor://reference/INSTALL.md` for the bundled kit's recipes. Its Companion commands
+     may predate the installed package.
+   - Check `config/bundles.php`. When Flex enables MonologBundle in production, keep
+     `symfony/monolog-bundle` in `require` so a clean production install can load it.
    - Enable Symfony Flex contrib recipes before installing UXor Composer dependencies so
      `tales-from-a-dev/twig-tailwind-extra`'s bundle registers automatically:
      `composer config extra.symfony.allow-contrib true`.
    - Ensure required runtime UI packages are declared in `require` (never `require-dev`):
-     `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`,
+     `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`, `symfony/ux-turbo`,
      and `symfonycasts/tailwind-bundle` (run `php bin/console tailwind:init` keeping Tailwind v4 when Tailwind is
      not yet initialized).
    - Keep `minspec/uxor-companion`, `minspec/symple`, and `symfony/ux-toolkit` strictly in `require-dev`.
-4. **Initialize Mate and bundled `symple` tooling when needed:**
-   - Ensure Mate discovery is active (`vendor/bin/mate init` / `vendor/bin/mate discover --composer` if
-     `mate/extensions.php` is absent).
-   - When `minspec/symple` is installed (the default with `minspec/uxor-companion`; `auto-setup: false` keeps install
-     read-only), inspect readiness with `symple_environment` and follow `mate-symple-setup` (`symple_setup`,
-     applying with `--apply` only for authorized writes) to enable Mago static analysis, Serena, headless browser
-     diagnostics, and Symfony Profiler defaults.
+4. **Initialize Mate and Symple when needed.**
+   - Review the configuration changes made by Flex. Preserve the application's instructions before initializing
+     Mate. Follow the discovery steps in `vendor/minspec/uxor-companion/README.md`. Discovery and subsequent
+     Composer installs can update `AGENTS.md`, `CLAUDE.md` and installed skills. Review the diff.
+   - Companion includes `minspec/symple` by default. With `extra.symple.auto-setup: false`, Symple waits for
+     explicit setup. Inspect readiness with `symple_environment` and follow `mate-symple-setup`. Preview the
+     plan with `symple_setup` and use `--apply` only for authorized writes.
 5. **Plan and install `theme` (plus initial recipes):**
    - Call `uxor_plan` with `theme` (and any initially requested recipes from `uxor_catalog`). Check `warnings`,
      `kit_mismatch`, and `dependencies.composer_incompatible` before executing commands.
