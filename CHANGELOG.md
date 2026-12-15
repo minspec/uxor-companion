@@ -11,6 +11,11 @@ starting at `0.1.0`.
 
 ## [Unreleased]
 
+### Changed
+
+- The build skill checks existing Symfony features and UXor block inputs before recommending custom code.
+  The authentication workflow shows how to reuse the form blocks for username-based setup and sign-in.
+
 ### Fixed
 
 - The bundled catalog, planner and Mate references now use the same `minspec/uxor` 0.4.1 release
