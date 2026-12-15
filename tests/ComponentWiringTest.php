@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Minspec\UXor\Tests;
 
 use PHPUnit\Framework\TestCase;
+use Symfony\AI\Mate\Encoding\ResponseEncoder;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Minspec\UXor\ComponentWiring;
 use Minspec\UXor\Console\Application;
+use Minspec\UXor\Mate\Capabilities;
+use Minspec\UXor\Operations;
 use Minspec\UXor\ProjectInspector;
 use Minspec\UXor\ReferenceBundle;
 
@@ -150,6 +153,60 @@ final class ComponentWiringTest extends TestCase
         self::assertContains('confirm-dialog', $result['data']['detected_components']);
         self::assertSame('heuristic-file-presence', $result['data']['detection']);
         self::assertSame('pass', $this->findingStatus($result['data']['findings'], 'component_controller_file', 'assets/controllers/uxor_confirm_dialog_controller.js'));
+    }
+
+    public function testDoctorReportsRuntimeChecksAlongsideStaticResults(): void
+    {
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($this->root.'/composer.json', json_encode(['require' => array_fill_keys([
+            'symfony/asset-mapper', 'symfony/twig-bundle', 'symfony/ux-twig-component',
+            'symfony/ux-turbo', 'symfony/stimulus-bundle',
+        ], '*')], JSON_THROW_ON_ERROR));
+        foreach (['bin/console', 'assets/stimulus_bootstrap.js', 'assets/controllers.json', 'assets/styles/uxor.css'] as $path) {
+            $filesystem->dumpFile($this->root.'/'.$path, '');
+        }
+        $filesystem->dumpFile($this->root.'/assets/styles/app.css', '@import "./uxor.css";');
+
+        $operations = Operations::create();
+        $command = new CommandTester((new Application($operations))->find('doctor'));
+        $mate = new Capabilities($operations, $this->root);
+        $diagnose = function (string $component, string $profile = 'auto') use ($command, $mate): array {
+            self::assertSame(2, $command->execute(['--project-root' => $this->root, '--component' => $component,
+                '--asset-profile' => $profile, '--format' => 'json']));
+            $result = json_decode($command->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
+            self::assertSame($result, ResponseEncoder::decode($mate->doctor($component, $profile))['untrusted_data']);
+            self::assertSame($result['data']['counts']['unknown'], array_sum($result['data']['unknown_counts']));
+
+            return $result['data'];
+        };
+
+        $theme = $diagnose('theme');
+        self::assertSame(['runtime_pending' => 1], $theme['unknown_counts']);
+        self::assertSame(0, $theme['counts']['fail'] ?? 0);
+        $bundle = new ReferenceBundle();
+        foreach (['accordion', 'attributes'] as $recipe) {
+            foreach ($bundle->component($recipe)['files'] as $path) {
+                $filesystem->dumpFile($this->root.'/'.$path, '// Static fixture');
+            }
+        }
+        $wired = $diagnose('accordion');
+        self::assertSame(['runtime_pending' => 1], $wired['unknown_counts']);
+        self::assertSame(0, $wired['counts']['fail'] ?? 0);
+
+        unlink($this->root.'/assets/controllers/uxor_accordion_controller.js');
+        $broken = $diagnose('accordion');
+        self::assertSame(1, $broken['counts']['fail']);
+        self::assertSame(['runtime_pending' => 1], $broken['unknown_counts']);
+        self::assertStringContainsString('1 failed', $broken['summary']);
+        self::assertStringContainsString('1 pending runtime', $broken['summary']);
+
+        $custom = $diagnose('accordion', 'custom');
+        self::assertSame(0, $custom['counts']['fail'] ?? 0);
+        self::assertGreaterThan(0, $custom['unknown_counts']['manual_review']);
+        $byCheck = array_column($custom['findings'], null, 'check');
+        self::assertSame('manual_review', $byCheck['component_controller_file']['unknown_reason']);
+        self::assertSame('runtime_pending', $byCheck['component_runtime_verification']['unknown_reason']);
+        self::assertFalse($byCheck['component_runtime_verification']['evidence']['application_executed']);
     }
 
     public function testDoctorAllInstalledDetectsPartialInstallsAndReportsMissingWiring(): void

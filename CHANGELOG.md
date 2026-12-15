@@ -23,6 +23,11 @@ starting at `0.1.0`.
 - The bundled catalog, planner and Mate references now use the same `minspec/uxor` 0.4.1 release
   by default. Updating Companion preserves application pins and previously copied recipes.
 
+### Added
+
+- Doctor and Mate now explain which unknown checks need prerequisites, manual review, a selected
+  recipe or runtime verification. Existing finding statuses and CLI exit codes are unchanged.
+
 ## [0.2.0] - 2026-12-13
 
 ### Changed

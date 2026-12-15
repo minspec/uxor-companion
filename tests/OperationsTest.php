@@ -154,7 +154,41 @@ final class OperationsTest extends TestCase
         $failures = array_values(array_filter($result['data']['findings'], static fn (array $finding): bool => 'fail' === $finding['status']));
         self::assertSame('symfony/ux-turbo', $failures[0]['subject']);
         self::assertGreaterThan(0, $result['data']['counts']['unknown']);
+        $byCheck = array_column($result['data']['findings'], null, 'check');
+        self::assertSame('not_applicable', $byCheck['component_wiring']['unknown_reason']);
+        self::assertStringContainsString('--all-installed', $byCheck['component_wiring']['suggested_action']);
         self::assertSame([], $result['changes']);
+    }
+
+    public function testDoctorSeparatesPrerequisitesFromAnEmptyBatch(): void
+    {
+        $app = $this->directory.'/app';
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($app.'/composer.json', json_encode(['require' => [
+            'symfony/twig-bundle' => '^7.4',
+            'symfony/ux-twig-component' => '^3.5',
+        ]], JSON_THROW_ON_ERROR));
+        $filesystem->dumpFile($app.'/bin/console', '');
+        $tester = new CommandTester((new Application($this->operations))->find('doctor'));
+        self::assertSame(2, $tester->execute(['--project-root' => $app, '--all-installed' => true, '--format' => 'json']));
+        $cli = json_decode($tester->getDisplay(), true, 512, JSON_THROW_ON_ERROR);
+        $mate = new Capabilities($this->operations, $app);
+        self::assertSame($cli, ResponseEncoder::decode($mate->doctor(allInstalled: true))['untrusted_data']);
+        self::assertSame('incomplete', $cli['status']);
+        self::assertSame([], $cli['data']['detected_components']);
+        self::assertSame(7, $cli['data']['counts']['unknown']);
+        self::assertSame(['prerequisite' => 6, 'not_applicable' => 1], $cli['data']['unknown_counts']);
+        foreach ($cli['data']['findings'] as $finding) {
+            if ('unknown' === $finding['status']) {
+                self::assertNotEmpty($finding['suggested_action']);
+                if ('component_wiring' === $finding['check']) {
+                    self::assertSame('not_applicable', $finding['unknown_reason']);
+                    self::assertStringNotContainsString('--all-installed', $finding['suggested_action']);
+                } else {
+                    self::assertSame('prerequisite', $finding['unknown_reason']);
+                }
+            }
+        }
     }
 
     public static function stimulusBootstraps(): iterable
@@ -205,6 +239,8 @@ final class OperationsTest extends TestCase
         self::assertSame($status, $bootstrap['status']);
         self::assertSame($expected, (new ProjectInspector())->inspect($app, $profile)['config']['paths']['bootstrap_js']);
         if ('unknown' === $status) {
+            $manual = 'custom' === $profile || (null === $expected && 2 === count($files));
+            self::assertSame($manual ? 'manual_review' : 'prerequisite', $bootstrap['unknown_reason']);
             self::assertStringContainsString('extra.uxor.paths.bootstrap-js', $bootstrap['suggested_action']);
         }
         if (null === $expected) {
