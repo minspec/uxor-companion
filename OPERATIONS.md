@@ -71,7 +71,7 @@ Applications with custom directory layouts can override static inspection paths 
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/minspec/uxor",
-            "kit-ref": "0.4.1",
+            "kit-ref": "0.4.2",
             "component-paths": ["templates/components", "src/UXor", "assets/controllers"],
             "paths": {
                 "importmap": "importmap.php",

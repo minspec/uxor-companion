@@ -51,11 +51,13 @@ bash dev/check-workflow.sh
 
 ## Syncing bundled kit references and generated guides
 
-Regenerate `resources/uxor/` from a tagged checkout of `https://github.com/minspec/uxor`:
+Install the Composer dependencies first so the generator can load the package classes.
+Regenerate `resources/uxor/` from a clean checkout of the published `https://github.com/minspec/uxor`
+tag. For example, after UXor 0.4.2 is published, use the matching checkout for both commands.
 
 ```sh
-php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.1
-php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.1 --check
+php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.2
+php tools/generate-reference.php --source=/path/to/uxor --ref=0.4.2 --check
 ```
 
 `ReferenceGenerator` reads only input file bytes (never Git state or commits), strips repository-only

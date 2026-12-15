@@ -82,6 +82,9 @@ vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json
 
 ## Upgrading from 0.2.0
 
+- The 0.2.1 setup targets UXor 0.4.2 and Symple 0.2.1. Check the installed versions with
+  `composer show minspec/uxor-companion` and `composer show minspec/symple`. The kit has its own
+  release number. Read `data.kit.bundled_ref` in the inspection result to see which catalog shipped.
 - Keep your application's chosen kit release and any customized recipes. After updating Companion,
   run `vendor/bin/uxor inspect --format=json`. Compare `data.kit.ref` with `data.kit.metadata_ref`
   and check `data.kit.metadata_matches` before using dependency information. A mismatch now makes
@@ -103,7 +106,7 @@ All project paths and defaults are configurable in your application's `composer.
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/minspec/uxor",
-            "kit-ref": "0.4.1",
+            "kit-ref": "0.4.2",
             "component-paths": [
                 "templates/components",
                 "templates/uxor",

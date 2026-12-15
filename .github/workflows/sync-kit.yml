@@ -111,10 +111,10 @@ jobs:
             exit 1
           fi
 
+          composer update --no-interaction --no-progress
           php tools/generate-reference.php --source="$kit_dir" --ref="$KIT_REF"
           php tools/generate-reference.php --source="$kit_dir" --ref="$KIT_REF" --check
 
-          composer update --no-interaction --no-progress
           composer test
           composer run docs:generate
           composer run docs:check
