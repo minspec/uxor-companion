@@ -401,7 +401,7 @@ def check_flex_install(archive: Path, temporary: Path, version: str, requirement
     prod = temporary / "production"
     php = os.environ.get("PHP_BIN", "php")
     composer = [*composer_command(), "--no-interaction"]
-    execute([*composer, "create-project", "symfony/skeleton:7.4.*", dev.name, "--no-progress"], temporary)
+    execute([*composer, "create-project", "symfony/skeleton:8.2.*", dev.name, "--no-progress"], temporary)
 
     # Resolve Companion from the exact archive under test, including unreleased dev-candidate builds.
     manifest = dev / "composer.json"

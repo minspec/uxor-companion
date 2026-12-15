@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae6176255f090fa749cb4fafc531dbc0",
+    "content-hash": "8d17d698729d3523d144c4ae457fdb6c",
     "packages": [
         {
             "name": "composer/semver",
@@ -6538,13 +6538,14 @@
                 "php": ">=8.4",
                 "symfony/ai-mate": "^1.0.0-BETA1",
                 "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
-                "symfony/console": "^7.4 || ^8.0",
-                "symfony/http-client": "^7.4 || ^8.0",
+                "symfony/console": "^8.2",
+                "symfony/framework-bundle": "^8.2",
+                "symfony/http-client": "^8.2",
                 "symfony/ux-toolkit": "^3.9"
             },
             "require-dev": {
                 "phpunit/phpunit": "^13.4",
-                "symfony/filesystem": "^7.4 || ^8.0"
+                "symfony/filesystem": "^8.2"
             },
             "bin": [
                 "bin/uxor"

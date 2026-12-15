@@ -109,7 +109,7 @@ denylist independent of `.gitattributes`:
   exercises every `vendor/bin/uxor` command and Mate discovery/validation/tool call, and confirms
   `composer install --no-dev` omits the companion and bundled `minspec/symple` packages and binaries from
   production installs. The first consumer opts out of automatic setup and checks manual discovery.
-  A fresh Symfony 7.4 Flex skeleton runs the generated commands with the default settings and checks
+  A fresh Symfony 8.2 Flex skeleton runs the generated commands with the default settings and checks
   that Symple 0.2.1 and later make the catalog available through Mate without manual initialization.
   For an unreleased build it replaces only Companion's version selector with `dev-candidate`. A separate
   production tree installs from the resulting lock file, warms the cache, lints services and Twig templates,

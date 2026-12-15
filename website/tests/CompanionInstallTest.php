@@ -24,7 +24,8 @@ final class CompanionInstallTest extends TestCase
             $home = HTMLDocument::createFromFile($output.'/index.html', LIBXML_NOERROR);
             $guide = file_get_contents($output.'/install.md');
 
-            self::assertStringStartsWith('composer require symfony/twig-bundle ', $command);
+            $runtime = "composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9'";
+            self::assertStringStartsWith($runtime, $command);
             self::assertSame(2, substr_count($command, ' && composer config '));
             self::assertStringContainsString(" && composer require --dev 'minspec/uxor-companion:^", $command);
             $optOut = 'composer config --json extra.symple.auto-setup false';
@@ -33,8 +34,8 @@ final class CompanionInstallTest extends TestCase
             self::assertSame($command, $home->querySelector('#install pre code')->textContent);
             foreach ([$guide, $home->querySelector('#install')->textContent] as $instructions) {
                 self::assertStringContainsString($optOut, $instructions);
-                self::assertStringContainsString('composer require symfony/twig-bundle', $instructions);
-                self::assertLessThan(strpos($instructions, 'composer require symfony/twig-bundle'), strpos($instructions, $optOut));
+                self::assertStringContainsString($runtime, $instructions);
+                self::assertLessThan(strpos($instructions, $runtime), strpos($instructions, $optOut));
             }
             self::assertSame($command, $catalog['installCommand']);
             self::assertStringContainsString("Install: `$command`", file_get_contents($output.'/llms.txt'));

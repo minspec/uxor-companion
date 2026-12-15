@@ -101,7 +101,7 @@ final class InstallPlanner
         $iconsNeeded = false;
         foreach ($allNames as $name) {
             $component = $allComponents[$name];
-            foreach ($component['manifest']['dependencies']['composer'] ?? [] as $spec) {
+            foreach ($component['resolved_dependencies']['composer'] ?? $component['manifest']['dependencies']['composer'] ?? [] as $spec) {
                 $parts = explode(':', (string) $spec, 2);
                 $pkg = $parts[0];
                 $constraint = trim($parts[1] ?? '');

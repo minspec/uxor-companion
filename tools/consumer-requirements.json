@@ -1,6 +1,6 @@
 {
     "require": [
-        "symfony/twig-bundle",
+        "symfony/twig-bundle:^8.2",
         "symfony/ux-twig-component:^3.9",
         "symfony/monolog-bundle"
     ],

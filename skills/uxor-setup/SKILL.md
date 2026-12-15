@@ -16,7 +16,8 @@ and customized components.
    declared/locked/installed packages, `extra.uxor` path or `kit-source`/`kit-ref` overrides, and existing local
    UXor files without booting application code.
 3. **Verify and apply missing Symfony prerequisites.**
-   - Follow `vendor/minspec/uxor-companion/README.md` for Companion's Composer requirements and plugin
+   - Check that the application uses Symfony `^8.2` and Symfony UX Toolkit `^3.9`.
+     Follow `vendor/minspec/uxor-companion/README.md` for Companion's Composer requirements and plugin
      approvals. Symple 0.2.1 runs setup and Mate discovery by default. If the application needs manual
      setup or maintains its own root instructions, run `composer config --json extra.symple.auto-setup false`
      before installing or updating. Preserve an explicit opt-out.
@@ -28,7 +29,8 @@ and customized components.
      `tales-from-a-dev/twig-tailwind-extra`'s bundle registers automatically:
      `composer config extra.symfony.allow-contrib true`.
    - Ensure required runtime UI packages are declared in `require` (never `require-dev`):
-     `symfony/twig-bundle`, `symfony/ux-twig-component`, `symfony/asset-mapper`, `symfony/stimulus-bundle`, `symfony/ux-turbo`,
+     `symfony/twig-bundle:^8.2`, `symfony/ux-twig-component:^3.9`, `symfony/asset-mapper:^8.2`,
+     `symfony/stimulus-bundle:^3.9`, `symfony/ux-turbo:^3.9`,
      and `symfonycasts/tailwind-bundle` (run `php bin/console tailwind:init` keeping Tailwind v4 when Tailwind is
      not yet initialized).
    - Keep `minspec/uxor-companion`, `minspec/symple`, and `symfony/ux-toolkit` strictly in `require-dev`.

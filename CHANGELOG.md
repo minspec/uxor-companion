@@ -22,8 +22,10 @@ starting at `0.1.0`.
 
 ### Changed
 
-- Companion 0.2.1 requires Symfony UX Toolkit `^3.9`. The install command also requires
-  `symfony/ux-twig-component:^3.9` at runtime.
+- Companion 0.2.1 requires Symfony `^8.2` and Symfony UX Toolkit `^3.9`. The install command
+  requires `symfony/twig-bundle:^8.2` and `symfony/ux-twig-component:^3.9` at runtime.
+- Recipe guides and installation plans include Composer requirements declared in the kit's
+  root manifest, even for recipes that declare no Composer packages of their own.
 - Companion now requires Symple 0.2.1 or later in the 0.2 series. Symple runs development setup
   and Mate discovery by default. To keep manual setup,
   run `composer config --json extra.symple.auto-setup false` in the application before installing

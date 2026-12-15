@@ -11,6 +11,8 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Minspec\UXor\Console\Application;
 use Minspec\UXor\Mate\Capabilities;
 use Minspec\UXor\Operations;
+use Minspec\UXor\ProjectDoctor;
+use Minspec\UXor\ProjectInspector;
 use Minspec\UXor\ReferenceBundle;
 use Minspec\UXor\Tools\PackageInstallGuide;
 use Minspec\UXor\Tools\ReferenceGenerator;
@@ -41,7 +43,7 @@ final class ReferenceBundleTest extends TestCase
             'docs/APPLICATION-TESTING.md' => "# Application tests\n\n[Patterns](https://github.com/minspec/uxor/blob/main/docs/TESTING.md)\n",
             'LICENSE' => "MIT fixture license\n",
             'NOTICE' => "Fixture notice\n",
-            'button/manifest.json' => '{"name":"Button","type":"component","dependencies":{"composer":["symfony/ux-twig-component:^3.5"]}}',
+            'button/manifest.json' => '{"name":"Button","type":"component","dependencies":{"composer":["symfony/ux-twig-component:^3.9"]}}',
             'button/README.md' => "# Button\n\n[Guide](../docs/GUIDE.md)\n",
             'button/templates/Button.html.twig' => "<button>{% block content %}{% endblock %}</button>\n",
             'icon.svg' => "<svg/>\n",
@@ -85,7 +87,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertSame(['button'], array_keys($index['components']));
         self::assertSame('A useful button.', $index['components']['button']['summary']);
         self::assertSame('Basic components', $index['components']['button']['category']);
-        self::assertSame(['symfony/ux-twig-component:^3.5'], $index['components']['button']['manifest']['dependencies']['composer']);
+        self::assertSame(['symfony/ux-twig-component:^3.9'], $index['components']['button']['manifest']['dependencies']['composer']);
         self::assertSame('button/README.md', $index['components']['button']['documentation']);
         self::assertSame(ReferenceGenerator::REPOSITORY.'/tree/1.4.0/button', $index['components']['button']['source_url']);
         self::assertSame(ReferenceGenerator::REPOSITORY.'/blob/1.4.0/README.md', $index['documents']['README.md']['source_url']);
@@ -173,6 +175,53 @@ final class ReferenceBundleTest extends TestCase
         );
     }
 
+    public function testKitComposerRequirementsReachEveryRecipeGuideAndPlan(): void
+    {
+        $framework = 'symfony/framework-bundle:^8.2';
+        $kit = json_decode(file_get_contents($this->source.'/manifest.json'), true, flags: JSON_THROW_ON_ERROR);
+        $kit['dependencies']['composer'] = [$framework];
+        file_put_contents($this->source.'/manifest.json', json_encode($kit, JSON_THROW_ON_ERROR));
+        mkdir($this->source.'/theme');
+        file_put_contents($this->source.'/docs/RECIPES.md', "| [`theme`](../theme/README.md) | Theme styles. |\n", FILE_APPEND);
+        file_put_contents($this->source.'/theme/manifest.json', '{"name":"Theme"}');
+        file_put_contents($this->source.'/theme/README.md', "# Theme\n\n::: installation\n");
+        file_put_contents($this->source.'/button/README.md', "# Button\n\n::: installation\n");
+
+        $files = (new ReferenceGenerator())->build($this->source);
+        $references = (new ReferenceBundle())->withSnapshot($files);
+        $theme = $references->component('theme');
+        $button = $references->component('button');
+        self::assertArrayNotHasKey('dependencies', $theme['manifest']);
+        self::assertSame([$framework], $theme['resolved_dependencies']['composer']);
+        self::assertSame(['symfony/ux-twig-component:^3.9'], $button['manifest']['dependencies']['composer']);
+        self::assertSame([$framework, 'symfony/ux-twig-component:^3.9'], $button['resolved_dependencies']['composer']);
+        self::assertStringContainsString("Composer packages:** `$framework`", $files['docs/theme/README.md']);
+        self::assertStringContainsString("Composer packages:** `$framework`, `symfony/ux-twig-component:^3.9`", $files['docs/button/README.md']);
+
+        $app = $this->directory.'/app';
+        mkdir($app);
+        file_put_contents($app.'/composer.json', '{}');
+        $operations = new Operations($references, new ProjectInspector(), new ProjectDoctor());
+        $plan = new CommandTester((new Application($operations))->find('plan'));
+        $arguments = ['recipes' => ['theme'], '--project-root' => $app, '--format' => 'json'];
+        self::assertSame(0, $plan->execute($arguments));
+        $data = json_decode($plan->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['data'];
+        self::assertSame([$framework], $data['dependencies']['composer_missing']);
+        self::assertContains("composer require '$framework'", $data['commands']);
+
+        file_put_contents($app.'/composer.json', '{"require":{"symfony/framework-bundle":"8.1.*"}}');
+        self::assertSame(2, $plan->execute($arguments));
+        $data = json_decode($plan->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['data'];
+        self::assertSame(['symfony/framework-bundle'], array_column($data['dependencies']['composer_incompatible'], 'package'));
+
+        file_put_contents($app.'/composer.json', '{"require":{"symfony/framework-bundle":"8.2.*"}}');
+        $arguments['recipes'][] = 'button';
+        self::assertSame(0, $plan->execute($arguments));
+        $data = json_decode($plan->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['data'];
+        self::assertSame([$framework, 'symfony/ux-twig-component:^3.9'], $data['dependencies']['composer_required']);
+        self::assertSame(['symfony/ux-twig-component:^3.9'], $data['dependencies']['composer_missing']);
+    }
+
     public function testCheckReportsStaleFilesWithoutRepairingThem(): void
     {
         [$status, , $error] = $this->referenceScript(['--check']);
@@ -230,7 +279,7 @@ final class ReferenceBundleTest extends TestCase
         self::assertStringContainsString("composer require --dev 'minspec/uxor-companion:^1.4.0'", $rendered);
         self::assertStringNotContainsString('minimum-stability', $rendered);
         self::assertStringNotContainsString('prefer-stable', $rendered);
-        $runtime = "composer require symfony/twig-bundle 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle";
+        $runtime = "composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle";
         self::assertStringContainsString($runtime, $rendered);
         self::assertLessThan(strpos($rendered, 'composer require --dev'), strpos($rendered, $runtime));
         self::assertSame(4, substr_count($rendered, '@beta'));

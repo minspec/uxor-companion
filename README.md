@@ -12,9 +12,9 @@ Symple can configure your application during installation. Review the resulting 
 
 ## Install
 
-Companion 0.2.1 requires Symfony UX Toolkit `^3.9`.
+Companion 0.2.1 requires Symfony `^8.2` and Symfony UX Toolkit `^3.9`.
 
-Run these commands from the Symfony application root. On a fresh Symfony 7.4 skeleton, Flex registers
+Run these commands from the Symfony application root. On a fresh Symfony 8.2 skeleton, Flex registers
 TwigBundle, TwigComponentBundle and MonologBundle for all environments. Install those runtime dependencies
 first. Otherwise the development cache clear can fail on a missing `property_accessor`, and a clean
 production installation can fail loading TwigBundle or MonologBundle. In an existing app, keep compatible
@@ -49,7 +49,7 @@ the setting unset and continue with the installation.
 Requires PHP `>=8.4`.
 
 ```sh
-composer require symfony/twig-bundle 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle &&
+composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle &&
 composer config 'allow-plugins.minspec/symple' true &&
 composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true &&
 composer require --dev 'minspec/uxor-companion:^0.2.0' \
