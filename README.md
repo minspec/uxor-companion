@@ -95,7 +95,7 @@ vendor/bin/uxor catalog --query=kbd --format=json
 vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json
 ```
 
-With manual setup or Symple 0.2.0, the direct catalog command works independently of Mate.
+With manual setup, the direct catalog command works independently of Mate.
 Preview tool configuration with `vendor/bin/symple setup`. Before initializing Mate in a project
 with existing root instructions, follow [Symple's onboarding guide](https://minspec.github.io/symple/onboarding/#discover-mate-tools-without-changing-root-instructions).
 On a fresh project where Mate may manage the instructions, run the following sequence before

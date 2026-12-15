@@ -6428,16 +6428,16 @@
         },
         {
             "name": "minspec/symple",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/minspec/symple.git",
-                "reference": "a6ac43af068472cfd73d0a5d8e854036936dc3e1"
+                "reference": "be5fe977b0df74217fbaba6643d50adee80133e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/minspec/symple/zipball/a6ac43af068472cfd73d0a5d8e854036936dc3e1",
-                "reference": "a6ac43af068472cfd73d0a5d8e854036936dc3e1",
+                "url": "https://api.github.com/repos/minspec/symple/zipball/be5fe977b0df74217fbaba6643d50adee80133e0",
+                "reference": "be5fe977b0df74217fbaba6643d50adee80133e0",
                 "shasum": ""
             },
             "require": {
@@ -6511,7 +6511,7 @@
                 "issues": "https://github.com/minspec/symple/issues",
                 "source": "https://github.com/minspec/symple"
             },
-            "time": "2026-12-12T00:19:34+00:00"
+            "time": "2026-12-15T18:51:16+00:00"
         },
         {
             "name": "minspec/uxor-companion",
@@ -6522,7 +6522,7 @@
             },
             "require": {
                 "composer/semver": "^3.4",
-                "minspec/symple": "^0.2",
+                "minspec/symple": "^0.2.1",
                 "php": ">=8.4",
                 "symfony/ai-mate": "^1.0.0-BETA1",
                 "symfony/ai-mate-composer-plugin": "^1.0.0-BETA1",
