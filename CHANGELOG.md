@@ -18,6 +18,8 @@ starting at `0.1.0`.
 
 ### Fixed
 
+- Catalog and component install commands now follow the same project settings as the planner.
+  Lookups report when the offline metadata describes a different kit.
 - The bundled catalog, planner and Mate references now use the same `minspec/uxor` 0.4.1 release
   by default. Updating Companion preserves application pins and previously copied recipes.
 

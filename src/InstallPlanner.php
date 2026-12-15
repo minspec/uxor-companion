@@ -22,7 +22,7 @@ final class InstallPlanner
     /**
      * @param list<string> $requested
      */
-    public function plan(array $project, ReferenceBundle $references, array $requested, string $assetProfile = ''): array
+    public function plan(array $project, ReferenceBundle $references, array $requested, string $assetProfile = '', ?KitSelection $selection = null): array
     {
         $requested = array_values(array_unique(array_filter(array_map('trim', $requested), static fn (string $v): bool => '' !== $v)));
         if ([] === $requested) {
@@ -30,66 +30,14 @@ final class InstallPlanner
         }
 
         $allComponents = $references->components();
-        $meta = $references->metadata();
-        $bundledRef = (string) $meta['ref'];
-        $bundledRepository = rtrim((string) $meta['repository'], '/');
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         if (!in_array($effectiveProfile, ['auto', 'assetmapper', 'custom'], true)) {
             throw new \InvalidArgumentException('Asset profile must be auto, assetmapper, or custom.');
         }
 
-        // Preserve the application's configured kit-source / kit-ref and expose any mismatch against the bundled reference.
-        $configuredSourceRaw = is_string($project['config']['kit_source'] ?? null) && '' !== trim($project['config']['kit_source'])
-            ? trim($project['config']['kit_source'])
-            : $bundledRepository;
-        $configuredRefOption = is_string($project['config']['kit_ref'] ?? null) && '' !== trim($project['config']['kit_ref'])
-            ? trim($project['config']['kit_ref'])
-            : null;
-        [$parsedRepo, $inlineRef] = self::parseKitSource($configuredSourceRaw);
-        $effectiveRepository = rtrim($parsedRepo, '/');
-        $explicitRef = $configuredRefOption ?? $inlineRef;
-        $sourceMismatch = $effectiveRepository !== $bundledRepository
-            && $effectiveRepository !== rtrim(Config::DEFAULT_KIT_SOURCE, '/');
-        $refMismatch = null !== $explicitRef && $explicitRef !== $bundledRef;
-        $effectiveRef = $sourceMismatch ? $explicitRef : ($explicitRef ?? $bundledRef);
-
-        $warnings = [];
-        $kitMismatch = null;
-        if ($sourceMismatch || $refMismatch) {
-            $mismatchType = $sourceMismatch && $refMismatch
-                ? 'source_and_ref_mismatch'
-                : ($sourceMismatch ? 'source_mismatch' : 'ref_mismatch');
-            $mismatchMessage = $sourceMismatch
-                ? (null === $effectiveRef
-                    ? sprintf(
-                        'Configured extra.uxor.kit-source (%s) differs from the bundled UXor reference (%s:%s) and no extra.uxor.kit-ref is configured. Set extra.uxor.kit-ref (or append :<ref> to kit-source) and verify recipe dependencies against your configured kit before installing.',
-                        $effectiveRepository,
-                        $bundledRepository,
-                        $bundledRef,
-                    )
-                    : sprintf(
-                        'Configured extra.uxor.kit-source (%s:%s) differs from the bundled UXor reference (%s:%s). Emitted commands preserve your configured kit, while dependencies and file metadata were computed from the bundled reference.',
-                        $effectiveRepository,
-                        $effectiveRef,
-                        $bundledRepository,
-                        $bundledRef,
-                    ))
-                : sprintf(
-                    'Configured extra.uxor.kit-ref (%s) differs from the bundled UXor reference (%s). Emitted commands preserve your configured revision, while dependencies and file metadata were computed from bundled %s.',
-                    $effectiveRef,
-                    $bundledRef,
-                    $bundledRef,
-                );
-            $kitMismatch = [
-                'type' => $mismatchType,
-                'configured_source' => $configuredSourceRaw,
-                'configured_ref' => $explicitRef,
-                'bundled_repository' => $bundledRepository,
-                'bundled_ref' => $bundledRef,
-                'message' => $mismatchMessage,
-            ];
-            $warnings[] = $mismatchMessage;
-        }
+        $selection ??= new KitSelection($project['config'], $references->metadata());
+        $kitMismatch = $selection->mismatch;
+        $warnings = null === $kitMismatch ? [] : [$kitMismatch['message']];
 
         $resolved = [];
         foreach ($requested as $name) {
@@ -293,12 +241,7 @@ final class InstallPlanner
         ];
         $stylesDir = is_string($paths['styles_dir'] ?? null) && '' !== $paths['styles_dir'] ? $paths['styles_dir'] : 'assets/styles';
         $appStylesheet = is_string($paths['app_stylesheet'] ?? null) && '' !== $paths['app_stylesheet'] ? $paths['app_stylesheet'] : 'assets/styles/app.css';
-        $rawConsole = is_string($paths['console'] ?? null) && '' !== $paths['console'] ? $paths['console'] : 'bin/console';
-        $console = ProjectPath::relative($rawConsole);
-        if (str_starts_with(ltrim($console), '-')) {
-            $console = './'.$console;
-        }
-        $consoleArg = 1 === preg_match('/^[A-Za-z0-9._\/-]+$/D', $console) ? $console : escapeshellarg($console);
+        $consoleArg = $selection->consoleArg;
         $missingImportmap = [];
         $unverifiedImportmap = [];
         $importmapChecked = 'custom' !== $effectiveProfile && is_file($project['root'].'/'.$paths['importmap']);
@@ -327,17 +270,7 @@ final class InstallPlanner
             }
         }
 
-        $installCommands = [];
-        if ([] !== $installTargets && !($sourceMismatch && null === $effectiveRef)) {
-            $kitSpec = $effectiveRepository.':'.$effectiveRef;
-            $kitFlag = (1 === preg_match('/^[A-Za-z0-9._:\/-]+$/D', $kitSpec) && !str_starts_with($kitSpec, '-'))
-                ? '--kit='.$kitSpec
-                : escapeshellarg('--kit='.$kitSpec);
-            $installCommands = array_map(
-                static fn (string $recipe): string => sprintf('php %s ux:install %s %s', $consoleArg, $recipe, $kitFlag),
-                $installTargets,
-            );
-        }
+        $installCommands = null === $selection->kit['ref'] ? [] : array_map($selection->installCommand(...), $installTargets);
 
         $twigComponents = [];
         foreach ($requested as $name) {
@@ -374,7 +307,7 @@ final class InstallPlanner
         if ('custom' === $effectiveProfile || [] !== $unverifiedImportmap || [] !== $unverifiedCssImports) {
             $limitations[] = 'Asset pipeline requirements were not checked against importmap.php or app.css; verify required browser packages and stylesheets in your configured asset pipeline.';
         }
-        if ($sourceMismatch && null === $effectiveRef && [] !== $installTargets) {
+        if (null === $selection->kit['ref'] && [] !== $installTargets) {
             $limitations[] = 'ux:install commands were withheld because extra.uxor.kit-source points outside the bundled kit without an explicit extra.uxor.kit-ref.';
         }
         if ([] !== $unverifiedComposer) {
@@ -400,16 +333,7 @@ final class InstallPlanner
                 null !== $kitMismatch ? ', kit source/revision mismatch' : '',
             ),
             'project' => ['root' => $project['root'], 'asset_profile' => $effectiveProfile],
-            'kit' => [
-                'repository' => $effectiveRepository,
-                'ref' => $effectiveRef,
-                'bundled_repository' => $bundledRepository,
-                'bundled_ref' => $bundledRef,
-                'configured_source' => $configuredSourceRaw,
-                'configured_ref' => $explicitRef,
-                'source_mismatch' => $sourceMismatch,
-                'ref_mismatch' => $refMismatch,
-            ],
+            'kit' => $selection->kit,
             'kit_mismatch' => $kitMismatch,
             'warnings' => $warnings,
             'requested_recipes' => $requested,
@@ -437,16 +361,6 @@ final class InstallPlanner
             'commands' => $commands,
             'limitations' => $limitations,
         ];
-    }
-
-    /** @return array{string, ?string} */
-    private static function parseKitSource(string $source): array
-    {
-        if (1 === preg_match('~^(https?://[^/]+/.+?):([^:\s]+)$~', $source, $match) && Config::isValidKitRef($match[2])) {
-            return [$match[1], $match[2]];
-        }
-
-        return [$source, null];
     }
 
     /** @param array<string, array<string, mixed>> $components */

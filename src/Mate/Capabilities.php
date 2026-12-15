@@ -35,14 +35,14 @@ final class Capabilities
         ?bool $interactive = null,
         string $capability = '',
     ): array {
-        return $this->operations->run('catalog', compact('query', 'category', 'limit', 'offset', 'type', 'interactive', 'capability'));
+        return $this->operations->run('catalog', ['project_root' => $this->projectRoot] + compact('query', 'category', 'limit', 'offset', 'type', 'interactive', 'capability'));
     }
 
     /** @param string $name Exact component or block name from uxor_catalog. */
     #[MateTool('uxor_component', description: 'Inspect one UXor component or block: parsed Twig props/blocks, controllers, transitive dependencies, and documentation URI.')]
     public function component(string $name): array
     {
-        return $this->operations->run('component', compact('name'));
+        return $this->operations->run('component', ['project_root' => $this->projectRoot] + compact('name'));
     }
 
     #[MateTool('uxor_project', description: 'Inspect the bound application packages, configuration paths and component-file evidence without booting it.')]
@@ -97,7 +97,7 @@ final class Capabilities
     #[MateResourceTemplate('uxor://reference/{path}', name: 'UXor reference', mimeType: 'application/json')]
     public function reference(string $path): array
     {
-        return $this->operations->run('reference', compact('path'));
+        return $this->operations->run('reference', ['project_root' => $this->projectRoot] + compact('path'));
     }
 
     #[MateResourceTemplate('uxor://reference/{directory}/{file}', name: 'UXor component or guide reference', mimeType: 'application/json')]
@@ -116,7 +116,7 @@ final class Capabilities
     #[MateTool('uxor_reference', description: 'Read a bounded page of a bundled UXor reference with continuation offsets.')]
     public function readReference(string $path, int $offset = 0, int $limit = 12000): array
     {
-        return $this->operations->run('reference', compact('path', 'offset', 'limit'));
+        return $this->operations->run('reference', ['project_root' => $this->projectRoot] + compact('path', 'offset', 'limit'));
     }
 
     /** @param string $name Workflow name (see uxor://workflows; e.g. crud-resource-screens, app-shell-dashboard, customer-management). */

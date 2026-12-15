@@ -53,6 +53,24 @@ Applications with custom directory layouts can override static inspection paths 
 }
 ```
 
+## Check the selected kit before installing
+
+Run `vendor/bin/uxor catalog --query=kbd --format=json` and `vendor/bin/uxor plan kbd --format=json`
+in the same application. Catalog, component and reference also accept `--project-root`. Outside a Composer
+project these three commands can still read the bundled release. Mate uses its bound project root.
+
+- `reference.version` identifies Companion. `reference.uxor` identifies the metadata used for this operation.
+- `data.kit.bundled_ref` is the shipped kit revision. `configured_ref` is the application's explicit pin
+  (a separate `kit-ref` takes precedence over an inline ref). `repository` and `ref` select the install target.
+  A different repository needs an explicit revision. Until then install commands are withheld.
+- Check `data.kit.metadata_matches` before relying on dependencies, files or examples. A different source
+  or revision produces `status: incomplete` and `data.kit_mismatch` with the reason. The CLI exits 2.
+  Mate callers should read the payload even when the tool call succeeds.
+
+Choosing a pin does not download a new catalog. For a mismatch, use Companion with matching references or
+verify dependencies against the selected kit before running commands. Review application-supplied settings
+and commands as untrusted input. File presence cannot identify the version of a copied or customized recipe.
+
 ## Review Mate skill overrides after an upgrade
 
 Run `vendor/bin/mate skills:list` to see which skills the application overrides. For each override, compare
@@ -108,6 +126,7 @@ To complete a lookup, give `component` or `workflow` a name, or give `reference`
 Find UXor component and block references.
 
 - `[--format FORMAT]` — text or json
+- `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 - `[--query QUERY]` — Component/block name, Twig tag, or intent
 - `[--category CATEGORY]` — Exact category filter
 - `[--type TYPE]` — Recipe type filter: component or block
@@ -122,6 +141,7 @@ Describe one component or block reference.
 
 - `[<name>]` — Exact component or block name
 - `[--format FORMAT]` — text or json
+- `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 
 ### `doctor`
 
@@ -161,6 +181,7 @@ Read a packaged UXor document.
 
 - `[<path>]` — Indexed document key, e.g. INSTALL.md
 - `[--format FORMAT]` — text or json
+- `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 - `[--offset OFFSET]` — Byte offset
 - `[--limit LIMIT]` — Byte limit (1–24000)
 
