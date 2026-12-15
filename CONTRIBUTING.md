@@ -77,6 +77,8 @@ composer run docs:check
 Get the full commit ID for the published kit release from a trusted release record. In a Companion
 checkout with Composer dependencies installed, point the exporter at a separate, clean checkout of
 that release including its tag. Use a new file outside the kit checkout.
+The example pairs UXor 0.4.1 with its release commit. For another release, change the tag,
+commit and output filename together.
 
 ```sh
 php tools/export-snapshot.php --source=/path/to/uxor --ref=0.4.1 \

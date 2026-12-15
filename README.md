@@ -80,6 +80,19 @@ composer update --lock
 vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json
 ```
 
+## Upgrading from 0.2.0
+
+- Keep your application's chosen kit release and any customized recipes. After updating Companion,
+  run `vendor/bin/uxor inspect --format=json`. Compare `data.kit.ref` with `data.kit.metadata_ref`
+  and check `data.kit.metadata_matches` before using dependency information. A mismatch now makes
+  lookups exit 2. [Review the selected kit](OPERATIONS.md#check-the-selected-kit-before-installing)
+  before changing a pin.
+- For scripts that read Mate catalog, component or reference results, switch to
+  [`untrusted_data.status` and `untrusted_data.data`](OPERATIONS.md#reading-mate-responses).
+  Direct CLI JSON still exposes `status` and `data` at the top level.
+- If you worked around the old skill descriptions, compare your overrides with the updated setup
+  and verification skills. Review any generated instruction changes when running Mate discovery.
+
 ## Configure (`extra.uxor`)
 
 All project paths and defaults are configurable in your application's `composer.json` under `extra.uxor`:
