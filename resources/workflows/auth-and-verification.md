@@ -11,12 +11,39 @@ Run `uxor_plan` for the screens your application needs:
 | Flow step | Recipe | Twig component |
 | --- | --- | --- |
 | Centered auth layout | `layouts` | `{% extends 'layouts/auth.html.twig' %}` |
-| Email + password sign-in | `login` | `<twig:LoginForm>` |
+| Username or email + password sign-in | `login` | `<twig:LoginForm>` |
 | OAuth provider buttons + optional password form | `social-login` (+ `oauth` backend) | `<twig:SocialLogin>` |
 | Registration | `signup` | `<twig:SignupForm>` |
 | Request password reset email | `forgot-password` | `<twig:ForgotPasswordForm>` |
 | Set new password from reset token | `reset-password` | `<twig:ResetPasswordForm>` |
 | Post-signup inbox verification prompt | `verify-email` | `<twig:VerifyEmail>` |
+
+## First-run setup with a username
+
+For a local account and a dashboard with no data yet, try this read-only plan in the application's PHP environment.
+
+```sh
+vendor/bin/uxor plan signup login form-theme empty-state --format=json
+```
+
+Check the plan for missing runtime packages, including `symfony/form`, `symfony/validator` and
+`symfony/security-bundle`. Inspect the installed forms, firewall and user repository. For a new implementation
+with MakerBundle, compare the output of `make:user` and `make:form` in a disposable checkout. Review the
+editable fields and firewall changes. Exclude database IDs and stored password hashes from the form.
+
+- **Setup.** `SignupForm` renders the supplied Symfony form fields in order. Use a username field with a
+  Validator constraint requiring a visible character and a `RepeatedType` of `PasswordType` for confirmation.
+- **Sign-in.** `LoginForm` accepts a `FormView`. For the recipe's `form_login` example, change `_username`
+  to `TextType` with a Username label and `autocomplete="username"`. Keep the posted names and CSRF settings
+  aligned with the firewall. Both blocks apply `form-theme` inside their templates.
+- **Application rules.** Keep first-run routing and the single-account guarantee in the application.
+  Use Symfony Security for sign-in and check how the repository persists password upgrades through
+  `PasswordUpgraderInterface`. Show `EmptyState` until the dashboard has real content.
+
+Test against a disposable database. A username made entirely of Unicode spaces and mismatched passwords
+should each produce a 422 response with an error linked to the affected field. Verify that a stale setup form
+cannot replace the first account, Back after sign-out keeps private content hidden, and a password upgrade
+survives reloading the user from storage.
 
 ## Password reset flow (`forgot-password` + `reset-password`)
 

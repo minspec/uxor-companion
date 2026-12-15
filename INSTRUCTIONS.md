@@ -9,9 +9,9 @@ application opted out via Composer `replace`). Drive the full workflow end to en
 
 - `mate-uxor-setup` — verify/apply Symfony prerequisites (`allow-contrib`, Twig/AssetMapper/Stimulus/Tailwind),
   initialize Mate and `symple` tooling as needed, and install `theme`.
-- `mate-uxor-build` — discover blocks/recipes (`uxor_catalog`, `uxor_workflow`), plan transitive installs
-  (`uxor_plan`), inspect parsed props/slots (`uxor_component`, `uxor://reference/<recipe>/README.md`), run
-  `ux:install`, and wire CSS/importmap/Twig/controllers.
+- `mate-uxor-build` — read the relevant workflow, plan candidate blocks together and inspect their inputs
+  (`uxor_component`, `uxor://reference/<recipe>/README.md`). Compare existing Symfony features before writing
+  custom code. Explain what fits and what needs adapting, then install and wire the selected recipes.
 - `mate-uxor-verify` — run `uxor_doctor` (`allInstalled: true`), verify static PHP/Symfony wiring with Mago
   (`symple`), and verify live rendering, interactions, and Symfony Profiler profiles in a headless browser.
 
