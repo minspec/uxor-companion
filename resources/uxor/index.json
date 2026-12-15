@@ -1,10 +1,10 @@
 {
     "schema_version": 3,
     "source": {
-        "repository": "https://github.com/xormania/uxor",
-        "ref": "0.4.0",
-        "inputs_sha256": "7e2fb36bccc2034a0ea00fdb511eb543a42aed53200f41a7e0d64bc8c7e6e422",
-        "manifest_sha256": "0449856424eda9a40ab3969a9435b088609cc4ebc692e1e8a2ac0c9cf4ed42c5",
+        "repository": "https://github.com/minspec/uxor",
+        "ref": "0.4.1",
+        "inputs_sha256": "05bfd93219044dab1b82d56d966620eefd50b0c62bbfd8ab24581f02de5029fd",
+        "manifest_sha256": "231b4b126d856e2003c02995f7054ae1e4cd8238293d2ad493069a7cc54b8f74",
         "license": "MIT"
     },
     "kit": {
@@ -12,7 +12,7 @@
         "name": "UXor",
         "description": "UXor components, layouts, blocks and a form theme for Symfony UX, styled with Tailwind CSS v4, with Stimulus behavior for Turbo and Live Components.",
         "license": "MIT",
-        "homepage": "https://github.com/xormania/uxor",
+        "homepage": "https://github.com/minspec/uxor",
         "color": "hsl(221,79%,48%)",
         "icon": "icon.svg"
     },
@@ -22,7 +22,7 @@
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install accordion --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install accordion --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Accordion",
@@ -181,14 +181,14 @@
             },
             "manifest_sha256": "05fbe8f85d8ff20ec0a10b0a61c56188bf0e7055b71943bf07516875d3738ccd",
             "documentation": "accordion/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/accordion"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/accordion"
         },
         "alert": {
             "summary": "A message for information, success, a warning or an error, optionally dismissible.",
             "category": "Basic components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install alert --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install alert --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Alert",
@@ -340,14 +340,14 @@
             },
             "manifest_sha256": "5d8c92a4e944185c68df594b9b7912e300bc14712a6da03512988dc832db6d70",
             "documentation": "alert/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/alert"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/alert"
         },
         "attributes": {
             "summary": "Shared Twig filters (uxor_safe_attributes, uxor_safe_url, including same_origin POST form action validation) enforcing UXor's HTML attribute and URL policy across all Twig component recipes. Copies PHP classes into src/UXor/.",
             "category": "Shared code",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install attributes --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install attributes --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "src/UXor/Attributes/SafeAttributesExtension.php"
@@ -416,14 +416,14 @@
             },
             "manifest_sha256": "7c75a040ee650a69a742bf0b0f25bd5af06f548f6d0a158e8a2d9fa47c3d694d",
             "documentation": "attributes/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/attributes"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/attributes"
         },
         "autocomplete": {
             "summary": "Searchable selects with Symfony UX Autocomplete (Tom Select), styled with the theme: one choice, several, values typed by the user, options searched on the server. Works through the form theme ('autocomplete' => true) and as an Autocomplete component outside forms.",
             "category": "Forms",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install autocomplete --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install autocomplete --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Autocomplete",
@@ -547,14 +547,14 @@
             },
             "manifest_sha256": "ca81a241f5f95a485fc4305bd44a18a97825f9ed6ad7911ce75b01a187d8fc28",
             "documentation": "autocomplete/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/autocomplete"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/autocomplete"
         },
         "avatar": {
             "summary": "A user's picture, with a fallback, in several sizes, round or with rounded corners.",
             "category": "Basic components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install avatar --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install avatar --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Avatar",
@@ -718,14 +718,14 @@
             },
             "manifest_sha256": "d899cedbcbdfddd7c91536e11b8cbac870541db18d341be7ae7e89b2cab4e852",
             "documentation": "avatar/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/avatar"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/avatar"
         },
         "badge": {
             "summary": "A small label or count next to other content, such as a number of comments.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install badge --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install badge --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Badge",
@@ -841,14 +841,14 @@
             },
             "manifest_sha256": "329fb67570161e7f38adb8dc922703eeb748d33c72c082748a4769b656949d2e",
             "documentation": "badge/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/badge"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/badge"
         },
         "billing-overview": {
             "summary": "A billing settings screen combining current plan card, quota meters, portal actions and invoice history table.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install billing-overview --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install billing-overview --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "BillingOverview",
@@ -1027,14 +1027,14 @@
             },
             "manifest_sha256": "ea58dc3660cdf7998e9a5284bda279e769b4f0059ab12f1fe58021593df8907d",
             "documentation": "billing-overview/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/billing-overview"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/billing-overview"
         },
         "breadcrumb": {
             "summary": "A trail of links showing where the current page sits in the site hierarchy.",
             "category": "More components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install breadcrumb --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install breadcrumb --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Breadcrumb",
@@ -1132,14 +1132,14 @@
             },
             "manifest_sha256": "27d7a3e8e1a5d82c568a90820fe5e786ec2e8219fbdfd2c6c1d5104236ba3cb3",
             "documentation": "breadcrumb/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/breadcrumb"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/breadcrumb"
         },
         "button": {
             "summary": "A button, or a link that looks like one, in several colors, sizes and styles.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install button --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install button --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Button",
@@ -1263,14 +1263,14 @@
             },
             "manifest_sha256": "9623e7a6cddf860f18a0f6fc09311e27cbda578d7f34be18e145d52ae2b6e11d",
             "documentation": "button/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/button"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/button"
         },
         "button-group": {
             "summary": "Several buttons or links joined into one control.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install button-group --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install button-group --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ButtonGroup",
@@ -1341,14 +1341,14 @@
             },
             "manifest_sha256": "caf42e5b98352afb067c9cc3ec507bdeca0217e6980dc5f2efcda285fc050e74",
             "documentation": "button-group/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/button-group"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/button-group"
         },
         "calendar": {
             "summary": "Pick a date, several dates or a range inline: keyboard navigation, disabled dates and bounds, several months, locales, right to left, hidden inputs for forms and a model prop for Live Components.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install calendar --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install calendar --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Calendar",
@@ -1591,14 +1591,14 @@
             },
             "manifest_sha256": "c573dbd1eec6ec64347cd461fba609b6aa9ac02797fd75d90e51b0ec723ddb4a",
             "documentation": "calendar/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/calendar"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/calendar"
         },
         "card": {
             "summary": "A box grouping related content: text, images, a form.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install card --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install card --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Card",
@@ -1740,14 +1740,14 @@
             },
             "manifest_sha256": "827407907fc5841f46fd99df85bb94f71c0e1321fe0a55add298e1b0e23c3690",
             "documentation": "card/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/card"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/card"
         },
         "chart": {
             "summary": "Charts with Symfony UX Chart.js in the theme's colors, light and dark, each with its data as a table; from arrays or ChartBuilderInterface, updated in place by Live Components.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install chart --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install chart --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Chart",
@@ -1917,14 +1917,14 @@
             },
             "manifest_sha256": "9e472ce3cdd18ac773cc27ae41508efa78b0bdbed417d3119c61c87539455627",
             "documentation": "chart/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/chart"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/chart"
         },
         "checkbox": {
             "summary": "A square box to select one or more options.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install checkbox --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install checkbox --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Checkbox",
@@ -1988,14 +1988,14 @@
             },
             "manifest_sha256": "c686d6aaad8635727ae625c85c30e019703e1ee64fa4df842986ac65d8f31ebc",
             "documentation": "checkbox/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/checkbox"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/checkbox"
         },
         "command-palette": {
             "summary": "A Cmd+K / Ctrl+K quick-search and command modal built on native <dialog>, with live client filtering and keyboard navigation.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install command-palette --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install command-palette --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "CommandPalette",
@@ -2195,14 +2195,14 @@
             },
             "manifest_sha256": "c4f88c93ffd10465b26aa3f4af1c39719081c60f61e1daa2e9baaf62d5a85766",
             "documentation": "command-palette/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/command-palette"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/command-palette"
         },
         "confirm-dialog": {
             "summary": "A native <dialog> confirmation prompt with brand and danger variants and optional Turbo.config.forms.confirm integration.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install confirm-dialog --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install confirm-dialog --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ConfirmDialog",
@@ -2355,14 +2355,14 @@
             },
             "manifest_sha256": "d6a4374a3d54353fa1fa38d45bfc0f147703dbe510089777651faf535f43358b",
             "documentation": "confirm-dialog/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/confirm-dialog"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/confirm-dialog"
         },
         "connected-accounts": {
             "summary": "Connected provider identities with distinct CSRF-protected POST connection and disconnection forms, and explanations for unavailable actions.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install connected-accounts --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install connected-accounts --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ConnectedAccounts",
@@ -2495,14 +2495,14 @@
             },
             "manifest_sha256": "6dc04a1e948c290fe70add581de41e920d341fe406bad8c7632a8eb04f0f494f",
             "documentation": "connected-accounts/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/connected-accounts"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/connected-accounts"
         },
         "copy-button": {
             "summary": "A one-click clipboard button with check feedback, screen-reader live announcement, and Turbo cache cleanup.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install copy-button --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install copy-button --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "CopyButton",
@@ -2648,14 +2648,14 @@
             },
             "manifest_sha256": "2615b27e36eddab4ada54cddcf5ef7e99bbeead1038df8e7e544279c6c6b4b46",
             "documentation": "copy-button/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/copy-button"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/copy-button"
         },
         "danger-zone": {
             "summary": "A danger-bordered destructive action card with confirmation dialog, CSRF POST form and explicit disabled-state explanations.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install danger-zone --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install danger-zone --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "DangerZone",
@@ -2847,14 +2847,14 @@
             },
             "manifest_sha256": "d514e293fff1d5a78ec514a832268f34475a6c95416fb36a75c6434b8f655e02",
             "documentation": "danger-zone/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/danger-zone"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/danger-zone"
         },
         "dashboard-home": {
             "summary": "A dashboard home: page header, key figures, two cards and a table of recent orders.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install dashboard-home --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install dashboard-home --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "DashboardHome",
@@ -3010,14 +3010,14 @@
             },
             "manifest_sha256": "c61effc1e3f7cba5d69a373e340140bfe62c1817f3658207fce1423a9120a17b",
             "documentation": "dashboard-home/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/dashboard-home"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/dashboard-home"
         },
         "data-table": {
             "summary": "A server-driven table: search, filters, sortable columns, page size and pages in a Turbo Frame, with Back and Forward through each state. Copies PHP classes into src/UXor/.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install data-table --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install data-table --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "DataTable",
@@ -3160,14 +3160,14 @@
             },
             "manifest_sha256": "ef5b759cb8fa934d7248a2c947b06fdafab6101f1e1225553132fe3ada7d7cd2",
             "documentation": "data-table/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/data-table"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/data-table"
         },
         "data-table-live": {
             "summary": "data-table as a Live Component: search while typing, filters, sorting, pages and row selection for bulk actions, its state in the URL. Copies PHP classes into src/UXor/.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install data-table-live --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install data-table-live --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/controllers/uxor_data_table_live_controller.js",
@@ -3258,7 +3258,7 @@
             },
             "manifest_sha256": "88038c4df289fc69a807455852eb60330a8a8f70c6bb454ae858df27d50bee60",
             "documentation": "data-table-live/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/data-table-live",
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/data-table-live",
             "app_templates": [
                 {
                     "template": "templates/components/DataTableLive.html.twig",
@@ -3371,7 +3371,7 @@
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install date-picker --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install date-picker --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "DatePicker",
@@ -3594,14 +3594,14 @@
             },
             "manifest_sha256": "58f31bfba7d0d95dc630f3aabb18dd0c7265f6877e33b643cc600e4edd12bbe9",
             "documentation": "date-picker/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/date-picker"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/date-picker"
         },
         "dialog": {
             "summary": "Shared DialogController base class and native <dialog> entrance and exit transitions for modal, drawer, command-palette, and confirm-dialog, one JavaScript module using the Web Animations API and respecting prefers-reduced-motion.",
             "category": "Shared code",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install dialog --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install dialog --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/lib/uxor-dialog.js"
@@ -3651,14 +3651,14 @@
             },
             "manifest_sha256": "7e66c11b0860804a39c0ccecdbd80b2c79c8cc2408c09409bcea385b95da41e5",
             "documentation": "dialog/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/dialog"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/dialog"
         },
         "drawer": {
             "summary": "A panel sliding over one side of the page, for navigation, filters or details, as a native <dialog>.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install drawer --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install drawer --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Drawer",
@@ -3858,14 +3858,14 @@
             },
             "manifest_sha256": "d356a343f8d1efacdb75119965b81d66ed0613f9c3ec1db1fbfda9fe483b622d",
             "documentation": "drawer/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/drawer"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/drawer"
         },
         "dropdown": {
             "summary": "A menu that opens from a button and closes when the user clicks or focuses outside it.",
             "category": "Basic components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install dropdown --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install dropdown --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Dropdown",
@@ -4130,14 +4130,14 @@
             },
             "manifest_sha256": "207a27d912d5f8b079b8ea53636b7a80e90dbb70f9199cdb4b620b4b4caa816b",
             "documentation": "dropdown/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/dropdown"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/dropdown"
         },
         "dropzone": {
             "summary": "File uploads with Symfony UX Dropzone, styled with the theme: drag and drop or browse, a preview of the picked image, several files that add up across picks, keyboard focus kept after a pick or a removal; a DropzoneType renders as one through the form theme.",
             "category": "Forms",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install dropzone --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install dropzone --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Dropzone",
@@ -4290,14 +4290,14 @@
             },
             "manifest_sha256": "e7e470c1891a73017cb0539f566ac8335d25776974dbd783633f2864d3241f00",
             "documentation": "dropzone/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/dropzone"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/dropzone"
         },
         "editor": {
             "summary": "A rich text editor (Tiptap) that stores restricted HTML: paragraphs, bold, italic, strike, code, headings, lists, quotes, links; a keyboard-friendly toolbar, a link dialog, a counter. EditorType sanitizes every submit (symfony/html-sanitizer), and uxor_editor_html prints stored HTML.",
             "category": "Forms",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install editor --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install editor --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Editor",
@@ -4536,14 +4536,14 @@
             },
             "manifest_sha256": "1e5a89e5c1f6ff3848db34ba1775f094d6b55e704e20050674c9867691c70589",
             "documentation": "editor/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/editor"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/editor"
         },
         "empty-state": {
             "summary": "What a list or page shows when it has nothing yet, with a way forward.",
             "category": "More components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install empty-state --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install empty-state --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "EmptyState",
@@ -4631,14 +4631,14 @@
             },
             "manifest_sha256": "1c0fae09e8b9f005535cc1660111d7aca8ed9921f713b5c3f45cad1f46c4bb62",
             "documentation": "empty-state/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/empty-state"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/empty-state"
         },
         "faq-section": {
             "summary": "An expandable frequently asked questions section built on Accordion with an optional contact support prompt.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install faq-section --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install faq-section --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "FaqSection",
@@ -4775,14 +4775,14 @@
             },
             "manifest_sha256": "66323526dceb9ab289702d64f6942f7feb6af10c76975eb29867ff297787557e",
             "documentation": "faq-section/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/faq-section"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/faq-section"
         },
         "floating": {
             "summary": "The positioning shared by dropdown, popover (so date-picker) and tooltip, one JavaScript module: a floating element placed next to the element it belongs to, flipped to the other side when it does not fit, kept in the viewport and following it on scroll and resize.",
             "category": "Shared code",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install floating --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install floating --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/lib/uxor-floating.js"
@@ -4818,14 +4818,14 @@
             },
             "manifest_sha256": "47c17b040131a83bad0e194a8bf1a4e0afd75232846854f118637a7c1f899b45",
             "documentation": "floating/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/floating"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/floating"
         },
         "forgot-password": {
             "summary": "A card asking for an email address to send a password reset link, then confirming it was sent.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install forgot-password --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install forgot-password --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ForgotPasswordForm",
@@ -4955,14 +4955,14 @@
             },
             "manifest_sha256": "7b2cbf171fa171f7d938d88d624505b99d99096895a47f660825360099427a7f",
             "documentation": "forgot-password/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/forgot-password"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/forgot-password"
         },
         "form-field": {
             "summary": "A labelled form control with its help text and error message, wired by id (used by the form theme).",
             "category": "Forms",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install form-field --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install form-field --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "FormField",
@@ -5087,14 +5087,14 @@
             },
             "manifest_sha256": "a797b30b6d06904021ea1aa496fd3034bc2061141d16f5c0f30bb34c86df6a75",
             "documentation": "form-field/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/form-field"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/form-field"
         },
         "form-page": {
             "summary": "A create or edit screen wrapping a Symfony form in a card with header, feedback alert, Save/Cancel footer and danger slot.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install form-page --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install form-page --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "FormPage",
@@ -5270,14 +5270,14 @@
             },
             "manifest_sha256": "66efd634fb667fa0239561310a09b73769c26eabb6e94087b24ccef902a2b573",
             "documentation": "form-page/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/form-page"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/form-page"
         },
         "form-theme": {
             "summary": "A Symfony form theme that renders every row through FormField and every control through the kit's Input, Select, Textarea, Checkbox, Radio, Label and Button components.",
             "category": "Forms",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install form-theme --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install form-theme --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "templates/form/uxor_layout.html.twig"
@@ -5353,14 +5353,14 @@
             },
             "manifest_sha256": "954ff1b8460600bddd4c09996ea7ab4ffb2403c8ff76398db7ff0de385d803fe",
             "documentation": "form-theme/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/form-theme"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/form-theme"
         },
         "indicator": {
             "summary": "A dot or number placed on another element: a status, a count, a loading label.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install indicator --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install indicator --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Indicator",
@@ -5440,14 +5440,14 @@
             },
             "manifest_sha256": "9f60d4dd956399cc1e1d7d4fbe584c0b8de2066cedf8b7005028edc1dd799078",
             "documentation": "indicator/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/indicator"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/indicator"
         },
         "input": {
             "summary": "A single-line field for any input type: text, email, number, password, URL…",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install input --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install input --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Input",
@@ -5513,14 +5513,14 @@
             },
             "manifest_sha256": "14fe5ad1aac15144779e3daa90207fe1d35e05db91af19124ebb831ab2594e97",
             "documentation": "input/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/input"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/input"
         },
         "kbd": {
             "summary": "A keyboard key or shortcut shown in text.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install kbd --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install kbd --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Kbd",
@@ -5581,14 +5581,14 @@
             },
             "manifest_sha256": "39454a75f27d3fc3cf7a2d74d142a6f1ce7952e81dd23e920e4f10bd4e910392",
             "documentation": "kbd/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/kbd"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/kbd"
         },
         "label": {
             "summary": "A text element that identifies form controls and other content.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install label --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install label --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Label",
@@ -5669,14 +5669,14 @@
             },
             "manifest_sha256": "70569df50e17c8786381e9f95a43b262994700cfe9f3069406bc5cc98b810b05",
             "documentation": "label/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/label"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/label"
         },
         "layouts": {
             "summary": "Page layouts to extend: an app shell with sidebar, navbar with its menu, and mobile nav, a centered column for login, signup and password reset, settings, errors and a blank page.",
             "category": "Layouts",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install layouts --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install layouts --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/controllers/uxor_form_reset_controller.js",
@@ -5781,14 +5781,14 @@
             },
             "manifest_sha256": "13838abf86c7f4e1fa914d50a92f94b4c6980cf513d337857b35714aea38e37f",
             "documentation": "layouts/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/layouts"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/layouts"
         },
         "login": {
             "summary": "A sign-in card rendering a Symfony login form through the form theme, with the last authentication error.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install login --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install login --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "LoginForm",
@@ -5911,14 +5911,14 @@
             },
             "manifest_sha256": "0697adcb5e1c894ac72eb49643ab5d3b53ac03e19565b98e9015a74455b2799b",
             "documentation": "login/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/login"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/login"
         },
         "markdown-editor": {
             "summary": "A Markdown field: a native textarea with a small toolbar, and a Preview tab rendered on the server (a Live Component) exactly as the stored Markdown will print; raw HTML, images and unsafe links never reach the page. MarkdownType limits the source, and uxor_markdown_html prints it.",
             "category": "Forms",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install markdown-editor --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install markdown-editor --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "MarkdownEditor",
@@ -6136,14 +6136,14 @@
             },
             "manifest_sha256": "82053022c812afd015fca6933a955baa999f12b2a3b0c3365c91e681f24c4aa3",
             "documentation": "markdown-editor/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/markdown-editor"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/markdown-editor"
         },
         "mobile-nav": {
             "summary": "The app's navigation on small screens: a menu button in the navbar opening a modal drawer that holds the side nav, closed by a link, Escape, the backdrop and every Turbo visit.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install mobile-nav --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install mobile-nav --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "MobileNav",
@@ -6263,14 +6263,14 @@
             },
             "manifest_sha256": "e455c07b645f8262d096544d30aeaf2c224aa2110a0782da8daaef8664711d0e",
             "documentation": "mobile-nav/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/mobile-nav"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/mobile-nav"
         },
         "modal": {
             "summary": "A dialog over the page, as a native <dialog>, with a close button.",
             "category": "Basic components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install modal --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install modal --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Modal",
@@ -6474,14 +6474,14 @@
             },
             "manifest_sha256": "46fda3fafffd583725777ed571b80b046eb94cfe9ac598afd7717209aea048ef",
             "documentation": "modal/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/modal"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/modal"
         },
         "nav-menu": {
             "summary": "The navbar's menu: links and buttons opening submenus of links, nested at any depth, as a disclosure navigation; the current page and its submenus are marked, and the same menu opens in place in a mobile nav's drawer.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install nav-menu --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install nav-menu --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "NavMenu",
@@ -6634,14 +6634,14 @@
             },
             "manifest_sha256": "8f6ac6c0006d258ceca11558428d44caddaa127d71a764005dd1fb6f3bdfbed7",
             "documentation": "nav-menu/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/nav-menu"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/nav-menu"
         },
         "navbar": {
             "summary": "The bar on top of the app: brand, navigation menu, search, actions, and the menu button opening the sidebar or a mobile nav on small screens.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install navbar --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install navbar --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Navbar",
@@ -6754,14 +6754,14 @@
             },
             "manifest_sha256": "b91ad79e4a9c7291db9932cf0a986bea8493d92093fad1952b9b6ee057c65476",
             "documentation": "navbar/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/navbar"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/navbar"
         },
         "navigation": {
             "summary": "What the navigation recipes (nav-menu, sidebar, side-nav, section-nav, mobile-nav) share, one JavaScript module: the current page's link marked aria-current=\"page\", whether a click on a link navigates this tab, a navigation opened over the page closed once the screen grows.",
             "category": "Shared code",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install navigation --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install navigation --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/lib/uxor-navigation.js"
@@ -6796,14 +6796,14 @@
             },
             "manifest_sha256": "25008d9d880151aa8e4139534be4022dbf5bf86f7c046cbae51a9bab6df37d40",
             "documentation": "navigation/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/navigation"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/navigation"
         },
         "not-found": {
             "summary": "The content of a 404 (or any error) page: status, title, explanation and a way back.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install not-found --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install not-found --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "NotFound",
@@ -6903,14 +6903,14 @@
             },
             "manifest_sha256": "c3ab996adab50742b1916e19930ebb2ccbc97a9c28eee2733af11eaf5a56e7bc",
             "documentation": "not-found/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/not-found"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/not-found"
         },
         "notification-center": {
             "summary": "A navbar notification bell with unread indicator, popover feed, mark-all-read POST action and automatic empty state.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install notification-center --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install notification-center --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "NotificationCenter",
@@ -7099,14 +7099,14 @@
             },
             "manifest_sha256": "747355b07d38c5d732f2dd30cfaaafae04707a56a5db545a9fd59717704a9ad0",
             "documentation": "notification-center/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/notification-center"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/notification-center"
         },
         "oauth": {
             "summary": "Symfony OAuth2/OIDC authentication, provider adapters, expiring attempts and explicit account connections, with an authentication layout.",
             "category": "Authentication",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install oauth --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install oauth --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "config/uxor_oauth.example.yaml",
@@ -7255,14 +7255,14 @@
             },
             "manifest_sha256": "16fdc3b2028cdde4592aaeedc2d2a0b856d02a7b08bf6677d970ffcabc9cafb0",
             "documentation": "oauth/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/oauth"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/oauth"
         },
         "oauth-provider-button": {
             "summary": "A Google, Facebook, GitHub or custom provider sign-in link with an enforced full browser handoff and no Turbo prefetch; Google uses its official local light and dark artwork.",
             "category": "More components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install oauth-provider-button --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install oauth-provider-button --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "OAuthProviderButton",
@@ -7361,14 +7361,14 @@
             },
             "manifest_sha256": "f3acc95c7a32b4ccd80df54c73042dbfc1b3296679e33e07e352aa0835717d18",
             "documentation": "oauth-provider-button/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/oauth-provider-button"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/oauth-provider-button"
         },
         "onboarding-checklist": {
             "summary": "A workspace setup card with automatic completion Progress bar, ordered step items, action links and dismiss form.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install onboarding-checklist --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install onboarding-checklist --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "OnboardingChecklist",
@@ -7487,14 +7487,14 @@
             },
             "manifest_sha256": "1d1fca1b4a47fb2aa4bddfaac4bf98747b6e4e0403721edd67652e0576ec04ba",
             "documentation": "onboarding-checklist/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/onboarding-checklist"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/onboarding-checklist"
         },
         "page-header": {
             "summary": "The top of a page: its title, a short description and the page's actions.",
             "category": "More components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install page-header --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install page-header --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "PageHeader",
@@ -7578,14 +7578,14 @@
             },
             "manifest_sha256": "e13aaf30188b4bfdb756318da169e40267837c21d12e690d5afa8c0047343778",
             "documentation": "page-header/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/page-header"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/page-header"
         },
         "pagination": {
             "summary": "Links to the pages of a long list.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install pagination --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install pagination --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Pagination",
@@ -7739,14 +7739,14 @@
             },
             "manifest_sha256": "d5b14ca64e9d60d8b4d0f473fe05b99fa3dd42ca0365f1ccbb8219a6cd7e9439",
             "documentation": "pagination/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/pagination"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/pagination"
         },
         "password-input": {
             "summary": "A password field with an accessible show/hide toggle, optional live strength meter, and automatic re-masking before Turbo caches the page.",
             "category": "Forms",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install password-input --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install password-input --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "PasswordInput",
@@ -7898,14 +7898,14 @@
             },
             "manifest_sha256": "c4cd467b88b4b7c7d4bef4d93e3b91872e900b2a8c0960c81513564d424d5d98",
             "documentation": "password-input/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/password-input"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/password-input"
         },
         "popover": {
             "summary": "Free content anchored to a button (text, links, a small form) in a non-modal dialog that closes on Escape, a click outside or when the focus leaves it.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install popover --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install popover --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Popover",
@@ -8054,14 +8054,14 @@
             },
             "manifest_sha256": "01177fe8b257014da2699a8d3432789d792d9b0af3b4cc3edf4e6d9fdb0536f4",
             "documentation": "popover/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/popover"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/popover"
         },
         "pricing-table": {
             "summary": "A responsive multi-tier pricing section with featured plan emphasis, feature checklists, CTA links and billing header slot.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install pricing-table --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install pricing-table --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "PricingTable",
@@ -8159,14 +8159,14 @@
             },
             "manifest_sha256": "ca91e80a9985b087b7f007719a77a347e5b8650248950b5a5ada23cfee1188e0",
             "documentation": "pricing-table/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/pricing-table"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/pricing-table"
         },
         "progress": {
             "summary": "A bar showing how far a task has come.",
             "category": "More components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install progress --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install progress --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Progress",
@@ -8271,14 +8271,14 @@
             },
             "manifest_sha256": "d92057cdcbeb9fba66f2708f410c9bb03af5f4e28b2743b6b3926d052de4ee22",
             "documentation": "progress/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/progress"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/progress"
         },
         "radio": {
             "summary": "A round button to choose one option among several.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install radio --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install radio --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Radio",
@@ -8342,14 +8342,14 @@
             },
             "manifest_sha256": "c06fc0d2b5afe828e3a4fb955a8396d07ffbaaee3924325747f817bc853c3251",
             "documentation": "radio/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/radio"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/radio"
         },
         "reset-password": {
             "summary": "A password reset card rendering a Symfony form through the form theme, with an expired-token state.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install reset-password --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install reset-password --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ResetPasswordForm",
@@ -8513,14 +8513,14 @@
             },
             "manifest_sha256": "311d16fa71aa5eadad65521f9fc55c8a1c5ac9c4563a6037ff3a94ad60398ad7",
             "documentation": "reset-password/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/reset-password"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/reset-password"
         },
         "resource-detail": {
             "summary": "A resource detail screen with breadcrumb, status badge, metadata card, main content area and responsive aside column.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install resource-detail --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install resource-detail --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ResourceDetail",
@@ -8667,14 +8667,14 @@
             },
             "manifest_sha256": "1d6e605529579bc78575fa0340af42be6f2ee9bf84c826428b9ab1dbdb50591b",
             "documentation": "resource-detail/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/resource-detail"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/resource-detail"
         },
         "resource-index": {
             "summary": "A collection index screen with breadcrumb, page header, optional KPI strip, toolbar, list area and built-in empty state.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install resource-index --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install resource-index --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ResourceIndex",
@@ -8853,14 +8853,14 @@
             },
             "manifest_sha256": "e73a2e9c8c4a8ffd949bfd8e10b5550fa6fb9cb28885d99e91ae0ab320f7d997",
             "documentation": "resource-index/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/resource-index"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/resource-index"
         },
         "section-nav": {
             "summary": "Vertical tabs that navigate: one link per page of a group of pages (settings), the current one marked, a column on large screens and a strip that scrolls sideways on small ones.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install section-nav --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install section-nav --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SectionNav",
@@ -8985,14 +8985,14 @@
             },
             "manifest_sha256": "a08e8dcf28026a0a41b6127f9f74c1e042c472fa9e6bff192eb165a3c4a2f191",
             "documentation": "section-nav/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/section-nav"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/section-nav"
         },
         "segmented-control": {
             "summary": "An exclusive pill switcher with roving-tabindex keyboard navigation, RTL support, optional hidden input binding, and change events.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install segmented-control --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install segmented-control --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SegmentedControl",
@@ -9120,14 +9120,14 @@
             },
             "manifest_sha256": "0db2ec62ae6d08178eaa5c99a321df6c619bfcbecc5c78eb304d6527a5049750",
             "documentation": "segmented-control/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/segmented-control"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/segmented-control"
         },
         "select": {
             "summary": "A list to choose one or more options.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install select --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install select --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Select",
@@ -9198,14 +9198,14 @@
             },
             "manifest_sha256": "ca780c7c155d56c860e269065420b4a89ce94f7d8470e16e110f43cbd10ab6b8",
             "documentation": "select/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/select"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/select"
         },
         "settings-api-tokens": {
             "summary": "An API token settings card with generation form, one-time secret CopyButton reveal, active token table and ConfirmDialog revocation.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install settings-api-tokens --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install settings-api-tokens --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ApiTokens",
@@ -9425,14 +9425,14 @@
             },
             "manifest_sha256": "785e254a076f4f6d04b45dcf74e5054772f984cd08331c1f0ca5058c22896f28",
             "documentation": "settings-api-tokens/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/settings-api-tokens"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/settings-api-tokens"
         },
         "settings-notifications": {
             "summary": "A grouped notification preferences card with Toggle switches, CSRF POST saving and read-only explanations.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install settings-notifications --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install settings-notifications --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SettingsNotifications",
@@ -9587,14 +9587,14 @@
             },
             "manifest_sha256": "c8868e8d2f2b0f67f20b7311134a1317058d05a6e46ffff22d042224178e079a",
             "documentation": "settings-notifications/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/settings-notifications"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/settings-notifications"
         },
         "settings-password": {
             "summary": "A password-change settings card rendering a Symfony form through the form theme.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install settings-password --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install settings-password --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SettingsPassword",
@@ -9722,14 +9722,14 @@
             },
             "manifest_sha256": "dd7da767318a6aa233eddc3ba81b8b932e0d57f3fc63055c89a4951c5e9953ce",
             "documentation": "settings-password/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/settings-password"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/settings-password"
         },
         "settings-profile": {
             "summary": "A profile settings card: avatar, name and a Symfony form rendered through the form theme.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install settings-profile --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install settings-profile --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SettingsProfile",
@@ -9856,14 +9856,14 @@
             },
             "manifest_sha256": "d2bd1e98e2fa1632c592858758d03c3b3e0422b90f4ad9fda146c37633220da7",
             "documentation": "settings-profile/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/settings-profile"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/settings-profile"
         },
         "side-nav": {
             "summary": "A multi-level navigation tree: links in branches that open and close, at any depth, with the keyboard of an ARIA tree view; the open branches hold across Turbo visits, and the branch of the current page opens.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install side-nav --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install side-nav --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SideNav",
@@ -10029,14 +10029,14 @@
             },
             "manifest_sha256": "59d46b4afe31d3acacb1bc7eed4153b419523e60b13d4cd784834802af2d6d8b",
             "documentation": "side-nav/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/side-nav"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/side-nav"
         },
         "sidebar": {
             "summary": "The app's main navigation: grouped links with icons and counts, collapsible to icons, opened over the page on small screens.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install sidebar --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install sidebar --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Sidebar",
@@ -10206,14 +10206,14 @@
             },
             "manifest_sha256": "8d7b9d659ce76a9f588e9655b6aa7303cd5498dc5d65b0f4e66384684c6de9a7",
             "documentation": "sidebar/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/sidebar"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/sidebar"
         },
         "signup": {
             "summary": "A registration card rendering a Symfony form through the form theme.",
             "category": "Blocks",
             "type": "block",
             "interactive": false,
-            "install_command": "php bin/console ux:install signup --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install signup --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SignupForm",
@@ -10316,14 +10316,14 @@
             },
             "manifest_sha256": "61a69e7ad74c08ea2c414da28d5ff3c8466dd51fe837d068ac3c3d7ba4bb6702",
             "documentation": "signup/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/signup"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/signup"
         },
         "skeleton": {
             "summary": "Placeholders shaped like the content that is loading.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install skeleton --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install skeleton --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Skeleton",
@@ -10394,14 +10394,14 @@
             },
             "manifest_sha256": "3c71919a9bca619e940c74c580c67355d98bd2ac64467e893fd72f8bc3cb7cfe",
             "documentation": "skeleton/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/skeleton"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/skeleton"
         },
         "social-login": {
             "summary": "Provider login or registration choices, safe feedback and an optional password-form slot in one authentication card.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install social-login --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install social-login --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "SocialLogin",
@@ -10541,14 +10541,14 @@
             },
             "manifest_sha256": "292a074f24abccb728ebdb3aad65d2155baf29b95b0a368731f1ffb91faecc69",
             "documentation": "social-login/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/social-login"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/social-login"
         },
         "spinner": {
             "summary": "A spinning indicator for a loading state.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install spinner --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install spinner --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Spinner",
@@ -10604,14 +10604,14 @@
             },
             "manifest_sha256": "89aeb0887155b8d8502baf5c2536a4568071b1b6d2f219115be7d834c3538fc7",
             "documentation": "spinner/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/spinner"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/spinner"
         },
         "stat-card": {
             "summary": "A key figure with its label and, optionally, how it changed over a period.",
             "category": "More components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install stat-card --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install stat-card --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "StatCard",
@@ -10712,14 +10712,14 @@
             },
             "manifest_sha256": "86e9fa25d0e1e442bbcd58570cec3e7822ca9b04a706f64d0059d3c17163130a",
             "documentation": "stat-card/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/stat-card"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/stat-card"
         },
         "stepper": {
             "summary": "A multi-step progress indicator supporting horizontal and vertical layouts, linkable steps, and interactive client-side panels.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install stepper --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install stepper --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Stepper",
@@ -10894,14 +10894,14 @@
             },
             "manifest_sha256": "3a040975e7546537868514966dd3a253b3583756b351e6d7f5ad2c18cac4a951",
             "documentation": "stepper/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/stepper"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/stepper"
         },
         "table": {
             "summary": "Rows and columns of data.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install table --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install table --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Table",
@@ -11075,14 +11075,14 @@
             },
             "manifest_sha256": "2c785ca445be2436f76182ef46de2a39a60f44b558ce976a3f1180d7f7bb8ccb",
             "documentation": "table/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/table"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/table"
         },
         "tabs": {
             "summary": "Tabs that switch between panels in place, in a row or a column, with the arrow keys of the WAI-ARIA tabs pattern.",
             "category": "Basic components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install tabs --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install tabs --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Tabs",
@@ -11237,14 +11237,14 @@
             },
             "manifest_sha256": "a3e3c66024fcd9ed03b9deeefb4bd5746a77250792bbba06e0c3b14e488b8193",
             "documentation": "tabs/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/tabs"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/tabs"
         },
         "team-members": {
             "summary": "A workspace team card with invite form, member roles, last-owner protection, ConfirmDialog removal and pending invitations.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install team-members --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "TeamMembers",
@@ -11431,14 +11431,14 @@
             },
             "manifest_sha256": "9ca4f3138ada4078ed466fbbea141b433529a147df6bddb7d108abec94549a03",
             "documentation": "team-members/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/team-members"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/team-members"
         },
         "textarea": {
             "summary": "A multi-line text field, for a comment or a description.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install textarea --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install textarea --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Textarea",
@@ -11507,14 +11507,14 @@
             },
             "manifest_sha256": "bb83c06ec2c5c3b41c99b80f9d697694d6fb9d5194b9a355a1a6a8bb14b1737e",
             "documentation": "textarea/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/textarea"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/textarea"
         },
         "theme": {
             "summary": "UXor's light and dark color roles (derived from --uxor-brand), on-fill text roles (fg-on-*), chart series, motion tokens, and low-specificity base form-control styles as one stylesheet (uxor.css) for Tailwind CSS v4.",
             "category": "Theme",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install theme --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install theme --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/styles/uxor.css"
@@ -11551,14 +11551,14 @@
             },
             "manifest_sha256": "f9d03296c4c922eebde9095e04c8cac045e18da4ddb069024ad6fd063d62e065",
             "documentation": "theme/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/theme"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/theme"
         },
         "theme-toggle": {
             "summary": "A button switching between the light and dark themes, remembered in localStorage and following the system preference until the user chooses.",
             "category": "Theme",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install theme-toggle --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install theme-toggle --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "ThemeToggle",
@@ -11652,14 +11652,14 @@
             },
             "manifest_sha256": "bf92786b8c1a9f0211c5897c0318fda998ad4456af7ef8adea6fca1b1f8264db",
             "documentation": "theme-toggle/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/theme-toggle"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/theme-toggle"
         },
         "toast": {
             "summary": "Short-lived notifications in a fixed region, added on page load or by Turbo Streams, dismissed after a timeout or by the user.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install toast --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install toast --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Toast",
@@ -11826,14 +11826,14 @@
             },
             "manifest_sha256": "0a6ae2143c1954455d51417c57df1798ff3a6a0e0d98bec22c7a6fb1820b20bb",
             "documentation": "toast/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/toast"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/toast"
         },
         "toggle": {
             "summary": "A switch for an on/off setting.",
             "category": "Basic components",
             "type": "component",
             "interactive": false,
-            "install_command": "php bin/console ux:install toggle --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install toggle --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Toggle",
@@ -11896,14 +11896,14 @@
             },
             "manifest_sha256": "b5799fb2e87f9e394f2f754d6bc9577a84a2f93267da3b9029c5db97fde03d96",
             "documentation": "toggle/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/toggle"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/toggle"
         },
         "tooltip": {
             "summary": "A short text shown while a control is hovered or focused, also announced as its description.",
             "category": "More components",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install tooltip --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install tooltip --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "Tooltip",
@@ -11996,14 +11996,14 @@
             },
             "manifest_sha256": "61799c4d2ac221f4f3a5edf28d4be1818fcd8e8f4db713f59f3472b3ef169606",
             "documentation": "tooltip/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/tooltip"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/tooltip"
         },
         "turbo": {
             "summary": "Two JavaScript modules (uxor-turbo.js, uxor-pending.js) and two Stimulus controllers (uxor-change-cue, uxor-ephemeral) for Turbo cache and promoted-frame detection, scoped pending cues, single-record change emphasis, and ephemeral secret cleanup across Turbo snapshots and native bfcache.",
             "category": "Shared code",
             "type": "component",
             "interactive": true,
-            "install_command": "php bin/console ux:install turbo --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install turbo --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [],
             "files": [
                 "assets/controllers/uxor_change_cue_controller.js",
@@ -12058,14 +12058,14 @@
             },
             "manifest_sha256": "56df70b6b56e0fda89f01100f3136c64a84f280184df94ec2d8a3a1dc468a9a1",
             "documentation": "turbo/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/turbo"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/turbo"
         },
         "user-menu": {
             "summary": "An application shell user menu with avatar trigger, identity header, links and CSRF-protected POST sign-out form.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install user-menu --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install user-menu --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "UserMenu",
@@ -12222,14 +12222,14 @@
             },
             "manifest_sha256": "c8be53d6766c5a442a1cab7698cbcb2e3adff834d3fc31dc39794f6707512812",
             "documentation": "user-menu/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/user-menu"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/user-menu"
         },
         "verify-email": {
             "summary": "An email verification prompt card with CSRF-protected resend POST form, cooldown feedback and sign-out option.",
             "category": "Blocks",
             "type": "block",
             "interactive": true,
-            "install_command": "php bin/console ux:install verify-email --kit=https://github.com/xormania/uxor:0.4.0",
+            "install_command": "php bin/console ux:install verify-email --kit=https://github.com/minspec/uxor:0.4.1",
             "twig_components": [
                 {
                     "name": "VerifyEmail",
@@ -12427,597 +12427,597 @@
             },
             "manifest_sha256": "e101b83f8b7ed76feec72aad14e47d26f6926046e23a44eea4ec35907dc7a6a9",
             "documentation": "verify-email/README.md",
-            "source_url": "https://github.com/xormania/uxor/tree/0.4.0/verify-email"
+            "source_url": "https://github.com/minspec/uxor/tree/0.4.1/verify-email"
         }
     },
     "documents": {
         "FOR-AGENTS.md": {
             "path": "docs/FOR-AGENTS.md",
-            "sha256": "ebb4759819c28845994b233a99f61ce3dcccf73fd981c5ff04235d5bd50b9ab3",
-            "source_sha256": "d560d9f6dc29dff56ce601f512fb4ca28e0f34d26375518742592bc89cba0400",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/FOR-AGENTS.md"
+            "sha256": "ee865d326130e202b4d6254521e2ba05e618e8851fbab042481eb60881046fcc",
+            "source_sha256": "fb147e7748bb86a413fdbd86647f2fcfde4d409da8a0e8a1f8ff31e00e81ea11",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/FOR-AGENTS.md"
         },
         "INSTALL.md": {
             "path": "docs/INSTALL.md",
-            "sha256": "9c0f962a00768cea25751fa71f1944b5ba7e0c3af263c90b613a5d4449d49636",
-            "source_sha256": "98fe7cf239f46134946035d2008560bc18541a567d4e2ea4cc43c7761adcc6c6",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/INSTALL.md"
+            "sha256": "4c7542c151ba716f0e667574f003708710785f14417e0f8fa829523caf42287b",
+            "source_sha256": "e5391403845acaa1e5256617156bb89c0da10dcb4c12568e671542ac63ddb4d7",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/INSTALL.md"
         },
         "LICENSE": {
             "path": "docs/LICENSE",
             "sha256": "f637d9418eb0dae0cd2a1dfc197ecdb616bba0282d0c743ad0dc4ff58dbba5b8",
             "source_sha256": "f637d9418eb0dae0cd2a1dfc197ecdb616bba0282d0c743ad0dc4ff58dbba5b8",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/LICENSE"
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/LICENSE"
         },
         "NOTICE": {
             "path": "docs/NOTICE",
             "sha256": "02111823fa7079a995de789228614af987e54e13e42d3b956d98f0906d65b3dd",
             "source_sha256": "02111823fa7079a995de789228614af987e54e13e42d3b956d98f0906d65b3dd",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/NOTICE"
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/NOTICE"
         },
         "README.md": {
             "path": "docs/README.md",
-            "sha256": "fe64a00d9480d846ef40b67a39478e820bd95a3a8d9162da7247d33a5cdcdad3",
-            "source_sha256": "7c96f5c6b92c1818f78adb79cd6a159e51ad46e079e2f607b54b6417e280f0c7",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/README.md"
+            "sha256": "15861d785fa35e8516dd165b3cef040b9dde174915021737aaae920bbf797dea",
+            "source_sha256": "ba5126b54188dccd8924831be5ff9c1c245b66c52190c9b1600f5c882409b718",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/README.md"
         },
         "accordion/README.md": {
             "path": "docs/accordion/README.md",
-            "sha256": "a83dcd2f6a12fad698bc76bfb622b2068ee868096465b2657a389822df4e7d81",
-            "source_sha256": "e68a776ebb6afd9625b1419394c4211794e471d04d68dfde9f62b684d04c13e9",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/accordion/README.md"
+            "sha256": "b1717b1cf8ea12930cc9ad2302aa097fc55064714177884fa5db18e27d4a8c82",
+            "source_sha256": "156fce82a9ea9f436a3d17a69b729d71f768bce2f04e4aef33348ae9448582f8",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/accordion/README.md"
         },
         "alert/README.md": {
             "path": "docs/alert/README.md",
-            "sha256": "5984dbe1110c358db7ceab4cd157ae092686170a90c72ced672d66aa412b36b9",
-            "source_sha256": "db7dc038b2bbd501ea7cc9f3bada18b75ca1a6f78085b2cbef0894a65bded20b",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/alert/README.md"
+            "sha256": "24876aed96bbe89f2b211f3b287b4af4ba35966d25dd0b1583074d4656a8a47b",
+            "source_sha256": "e909d3827b273510393ec633589979a16adcdf0bcca3923028dd15b80cb4df89",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/alert/README.md"
         },
         "attributes/README.md": {
             "path": "docs/attributes/README.md",
-            "sha256": "d2fc70ccf8b6e5eed4492569433383a8bebf558673265ef5c6d08cf0b40a5d6d",
-            "source_sha256": "41e4be5c235762208ff56da6c25376dde4f63164713799315c306e453cb144b3",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/attributes/README.md"
+            "sha256": "b1eb216ade615c6b32757001111661d3a46ededbf01bcaf7b459c717f9ce3eed",
+            "source_sha256": "8c62fe3d1b059733f7be7ff6c42312e5982710bec4f0f3b8e334b799b18065ea",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/attributes/README.md"
         },
         "autocomplete/README.md": {
             "path": "docs/autocomplete/README.md",
-            "sha256": "d0bb5862cfafcfca5af18e718e457dca0740ddcaaef06c698cd8922185653c3b",
-            "source_sha256": "553c438faf9c3fbc51f5d9616ffa37380cea06ccc0f29b09a7bf243f49594b33",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/autocomplete/README.md"
+            "sha256": "c6d4d83c7a4e51c21679ee14dced62ffbb40b386e14d52e9c993034370b1c8a6",
+            "source_sha256": "b2b1b51d8122f539ee0aca9e25b993b0feda75608aa32a417787546675533411",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/autocomplete/README.md"
         },
         "avatar/README.md": {
             "path": "docs/avatar/README.md",
-            "sha256": "33e94b41627aef765795bf44c98a8b8bc069ebb0d803efb4256a0d87a424f284",
-            "source_sha256": "0ad5614029a981dd43805eaca499e78024dd4cf38edd730227b68a67a986c2de",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/avatar/README.md"
+            "sha256": "d8e7b3b934c5f632c539b6b44f1842ec2cf31fb786e51334663dee36c6993230",
+            "source_sha256": "537a729f45d671b9a896155c06a73b10a65df5b288137bd57cc7eead5fa8cbda",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/avatar/README.md"
         },
         "badge/README.md": {
             "path": "docs/badge/README.md",
-            "sha256": "ef6b939e0331a95812c54e089b0b528afadd3b1aa48c0031fe2b1b10f0f94bb8",
-            "source_sha256": "f47e1141cda322b6bab2668b15afecd385af3d1ae1090ffb055b29f32431e8ef",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/badge/README.md"
+            "sha256": "25ac747faf9be05d151daba7ebdb65888f1b43bbb1fab5decd155f1a8b5f1a0d",
+            "source_sha256": "845b22547db152d3dea4e044a44b7cea80847af0cc647300c3b237c670604dd5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/badge/README.md"
         },
         "billing-overview/README.md": {
             "path": "docs/billing-overview/README.md",
-            "sha256": "546ba65443884e8b75d848ac6d90215c0e6eac7bcf0fcaa7b40bb13f83a6785f",
-            "source_sha256": "568464b8db8d7417624375fabc890917b74236c14fff784b0a825e480a2b780e",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/billing-overview/README.md"
+            "sha256": "3fadda6fa956c92b3e90f47bb386ee749d5fdf7b0bb5063e0df74f7e54c26b86",
+            "source_sha256": "d15f6815a01886f759859f75d35d904da512a6bb71f715bf54ebc6bf8ff66f9f",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/billing-overview/README.md"
         },
         "breadcrumb/README.md": {
             "path": "docs/breadcrumb/README.md",
-            "sha256": "f6b9611050b4bc1a7bb31c51ceda5d7eba19eb533687bb99b33e957c87e1a4cd",
-            "source_sha256": "01e61d544c262d6d3dc1f748e36dfba6d7a0770b4c48a4157e9c967a2fa63b0a",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/breadcrumb/README.md"
+            "sha256": "7b14b7e689f3163cc0648b8701d34f01d1dacb1d2c41c8e331d545fde84078cd",
+            "source_sha256": "d0b9951555ebf53a3a38e0c1b9f44cb6b1e14153f3c5d143c6154f501f216976",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/breadcrumb/README.md"
         },
         "button-group/README.md": {
             "path": "docs/button-group/README.md",
-            "sha256": "fd374d113c3c653ed9f5c5c11e0a1817d563ba9b0261735fe2483570468e9bd9",
-            "source_sha256": "d89eaeebca2232d29930accf02cad8f5d31a3d6167dd9b7814e8f448ab3e3258",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/button-group/README.md"
+            "sha256": "875b7f055c4e72ffdba8647e0e0bf39fa1460c2720d41a085ace3fdc706455c3",
+            "source_sha256": "043e0d79960e71bca5165f0e829093f090b8b7d8b3ff0b00de92e7f1661354a5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/button-group/README.md"
         },
         "button/README.md": {
             "path": "docs/button/README.md",
-            "sha256": "48fa804b413d0b644ded5f468747c7942da8e9297c8bcd1ef1fd2bb374ebe2fe",
-            "source_sha256": "de5250649a1817883617514a8a5648d854dce69e04e95fa1e99c81e7e7c2a9f4",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/button/README.md"
+            "sha256": "9f6d450f71e7dbfc1d7ee621de4331c053e63444d7b282c4c86927eae9f4fc6b",
+            "source_sha256": "96cc052e4299b3d6990c0e9853676ea60b7eed1c29677afaa614e29d01547e29",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/button/README.md"
         },
         "calendar/README.md": {
             "path": "docs/calendar/README.md",
-            "sha256": "8373541b9739ba76a1e1f4f1d2eef86070bbeb7dfa7e96256f8e8344ec1e049b",
-            "source_sha256": "3dd255cef7875a76b2a977b37a3dcb2c6d25773d8506a29480d4d0bcb990352d",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/calendar/README.md"
+            "sha256": "f16f7a17f29ce5709bf892c9179a9f36bfd05a96584c6b1030ebc724096c7de3",
+            "source_sha256": "23c7ec0eef33baac2fe47d2c722609e15b8cdeb89c868b6c9b0d5c355e3439fa",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/calendar/README.md"
         },
         "card/README.md": {
             "path": "docs/card/README.md",
-            "sha256": "cc1ddf94665a987c746b5d331625e47c5ac389dcc9367aefb532d5bf24cd035f",
-            "source_sha256": "1bb980d29320a8f70db2c411990f2e4be366198292e4e0912c08539b9d51cc3f",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/card/README.md"
+            "sha256": "3838b1d27d67d6f215a5eead7e4583f4e080b87bc9c17f1765fa40a746d40070",
+            "source_sha256": "df8bfd7bcf9d414c1ee1875ee299cebf47101de3c02101da23cef9f7e3e903ea",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/card/README.md"
         },
         "chart/README.md": {
             "path": "docs/chart/README.md",
-            "sha256": "1eb1c706b167b897a55c755a8940e35850270e6b7acbc1ed3b224bd2bda15c55",
-            "source_sha256": "b500f3bd71d690172bf3dbb3dc70ba0ed9e101233446723a039a31c5a173a483",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/chart/README.md"
+            "sha256": "6cc44a5336ed71c093124dc699aff8a151a41c2823e55bd1e79e74c568807d50",
+            "source_sha256": "4f59654ba3e42e147ca7003bdc23542c61e9132c975a3589d44f6ee97e2ecbef",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/chart/README.md"
         },
         "checkbox/README.md": {
             "path": "docs/checkbox/README.md",
-            "sha256": "373d18523f1c1be63a5e1ff88a8eea63a0583bd9dd8999aca0e8c15ebb94259f",
-            "source_sha256": "921ce1567732d52ad43a83c7db5dcb588f8e4ad17d254f9ed14a80cc2f055442",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/checkbox/README.md"
+            "sha256": "5fdfe59d0a46714f7909fc8c0164219d08623a2b92d497275b5a078825058416",
+            "source_sha256": "fbbfe7fb204b28aec758091a7850c5894122eff1297dd28fb63de2146dcc40f9",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/checkbox/README.md"
         },
         "command-palette/README.md": {
             "path": "docs/command-palette/README.md",
-            "sha256": "dcd3270ccb57bf3428c6deca4194eb812f49191460e96583742eb3f300cbcee4",
-            "source_sha256": "e47d4e045362c5e1a6864f8b3cf614a23752956a76f7f3fb9ed8e779e8c3c0bc",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/command-palette/README.md"
+            "sha256": "c77248a42bb22ac1bc3395863e10cb4268e218d863488b1344d860493318e7dd",
+            "source_sha256": "b4f5c7873d48b2bc0c8a8a9899ee2a78f0a5680478554d939d980e172dd87c27",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/command-palette/README.md"
         },
         "confirm-dialog/README.md": {
             "path": "docs/confirm-dialog/README.md",
-            "sha256": "48d4bc52705aca8e3d68860ed025a2dfb2394070041e291aeff84ce9750a92b6",
-            "source_sha256": "2245b54c893677886f2cec5a8754eacb8370f397ddf2dd2a86a7de1c749e988b",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/confirm-dialog/README.md"
+            "sha256": "32aea008b34e07ea2b17c0141e9c4952221ff973781ef7d50cbce72016b7e97d",
+            "source_sha256": "0f0e1b26d1b7a1396c0e900668520656a8e8148ef2d9fced5749611e30be8b30",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/confirm-dialog/README.md"
         },
         "connected-accounts/README.md": {
             "path": "docs/connected-accounts/README.md",
-            "sha256": "77b433ff43ebcb96c60723ef7b05cdbe12b768a7a5fb93872347c44f4b0024bb",
-            "source_sha256": "f336244259417971597c501ed8ff5f71d3ce8265b949d8168dfdd36ebb631c80",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/connected-accounts/README.md"
+            "sha256": "4c10d2ab65f264df2a35721e0f3416792c72d26d0bac6b6612681ed25e398c5b",
+            "source_sha256": "93843de658b3db1360629ea61e541de8e0898d3d37c915f9bcbc27b34597eb0d",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/connected-accounts/README.md"
         },
         "copy-button/README.md": {
             "path": "docs/copy-button/README.md",
-            "sha256": "557a13fbc4db4d36aa3c567eb2a45034879471e4cace04984871d69da5693323",
-            "source_sha256": "fb6c186bea2849dc72c84f9413499c0ff04c0b220d73cd66a76e650ba26d99eb",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/copy-button/README.md"
+            "sha256": "d52318a7da8ad06d2c4a47e74a9c094d776244e48e0359dd1a5977e38fce9a6f",
+            "source_sha256": "f4c47a37671ab59d792f62bc3bdaa84adddd0e4b9d08c1ccbadd16e6f4d063de",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/copy-button/README.md"
         },
         "danger-zone/README.md": {
             "path": "docs/danger-zone/README.md",
-            "sha256": "ea682c250167cf6f48340ee57dcd52ddf0ecec9b08198a9ccb415e9ee8d5ee57",
-            "source_sha256": "a79867984abe8a4fcd72e05f93743193ba5cc20d44d5539a8db25651412755fe",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/danger-zone/README.md"
+            "sha256": "dcd6d279808ea3c5d28bfc79ed6272e30e0fe64060a617d7b34eb706aedda5fc",
+            "source_sha256": "40d82966a50cc45e899bb99c7150dcca65250bf8315ec6e883843c6978d9d71c",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/danger-zone/README.md"
         },
         "dashboard-home/README.md": {
             "path": "docs/dashboard-home/README.md",
-            "sha256": "caaf61ee5cbf1afd04fc7a60afc412c6cf51a0c8cf98b79e354198a5b3b2eafb",
-            "source_sha256": "3d2739c5f805dd21deb812b9456571d33a6bf1a35213585014f580c57598a7ef",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/dashboard-home/README.md"
+            "sha256": "29f76fb902496ecf3c32d91703964dace6c6d947195fade332105a05071122bc",
+            "source_sha256": "90d716649fd015fa97fbf7b5ffb2c93c42a765479d9347d71692154e71f2c725",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/dashboard-home/README.md"
         },
         "data-table-live/README.md": {
             "path": "docs/data-table-live/README.md",
-            "sha256": "5820c7a73cfb9eee72325739e174a86188b3ed350c54292c84a4aedd1331a90a",
-            "source_sha256": "e4daa5341a57fd32c2a9f29461fd48e24fda254b5b1335f49e90b42530ad5f6e",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/data-table-live/README.md"
+            "sha256": "c5b0e366113228bc69eac6490b2e5d2ffb4435784ddcd7ae3c601f02f1db7c1a",
+            "source_sha256": "49b23ef21b153685069b8ff08b97ac09d29d3a7c1f4daeb113d5bef3da12d447",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/data-table-live/README.md"
         },
         "data-table/README.md": {
             "path": "docs/data-table/README.md",
-            "sha256": "02f801bc224ff89bc5977786acbcf62385140923b8d7aff44127a4a9ede34c34",
-            "source_sha256": "4f1834e0aeba0cdffc8d06144cc9cf9c95ba83ebb23f61fa3cbe084a2901aca3",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/data-table/README.md"
+            "sha256": "720656d7da3ce571de90cecc451647bd1108e4baaa7dd617a5c95caa476afbd8",
+            "source_sha256": "603ce8078eeab484d737cf75cf7060b3764bbc3bad273c9ddc20b7a1dccc6eb6",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/data-table/README.md"
         },
         "date-picker/README.md": {
             "path": "docs/date-picker/README.md",
-            "sha256": "07b00e392c28435bc82652fb721d5ec5a9ffa3b46a35ce7cecccc8348cfdd734",
-            "source_sha256": "4176ba5fe14763708996165ebc89532a52958b3e2783b4073c046b2c36d63ca5",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/date-picker/README.md"
+            "sha256": "ae800579cbf6c1d703e689b76d2de11c7ddf8666cf949fb8a617c83c21bac160",
+            "source_sha256": "00e5c1f5c2a209cb2384cae7e5aa3c8fdece23dba1f578c9bd8abca8ce7553a9",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/date-picker/README.md"
         },
         "dialog/README.md": {
             "path": "docs/dialog/README.md",
-            "sha256": "90d1a8080ee2973d5c4ba8edd41349c9250907bcf94b7b898e9498f6ad6902ec",
-            "source_sha256": "673fe2725d5233e100134cf72817a4d019142e2623be012b54b8e205668945ae",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/dialog/README.md"
+            "sha256": "460874f05bcdf6b5358afb66f4c0c10baa1339c4ec971a38452b44513b393f9c",
+            "source_sha256": "cbcf8f454fbf9ebe0573c1aa079c48d1cdd2206e2fa98af3ba0b1b81f6105f39",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/dialog/README.md"
         },
         "docs/APPLICATION-TESTING.md": {
             "path": "docs/docs/APPLICATION-TESTING.md",
-            "sha256": "ef5abf6ef8355a49525d3600c411c5808393fcba73e11cd4d252fde58c686597",
-            "source_sha256": "ef5abf6ef8355a49525d3600c411c5808393fcba73e11cd4d252fde58c686597",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/docs/APPLICATION-TESTING.md"
+            "sha256": "17322fba5f6369f55bea072e21fb9161d176d69a0564523695a9d581252f2ceb",
+            "source_sha256": "17322fba5f6369f55bea072e21fb9161d176d69a0564523695a9d581252f2ceb",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/docs/APPLICATION-TESTING.md"
         },
         "docs/GUIDE.md": {
             "path": "docs/docs/GUIDE.md",
-            "sha256": "585e9c2f1f348ba54f867031ce0ca2d1cf37d636daf4a85b877c756f300379b1",
-            "source_sha256": "15131d1c203668b2000245c1a5b3be31749632a712d77c4e3ee1a2f76c2c9123",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/docs/GUIDE.md"
+            "sha256": "300725887b2f5a6782e56a60d8b7b8d1d70b112328b4232b166809cb6d2a3356",
+            "source_sha256": "a6e06abb7cc52bff2d35f78ae698c8cb3d2693b9245d521fed9f3e81129d7260",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/docs/GUIDE.md"
         },
         "docs/PROJECT-AGENTS-SNIPPET.md": {
             "path": "docs/docs/PROJECT-AGENTS-SNIPPET.md",
-            "sha256": "369f693e4a5eb0a1302a2c358078de67808b9bb3d54f867af0e323a21519bb59",
-            "source_sha256": "369f693e4a5eb0a1302a2c358078de67808b9bb3d54f867af0e323a21519bb59",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/docs/PROJECT-AGENTS-SNIPPET.md"
+            "sha256": "25f132dd7dca23914486d6d45934d85342378e0d1624001fff540d48a27ab281",
+            "source_sha256": "25f132dd7dca23914486d6d45934d85342378e0d1624001fff540d48a27ab281",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/docs/PROJECT-AGENTS-SNIPPET.md"
         },
         "docs/RECIPES.md": {
             "path": "docs/docs/RECIPES.md",
-            "sha256": "db3e5ec31eff421a55e8f765a2518f2ed256745c106025432967ece0f7132188",
-            "source_sha256": "db3e5ec31eff421a55e8f765a2518f2ed256745c106025432967ece0f7132188",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/docs/RECIPES.md"
+            "sha256": "3813184ae5c730dd4cd794a118102b6b3ea5a24c2103a73553e8fe6aef8eb89e",
+            "source_sha256": "3813184ae5c730dd4cd794a118102b6b3ea5a24c2103a73553e8fe6aef8eb89e",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/docs/RECIPES.md"
         },
         "drawer/README.md": {
             "path": "docs/drawer/README.md",
-            "sha256": "009f52e50c22515ceef31a02886e16d1466031a080d590a96da1b121bcc59972",
-            "source_sha256": "81155ed5863ad35c35f4564de7dddb22e57483f73ef214cb88d83dc3ea951aa4",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/drawer/README.md"
+            "sha256": "632eb1004a9b0dd92e1f339d191d6be49f010407c1b4b86301265beacce646a4",
+            "source_sha256": "663a4b42721ab9d1763bfe1a9eea651f17dd7c7dddd615cdef87dd598c1578b9",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/drawer/README.md"
         },
         "dropdown/README.md": {
             "path": "docs/dropdown/README.md",
-            "sha256": "e68aae6f91d3fb5a6247c15f60ea8549ca8b2eb449b6eac8a522f842ee9e5d25",
-            "source_sha256": "490dc6b4bec4a0fd93dbc03d4af66430538a093cb556b778f1c484a7ae83364a",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/dropdown/README.md"
+            "sha256": "3ce35ebae5fc3940051fc3798bf85a21e66077a4199902e549a9b7dd49e07aaf",
+            "source_sha256": "a94b361ba2eb8da937a2fad3066b165ba084e0a985bcf93ffa0c80186d13ca14",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/dropdown/README.md"
         },
         "dropzone/README.md": {
             "path": "docs/dropzone/README.md",
-            "sha256": "fef2b1fc79ea00e704eb2d9890a309f8b25c132893686df3ed8c2fbfd1918cb4",
-            "source_sha256": "404d433747a135a64231b176288014876c48512bae7b965427bfacf864225607",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/dropzone/README.md"
+            "sha256": "15b9f6671a0fe45402a5fab341a3cc8c20d3a09f4e065b21bb57211b8b03247b",
+            "source_sha256": "3dd53a793ec617f02fd77b6accdc9d83bb7822332adb61d29de334a629131a88",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/dropzone/README.md"
         },
         "editor/README.md": {
             "path": "docs/editor/README.md",
-            "sha256": "36a04e49538ccb03b2dbd99e50b8dea311c68863fca2c02c0f112e23b379369b",
-            "source_sha256": "13ab50a35445feba6aaecd48e51fd05b681dd8d6cfd66b3b6bc1a7af4d78be11",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/editor/README.md"
+            "sha256": "40dba05e8dc50b81b6abb56f2bfc4958dadaa32fe844aaf44fdae5d0ed40c6be",
+            "source_sha256": "752410fa7a11c4c3693570f6ee052b31689b1e53903ce6bafef87c202d66f15f",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/editor/README.md"
         },
         "empty-state/README.md": {
             "path": "docs/empty-state/README.md",
-            "sha256": "c3f7a928d9635c6d4201581b37af3b974a0aa749b6d09e62aef26ebcf734fbc9",
-            "source_sha256": "81ba7628522a5c34e1e43ddebdd735686bd8f1f73e1127ef729fc96fad117d44",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/empty-state/README.md"
+            "sha256": "2f063dc69c77a85b65bfd6435496df12bdd47812b9a6145da528b98bdd127393",
+            "source_sha256": "7387900277ceaeaf3df9e5450285503eb8dea3b483d30390aa3cb5e58f2d3ee2",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/empty-state/README.md"
         },
         "faq-section/README.md": {
             "path": "docs/faq-section/README.md",
-            "sha256": "791ced80dc9b50beec7fcd9190227b2b47eee9fb91e35f79676d1f617a8878e9",
-            "source_sha256": "d5e833728a484415d58b0bf70110c42822fcf5ad7310099e2dde570b3b9a4ab7",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/faq-section/README.md"
+            "sha256": "651efacdd48bd6f8fa4f4043b8f5b0bde6482efec87d081452c943ce6cfeb48f",
+            "source_sha256": "ab209ab5204dde64b2cb9f6cde4e1156613ed0469b8796aadfa04dd205805d65",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/faq-section/README.md"
         },
         "floating/README.md": {
             "path": "docs/floating/README.md",
-            "sha256": "0b54173377a5708f9584522c3d7b641f3d4f2316b63c04bc73e0c4f702f682a5",
-            "source_sha256": "1620692bae66afbac3d7621de45e8c8707686c16fcd1054bbca43710073b2d83",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/floating/README.md"
+            "sha256": "285fc257393b083a3e90a20b224afbb6e9f462654b3da7885f5cca22a446244c",
+            "source_sha256": "0bc7e32c44cd77d047a81240a116cba90cbd66a7f7f5c9ece260d6b25deccb3a",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/floating/README.md"
         },
         "forgot-password/README.md": {
             "path": "docs/forgot-password/README.md",
-            "sha256": "2dc49d2f7933c83f02e63f7f98bb44c348760cc39ed8e849dd605fe525f04495",
-            "source_sha256": "650eedabaa5422b3c610c37be62aad990f244ed0b440d6058f6971b8528e8eca",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/forgot-password/README.md"
+            "sha256": "a09e4315f67c179727eb583c2e5af91eb2fba54af64271a2e561554ea0b3fe10",
+            "source_sha256": "4c66490d1c69fd87352febb1ae88ae6eb54c97d02ff219afe0bc3fd1d93d9b18",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/forgot-password/README.md"
         },
         "form-field/README.md": {
             "path": "docs/form-field/README.md",
-            "sha256": "d61987dc7149643e3a22356d96fa0e50286d717e9f14fe8baf496bcbf997a33e",
-            "source_sha256": "ae5546cd797a70b2c7f46f8ad9d4ce0b2025993d439f3c9ed9d092216aea5ff8",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/form-field/README.md"
+            "sha256": "5c805480f27e58a3eb5c5e275cbd6d4c7931f22e128e9a37b42ac605ae56e9d3",
+            "source_sha256": "3cc028e3280ec2684fb3588da26158def43fdf47a5ff348486f3e238407ca14b",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/form-field/README.md"
         },
         "form-page/README.md": {
             "path": "docs/form-page/README.md",
-            "sha256": "68796f072776f3530032b303116f60aad00b46fe661cec16d174e64e528d78d3",
-            "source_sha256": "420b7b0f3f91d93cd9f1bdacaae1dd35118578b5cb99917609f2c9b5f8abf339",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/form-page/README.md"
+            "sha256": "6e0ac25f4969160a6f22a6681dbb44013b1c2d3002e0f1ee1b9310a3b3d6e309",
+            "source_sha256": "ec82774af9ea23ebc937c58c19501b1176712d7b437588d084c0f90af795f010",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/form-page/README.md"
         },
         "form-theme/README.md": {
             "path": "docs/form-theme/README.md",
-            "sha256": "58fd61dbd27d6b66edd7ba5d8a8f95eb55ba8f6047bb5be7eaa89a47f4c742ac",
-            "source_sha256": "2c572d0128b7884d0be35332548c26eaaad872e943271a5db0d31cfbda1dc9ff",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/form-theme/README.md"
+            "sha256": "c5f36c1ff877a0179d559971ed4cafd8b658e4b6563839420adc1da276d5d801",
+            "source_sha256": "3b33d9a2d278e2eb4fd293c40bf420f0d526ecefe5d8803495d2271575b7ea1b",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/form-theme/README.md"
         },
         "indicator/README.md": {
             "path": "docs/indicator/README.md",
-            "sha256": "7e8f2a4f1545b42a9de185e6c890c958d2e276307c608e44243182197ff32633",
-            "source_sha256": "d83c63f107cd8c64d41a3df74b993f8ec532e02588ff162380efd78c6c843094",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/indicator/README.md"
+            "sha256": "307b2901c1240d9e7f74eab3f8506659d1e65ba5a440fa89a69c4c3d6dd3690b",
+            "source_sha256": "212f57f5f8e2ef61e5cb7cb6aee489fae8e8bffea23a1f567722e8f45cfe7b10",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/indicator/README.md"
         },
         "input/README.md": {
             "path": "docs/input/README.md",
-            "sha256": "5fcf80e02646c1c56da021f091fe39b2640e94d4cdef4a5122f2a0dd01f2cdd7",
-            "source_sha256": "6c89715f917b25720368151da97b75bed9d25ba35cf857ea537813fcf904dbfe",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/input/README.md"
+            "sha256": "2e1009a096f9842d3e877ca13a754c15127938f716a1a28f9deea325485cf571",
+            "source_sha256": "f70f59e222dabfbafb2e43fe3357cc2b9a74588f948a409f5373182c073d8b77",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/input/README.md"
         },
         "kbd/README.md": {
             "path": "docs/kbd/README.md",
-            "sha256": "f1119a07c2c1c29766af4d287af8bc7edf6d8085d2af40529c571ad8fbc3155c",
-            "source_sha256": "85c370e121ddf872b761e435e9493f72f896badecbfd50307c558e093738cb00",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/kbd/README.md"
+            "sha256": "29fc776b5367fc20799ed3ca7f2a3bd5a48726528017292c3fa973a4f4d35458",
+            "source_sha256": "bfb7552e23ad3b1cdb0cfe3dccbfeed532c2f813689937b944fe96709d5276d2",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/kbd/README.md"
         },
         "label/README.md": {
             "path": "docs/label/README.md",
-            "sha256": "1766c9cade5384b6218c3e70c74152c8afb4341984c6521065b3b50ba206483d",
-            "source_sha256": "19e8b5d6aabd07fd04217a1aeeb905b29cb559b142b9e282307773a7b6da7b86",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/label/README.md"
+            "sha256": "91432af7552fcad4b16a3bad85748e63205329f0c16f6dee262da46d3bad145c",
+            "source_sha256": "f3775ba0645f9990940a5bd6c42a7008e3dd4a257727208ba307a897c6e2bd80",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/label/README.md"
         },
         "layouts/README.md": {
             "path": "docs/layouts/README.md",
-            "sha256": "dc1f190d7f2f9d167b249d69c87f73fe49ba7c1f3869fcf8d2d111b8668acc5f",
-            "source_sha256": "ab666bd78ac99ed62fc9aef5e36b22fd5cd5664b90bac58d37fe8f0bd96d8b45",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/layouts/README.md"
+            "sha256": "0d1a246824a8ac5686b01a6166197d2f94165ff7a1ba33aec860dc74921936c7",
+            "source_sha256": "bd294ea757b59a6bf7e4c8e4919a3c5a604a28f1c2cc042aa4a572a2cc24da90",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/layouts/README.md"
         },
         "login/README.md": {
             "path": "docs/login/README.md",
-            "sha256": "82d9712c531651ed8cbe14e135bad88dd0329f31a475a3db7ea5627021f8d822",
-            "source_sha256": "6885e830fedaee00c0dc88ef261c7aff5de02add0b7a7b8876d1d12aabc99943",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/login/README.md"
+            "sha256": "5533b2c75e95c3d9495442704ffb81b2a8f2c15ba327d00f5d6c4a0d791f5c19",
+            "source_sha256": "4238741c0aa1ae9f8c75dcd5d52d881b55381e7b009d9653bdb7eda9f27146e6",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/login/README.md"
         },
         "markdown-editor/README.md": {
             "path": "docs/markdown-editor/README.md",
-            "sha256": "baee0e715574e8515b233474131774138cc8ca330f9a41bc4ccdbffd8b7c6cc7",
-            "source_sha256": "bdd798fef23e7fb5a52e33ddacaa63f3eff8eb957f49e7b073db70386f8936ff",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/markdown-editor/README.md"
+            "sha256": "61a829fe79871054f72c4b16d0f63cf9205b373501da094f2908fee8b332ab66",
+            "source_sha256": "b37a3febbb4b81e470d70e163df0a8a028ffe6f44a8be74c6730e81d242a11e5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/markdown-editor/README.md"
         },
         "mobile-nav/README.md": {
             "path": "docs/mobile-nav/README.md",
-            "sha256": "506ee60bf061a6e1ae1c5b65411950c951a894c5665295357934f9dd2c0bcddf",
-            "source_sha256": "a34b9bc05f3f2320fe149c6d54bb106919f922a323cb8affd563bc78b668f9ac",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/mobile-nav/README.md"
+            "sha256": "97fa9ee4d1c647b949dbb5aba3b55750251eb73ad080ca10c26c334ca52ee2ad",
+            "source_sha256": "55a56c4ca0737ed4266f66c0443fd864fec6483423e0f17702c288918a22d2a9",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/mobile-nav/README.md"
         },
         "modal/README.md": {
             "path": "docs/modal/README.md",
-            "sha256": "4bc6ba00e19c086f541dd05437a8a225734cef2263bb83ad41ceac782727732e",
-            "source_sha256": "80f9d2eaed6a4505c7ce4e4b5c6b14952eeb5261513299478f3d7b8e0ef10814",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/modal/README.md"
+            "sha256": "e88008ce536f7c3f5d2ef0ed22c326d651a2348796c07d1c1840654cc91749de",
+            "source_sha256": "040d81d99c4a249ec338b0c2f9f7b93a7c7c663813cdd387aa8bef72c01c848a",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/modal/README.md"
         },
         "nav-menu/README.md": {
             "path": "docs/nav-menu/README.md",
-            "sha256": "9c35c1121a37c850ee7a8c594732c6451417f3d75ca818bc45075f6953c63406",
-            "source_sha256": "3cb7d2eecd1866df93be67db76dbda2ea7070e09ebe636540443938dc35be8ec",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/nav-menu/README.md"
+            "sha256": "98bbfcf2463897d9774086a428e54507b100c1ebce3957538e3ad4e168cc4fb3",
+            "source_sha256": "84d39845aa7449931cab5da5def44a74e3f8822ccac0bc2185f125cef04e6ffc",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/nav-menu/README.md"
         },
         "navbar/README.md": {
             "path": "docs/navbar/README.md",
-            "sha256": "41a448c6a149671846cc1373644228a0730220d0a7f400a54ce55ab302659124",
-            "source_sha256": "6733374b28eae9b76784cdfd84b22007846963936ba78c24ea50b1eabae038eb",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/navbar/README.md"
+            "sha256": "2995f932d3e6dfba5aacc90604b141c60abe2443d64f3a9a40b575a0154a5eee",
+            "source_sha256": "37df42a1000ef0463dbe1da38aac5d0d337eb0a184be725c02dccee75db6db6e",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/navbar/README.md"
         },
         "navigation/README.md": {
             "path": "docs/navigation/README.md",
-            "sha256": "ccdcba87a6c6f0be9c290d4854f0bebab4dadd87973a3ddbe98dac1c6cfbb455",
-            "source_sha256": "7f090d32f3526f9299f9e9c945bbf0586690825244f2c3ad6643db83975052c7",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/navigation/README.md"
+            "sha256": "77465bd4b4702046a3eaf1e7ba0745849b7ec1b3dd34059f12ca88b191a5bcb8",
+            "source_sha256": "5431f7047ccbace1699d5faa4f1381ba3501e25ce634000b9c719ae1acdc234f",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/navigation/README.md"
         },
         "not-found/README.md": {
             "path": "docs/not-found/README.md",
-            "sha256": "0640ea7ce90995eced96613177e69907fd09280bb7a2c44b5aa4f1e20bac6b22",
-            "source_sha256": "7fc5bb2c43f226d110c8ae4f9f0e0eb218f7767c59fefeb434222dd8a2936b1b",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/not-found/README.md"
+            "sha256": "2f40b5c8df4c00ac35da5cf69909c3561c2fd938db90a9b9b9523fc88ef697c7",
+            "source_sha256": "7ca803756c1ca9f4fab797a9d8e6ddccb30f926769d276f312359e49924219a5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/not-found/README.md"
         },
         "notification-center/README.md": {
             "path": "docs/notification-center/README.md",
-            "sha256": "6a9d7abfbfa4db170c11b08e764818ddbd20ad2103abdfc53a15dec7973e7943",
-            "source_sha256": "c61fbba356dab97aa65b095118506c026a5ee5a5775b1d118a5d5aa7abe5dfe3",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/notification-center/README.md"
+            "sha256": "f1006bd705b3cc5d1544a3c953c45b210abff2045f27afaceb4f038d39cf5f80",
+            "source_sha256": "9202eaf96477faf39f83ee2c06f202295d607dacc01b27b98ac015d13e695136",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/notification-center/README.md"
         },
         "oauth-provider-button/README.md": {
             "path": "docs/oauth-provider-button/README.md",
-            "sha256": "c5c33dd22220b14f4a41af90505065e48bd432b7aa0b4ca5707f4aa9ac293623",
-            "source_sha256": "a6ce3a4084087decb14c90922dbf056e1bec95649c314ec1962e25327459ee88",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/oauth-provider-button/README.md"
+            "sha256": "51c0066db9673a60541ce06b5589bd2d3e0f7ecafb84fbf6851870d7db526335",
+            "source_sha256": "d1008046493eebb1200d502e0d427e2ed2f648a3387e9c8d1aefc20a47112866",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/oauth-provider-button/README.md"
         },
         "oauth/README.md": {
             "path": "docs/oauth/README.md",
-            "sha256": "cbe0a412c74c2fbc6b7e1e47591014f6b4404e8f6b5e5248eb8d2c83b1f3c701",
-            "source_sha256": "37b7b8d47f578addef41f832e72750387659a1c689fb3a0a28f65ecde2cfeb15",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/oauth/README.md"
+            "sha256": "012da11fcfbf16204ce14b2c4996800ebdc51d30224ae36f11c14273b18a0116",
+            "source_sha256": "9a20cc3c0cfaee7ad416c70ae031a2057dbf5b98b3670f496e68acc00c7987aa",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/oauth/README.md"
         },
         "onboarding-checklist/README.md": {
             "path": "docs/onboarding-checklist/README.md",
-            "sha256": "0935df127650b5b54ed0c228bd8e7d6f2369070fc65002e13b3ca1861b1563d2",
-            "source_sha256": "3e6b92f1037b29a354f0975ce206c4891f92ec97ac304f6a168884a1cf60aa9d",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/onboarding-checklist/README.md"
+            "sha256": "63fcdfee10bfcd2afe9b39aa54c7a77a5d9d426f35f6c0760fe27166b46a78ef",
+            "source_sha256": "df9e15089b1ec1354a4e8dc9977deeaa19ccf276da3809921c0f1de4e0363c97",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/onboarding-checklist/README.md"
         },
         "page-header/README.md": {
             "path": "docs/page-header/README.md",
-            "sha256": "dfe64e462a6a00ee904ad78fce2af252a3288faccc03b67901e15f619fea6476",
-            "source_sha256": "caedac7245def37e755cfba0c60a511459e59afe31fd11b01d3a915db0391dbc",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/page-header/README.md"
+            "sha256": "0715f1c8815377bf49d851f357b1237d96a977a065e8a0a54f4920fb18e21c1d",
+            "source_sha256": "2f39c8931188f09926017851a457901ea7609e94aa16075e6beec1305bddd086",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/page-header/README.md"
         },
         "pagination/README.md": {
             "path": "docs/pagination/README.md",
-            "sha256": "fbf19e973dcbd53433ea7493ebaa7bb26aa5b947a10262552d93edeeac2d258f",
-            "source_sha256": "3f89d3f8f6823cee26d9f7e75042d6d7c9f619df211f3ebbd87a47c00f759456",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/pagination/README.md"
+            "sha256": "7715da453882876bc5125cffef65afdd7ac0b5b1f63f19c483872b98df6d25bf",
+            "source_sha256": "fdb7f5d42d726a556ff82b8d11bf4a6de44c8ff931b7b6bc77d5fb1c87579060",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/pagination/README.md"
         },
         "password-input/README.md": {
             "path": "docs/password-input/README.md",
-            "sha256": "8e9d711717d1aba60f1b7e5d2b571e39db6d0e3ad0108edf6549b409d9d0c756",
-            "source_sha256": "eaced1e5411f0b72af87dec51feb5dfd6e476ac90ad3dfc946ecd7ae68a2b929",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/password-input/README.md"
+            "sha256": "1d9747a6e9cff775be2fbb2e5fc493b7bc81dae24bbdb783c8f698e6e060f0d5",
+            "source_sha256": "167c2581bc15b1d304e36cf0e5c3866eabbd50075f844ddd1c82962d0e16f697",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/password-input/README.md"
         },
         "popover/README.md": {
             "path": "docs/popover/README.md",
-            "sha256": "a366a339d775253ecc27aa27566f85f1710b6161ec27881f28ac2be68ea70dc4",
-            "source_sha256": "ee50fa57e9cfda2a86d6c419f70337a15aa8f56b2621114725897818a1e786df",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/popover/README.md"
+            "sha256": "54bc511ee4d1388cdddacd7e5c7848725459f66205c421c9c33aa7c8bf060844",
+            "source_sha256": "540f205009c0a44fe444e49f1215e678e74a8cd308acd65b1e02f23c50f87337",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/popover/README.md"
         },
         "pricing-table/README.md": {
             "path": "docs/pricing-table/README.md",
-            "sha256": "91b90f2244f8cadc1507b06bbf6726a9a625bf3480a8a2c7e2a793c8fb408ec7",
-            "source_sha256": "8eb58e152b10649bf84b3176c45891475095c0f1dcb4a88e4047cd63111bbaa3",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/pricing-table/README.md"
+            "sha256": "147319980bd141700b3682b18414adde55d7cf0a97b8d3791193c152fb795fe9",
+            "source_sha256": "c6fd21fea66fe190bd514626712d156f0fa1e3cc3ccedbdadde4552397f3a6d4",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/pricing-table/README.md"
         },
         "progress/README.md": {
             "path": "docs/progress/README.md",
-            "sha256": "36896fa375a181aaf43e04e4f0b46a90678debcdeaa979f1d643979f751aad3c",
-            "source_sha256": "aab54bc8120868ca8dd14c1264b1a12e7ee505e0531eb9303a72d7d7165cdf89",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/progress/README.md"
+            "sha256": "ce49f0ea015a6146984d3f7a030b049205f5acd1af55d673f4b705571ae0c6b6",
+            "source_sha256": "8489b72c0ebca9bf9e87349109c7ccedc8dfaf0ddd36b0655e2342d4f769d26a",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/progress/README.md"
         },
         "radio/README.md": {
             "path": "docs/radio/README.md",
-            "sha256": "4b2ac7960f1758a4b72d7ea31e945b0216e51c0e115df63057befafb52be545c",
-            "source_sha256": "da0ac034b35b620415a3c52f3df230b83cea2bdb52e028da32ae81d2125105fe",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/radio/README.md"
+            "sha256": "6b874c14970b513915e9596827dbcfc775e9c7aa756c9144a4faed7d2b27a7e3",
+            "source_sha256": "94a3849b06b620ffea656457442784489159ac0ee1d2f45a1b3171645e168c1a",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/radio/README.md"
         },
         "reset-password/README.md": {
             "path": "docs/reset-password/README.md",
-            "sha256": "74352b84831825de9e50cc456af0fcc4f6d0a4623f690260b566074b76d9e174",
-            "source_sha256": "d52a1d378369a1efb4c82510cfc619d30fc8a7dd58dde0b93c5ae6359f704531",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/reset-password/README.md"
+            "sha256": "bd70c4b7c1538281702ad30684e50a44e81054e0ee380c9ef4e833f0604cf5f0",
+            "source_sha256": "249ecb28acb2ee1f137cc187029ba685598c3cce3ed86d3864f9f3d9e2f0dcc3",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/reset-password/README.md"
         },
         "resource-detail/README.md": {
             "path": "docs/resource-detail/README.md",
-            "sha256": "3274ca714c11e505cc49d9473700e61536d9b0e85d9161d0c2d68926a0a60887",
-            "source_sha256": "3f848bb8a429de09b17cb2a47c34a130188d3243acb624469e6ac5e17cd7386d",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/resource-detail/README.md"
+            "sha256": "b953c41a65ea83a7c94247a5997a87b4b9aea304e8f52dca290d05a580fb3501",
+            "source_sha256": "1c484e87cb8c8c3bce9220ad3616653c15ffeeac9f57f479462d07c406ca7d9f",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/resource-detail/README.md"
         },
         "resource-index/README.md": {
             "path": "docs/resource-index/README.md",
-            "sha256": "4296a0de81fc326d53e86ebe1785e5ff661711d482a99c9d5aa5f20013552d14",
-            "source_sha256": "d3a29a8decc36f78b88f635adb5c6e440c5a35269fe51e958eb6e65328991201",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/resource-index/README.md"
+            "sha256": "e99fb1dac8b2f57dc3ffbec0cd0543ca5fa474468869d1ba563be9840b9fdb2a",
+            "source_sha256": "f4c1079a44d106f6a12de69fe61e4035f1451cb2fa53b85e8be6216c75741bde",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/resource-index/README.md"
         },
         "section-nav/README.md": {
             "path": "docs/section-nav/README.md",
-            "sha256": "bca4e9d5bc0ff0ff303dccdab747156f7439d0a5f9201619029b5ed210b717d7",
-            "source_sha256": "f715b4ebbe5ef95c288cca08a44a71644542c9d2a997d9533390df295531ac36",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/section-nav/README.md"
+            "sha256": "3064bf6c7bb68406fa321f7c716471d29a53642aea35bf9fcaba1a186d8775a9",
+            "source_sha256": "0f25237f79770b1955a6b17a9acbf4dc411bf6e7238aecd254187ca639ec860f",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/section-nav/README.md"
         },
         "segmented-control/README.md": {
             "path": "docs/segmented-control/README.md",
-            "sha256": "0e5fb48ab583f0f5fbdc4c13fdfcff6a31ad22cb45833654a4f7a593c2eb0dfb",
-            "source_sha256": "b5973d762f61d8e5cbce2fb37099d07dba8682f625d0a447f9626e04c5d71ed1",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/segmented-control/README.md"
+            "sha256": "e5c4f0e8c6e363e435a6139d889f38c2d401d8cff9c19790a27746c132f0099f",
+            "source_sha256": "0b0484db86645f944aa96c2d24a77fc89c848ba67e882aab2e34ada8bc32c0c4",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/segmented-control/README.md"
         },
         "select/README.md": {
             "path": "docs/select/README.md",
-            "sha256": "c7d41eb77c42ccfe03fb6669dd0068690884f46d38db770665f94aae2ffcea2a",
-            "source_sha256": "22c7d1089375c7df059dc2c4590464e5f3205f7bf902f421d6984aaea236d3fa",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/select/README.md"
+            "sha256": "ec2be63e25dbce55e1afa98debaa5fa58bf0c3ca3a341eb1e1e1e3fae01464e3",
+            "source_sha256": "858b89c8fc1bc307e3bbbe2ba953bfad452fe913ca283197aa1135d78be90e92",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/select/README.md"
         },
         "settings-api-tokens/README.md": {
             "path": "docs/settings-api-tokens/README.md",
-            "sha256": "8a8f7fa72ed50c22f5da041e575db54c6974a8eb7d69ae1bb0724183a5bd75f7",
-            "source_sha256": "e7632c7fcf3f46819ad7896b7ce5c2ee5a4ee176d545e091f97dd7bed4c1e76c",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/settings-api-tokens/README.md"
+            "sha256": "9c1a11077ad6b88827185f9a1bc5829fb3176927305bbb7b3a0cf41581dd3f71",
+            "source_sha256": "46881e23d18d74c1c9ca430e020e38bb52dccfdf72d6ab48660787f82f872896",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/settings-api-tokens/README.md"
         },
         "settings-notifications/README.md": {
             "path": "docs/settings-notifications/README.md",
-            "sha256": "530391acf7d26bd18cc0274c67d7dcd5193c50b8dae36a00acd9826d65c86dd8",
-            "source_sha256": "45777b59d81bb9c31ac70e9c37a7f6af4012b78392096387ea1defd93afcd07b",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/settings-notifications/README.md"
+            "sha256": "85d664503e7697f477e0284f7af3fd4e061f42a2bef5145440052359612fb9ac",
+            "source_sha256": "4b9bdf795a00d10cfd36e94e73e989de3ede7dc9982ee289abd03c62c95aace5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/settings-notifications/README.md"
         },
         "settings-password/README.md": {
             "path": "docs/settings-password/README.md",
-            "sha256": "08b85af07dabd2adb375d273febefd47bdb09820b7ad10c08d0f632cb6f46370",
-            "source_sha256": "28f033c9ce1d97a6e1353a431dd58c84ba31e59306938e96a0ec15804e513885",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/settings-password/README.md"
+            "sha256": "801ecefd7edec90a3331fd48301f35792098cb38a26f5be052b96f2842d31902",
+            "source_sha256": "92f8280a8f31ab246a63026d860219ece76489bfdc2f869ce1a4682211b6510d",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/settings-password/README.md"
         },
         "settings-profile/README.md": {
             "path": "docs/settings-profile/README.md",
-            "sha256": "8effce97eaa8b8a67490ba61e7966e6af1581064c753654ff80721423d09eeef",
-            "source_sha256": "820fbe28e393d8025c0d937ff9a7879051104ef2ba9d68350ff987b35d2d814b",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/settings-profile/README.md"
+            "sha256": "4e4bfd1c040aadc1fa1f77ea3086ae6ed85467ca94b4e0ae9e5885eaa1b3c2e2",
+            "source_sha256": "d3d62b044715c5cfab2e52ce0e9026d06f05e01ceef82c45219136c2b9ec8215",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/settings-profile/README.md"
         },
         "side-nav/README.md": {
             "path": "docs/side-nav/README.md",
-            "sha256": "633a2ee501c77074e51b5137ebad87e26de3001258dcb1f49d3b7e68167d8855",
-            "source_sha256": "f7eda23b1e5ee39879ddb4c7df7c2f373203d89b3e33af7f5c2a2c726c8b5f1e",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/side-nav/README.md"
+            "sha256": "1c75fc395a61b5f5391bc6003bcc5456031629af7bb8d1230cf0dc4b98af5317",
+            "source_sha256": "a6ce5d43cc66df98068b399de49970b937fa4ad19694fffc54bb78b563fbc568",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/side-nav/README.md"
         },
         "sidebar/README.md": {
             "path": "docs/sidebar/README.md",
-            "sha256": "4417f97b92e4ad34b02200c49acb8a23af38f4527583edc878d20397b479cb99",
-            "source_sha256": "a7c3070cce5a96d07675a968be3122c93fee9b07b6a61c44bcc6e88c2dbb23c9",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/sidebar/README.md"
+            "sha256": "934c02d6c6fbe3c5911648f4bfbe9a7c2911baade1464f47b442d583ef20bc0b",
+            "source_sha256": "4265e19fac4c20cd30bea2df508b0d8b2648bfd88415687bfddb04a1afc6dab0",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/sidebar/README.md"
         },
         "signup/README.md": {
             "path": "docs/signup/README.md",
-            "sha256": "8ba3d28a5216e896bdfcd156f65b69e85d2bfb5c567ebf7c40cbcbce34607b3a",
-            "source_sha256": "a6ec2dc85c8ed4ec48f9cc8bbf53ebd114238b22f6549c802a42cbcadfaad835",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/signup/README.md"
+            "sha256": "9637a6cee4a286744a7d3b6e5c6e27232164d9d7814161b3720781f6fb5df4fd",
+            "source_sha256": "8394af71ba740525b0b932e9c4a331ebbd6ef60eb8fbba44667fb204dfe7a747",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/signup/README.md"
         },
         "skeleton/README.md": {
             "path": "docs/skeleton/README.md",
-            "sha256": "e28a9d2bd8d7dbc53422e8673678ed4225e001880536e0ee92e273d364aef005",
-            "source_sha256": "e35a0c4150f00c44d80bdad8b18401d61dfe9a4b662c7cbfccf15286a22210e5",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/skeleton/README.md"
+            "sha256": "8f3494f7c44674e3660f511cb07863daa8c1ada116d8724d5904279713774930",
+            "source_sha256": "d297f5ec386d410560a3f436f17a6251e762fe4c8509ea6cdaf87d8ab103faea",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/skeleton/README.md"
         },
         "social-login/README.md": {
             "path": "docs/social-login/README.md",
-            "sha256": "d127e565aa9def4d90b0ef3060f0fa78e5a981d4f4db979187d2bbb99e3f15d1",
-            "source_sha256": "d86fee814d05b293e150eff19cef79de5c513cc52211321b69ca7f0632436b03",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/social-login/README.md"
+            "sha256": "758910ed164a50df611e35606e0a7dd4e56dfe302b39050f1beb1b150e812e8f",
+            "source_sha256": "eed53eb1c1580cd8afc0801d6734bb7372fd2fa536dcf46313ccc8fc15f29dcd",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/social-login/README.md"
         },
         "spinner/README.md": {
             "path": "docs/spinner/README.md",
-            "sha256": "bc3974f71b83473e06cda7acc634ea0fcb484ee100b808ab7539395b5d529c1a",
-            "source_sha256": "a95a5f81a0f5ebdd443f7f235b3dfe576d06b52b95b538b332d0050d3566bcfb",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/spinner/README.md"
+            "sha256": "4f7253bec24c53c817ded0c80014ef12acb32c2cdbf31c102d55a37b23340648",
+            "source_sha256": "c4f06c1c2b91e60f57f150618aa4c57b8fa45e9cda682d9835c81bb87c684d56",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/spinner/README.md"
         },
         "stat-card/README.md": {
             "path": "docs/stat-card/README.md",
-            "sha256": "aa4148396bf094fc298150a1d94c0996ae5e88dcce0dafc4becf5cb57eefceba",
-            "source_sha256": "d827e5bf34560df1266327f2a48bb194bd8b9ba78cd3a3b0160e0320ed3fe084",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/stat-card/README.md"
+            "sha256": "07748c13f601c14942e164c7240aaecf69c39f95d4c5b65c35b333ae5e1d9469",
+            "source_sha256": "bc7f25fb46524da8ffc85c06b413a5329918d37ef5f0261fb2d5f76b41b14f39",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/stat-card/README.md"
         },
         "stepper/README.md": {
             "path": "docs/stepper/README.md",
-            "sha256": "578c2cfa71d1773f275a16d00b43082b6b0bb073ec65f902505c16557fafd001",
-            "source_sha256": "75db54b115634ddc3776873526ed3b3a17d9477e0841612996a6baae7b46b369",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/stepper/README.md"
+            "sha256": "03908d6d4cde6d409955c0b6ab5b770c3d75aa1498282c214d03f753b574a422",
+            "source_sha256": "b089d48d9f02992f7eb21e50526e5e91afdd3747848aaee209c326b841456703",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/stepper/README.md"
         },
         "table/README.md": {
             "path": "docs/table/README.md",
-            "sha256": "a2b76d8cf72262041313a36ad21cfbc1704e93e5a668389f11d19b0c96334053",
-            "source_sha256": "0ff2fbde95dade153ef1251a0cd56d39f6893c78269ee785a4a7da19cc2a8ca1",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/table/README.md"
+            "sha256": "266cba2544dcec9c0b81c3fbc871b1560b2542f270a63bcebd10d8d0e79cd74a",
+            "source_sha256": "482f6db630f6e2b4206d401df83dda2c1090d0f8751ce7cdc973e81e72aeaaca",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/table/README.md"
         },
         "tabs/README.md": {
             "path": "docs/tabs/README.md",
-            "sha256": "6ba1251fd36fd277aaf56e02cc5618f3e385aeb413eddc31874b1548c7782082",
-            "source_sha256": "d69451e5529254be7b52115e53343b01524fdfbda345fec8aca4b6958a8878b9",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/tabs/README.md"
+            "sha256": "e3ca9b8957fea97481baa0c839c5b8baf37869997f17721b792f697ebf8adf19",
+            "source_sha256": "d61c49f76eb7082e2ae44bf02f23a8b47060748a0bccafee94bfa9fb46720074",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/tabs/README.md"
         },
         "team-members/README.md": {
             "path": "docs/team-members/README.md",
-            "sha256": "e7f5d5fa12eaeb84707742a8c0c8c800ecf2903847a5dc2a145495e6d1e38c31",
-            "source_sha256": "90583051f96da36e402f7228ef61c836a2db2e4157daf2f125acafcced007775",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/team-members/README.md"
+            "sha256": "8851c1194de88699ba39e941185b600aada1cfe8263645e47ddb2fce3d6d4801",
+            "source_sha256": "ca8377d8631d51d447e500512f7fcf16c6207537040357e6d754d0023ae6655e",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/team-members/README.md"
         },
         "textarea/README.md": {
             "path": "docs/textarea/README.md",
-            "sha256": "33c62a7d22b2dd3534f9cfa871a7b1ae94414d0763042ceaadf8bd5854a03cdb",
-            "source_sha256": "66ef5085819dced79ae507ceb96efe25e19482ccd5e85a70a03647f4e65585af",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/textarea/README.md"
+            "sha256": "211778b13a3a5cd02d36cd7df211a6f4589e051ba4652b7c856ef55b98afebe4",
+            "source_sha256": "ded83937acc62654251a38b0f1e3b36b7046edcd8f2e54ed5a2785ba97c2fbfb",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/textarea/README.md"
         },
         "theme-toggle/README.md": {
             "path": "docs/theme-toggle/README.md",
-            "sha256": "d15bd311dc8cbf379f2be7e872cb886a683b6f68aaa8eea639a6a91cf6b85571",
-            "source_sha256": "de5006e40c25cb7712868527abfde7ac381e80d30fa8520d92528735c5c7e582",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/theme-toggle/README.md"
+            "sha256": "7aa376aabbfe4cdaa3e250a9f3d83c4ea32b56163f3963f590d411b307829c69",
+            "source_sha256": "a1e083bcc5c7b408aa8d7f31c7e5ecff817b776e03cfa3842958594605f10cf5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/theme-toggle/README.md"
         },
         "theme/README.md": {
             "path": "docs/theme/README.md",
-            "sha256": "1552e575c22b662c655f739ac2acc0355e1916ec15df1af5e37090111d1aaadd",
-            "source_sha256": "a473c2dbba9b2bd5869a97e9398700dabc94dd269d90d07ac3c98d5dc3d19adf",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/theme/README.md"
+            "sha256": "4ce64a2745f581581a18a2a9bdf66d4b65f22616400cf174615c0cfcd420fc39",
+            "source_sha256": "5df807132fb8a120d873ceee5b974edef5ac8c8ccca28de9940bb7236ae147a4",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/theme/README.md"
         },
         "toast/README.md": {
             "path": "docs/toast/README.md",
-            "sha256": "5d9cdb16f07cec05b346618fa3d1a050d26af5225a50bda30a05e1c8ac64b6c3",
-            "source_sha256": "93dbb077fc6ee6fed4b278d1eab0b31f8e4bb1ac61b8e57be2373eda4abe0df3",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/toast/README.md"
+            "sha256": "7484e4be1fbf788d7884f7c4b47a6066407e3eb098056729dbb7e72f9643083e",
+            "source_sha256": "4e050018d23160c6057c3b5bf382f830955546310d314e4c11598e80c52e591a",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/toast/README.md"
         },
         "toggle/README.md": {
             "path": "docs/toggle/README.md",
-            "sha256": "d2202c26028b7126ba4a35e1176cfaa26528ba5ac947dd4a68f172cf0eb73592",
-            "source_sha256": "36653986b192ab6df0ec831ccff24d3b7ec36df231f320d996d83d2babb4dd73",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/toggle/README.md"
+            "sha256": "4e0bb04788da579dc4ef580f03c96ca69280cfa91c343ed45a808eb91581e2c6",
+            "source_sha256": "a2af445f917ecba3c794cdfe5e6e351122f8ade55dea002c4936dc934b104c2b",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/toggle/README.md"
         },
         "tooltip/README.md": {
             "path": "docs/tooltip/README.md",
-            "sha256": "08091bd461a50f056f5089a5128f1e8154be4f1f072152a4aed9938b5c843ee9",
-            "source_sha256": "eaa18b9665bb50dd0ab4271e31d81b48107dad83e884e7e6057fa4128f470b6a",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/tooltip/README.md"
+            "sha256": "8d71be66defd2538f87bebc62924a7b570068c8b824f405544930b1bff15dda9",
+            "source_sha256": "63ac72da12fa5f2d0b092df95e9b6a3384b38a1b582ab3ae1d116bf9ff7306b5",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/tooltip/README.md"
         },
         "turbo/README.md": {
             "path": "docs/turbo/README.md",
-            "sha256": "7b066c61addab21284072686d8c8123afb4fe314a3c5dbc6ff6fa9d44424e424",
-            "source_sha256": "fb8ee821583fe3049020ade6595e5f5f535fd7bfe526240775432cbf7127b379",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/turbo/README.md"
+            "sha256": "f0f265cf170f444a117bb046dee8690148974ca6cc711e5aa2bf06cad7c3a55e",
+            "source_sha256": "1d78dc3e621a00b69ff8d9cb34bc7d14b51d5b7af0fb7913f5cb4d9989322e94",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/turbo/README.md"
         },
         "user-menu/README.md": {
             "path": "docs/user-menu/README.md",
-            "sha256": "ff59161bd0f6d30996d7dd0fcb06d7e9f7c3a2b793f69d296e79127e7aba2630",
-            "source_sha256": "a1dd51f9565d5887c91f272ee0814b9f0c1f1ae043ac8a26472210ed1e493c0f",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/user-menu/README.md"
+            "sha256": "e241bcd8e40b248990499c57b2597b64d9c7eaf35b05194988d85b760e38fe9e",
+            "source_sha256": "7766b638ad120a5b2f7796a60c2afa983de0a82e8c444bbd40abfe6a03cab72c",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/user-menu/README.md"
         },
         "verify-email/README.md": {
             "path": "docs/verify-email/README.md",
-            "sha256": "1abd7fcce9bfbc9358bce4cb15e115677e178505bff7a0fbb8c2307b78854516",
-            "source_sha256": "14a7d2ef9d6b6b05da6da53d3184fed4a11ef5f053a3c4e52c6b8a0fea3b3f00",
-            "source_url": "https://github.com/xormania/uxor/blob/0.4.0/verify-email/README.md"
+            "sha256": "ac6b4155f1b13400464307e9950aa4801dd2c9a0dc14527271387f19c8036131",
+            "source_sha256": "0413d730ae9222813a3ae6fd61cc106bce6e7d6c5653319985e0f0930d5547cd",
+            "source_url": "https://github.com/minspec/uxor/blob/0.4.1/verify-email/README.md"
         }
     }
 }

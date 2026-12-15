@@ -27,7 +27,7 @@ Applications with custom asset pipelines or directory layouts can override every
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/minspec/uxor",
-            "kit-ref": "0.4.0",
+            "kit-ref": "0.4.1",
             "component-paths": ["templates/components", "src/UXor", "assets/controllers"],
             "paths": {
                 "importmap": "importmap.php",

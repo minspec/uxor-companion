@@ -11,6 +11,11 @@ starting at `0.1.0`.
 
 ## [Unreleased]
 
+### Fixed
+
+- The bundled catalog, planner and Mate references now use the same `minspec/uxor` 0.4.1 release
+  by default. Updating Companion preserves application pins and previously copied recipes.
+
 ## [0.2.0] - 2026-12-13
 
 ### Changed

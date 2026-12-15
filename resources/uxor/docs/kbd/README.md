@@ -17,7 +17,7 @@ The KBD (Keyboard) component can be used to indicate a textual user input from t
 ## Installation
 
 ```bash
-php bin/console ux:install kbd --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install kbd --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

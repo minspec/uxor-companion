@@ -34,7 +34,7 @@ For this example, install the [side-nav](../side-nav/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install mobile-nav --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install mobile-nav --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `drawer`, `navigation`

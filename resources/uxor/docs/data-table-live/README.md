@@ -9,7 +9,7 @@ The `data-table` recipe as a Live Component: search while typing, filters, sorta
 ## Installation
 
 ```bash
-php bin/console ux:install data-table-live --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install data-table-live --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `data-table`, `empty-state`, `pagination`, `table`, `turbo`

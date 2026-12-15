@@ -19,7 +19,7 @@ A themed radio button. Give the buttons in a group the same `name` so the user c
 ## Installation
 
 ```bash
-php bin/console ux:install radio --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install radio --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

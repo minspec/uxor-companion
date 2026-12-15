@@ -11,7 +11,7 @@ A binary switch control built on a native checkbox input, with an optional label
 ## Installation
 
 ```bash
-php bin/console ux:install toggle --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install toggle --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

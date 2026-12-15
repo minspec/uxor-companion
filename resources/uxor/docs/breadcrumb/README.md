@@ -16,7 +16,7 @@ A trail of links showing where the current page sits in the site hierarchy.
 ## Installation
 
 ```bash
-php bin/console ux:install breadcrumb --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install breadcrumb --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

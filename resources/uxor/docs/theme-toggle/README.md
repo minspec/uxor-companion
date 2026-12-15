@@ -9,7 +9,7 @@ A button switching between the light and dark themes, remembered in `localStorag
 ## Installation
 
 ```bash
-php bin/console ux:install theme-toggle --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install theme-toggle --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

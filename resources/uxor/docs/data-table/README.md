@@ -16,7 +16,7 @@ For this example, install the [badge](../badge/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install data-table --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install data-table --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `table`, `pagination`, `input`, `select`, `button`, `empty-state`, `turbo`

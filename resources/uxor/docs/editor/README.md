@@ -15,7 +15,7 @@ sanitizes the same set, so what the toolbar makes is all a field ever stores.
 ## Installation
 
 ```bash
-php bin/console ux:install editor --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install editor --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-theme`, `popover`, `button`, `input`, `label`

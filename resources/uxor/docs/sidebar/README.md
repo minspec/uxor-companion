@@ -32,7 +32,7 @@ The app's main navigation: grouped links with icons and counts, collapsible to i
 ## Installation
 
 ```bash
-php bin/console ux:install sidebar --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install sidebar --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `navigation`

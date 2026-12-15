@@ -5,7 +5,7 @@ The shared `DialogController` lifecycle and native `<dialog>` entrance and exit 
 ## Installation
 
 ```bash
-php bin/console ux:install dialog --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install dialog --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `turbo`

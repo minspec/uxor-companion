@@ -5,7 +5,7 @@ Turbo cache helpers, scoped pending status, opt-in change cues, and promoted-fra
 ## Installation
 
 ```bash
-php bin/console ux:install turbo --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install turbo --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 ## Usage

@@ -26,7 +26,7 @@ A panel sliding over one side of the page, for navigation, filters or details, a
 ## Installation
 
 ```bash
-php bin/console ux:install drawer --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install drawer --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `dialog`, `turbo`

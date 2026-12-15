@@ -26,7 +26,7 @@ A `Cmd+K` / `Ctrl+K` quick-search and command modal built on native `<dialog>`, 
 ## Installation
 
 ```bash
-php bin/console ux:install command-palette --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install command-palette --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `dialog`, `kbd`, `turbo`

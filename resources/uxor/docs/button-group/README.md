@@ -24,7 +24,7 @@ For this example, install the [button](../button/README.md) recipe.
 ## Installation
 
 ```bash
-php bin/console ux:install button-group --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install button-group --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`

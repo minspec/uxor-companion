@@ -13,7 +13,7 @@ File uploads with [Symfony UX Dropzone](https://symfony.com/bundles/ux-dropzone/
 ## Installation
 
 ```bash
-php bin/console ux:install dropzone --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install dropzone --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`

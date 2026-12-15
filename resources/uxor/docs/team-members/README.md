@@ -22,7 +22,7 @@ A workspace membership settings card with an invite form, active member director
 ## Installation
 
 ```bash
-php bin/console ux:install team-members --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install team-members --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `avatar`, `badge`, `button`, `card`, `confirm-dialog`, `input`, `label`, `select`

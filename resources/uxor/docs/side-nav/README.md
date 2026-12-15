@@ -37,7 +37,7 @@ A multi-level navigation tree: links grouped in branches that open and close, at
 ## Installation
 
 ```bash
-php bin/console ux:install side-nav --kit=https://github.com/xormania/uxor:0.4.0
+php bin/console ux:install side-nav --kit=https://github.com/minspec/uxor:0.4.1
 ```
 
 - **Recipes installed automatically:** `attributes`, `navigation`

@@ -55,7 +55,7 @@ All project paths and defaults are configurable in your application's `composer.
         "uxor": {
             "asset-profile": "auto",
             "kit-source": "https://github.com/minspec/uxor",
-            "kit-ref": "0.4.0",
+            "kit-ref": "0.4.1",
             "component-paths": [
                 "templates/components",
                 "templates/uxor",
