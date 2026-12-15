@@ -9,11 +9,11 @@ The `data-table` recipe as a Live Component: search while typing, filters, sorta
 ## Installation
 
 ```bash
-php bin/console ux:install data-table-live --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install data-table-live --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `data-table`, `empty-state`, `pagination`, `table`, `turbo`
-- **Composer packages:** `symfony/ux-live-component:^3.5`, `symfony/ux-icons`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/ux-live-component:^3.9`, `symfony/ux-icons:^3.9`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Run `ux:install` from your project's root directory: this recipe copies `AbstractLiveDataTable` into
 `src/UXor/DataTableLive/` (namespace `App\UXor\DataTableLive`), and installs the `data-table` recipe,
@@ -152,7 +152,6 @@ Extend `App\UXor\DataTableLive\AbstractLiveDataTable` with `#[AsLiveComponent(te
 | `direction` | `string` | `'asc'` | Writable LiveProp. |
 | `page` | `int` | `1` | Writable LiveProp. |
 | `pageSize` | `int` | `0` | Writable LiveProp. |
-| `selectedIds` | `list<string>` | `[]` | The ids of the selected rows, on every page; hydrateSelectedIds() bounds what the browser sends. (writable LiveProp) |
 | `tableId` | `string` | `'table'` | The prefix of the rows' element ids, unique on the page. |
 | `label` | `string\|null` | `null` | The table's accessible name, also its caption. |
 | `pendingText` | `string` | `'Updating results…'` | Local status text revealed while a query request exceeds `--uxor-loading-delay`. |

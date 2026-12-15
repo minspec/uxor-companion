@@ -19,11 +19,11 @@ An API token management settings card with token generation, a one-time secret r
 ## Installation
 
 ```bash
-php bin/console ux:install settings-api-tokens --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install settings-api-tokens --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `alert`, `badge`, `button`, `card`, `confirm-dialog`, `copy-button`, `empty-state`, `input`, `label`, `select`, `table`, `turbo`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-icons:^3.9`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 

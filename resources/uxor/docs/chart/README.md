@@ -17,11 +17,11 @@ Charts drawn with Symfony UX Chart.js in the theme's colors, light and dark, eac
 ## Installation
 
 ```bash
-php bin/console ux:install chart --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install chart --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `theme`
-- **Composer packages:** `symfony/ux-chartjs:^3.5`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/ux-chartjs:^3.9`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 - **Importmap packages:** `chart.js`
 
 Run the `composer require` command `ux:install` prints: Symfony Flex registers UX Chart.js and its Stimulus controller,

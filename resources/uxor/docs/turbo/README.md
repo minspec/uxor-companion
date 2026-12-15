@@ -5,8 +5,10 @@ Turbo cache helpers, scoped pending status, opt-in change cues, and promoted-fra
 ## Installation
 
 ```bash
-php bin/console ux:install turbo --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install turbo --kit=https://github.com/minspec/uxor:0.4.2
 ```
+
+- **Composer packages:** `symfony/framework-bundle:^8.2`
 
 ## Usage
 
@@ -84,7 +86,7 @@ The recipe also copies `assets/lib/uxor-pending.js`, used by `data-table`, `data
 - `bindLivePending(component, controller, shouldActivate)`: connects a Live Component's `request:started`,
   `loading.state:started`, `loading.state:finished` and `response:error` hooks to `setPendingStatus()`, clearing the
   pending label and polite announcement on settlement, rejected fetches (aborted connections) and HTTP 5xx error
-  responses across Symfony UX Live Component `^3.5`.
+  responses across Symfony UX Live Component `^3.9`.
 
 ### Opt-in change cue (`uxor-change-cue`)
 

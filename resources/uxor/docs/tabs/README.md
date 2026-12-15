@@ -37,11 +37,11 @@ Tabs switch between panels on the same page. Use the arrow keys to move between 
 ## Installation
 
 ```bash
-php bin/console ux:install tabs --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install tabs --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`
-- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -94,7 +94,7 @@ Use this alternative tabs component style with an underline instead of a backgro
 
 This is an example of the tabs component where you can also use a SVG powered icon to complement the text within the navigational tabs.
 
-For this example, install Symfony UX Icons with `composer require symfony/ux-icons`.
+For this example, install Symfony UX Icons with `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <twig:Tabs defaultValue="dashboard" class="max-w-[800px] w-full">

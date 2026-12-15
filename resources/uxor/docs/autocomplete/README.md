@@ -18,11 +18,11 @@ Searchable selects with [Symfony UX Autocomplete](https://symfony.com/bundles/ux
 ## Installation
 
 ```bash
-php bin/console ux:install autocomplete --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install autocomplete --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `select`, `form-theme`
-- **Composer packages:** `symfony/ux-autocomplete:^3.5`, `symfony/ux-twig-component:^3.5`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/ux-autocomplete:^3.9`, `symfony/ux-twig-component:^3.9`
 
 Then:
 

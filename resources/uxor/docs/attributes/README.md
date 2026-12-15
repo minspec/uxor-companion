@@ -5,10 +5,14 @@ Shared Twig filters (`uxor_safe_attributes` and `uxor_safe_url`) enforcing UXor'
 ## Installation
 
 ```bash
-php bin/console ux:install attributes --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install attributes --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
-- **Composer packages:** `symfony/ux-twig-component:^3.5`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/ux-twig-component:^3.9`
+
+For an existing installation, compare your `src/UXor/Attributes/SafeAttributesExtension.php` with
+`attributes/src/UXor/Attributes/SafeAttributesExtension.php` at the kit revision you chose. Merge the changes
+manually to preserve local edits. The two Twig filters keep the same names and arguments.
 
 ## Usage
 
@@ -23,7 +27,9 @@ Filters a `ComponentAttributes` bag or plain attribute array before rendering:
 ```
 
 - Drops any attribute whose normalized name (ignoring leading ASCII whitespace/control bytes and case) starts with `on` (inline event handlers) or equals `srcset` or `ping`.
-- Optionally accepts a list of additional exact attribute names or `prefix*` patterns to drop:
+- Keeps the original keys of retained array entries, including integer keys.
+- Optionally accepts a list of additional exact attribute keys or `prefix*` patterns to drop. You can pass
+  `omitted|keys` in Twig even when the array includes integer keys.
 
 ```twig
 {%- set attributes = attributes|uxor_safe_attributes(['as', 'href', 'target', 'data-turbo', 'data-turbo-*']) -%}

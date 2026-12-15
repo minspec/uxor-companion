@@ -11,11 +11,11 @@ A profile settings card: avatar, name and a Symfony form rendered through the fo
 ## Installation
 
 ```bash
-php bin/console ux:install settings-profile --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install settings-profile --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `card`, `avatar`, `button`, `form-theme`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 

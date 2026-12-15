@@ -23,15 +23,15 @@ An application shell account menu: avatar trigger, identity header, navigation l
 ## Installation
 
 ```bash
-php bin/console ux:install user-menu --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install user-menu --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `avatar`, `button`, `dropdown`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-icons:^3.9`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
-Place `UserMenu` in your `Navbar` actions slot (for example in `layouts/app.html.twig`). Pass `logoutAction` using your logout route (`path('app_logout')`, not `logout_path()` or `logout_url()` which append `?_csrf_token=...` to the URL) and `logoutToken` so sign-out runs through a native POST request with `data-turbo="false"`, `data-turbo-prefetch="false"`, and Symfony's `csrf-protection` Stimulus controller on the hidden token input (so default Symfony 7.4/8.x stateless `logout` tokens work alongside session-bound tokens).
+Place `UserMenu` in your `Navbar` actions slot (for example in `layouts/app.html.twig`). Pass `logoutAction` using your logout route (`path('app_logout')`, not `logout_path()` or `logout_url()` which append `?_csrf_token=...` to the URL) and `logoutToken` so sign-out runs through a native POST request with `data-turbo="false"`, `data-turbo-prefetch="false"`, and Symfony's `csrf-protection` Stimulus controller on the hidden token input (so default Symfony 8.2 stateless `logout` tokens work alongside session-bound tokens).
 
 ```twig
 <twig:UserMenu

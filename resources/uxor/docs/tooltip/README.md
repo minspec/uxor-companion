@@ -2,7 +2,7 @@
 
 A short text shown while a control is hovered or focused, also announced as its description.
 
-For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons`.
+For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <div class="flex gap-4 pt-12">
@@ -20,11 +20,11 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 ## Installation
 
 ```bash
-php bin/console ux:install tooltip --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install tooltip --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `floating`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 

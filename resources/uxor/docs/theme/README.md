@@ -5,8 +5,10 @@ UXor's light and dark color roles, including text on solid fills, as one stylesh
 ## Installation
 
 ```bash
-php bin/console ux:install theme --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install theme --kit=https://github.com/minspec/uxor:0.4.2
 ```
+
+- **Composer packages:** `symfony/framework-bundle:^8.2`
 
 ## Usage
 

@@ -15,11 +15,11 @@ stored Markdown will be printed. CommonMark with strikethrough; raw HTML, images
 ## Installation
 
 ```bash
-php bin/console ux:install markdown-editor --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install markdown-editor --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-theme`, `turbo`
-- **Composer packages:** `league/commonmark:^2.8`, `symfony/form`, `symfony/html-sanitizer`, `symfony/ux-icons`, `symfony/ux-live-component:^3.5`, `symfony/ux-twig-component:^3.5`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `league/commonmark:^2.8`, `symfony/form:^8.2`, `symfony/html-sanitizer:^8.2`, `symfony/ux-icons:^3.9`, `symfony/ux-live-component:^3.9`, `symfony/ux-twig-component:^3.9`, `twig/html-extra:^3.24.0`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 Then run the `composer require` command `ux:install` prints: `league/commonmark`, `symfony/html-sanitizer` and
 `symfony/ux-live-component` (the preview is a Live Component).
@@ -152,13 +152,8 @@ PHP-backed Live Component: `App\UXor\MarkdownEditor\MarkdownEditor` (`#[LiveProp
 | `id` | `string` | `''` | The textarea's id: a `FormField` label's `for` and the help and error ids (`<id>_help`, `<id>_error`) derive from it. |
 | `name` | `string` | `''` | The name the Markdown submits under. |
 | `value` | `string` | `''` | The Markdown. (writable LiveProp) |
-| `label` | `string\|null` | `null` | The textarea's accessible name, when no label points at it. |
-| `placeholder` | `string\|null` | `null` | A text shown while the textarea is empty. |
 | `rows` | `int` | `8` | The textarea's height, in lines. |
 | `maxChars` | `int` | `MarkdownRenderer::MAX_CHARS` | The most characters the server accepts; a counter shows them. |
-| `counterText` | `string` | `'%count% / %max% characters'` | The counter's text: `%count%` and `%max%` are replaced. |
-| `toolbarLabel` | `string` | `'Formatting'` | The toolbar's accessible name. |
-| `pendingText` | `string` | `'Preparing preview…'` | Local status text revealed while a preview request exceeds `--uxor-loading-delay`. |
 | `readonly` | `bool` | `false` |  |
 | `disabled` | `bool` | `false` | Whether the textarea is disabled (it does not submit). |
 | `previewing` | `bool` | `false` | Whether the Preview tab is open. |

@@ -26,11 +26,11 @@ A `Cmd+K` / `Ctrl+K` quick-search and command modal built on native `<dialog>`, 
 ## Installation
 
 ```bash
-php bin/console ux:install command-palette --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install command-palette --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `button`, `dialog`, `kbd`, `turbo`
-- **Composer packages:** `symfony/ux-icons`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/ux-icons:^3.9`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 

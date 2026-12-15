@@ -52,7 +52,7 @@ Requires PHP `>=8.4`.
 composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle &&
 composer config 'allow-plugins.minspec/symple' true &&
 composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true &&
-composer require --dev 'minspec/uxor-companion:^0.2.0' \
+composer require --dev 'minspec/uxor-companion:^0.2.1' \
     'symfony/ai-mate:^1.0@beta' \
     'symfony/ai-mate-composer-plugin:^1.0@beta' \
     'symfony/ai-monolog-mate-extension:^1.0@beta' \

@@ -18,11 +18,11 @@ Use a button to submit a form or trigger an action. Set `as="a"` and supply `hre
 ## Installation
 
 ```bash
-php bin/console ux:install button --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install button --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`
-- **Composer packages:** `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/extra-bundle`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -92,7 +92,7 @@ Use these examples if you want to use smaller or larger buttons.
 
 Use the following examples to add a [SVG icons](https://ux.symfony.com/icons) inside the button either on the left or right side.
 
-For this example, install Symfony UX Icons with `composer require symfony/ux-icons`.
+For this example, install Symfony UX Icons with `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <div class="flex items-center space-x-2">
@@ -112,7 +112,7 @@ For this example, install Symfony UX Icons with `composer require symfony/ux-ico
 
 Sometimes you need a button to indicate an action using only an icon.
 
-For this example, install Symfony UX Icons with `composer require symfony/ux-icons`.
+For this example, install Symfony UX Icons with `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <div class="space-x-2 space-y-2">

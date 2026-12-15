@@ -5,8 +5,10 @@ What the kit's navigation controllers share, in one JavaScript module: marking t
 ## Installation
 
 ```bash
-php bin/console ux:install navigation --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install navigation --kit=https://github.com/minspec/uxor:0.4.2
 ```
+
+- **Composer packages:** `symfony/framework-bundle:^8.2`
 
 ## Usage
 

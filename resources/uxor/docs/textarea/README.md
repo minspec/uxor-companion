@@ -12,11 +12,11 @@ The textarea component is a multi-line text field input that can be used to rece
 ## Installation
 
 ```bash
-php bin/console ux:install textarea --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install textarea --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 
@@ -30,7 +30,7 @@ php bin/console ux:install textarea --kit=https://github.com/minspec/uxor:0.4.1
 
 Most often the textarea component is used as the main text field input element in comment sections. Use this example to also apply a helper text and buttons below the textarea itself.
 
-For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons`.
+For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <form class="w-full">
@@ -68,7 +68,7 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 Use this example to add action buttons alongside a textarea for rich text editing capabilities.
 
-For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons`.
+For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <form class="w-full">
@@ -136,7 +136,7 @@ For this example, install the [button](../button/README.md) recipe and run `comp
 
 If you want to build a chatroom component you will usually want to use a textarea element to allow users to write multi-line chunks of text.
 
-For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons`.
+For this example, install the [button](../button/README.md) recipe and run `composer require symfony/ux-icons:^3.9`.
 
 ```twig {"preview":true}
 <form class="w-full">

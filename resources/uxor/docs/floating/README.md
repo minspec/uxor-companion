@@ -5,8 +5,10 @@ The positioning that `dropdown`, `popover` (and so `date-picker`) and `tooltip` 
 ## Installation
 
 ```bash
-php bin/console ux:install floating --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install floating --kit=https://github.com/minspec/uxor:0.4.2
 ```
+
+- **Composer packages:** `symfony/framework-bundle:^8.2`
 
 ## Usage
 

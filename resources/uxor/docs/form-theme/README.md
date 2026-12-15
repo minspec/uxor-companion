@@ -5,11 +5,11 @@ A Symfony form theme for labelled fields, help text and validation errors. It st
 ## Installation
 
 ```bash
-php bin/console ux:install form-theme --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install form-theme --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `form-field`, `input`, `select`, `textarea`, `checkbox`, `radio`, `label`, `button`
-- **Composer packages:** `symfony/form`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `symfony/form:^8.2`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`
 
 ## Usage
 

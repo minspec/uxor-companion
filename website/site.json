@@ -36,7 +36,7 @@
     "install": {
         "heading": "Install in a Symfony 8.2 app",
         "intro": "Review both Composer plugins in the [installation guide](https://minspec.github.io/uxor-companion/install/). Symple 0.2.1 sets up the tools and Mate by default, which can update project instructions. To opt out, run `composer config --json extra.symple.auto-setup false` before the installation below.",
-        "command": "composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle && composer config 'allow-plugins.minspec/symple' true && composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true && composer require --dev 'minspec/uxor-companion:^0.2.0' 'symfony/ai-mate:^1.0@beta' 'symfony/ai-mate-composer-plugin:^1.0@beta' 'symfony/ai-monolog-mate-extension:^1.0@beta' 'symfony/ai-symfony-mate-extension:^1.0@beta'",
+        "command": "composer require 'symfony/twig-bundle:^8.2' 'symfony/ux-twig-component:^3.9' symfony/monolog-bundle && composer config 'allow-plugins.minspec/symple' true && composer config 'allow-plugins.symfony/ai-mate-composer-plugin' true && composer require --dev 'minspec/uxor-companion:^0.2.1' 'symfony/ai-mate:^1.0@beta' 'symfony/ai-mate-composer-plugin:^1.0@beta' 'symfony/ai-monolog-mate-extension:^1.0@beta' 'symfony/ai-symfony-mate-extension:^1.0@beta'",
         "followup": "Run `vendor/bin/uxor inspect --format=json` in development. After automatic setup, try `vendor/bin/mate tools:call uxor_catalog --query=kbd --format=json`. Verify a separate clean production installation with `composer install --no-dev`."
     },
     "at_a_glance": {

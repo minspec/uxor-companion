@@ -11,15 +11,15 @@ A sign-in card rendering a Symfony login form through the form theme, with the l
 ## Installation
 
 ```bash
-php bin/console ux:install login --kit=https://github.com/minspec/uxor:0.4.1
+php bin/console ux:install login --kit=https://github.com/minspec/uxor:0.4.2
 ```
 
 - **Recipes installed automatically:** `attributes`, `card`, `alert`, `button`, `form-theme`
-- **Composer packages:** `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.5`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`, `symfony/security-bundle`
+- **Composer packages:** `symfony/framework-bundle:^8.2`, `twig/html-extra:^3.24.0`, `symfony/ux-twig-component:^3.9`, `tales-from-a-dev/twig-tailwind-extra:^1.3.0`, `symfony/security-bundle:^8.2`
 
 ## Usage
 
-`LoginForm` applies the form theme (`form/uxor_layout.html.twig`, from the `form-theme` recipe) to its own form, so you do not need a `twig.form_themes` setting.
+`templates/components/LoginForm.html.twig` selects the [form theme](../form-theme/README.md) locally with `{% form_theme form 'form/uxor_layout.html.twig' %}`. You can use the block without setting `twig.form_themes`.
 
 The form posts back to the login page, which the `security.yaml` below sets as the firewall's `check_path`: Symfony's `form_login` authenticator reads it there. So the fields keep the names `form_login` expects: `_username`, `_password`, `_remember_me`, and a `_csrf_token` checked against the `authenticate` token id.
 
@@ -87,6 +87,32 @@ The page below extends the `layouts` recipe's `auth.html.twig` (`ux:install layo
 ```
 
 `forgotPasswordHref` and `signupHref` are optional: without one, its link is left out. The routes above are those of the `forgot-password` and `signup` READMEs.
+
+### Sign in with a username
+
+If your user provider looks up accounts by username, use `TextType` for the `_username` field in `LoginType`. Keep the empty block prefix and the `_password` field with `autocomplete="current-password"`.
+
+```php
+$builder->add('_username', TextType::class, [
+    'label' => 'Username',
+    'attr' => ['autocomplete' => 'username'],
+]);
+```
+
+People see the label “Username” and enter their account identifier. `LoginForm` renders the fields named `_username` and `_password`, which match the default `form_login` parameters. If you change `username_parameter` or `password_parameter`, update the field names in the form type, controller and copied block together. See [signup](../signup/README.md#register-with-a-username) for the matching registration form.
+
+### Show and hide the password
+
+For an optional reveal button, install [`password-input`](../password-input/README.md). Add `'block_prefix' => 'reveal_password'` to the `PasswordType` options and add this widget to your copy of `templates/form/uxor_layout.html.twig`.
+
+```twig
+{% block reveal_password_widget %}
+    {% set _control = 'PasswordInput' %}
+    {{ block('uxor_control') }}
+{% endblock %}
+```
+
+The [form theme](../form-theme/README.md) still renders the row. Its `uxor_control` block passes the field ID, full name and attributes to `PasswordInput`, including `autocomplete`, `aria-describedby` for help and errors, and `aria-invalid` on invalid fields. Leave the password value empty when rendering the form again.
 
 ## API Reference
 

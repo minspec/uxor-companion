@@ -11,6 +11,8 @@ starting at `0.1.0`.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-15
+
 ### Added
 
 - `uxor snapshot:import` verifies an official kit snapshot against the application's release and
@@ -45,7 +47,7 @@ starting at `0.1.0`.
 
 ### Fixed
 
-- The bundled catalog and guides now use the published `minspec/uxor` 0.4.1 kit. Updating
+- The bundled catalog and guides now use the published `minspec/uxor` 0.4.2 kit. Updating
   Companion preserves explicit application pins and previously copied recipes.
 - The install guide puts runtime dependencies first so a fresh Symfony Flex application can boot
   after `composer install --no-dev`. It limits beta allowances to four Mate packages and covers
@@ -200,7 +202,8 @@ starting at `0.1.0`.
 
 - Updated companion development tooling references and Composer `suggest` entries to `xormania/php-xor`.
 
-[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/minspec/uxor-companion/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/minspec/uxor-companion/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/minspec/uxor-companion/compare/0.1.3...0.2.0
 [0.1.3]: https://github.com/minspec/uxor-companion/compare/0.1.2...0.1.3
 [0.1.2]: https://github.com/minspec/uxor-companion/compare/0.1.1...0.1.2

@@ -655,7 +655,8 @@ final class ReferenceBundleTest extends TestCase
         self::assertFalse($accordionProps['idPrefix']['required']);
         self::assertTrue($accordionProps['idPrefix']['default_generated'] ?? false);
         self::assertContains('twig/extra-bundle', $accordion['manifest']['dependencies']['composer']);
-        self::assertContains('symfony/ux-icons', $accordion['manifest']['dependencies']['composer']);
+        self::assertContains('symfony/ux-icons:^3.9', $accordion['manifest']['dependencies']['composer']);
+        self::assertContains('symfony/ux-icons:^3.9', $accordion['resolved_dependencies']['composer']);
         self::assertNotContains('symfony/ux-icons:^2.20', $accordion['manifest']['dependencies']['composer']);
 
         // App-bound Live Component base templates stay separate from directly callable twig_components,
