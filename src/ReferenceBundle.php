@@ -34,6 +34,7 @@ final class ReferenceBundle
         string $type = '',
         ?bool $interactive = null,
         string $capability = '',
+        ?KitSelection $selection = null,
     ): array {
         if (!in_array($type, ['', 'component', 'block'], true)) {
             throw new \InvalidArgumentException('Type filter must be empty, component, or block.');
@@ -42,6 +43,7 @@ final class ReferenceBundle
         $offset = max(0, $offset);
         $needle = strtolower(trim($query));
         $capFilter = strtolower(trim($capability));
+        $selection ??= new KitSelection([], $this->metadata());
         $items = [];
         foreach ($this->index()['components'] as $name => $component) {
             $summary = (string) ($component['summary'] ?? '');
@@ -84,12 +86,7 @@ final class ReferenceBundle
                 'interactive' => $isInteractive,
                 'twig_components' => $twigNames,
                 'capabilities' => $capabilities,
-                'install_command' => (string) ($component['install_command'] ?? sprintf(
-                    'php bin/console ux:install %s --kit=%s:%s',
-                    $name,
-                    $this->index()['source']['repository'],
-                    $this->index()['source']['ref'],
-                )),
+                'install_command' => $selection->installCommand($name),
                 'documentation' => 'uxor://reference/'.$component['documentation'],
             ];
             $items[] = $item;
@@ -105,11 +102,15 @@ final class ReferenceBundle
         ];
     }
 
-    public function component(string $name): array
+    public function component(string $name, ?KitSelection $selection = null): array
     {
         $component = $this->index()['components'][$name] ?? null;
         if (!is_array($component)) {
             throw new \InvalidArgumentException(sprintf('Unknown UXor component "%s". Search the catalog first.', $name));
+        }
+
+        if (null !== $selection) {
+            $component['install_command'] = $selection->installCommand($name);
         }
 
         return ['name' => $name] + $component + ['reference_uri' => 'uxor://reference/'.$component['documentation']];

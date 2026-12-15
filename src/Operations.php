@@ -36,6 +36,17 @@ final class Operations
             $result['reference'] = ['package' => 'minspec/uxor-companion', 'version' => $version]
                 + (in_array($operation, ['workflow', 'workflows'], true) ? ['source_type' => 'uxor-authored'] : ['uxor' => $this->references->metadata()]);
             $root = (string) ($arguments['project_root'] ?? '');
+            $project = in_array($operation, ['inspect', 'plan', 'doctor'], true)
+                ? $this->inspector->inspect($root, 'doctor' === $operation ? (string) ($arguments['asset_profile'] ?? '') : '')
+                : null;
+            $selection = null;
+            if (isset($result['reference']['uxor'])) {
+                $config = $project['config'] ?? ('' === $root ? [] : $this->inspector->config($root)->toArray());
+                $selection = new KitSelection($config, $result['reference']['uxor']);
+                if (in_array($operation, ['catalog', 'component', 'reference'], true)) {
+                    $result['_security_notice'] = 'Kit selection and commands may include untrusted project settings. Review them before use.';
+                }
+            }
             $result['data'] = match ($operation) {
                 'catalog' => $this->references->catalog(
                     (string) ($arguments['query'] ?? ''),
@@ -45,8 +56,9 @@ final class Operations
                     (string) ($arguments['type'] ?? ''),
                     self::parseOptionalBool($arguments['interactive'] ?? null),
                     (string) ($arguments['capability'] ?? ''),
+                    $selection,
                 ),
-                'component' => $this->references->component((string) ($arguments['name'] ?? '')),
+                'component' => $this->references->component((string) ($arguments['name'] ?? ''), $selection),
                 'reference' => $this->references->document(
                     (string) ($arguments['path'] ?? ''),
                     (int) ($arguments['offset'] ?? 0),
@@ -60,14 +72,15 @@ final class Operations
                     (int) ($arguments['offset'] ?? 0),
                     (int) ($arguments['limit'] ?? 12000),
                 ),
-                'inspect' => $this->inspector->inspect($root),
+                'inspect' => $project,
                 'plan' => $this->plan(
-                    $root,
+                    $project,
+                    $selection,
                     $arguments['recipes'] ?? [],
                     (string) ($arguments['asset_profile'] ?? ''),
                 ),
                 'doctor' => $this->diagnose(
-                    $root,
+                    $project,
                     (string) ($arguments['component'] ?? ''),
                     (string) ($arguments['asset_profile'] ?? ''),
                     (bool) ($arguments['all_installed'] ?? false),
@@ -85,6 +98,17 @@ final class Operations
                 'inspect' => 'Application metadata inspected; runtime behavior remains unverified.',
                 default => 'Operation completed.',
             };
+            if (null !== $selection && 'plan' !== $operation) {
+                $result['data']['kit'] = $selection->kit;
+                $result['data']['kit_mismatch'] = $selection->mismatch;
+                if (null !== $selection->mismatch) {
+                    $result['status'] = 'incomplete';
+                    if (isset($result['data']['status'])) {
+                        $result['data']['status'] = 'incomplete';
+                    }
+                    $result['summary'] .= ' '.$selection->mismatch['message'];
+                }
+            }
         } catch (\Throwable $e) {
             $result['status'] = 'failed';
             $result['summary'] = $e->getMessage();
@@ -95,19 +119,17 @@ final class Operations
     }
 
     /** @param list<string>|string $recipes */
-    private function plan(string $root, array|string $recipes, string $assetProfile): array
+    private function plan(array $project, KitSelection $selection, array|string $recipes, string $assetProfile): array
     {
-        $project = $this->inspector->inspect($root);
         $list = is_array($recipes)
             ? $recipes
             : (preg_split('/[\s,]+/', trim($recipes), -1, PREG_SPLIT_NO_EMPTY) ?: []);
 
-        return $this->planner->plan($project, $this->references, $list, $assetProfile);
+        return $this->planner->plan($project, $this->references, $list, $assetProfile, $selection);
     }
 
-    private function diagnose(string $root, string $component, string $assetProfile, bool $allInstalled): array
+    private function diagnose(array $project, string $component, string $assetProfile, bool $allInstalled): array
     {
-        $project = $this->inspector->inspect($root, $assetProfile);
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         if ('' !== $component && $allInstalled) {
             throw new \InvalidArgumentException('Use either --component or --all-installed, not both.');

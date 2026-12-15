@@ -30,8 +30,10 @@ final class OperationCommand extends Command
             'doctor' => 'Check UXor runtime dependencies, component wiring and runtime unknowns.',
         })->addOption('format', null, InputOption::VALUE_REQUIRED, 'text or json', 'text');
 
-        if (in_array($this->operation, ['inspect', 'plan', 'doctor'], true)) {
-            $this->addOption('project-root', null, InputOption::VALUE_REQUIRED, 'Explicit application directory; defaults to current directory', getcwd());
+        if ('workflow' !== $this->operation) {
+            $optional = in_array($this->operation, ['catalog', 'component', 'reference'], true);
+            $this->addOption('project-root', null, InputOption::VALUE_REQUIRED, 'Explicit application directory; defaults to current directory',
+                $optional && !is_file('composer.json') ? '' : getcwd());
         }
         if ('catalog' === $this->operation) {
             $this->addOption('query', null, InputOption::VALUE_REQUIRED, 'Component/block name, Twig tag, or intent', '')
@@ -94,6 +96,9 @@ final class OperationCommand extends Command
             $output->writeln(json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
         } else {
             $output->writeln(strtoupper($result['status']).': '.$result['summary'], OutputInterface::OUTPUT_RAW);
+            if (isset($result['data']['kit'])) {
+                $output->writeln('Companion '.($result['reference']['version'] ?? 'unknown'), OutputInterface::OUTPUT_RAW);
+            }
             if (isset($result['data'])) {
                 $output->writeln(json_encode($result['data'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
             }
