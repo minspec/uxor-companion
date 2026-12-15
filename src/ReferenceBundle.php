@@ -4,10 +4,25 @@ declare(strict_types=1);
 
 namespace Minspec\UXor;
 
-/** Reads only the versioned files declared by the shipped reference index. */
+/** Reads the shipped references or a verified in-memory snapshot. */
 final class ReferenceBundle
 {
     private ?array $index = null;
+    private ?array $snapshotFiles = null;
+
+    public function withSnapshot(array $files): self
+    {
+        $bundle = clone $this;
+        $bundle->index = self::decodeIndex($files['index.json'] ?? '');
+        $bundle->snapshotFiles = $files;
+
+        return $bundle;
+    }
+
+    public function documents(): array
+    {
+        return $this->index()['documents'];
+    }
 
     public function __construct(
         private readonly string $directory = __DIR__.'/../resources/uxor',
@@ -124,7 +139,9 @@ final class ReferenceBundle
         }
 
         return ['path' => $path, 'source_url' => $document['source_url']]
-            + $this->readDocument($this->directory, $document['path'], $offset, $limit, $document['sha256']);
+            + (null === $this->snapshotFiles
+                ? $this->readDocument($this->directory, $document['path'], $offset, $limit, $document['sha256'])
+                : $this->paginate($this->snapshotFiles[$document['path']], $offset, $limit));
     }
 
     /** @return list<array{name: string, title: string, summary: string, path: string, uri: string}> */
@@ -196,6 +213,11 @@ final class ReferenceBundle
         if (false === $content || (null !== $expectedHash && !hash_equals($expectedHash, hash('sha256', $content)))) {
             throw new \RuntimeException('The packaged reference does not match its index checksum.');
         }
+        return $this->paginate($content, $offset, $limit);
+    }
+
+    private function paginate(string $content, int $offset, int $limit): array
+    {
         if (1 !== preg_match('//u', $content)) {
             throw new \RuntimeException('The packaged document is not valid UTF-8.');
         }
@@ -238,8 +260,13 @@ final class ReferenceBundle
         if (!is_file($path) || !is_readable($path)) {
             throw new \RuntimeException('The UXor reference bundle is unavailable. Reinstall minspec/uxor-companion.');
         }
+        return $this->index = self::decodeIndex((string) file_get_contents($path));
+    }
+
+    private static function decodeIndex(string $contents): array
+    {
         try {
-            $index = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+            $index = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
         } catch (\JsonException $e) {
             throw new \RuntimeException('The UXor reference index is invalid.', 0, $e);
         }
@@ -250,6 +277,6 @@ final class ReferenceBundle
             throw new \RuntimeException('Unsupported UXor reference index schema.');
         }
 
-        return $this->index = $index;
+        return $index;
     }
 }

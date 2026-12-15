@@ -11,10 +11,11 @@ final readonly class KitSelection
     public ?array $mismatch;
     public string $consoleArg;
 
-    public function __construct(array $config, array $metadata)
+    public function __construct(array $config, array $metadata, ?array $bundledMetadata = null)
     {
-        $bundled = rtrim($metadata['repository'], '/');
-        $source = trim($config['kit_source'] ?? $bundled);
+        $bundledMetadata ??= $metadata;
+        $metadataRepository = rtrim($metadata['repository'], '/');
+        $source = trim($config['kit_source'] ?? $metadataRepository);
         $ref = $config['kit_ref'] ?? null;
         $repository = $source;
         if (1 === preg_match('~^(https?://[^/]+/.+?):([^:\s]+)$~', $source, $match) && Config::isValidKitRef($match[2])) {
@@ -22,19 +23,19 @@ final readonly class KitSelection
             $ref ??= $match[2];
         }
         $repository = rtrim($repository, '/');
-        $sourceMismatch = $repository !== $bundled;
+        $sourceMismatch = $repository !== $metadataRepository;
         $refMismatch = null !== $ref && $ref !== $metadata['ref'];
         $target = $ref ?? ($sourceMismatch ? null : $metadata['ref']);
         $this->kit = [
             'repository' => $repository,
             'ref' => $target,
-            'bundled_repository' => $bundled,
-            'bundled_ref' => $metadata['ref'],
+            'bundled_repository' => $bundledMetadata['repository'],
+            'bundled_ref' => $bundledMetadata['ref'],
             'configured_source' => $source,
             'configured_ref' => $ref,
             'source_mismatch' => $sourceMismatch,
             'ref_mismatch' => $refMismatch,
-            'metadata_repository' => $bundled,
+            'metadata_repository' => $metadataRepository,
             'metadata_ref' => $metadata['ref'],
             'metadata_matches' => !$sourceMismatch && !$refMismatch,
         ];
@@ -42,11 +43,11 @@ final readonly class KitSelection
             'type' => $sourceMismatch && $refMismatch ? 'source_and_ref_mismatch' : ($sourceMismatch ? 'source_mismatch' : 'ref_mismatch'),
             'configured_source' => $source,
             'configured_ref' => $ref,
-            'bundled_repository' => $bundled,
-            'bundled_ref' => $metadata['ref'],
+            'bundled_repository' => $bundledMetadata['repository'],
+            'bundled_ref' => $bundledMetadata['ref'],
             'message' => null === $target
                 ? 'Set extra.uxor.kit-ref for this source before installing. Check dependencies against that release.'
-                : sprintf('Kit source or revision differs. Metadata describes %s:%s. Verify dependencies against the selected kit before installing.', $bundled, $metadata['ref']),
+                : sprintf('Kit source or revision differs. Metadata describes %s:%s. Verify dependencies against the selected kit before installing.', $metadataRepository, $metadata['ref']),
         ];
 
         $console = ProjectPath::relative($config['paths']['console'] ?? 'bin/console');

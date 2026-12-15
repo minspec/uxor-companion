@@ -23,7 +23,8 @@ final class OperationCommand extends Command
         $this->setDescription(match ($this->operation) {
             'catalog' => 'Find UXor component and block references.',
             'component' => 'Describe one component or block reference.',
-            'reference' => 'Read a packaged UXor document.',
+            'reference' => 'Read an offline UXor document.',
+            'snapshot:import' => 'Verify and cache a local UXor snapshot pinned by the application.',
             'workflow' => 'Read a practical UXor-authored application workflow.',
             'inspect' => 'Inspect the selected application metadata and extra.uxor configuration.',
             'plan' => 'Resolve transitive dependencies and exact install commands for requested UXor recipes/blocks.',
@@ -43,6 +44,9 @@ final class OperationCommand extends Command
                 ->addOption('capability', null, InputOption::VALUE_REQUIRED, 'Capability filter (interactive, form, live, turbo, icons, php-classes, stylesheets)', '')
                 ->addOption('limit', null, InputOption::VALUE_REQUIRED, 'Result limit (1–50)', 10)
                 ->addOption('offset', null, InputOption::VALUE_REQUIRED, 'Result offset', 0);
+        }
+        if ('snapshot:import' === $this->operation) {
+            $this->addArgument('file', InputArgument::REQUIRED, 'Local snapshot JSON file');
         }
         if ('component' === $this->operation) {
             $this->addArgument('name', InputArgument::OPTIONAL, 'Exact component or block name');
@@ -76,7 +80,7 @@ final class OperationCommand extends Command
                 $arguments[str_replace('-', '_', $name)] = $input->getOption($name);
             }
         }
-        foreach (['name', 'path', 'recipes'] as $name) {
+        foreach (['name', 'path', 'recipes', 'file'] as $name) {
             if ($this->getDefinition()->hasArgument($name)) {
                 $arguments[$name] = $input->getArgument($name);
             }

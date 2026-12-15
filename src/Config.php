@@ -36,12 +36,20 @@ final readonly class Config
         public string $bootstrapJs = self::DEFAULT_BOOTSTRAP_JS,
         public string $console = 'bin/console',
         public ?string $kitRef = null,
+        public ?string $snapshotSha256 = null,
     ) {
         if (!in_array($this->assetProfile, ['auto', 'assetmapper', 'custom'], true)) {
             throw new \InvalidArgumentException('extra.uxor.asset-profile must be auto, assetmapper, or custom.');
         }
         if (null !== $this->kitRef && !self::isValidKitRef($this->kitRef)) {
             throw new \InvalidArgumentException('extra.uxor.kit-ref must be a valid Git tag, branch, or commit SHA.');
+        }
+        if (null !== $this->snapshotSha256 && (
+            1 !== preg_match('/^[a-f0-9]{64}$/D', $this->snapshotSha256)
+            || self::DEFAULT_KIT_SOURCE !== rtrim($this->kitSource, '/')
+            || 1 !== preg_match('/^[0-9]+\.[0-9]+\.[0-9]+$/D', $this->kitRef ?? '')
+        )) {
+            throw new \InvalidArgumentException('Snapshots require the official UXor kit, an explicit X.Y.Z kit-ref and a lowercase snapshot-sha256 digest.');
         }
     }
 
@@ -105,6 +113,7 @@ final readonly class Config
             bootstrapJs: self::pathOption($paths, 'bootstrap-js', self::DEFAULT_BOOTSTRAP_JS),
             console: self::pathOption($paths, 'console', 'bin/console'),
             kitRef: $kitRef,
+            snapshotSha256: array_key_exists('snapshot-sha256', $raw) ? self::stringOption($raw, 'snapshot-sha256', '') : null,
         );
     }
 
@@ -114,6 +123,7 @@ final readonly class Config
             'asset_profile' => $this->assetProfile,
             'kit_source' => $this->kitSource,
             'kit_ref' => $this->kitRef,
+            'snapshot_sha256' => $this->snapshotSha256,
             'component_paths' => $this->componentPaths,
             'paths' => [
                 'importmap' => $this->importmap,

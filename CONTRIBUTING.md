@@ -72,6 +72,22 @@ composer run docs:generate
 composer run docs:check
 ```
 
+### Export an application snapshot
+
+Get the full commit ID for the published kit release from a trusted release record. In a Companion
+checkout with Composer dependencies installed, point the exporter at a separate, clean checkout of
+that release including its tag. Use a new file outside the kit checkout.
+
+```sh
+php tools/export-snapshot.php --source=/path/to/uxor --ref=0.4.1 \
+    --commit=faf3d83516640b4ea277f3d2806b01614c9e02c4 --output=uxor-0.4.1.snapshot.json
+```
+
+The exporter checks the local tag and HEAD against the supplied commit, rejects local changes
+including ignored files and packages the same reference files as the generator in one JSON file.
+It runs offline and relies on you to verify the release record. Publish the printed SHA-256
+through an independent trusted channel so consumers can verify the snapshot before using it.
+
 ## Archive and consumer verification
 
 `tools/check-package.py` exports `git archive HEAD` and verifies it against an explicit allowlist and
