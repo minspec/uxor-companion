@@ -151,7 +151,8 @@ Only publishing the newest release triggers Pages. Ordinary merges and publishin
 Releases for older tags leave the site unchanged.
 
 To rebuild the latest published stable release, run
-`gh workflow run pages.yml --repo minspec/uxor-companion --ref main`. The workflow builds the tagged
-commit and checks the release and tag again before deploying. Verify that
+`gh workflow run pages.yml --repo minspec/uxor-companion --ref main`. The workflow verifies that
+the tagged commit belongs to the history of `main` before building the site. It checks the release
+and tag again before deploying. Verify that
 [release.json](https://minspec.github.io/uxor-companion/release.json) reports the release number
 in both `version` and `ref`, and the tagged commit in `commit`.

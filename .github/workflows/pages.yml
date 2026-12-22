@@ -70,7 +70,8 @@ jobs:
           ref: ${{ needs.resolve.outputs.commit }}
           fetch-depth: 0
 
-      - name: Verify checked-out commit and release tag
+      - name: Verify checked-out commit, release tag and main ancestry
+        id: verify
         env:
           VERSION: ${{ needs.resolve.outputs.version }}
           COMMIT: ${{ needs.resolve.outputs.commit }}
@@ -84,6 +85,10 @@ jobs:
           tagged=$(git rev-parse --verify --quiet "refs/tags/$VERSION^{commit}" || true)
           if [ "$tagged" != "$COMMIT" ]; then
             echo "::error::Tag $VERSION (${tagged:-none}) does not match $COMMIT"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$COMMIT" refs/remotes/origin/main; then
+            echo "::error::Release commit $COMMIT is not on main"
             exit 1
           fi
 
