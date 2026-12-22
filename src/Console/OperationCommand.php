@@ -67,6 +67,7 @@ final class OperationCommand extends Command
         }
         if ('doctor' === $this->operation) {
             $this->addOption('component', null, InputOption::VALUE_REQUIRED, 'Installed component to check against its reference requirements', '')
+                ->addOption('static-only', null, InputOption::VALUE_NONE, 'Report static issues only and list pending runtime checks separately')
                 ->addOption('all-installed', null, InputOption::VALUE_NONE, 'Heuristically detect all installed UXor recipes and check wiring for each')
                 ->addOption('asset-profile', null, InputOption::VALUE_REQUIRED, 'auto, assetmapper, or custom (defaults to extra.uxor.asset-profile)', '');
         }
@@ -75,7 +76,7 @@ final class OperationCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $arguments = [];
-        foreach (['project-root', 'query', 'category', 'type', 'interactive', 'capability', 'limit', 'offset', 'component', 'all-installed', 'asset-profile'] as $name) {
+        foreach (['project-root', 'query', 'category', 'type', 'interactive', 'capability', 'limit', 'offset', 'component', 'all-installed', 'static-only', 'asset-profile'] as $name) {
             if ($this->getDefinition()->hasOption($name)) {
                 $arguments[str_replace('-', '_', $name)] = $input->getOption($name);
             }
@@ -103,7 +104,9 @@ final class OperationCommand extends Command
             if (isset($result['data']['kit'])) {
                 $output->writeln('Companion '.($result['reference']['version'] ?? 'unknown'), OutputInterface::OUTPUT_RAW);
             }
-            if (isset($result['data'])) {
+            if ($result['data']['static_only'] ?? false) {
+                $this->writeStaticReport($output, $result['data']);
+            } elseif (isset($result['data'])) {
                 $output->writeln(json_encode($result['data'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
             }
         }
@@ -115,5 +118,30 @@ final class OperationCommand extends Command
         }
 
         return Command::SUCCESS;
+    }
+
+    private function writeStaticReport(OutputInterface $output, array $data): void
+    {
+        $lines = [];
+        foreach ($data['findings'] as $finding) {
+            $requiredBy = $finding['evidence']['required_by'] ?? [];
+            $lines[] = sprintf(
+                '%s %s %s%s — %s',
+                strtoupper($finding['status']),
+                $finding['check'],
+                $finding['subject'],
+                $requiredBy ? ' (required by '.implode(', ', $requiredBy).')' : '',
+                $finding['suggested_action'],
+            );
+        }
+        foreach ($data['local_differences'] as $path) {
+            $lines[] = 'DIFFERS '.$path.' — Review before replacing this file.';
+        }
+        if ($data['runtime_pending']) {
+            $lines[] = 'Runtime unverified for '.implode(', ', $data['runtime_pending']).'.';
+        }
+        foreach ($lines as $line) {
+            $output->writeln(preg_replace('/[\x00-\x1F\x7F]/', ' ', $line), OutputInterface::OUTPUT_RAW);
+        }
     }
 }

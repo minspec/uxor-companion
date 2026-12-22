@@ -11,6 +11,19 @@ starting at `0.1.0`.
 
 ## [Unreleased]
 
+### Added
+
+- `uxor doctor --static-only` and Mate's `staticOnly` report static issues separately from pending
+  browser checks. Doctor now checks transitive recipe files and Composer requirements, identifies
+  affected recipes and lists files that differ from the active kit reference.
+- `diagnoseUxor(page)` checks rendered DataTables, modals, form errors, toast regions and tabs in
+  Playwright tests.
+
+### Changed
+
+- `uxor plan` withholds install commands that would touch partial or unverified recipe copies and
+  lists the files for review. It flags misplaced runtime packages in `require-dev` as incomplete.
+
 ## [0.2.1] - 2026-12-15
 
 ### Added

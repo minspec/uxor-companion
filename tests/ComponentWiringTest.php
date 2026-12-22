@@ -158,10 +158,12 @@ final class ComponentWiringTest extends TestCase
     public function testDoctorReportsRuntimeChecksAlongsideStaticResults(): void
     {
         $filesystem = new Filesystem();
-        $filesystem->dumpFile($this->root.'/composer.json', json_encode(['require' => array_fill_keys([
-            'symfony/asset-mapper', 'symfony/twig-bundle', 'symfony/ux-twig-component',
-            'symfony/ux-turbo', 'symfony/stimulus-bundle',
-        ], '*')], JSON_THROW_ON_ERROR));
+        $filesystem->dumpFile($this->root.'/composer.json', json_encode(['require' => [
+            'symfony/asset-mapper' => '^8.2', 'symfony/twig-bundle' => '^8.2', 'symfony/framework-bundle' => '^8.2',
+            'symfony/ux-twig-component' => '^3.9', 'symfony/ux-turbo' => '^3.9', 'symfony/stimulus-bundle' => '^3.9',
+            'symfony/ux-icons' => '^3.9', 'tales-from-a-dev/twig-tailwind-extra' => '^1.3.0',
+            'twig/extra-bundle' => '^3.0', 'twig/html-extra' => '^3.24.0',
+        ]], JSON_THROW_ON_ERROR));
         foreach (['bin/console', 'assets/stimulus_bootstrap.js', 'assets/controllers.json', 'assets/styles/uxor.css'] as $path) {
             $filesystem->dumpFile($this->root.'/'.$path, '');
         }
@@ -238,7 +240,8 @@ final class ComponentWiringTest extends TestCase
             file_put_contents($full, $content);
         };
 
-        // 1. Complete installation: template, controller, and shared dialog/turbo/attributes files all present.
+        // 1. All copied files are present, including Button used by the dialog.
+        $createFile('templates/components/Button.html.twig', '<button></button>');
         $createFile('templates/components/ConfirmDialog.html.twig', '<dialog></dialog>');
         $createFile('assets/controllers/uxor_confirm_dialog_controller.js', 'export default class {}');
         $createFile('assets/lib/uxor-dialog.js', 'export class DialogController {}');

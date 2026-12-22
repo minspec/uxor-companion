@@ -7,10 +7,7 @@ namespace Minspec\UXor;
 /** Static checks for the documented (or configured) installation layout, never a runtime health verdict. */
 final class ComponentWiring
 {
-    /**
-     * @param array<string, array<string, mixed>> $allComponents
-     */
-    public function findings(array $project, array $component, string $profile, array $allComponents = []): array
+    public function findings(array $project, array $component, string $profile): array
     {
         if (!in_array($profile, ['auto', 'assetmapper', 'custom'], true)) {
             throw new \InvalidArgumentException('Asset profile must be auto, assetmapper, or custom.');
@@ -25,10 +22,7 @@ final class ComponentWiring
         ];
         $name = $component['name'];
         $reference = 'uxor://reference/'.$component['documentation'];
-        $mapper = $project['packages']['symfony/asset-mapper'];
-        $conventional = 'assetmapper' === $profile || ('auto' === $profile
-            && (null !== $mapper['declared_in'] || null !== $mapper['installed_version'])
-            && is_file($project['root'].'/'.$paths['importmap']));
+        $conventional = $this->usesAssetMapper($project, $profile);
 
         $result = [];
         $add = static function (string $check, string $subject, ?bool $passes, array $evidence, string $action) use (&$result, $reference): void {
@@ -53,145 +47,54 @@ final class ComponentWiring
             );
         }
 
-        $controllerFiles = is_array($component['interaction']['controller_files'] ?? null)
-            ? $component['interaction']['controller_files']
-            : [];
-
-        foreach ($controllerFiles as $controllerFile) {
-            $basename = basename((string) $controllerFile);
-            $path = rtrim($paths['controllers_dir'], '/').'/'.$basename;
+        $interaction = $component['interaction'] ?? [];
+        $files = $component['files'] ?? array_unique([
+            ...($interaction['controller_files'] ?? []),
+            ...($interaction['stylesheets'] ?? []),
+            ...($interaction['php_classes'] ?? []),
+            ...array_column($component['twig_components'] ?? [], 'template'),
+            ...array_column($component['app_templates'] ?? [], 'template'),
+        ]);
+        foreach ($files as $source) {
+            $path = $this->mapProjectPath($source, $paths);
+            [$check, $action] = match (true) {
+                str_starts_with($source, 'assets/controllers/') => ['component_controller_file', 'Check the local Stimulus controller and discovery path in extra.uxor.paths.'],
+                str_starts_with($source, 'assets/styles/') => ['component_stylesheet_file', 'Check the copied stylesheet or its customized application equivalent.'],
+                str_starts_with($source, 'assets/lib/') => ['component_shared_module', 'Check the shared JavaScript module and its imports.'],
+                str_ends_with($source, '.twig') => ['component_template_file', 'Check the copied Twig template or its relocated application equivalent.'],
+                str_starts_with($source, 'src/') && str_ends_with($source, '.php') => ['component_php_class', 'Check the application-owned PHP class and its Symfony service registration.'],
+                default => ['component_file', 'Check the copied recipe file or its customized application equivalent.'],
+            };
+            $digest = ($project['compare_recipe_files'] ?? true) ? ($component['source_files_sha256'][$name.'/'.$source] ?? null) : null;
+            $state = $conventional ? $this->fileState($root, $path, $digest) : 'unknown';
+            $passes = match ($state) {
+                'unknown' => null,
+                'missing' => false,
+                default => true,
+            };
             $add(
-                'component_controller_file',
+                $check,
                 $path,
-                $conventional ? null !== $this->read($root, $path) : null,
-                ['file' => $path, 'profile' => $profile],
-                'Check the copied local Stimulus controller and its discovery path; configure extra.uxor.paths or use the custom profile for relocated behavior.',
+                $passes,
+                ['file' => $path, 'recipe' => $name, 'profile' => $profile, 'file_state' => $state],
+                $conventional && null === $passes
+                    ? 'Review this path manually. The file is linked, unreadable, or larger than 256 KiB.'
+                    : $action,
             );
         }
-
-        // Check Twig template files owned by the recipe so absent templates are caught when controllers survive them.
-        $ownFiles = is_array($component['files'] ?? null) ? $component['files'] : [];
-        $templateFiles = array_values(array_filter(
-            array_map('strval', $ownFiles),
-            static fn (string $file): bool => str_ends_with($file, '.twig'),
-        ));
-        if ([] === $templateFiles) {
-            foreach ([...($component['twig_components'] ?? []), ...($component['app_templates'] ?? [])] as $tplEntry) {
-                if (is_string($tplEntry['template'] ?? null) && '' !== $tplEntry['template']) {
-                    $templateFiles[] = $tplEntry['template'];
-                }
-            }
-            $templateFiles = array_values(array_unique($templateFiles));
-            sort($templateFiles, SORT_STRING);
-        }
-        foreach ($templateFiles as $templatePath) {
-            $add(
-                'component_template_file',
-                $templatePath,
-                $conventional ? null !== $this->read($root, $templatePath) : null,
-                ['file' => $templatePath, 'profile' => $profile],
-                'Restore or reinstall the missing Twig template '.$templatePath.' for '.$name.', or verify its relocated application equivalent.',
-            );
-        }
-
-        // Check shared JS modules owned directly by this recipe (e.g. assets/lib/uxor-dialog.js).
-        $checkedSharedModules = [];
-        foreach ($ownFiles as $ownFile) {
-            $ownFile = (string) $ownFile;
-            if (!str_starts_with($ownFile, 'assets/lib/')) {
-                continue;
-            }
-            $checkedSharedModules[$ownFile] = true;
-            $add(
-                'component_shared_module',
-                $ownFile,
-                $conventional ? null !== $this->read($root, $ownFile) : null,
-                ['file' => $ownFile, 'recipe' => $name, 'profile' => $profile],
-                'Restore or reinstall the shared module '.$ownFile.' from the '.$name.' recipe.',
-            );
-        }
-
-        $stylesheets = is_array($component['interaction']['stylesheets'] ?? null)
-            ? $component['interaction']['stylesheets']
-            : [];
 
         $stylesDir = $paths['styles_dir'] ?? 'assets/styles';
-        foreach ($stylesheets as $stylesheet) {
+        foreach ($interaction['stylesheets'] ?? [] as $stylesheet) {
             $filename = basename((string) $stylesheet);
-            $path = rtrim($stylesDir, '/').'/'.$filename;
             $expectedRel = self::relativeStylesheetPath($paths['app_stylesheet'], $stylesDir, $filename);
-            $add(
-                'component_stylesheet_file',
-                $path,
-                $conventional ? null !== $this->read($root, $path) : null,
-                ['file' => $path, 'profile' => $profile],
-                'Check the stylesheet copied by Toolkit or its customized application equivalent.',
-            );
             $imported = $conventional ? $this->hasStylesheetImport($root, $paths['app_stylesheet'], $filename, $stylesDir) : null;
             $add(
                 'component_stylesheet_import',
                 $filename,
                 $imported,
                 ['file' => $paths['app_stylesheet'], 'expected_import' => sprintf('@import "%s";', $expectedRel), 'profile' => $profile],
-                sprintf('Import %s (`@import "%s";`) after the kit stylesheet as its README describes, or verify its custom build entry point.', $filename, $expectedRel),
+                sprintf('Import %s (`@import "%s";`) as its README describes, or verify its custom build entry point.', $filename, $expectedRel),
             );
-        }
-
-        // Data-driven PHP class checks (e.g. src/UXor/Attributes/SafeAttributesExtension.php, src/UXor/DataTable/...).
-        $checkedPhpClasses = [];
-        foreach ($component['interaction']['php_classes'] ?? [] as $phpClass) {
-            $phpPath = (string) $phpClass;
-            $checkedPhpClasses[$phpPath] = true;
-            $add(
-                'component_php_class',
-                $phpPath,
-                $conventional ? null !== $this->read($root, $phpPath) : null,
-                ['file' => $phpPath, 'profile' => $profile],
-                'Reinstall the recipe or verify the application-owned PHP class under src/UXor/ and its Symfony service registration.',
-            );
-        }
-
-        // Check required shared-recipe dependencies (e.g. dialog -> assets/lib/uxor-dialog.js, attributes -> SafeAttributesExtension.php)
-        // so wholly missing shared modules are diagnosed whenever a dependent recipe is installed.
-        if ([] !== $allComponents) {
-            $depNames = is_array($component['resolved_dependencies']['recipes'] ?? null)
-                ? $component['resolved_dependencies']['recipes']
-                : (is_array($component['manifest']['dependencies']['recipe'] ?? null) ? $component['manifest']['dependencies']['recipe'] : []);
-            foreach ($depNames as $depName) {
-                $depName = (string) $depName;
-                $dep = $allComponents[$depName] ?? null;
-                if (!is_array($dep)) {
-                    continue;
-                }
-                $depFiles = is_array($dep['files'] ?? null) ? $dep['files'] : [];
-                $isSharedRecipe = 'Shared code' === ($dep['category'] ?? null)
-                    || array_any($depFiles, static fn (mixed $f): bool => is_string($f) && str_starts_with($f, 'assets/lib/'));
-                if (!$isSharedRecipe) {
-                    continue;
-                }
-                foreach ($depFiles as $depFile) {
-                    $depFile = (string) $depFile;
-                    if (str_starts_with($depFile, 'assets/lib/') && !isset($checkedSharedModules[$depFile])) {
-                        $checkedSharedModules[$depFile] = true;
-                        $add(
-                            'component_shared_module',
-                            $depFile,
-                            $conventional ? null !== $this->read($root, $depFile) : null,
-                            ['file' => $depFile, 'recipe' => $depName, 'required_by' => $name, 'profile' => $profile],
-                            sprintf('Install or restore the shared "%s" recipe (%s) required by %s.', $depName, $depFile, $name),
-                        );
-                    } elseif (str_starts_with($depFile, 'src/') && str_ends_with($depFile, '.php') && !isset($checkedPhpClasses[$depFile])) {
-                        $checkedPhpClasses[$depFile] = true;
-                        $add(
-                            'component_php_class',
-                            $depFile,
-                            $conventional ? null !== $this->read($root, $depFile) : null,
-                            ['file' => $depFile, 'recipe' => $depName, 'required_by' => $name, 'profile' => $profile],
-                            sprintf('Install or restore the shared "%s" recipe (%s) required by %s.', $depName, $depFile, $name),
-                        );
-                    }
-                }
-            }
         }
 
         if ('dropzone' === $name) {
@@ -242,11 +145,20 @@ final class ComponentWiring
         return $result;
     }
 
+    public function usesAssetMapper(array $project, string $profile): bool
+    {
+        $mapper = $project['packages']['symfony/asset-mapper'];
+        $importmap = $project['config']['paths']['importmap'] ?? 'importmap.php';
+
+        return 'assetmapper' === $profile || ('auto' === $profile
+            && (null !== $mapper['declared_in'] || null !== $mapper['installed_version'])
+            && is_file($project['root'].'/'.$importmap));
+    }
+
     /**
      * Heuristically detects recipes whose copied files appear present in the project root.
-     * When $includePartial is true (used by batch `doctor --all-installed`), any recipe with at least one
-     * copied file present is returned so missing wiring is diagnosed; when false (used by `plan`), all copied
-     * files must be present before treating a recipe as installed.
+     * Batch doctor includes partial and unverified copies so missing wiring is diagnosed.
+     * Strict detection requires every copied file to be present and readable.
      * File presence never proves UXor source provenance or version.
      *
      * @param array<string, array<string, mixed>> $components
@@ -255,46 +167,55 @@ final class ComponentWiring
      */
     public function detectInstalledRecipes(array $project, array $components, bool $includePartial = false): array
     {
-        $root = $project['root'];
-        $paths = $project['config']['paths'] ?? [
-            'controllers_dir' => 'assets/controllers',
-            'styles_dir' => 'assets/styles',
-        ];
         $detected = [];
         foreach ($components as $name => $component) {
-            $files = is_array($component['files'] ?? null) ? $component['files'] : [];
-            if ([] === $files) {
-                continue;
-            }
-            if ($includePartial) {
-                $anyPresent = false;
-                foreach ($files as $relative) {
-                    $mapped = $this->mapProjectPath((string) $relative, $paths);
-                    if (null !== $this->read($root, $mapped)) {
-                        $anyPresent = true;
-                        break;
-                    }
-                }
-                if ($anyPresent) {
-                    $detected[] = $name;
-                }
-                continue;
-            }
-            $allPresent = true;
-            foreach ($files as $relative) {
-                $mapped = $this->mapProjectPath((string) $relative, $paths);
-                if (null === $this->read($root, $mapped)) {
-                    $allPresent = false;
-                    break;
-                }
-            }
-            if ($allPresent) {
+            $files = $this->recipePresence($project, $component);
+            if ($includePartial ? [] !== $files['present'] || [] !== $files['unknown']
+                : [] !== $files['present'] && [] === $files['missing'] && [] === $files['unknown']) {
                 $detected[] = $name;
             }
         }
         sort($detected, SORT_STRING);
 
         return $detected;
+    }
+
+    /** @return array{present: list<string>, missing: list<string>, unknown: list<string>, different: list<string>} */
+    public function recipePresence(array $project, array $component, ?string $compareRecipe = null): array
+    {
+        $files = ['present' => [], 'missing' => [], 'unknown' => [], 'different' => []];
+        foreach ($component['files'] ?? [] as $source) {
+            $path = $this->mapProjectPath($source, $project['config']['paths'] ?? []);
+            $digest = null === $compareRecipe ? null : ($component['source_files_sha256'][$compareRecipe.'/'.$source] ?? null);
+            $state = $this->fileState($project['root'], $path, $digest);
+            if ('different' === $state) {
+                $files['different'][] = $path;
+            }
+            $files[in_array($state, ['matching', 'different'], true) ? 'present' : $state][] = $path;
+        }
+
+        return $files;
+    }
+
+    private function fileState(string $root, string $path, ?string $digest = null): string
+    {
+        try {
+            $file = ProjectPath::writablePath($root, $path);
+        } catch (\InvalidArgumentException) {
+            return 'unknown';
+        }
+        if (!file_exists($file)) {
+            return 'missing';
+        }
+        if (!is_file($file) || !is_readable($file) || filesize($file) > 256 * 1024) {
+            return 'unknown';
+        }
+        if (null === $digest) {
+            return 'present';
+        }
+        $content = $this->read($root, $path);
+
+        return null === $content ? 'unknown' : (hash('sha256', $content) === $digest ? 'matching' : 'different');
     }
 
     public function hasImportmapKey(string $root, string $importmapPath, string $key): ?bool

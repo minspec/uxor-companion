@@ -37,7 +37,9 @@ guidance, not application source provenance.
 - Use `uxor_reference` and `uxor_workflow` with continuation offsets for bounded reads.
 - Use `uxor_project` and `uxor_doctor` (including `allInstalled: true`) for read-only static inspection of UXor
   runtime dependencies and documented (or `extra.uxor`-configured) template/controller/shared-module/CSS/PHP wiring.
-  Static checks never prove runtime behavior.
+  For a compact report, set `staticOnly: true`. Read `data.static_status`, preserve `data.local_differences`
+  and inspect `data.files_for_review` in the plan before repairs. Verify the relevant states in
+  `data.runtime_pending` using the [Playwright helper](OPERATIONS.md#browser-diagnostics) and application tests.
 - Toolkit's `bin/console ux:install` remains the component installation path. Keep runtime UI dependencies
   in `require` and keep `minspec/uxor-companion` (plus `symfony/ux-toolkit` and `minspec/symple`) in `require-dev`.
 

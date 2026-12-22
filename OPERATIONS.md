@@ -13,7 +13,7 @@ All operation commands support `--format=text|json`.
 | `uxor snapshot:import <file> [--project-root=DIR]` | Verify and cache the pinned application references from a local JSON file. |
 | `uxor workflow <name> [--offset=0] [--limit=12000]` | Read a bundled UXor composition workflow (`app-shell-dashboard`, `auth-and-verification`, `crud-resource-screens`, `customer-management`, `rich-forms`, `settings-and-team`). |
 | `uxor inspect [--project-root=DIR]` | Inspect Composer metadata, `extra.uxor` configuration, and local UXor files without booting application PHP. |
-| `uxor doctor [--project-root=DIR] [--component=NAME \| --all-installed] [--asset-profile=auto\|assetmapper\|custom]` | Check UXor runtime dependency placement and data-driven static asset/controller/PHP wiring. |
+| `uxor doctor [--project-root=DIR] [--component=NAME \| --all-installed] [--static-only] [--asset-profile=auto\|assetmapper\|custom]` | Check UXor runtime dependency placement and data-driven static asset/controller/PHP wiring. |
 | `uxor mate <args...>` | Forward a command to the application's installed Symfony AI Mate CLI. |
 
 Exit codes: `0` completed, `1` failed/invalid input, `2` incomplete (including failed or unknown doctor checks).
@@ -50,6 +50,79 @@ runtime checks are pending. To review both from a saved CLI response, run the fo
 ```sh
 jq '.data.findings[] | select(.status != "pass") | {subject, status, unknown_reason, suggested_action}' doctor.json
 ```
+
+### Static checks in CI
+
+```sh
+vendor/bin/uxor doctor --all-installed --static-only
+vendor/bin/uxor doctor --component=modal --static-only --format=json
+```
+
+Use the first command for a concise report on detected recipes. Use the second to require a particular
+recipe even if every file has disappeared. The equivalent Mate call is
+`uxor_doctor(component: "modal", staticOnly: true)`. Both check the recipe and its dependencies. For
+example, a missing Button template can break Modal. The finding includes the path, the recipe that owns
+it and the affected recipes in `evidence.required_by`. Composer checks use production and development
+lock sections, installed versions and declared constraints.
+
+| `data.static_status` | Exit with `--static-only` | Meaning |
+| --- | --- | --- |
+| `pass` | 0 | All applicable static checks passed for the selected recipes. |
+| `fail` | 2 | At least one check failed, even if other checks need review. |
+| `incomplete` | 2 | An unresolved check, absent selection or kit mismatch prevents a clean result. |
+
+Invalid input or an operation error exits 1. With `--static-only`, `data.findings` contains failed and
+unknown static checks. `data.counts` includes passes. `data.runtime_pending` lists the selected recipes
+whose behavior still needs verification. The default report includes passing checks and counts pending
+runtime verification among the unknowns.
+
+In doctor and plan, `data.local_differences` lists paths whose bytes differ from the active kit reference. This can reflect
+intentional customization, line endings or another kit release. Differences alone never fail the check.
+Companion skips comparison for custom layouts, unverified files and mismatched kit metadata. An empty list
+cannot establish provenance. When a recipe is partially present or contains a path that cannot be
+inspected, `uxor plan` groups its paths in `data.files_for_review` and withholds any `ux:install`
+command that would include it. Review these files before repairing the installation. The plan also
+returns `incomplete` with a warning for runtime dependencies declared in `require-dev`.
+
+### Browser diagnostics
+
+The Composer package includes a read-only helper for an existing Playwright test. It also accepts
+the `page` supplied by Symple's Playwright bridge. For a test in `tests/` with the default Composer
+vendor directory, this example checks a customer list after rendering.
+
+```js
+import { test, expect } from '@playwright/test';
+import { diagnoseUxor } from '../vendor/minspec/uxor-companion/resources/browser/diagnostics.mjs';
+
+test('customer list', async ({ page }, testInfo) => {
+    await page.goto('/customers');
+    await expect(page.getByRole('table', { name: 'Customers' })).toBeVisible();
+    const report = await diagnoseUxor(page);
+    await testInfo.attach('uxor-list.json', {
+        body: JSON.stringify(report), contentType: 'application/json',
+    });
+    expect(report.checks.map(row => row.check)).toContain('table_frame');
+    expect(report.status, JSON.stringify(report.checks)).toBe('pass');
+});
+```
+
+Call the helper after each relevant state settles, for example after an HTTP 422 response has rendered
+the error and moved focus. Assert the expected check is present. An unrelated passing check could
+otherwise hide a missing component.
+
+| Check | Evidence in the current main document |
+| --- | --- |
+| `table_frame`, `table_name` | DataTable frame identity and table label or caption |
+| `modal_name`, `modal_focus` | Open dialog label, native modal state and focus containment |
+| `field_error` | Invalid controls linked to rendered error messages |
+| `toast_region` | Named, permanent, polite region with a unique stream target |
+| `tab_state` | Selected trigger, keyboard tab stop and active panel relationship |
+
+The report contains `status` and up to seven checks with aggregate counts and repair suggestions.
+No matching checks or ambiguous evidence produce `incomplete` unless a check failed. The helper sends
+no page text, field values or HTML back in the report. It never opens a browser or interacts with the
+page. Keep route, response, keyboard, focus restoration and computed style assertions in the test.
+Symple's browser diagnostics and Symfony Profiler provide separate request and console evidence.
 
 ## Configuration (`extra.uxor`)
 
@@ -219,6 +292,7 @@ Check UXor runtime dependencies, component wiring and runtime unknowns.
 - `[--format FORMAT]` — text or json
 - `[--project-root PROJECT-ROOT]` — Explicit application directory; defaults to current directory
 - `[--component COMPONENT]` — Installed component to check against its reference requirements
+- `[--static-only]` — Report static issues only and list pending runtime checks separately
 - `[--all-installed]` — Heuristically detect all installed UXor recipes and check wiring for each
 - `[--asset-profile ASSET-PROFILE]` — auto, assetmapper, or custom (defaults to extra.uxor.asset-profile)
 
