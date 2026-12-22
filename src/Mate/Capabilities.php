@@ -73,14 +73,16 @@ final class Capabilities
      * @param string $component    Optional exact installed component name from the catalog.
      * @param string $assetProfile auto, assetmapper, or custom (defaults to extra.uxor.asset-profile).
      * @param bool   $allInstalled When true, heuristically detect all installed UXor recipes and check wiring for each.
+     * @param bool   $staticOnly   Report static issues only. Runtime checks remain listed separately.
      */
-    #[MateTool('uxor_doctor', description: 'Check UXor runtime dependency placement and static asset/controller/PHP wiring for one component or all installed recipes.')]
-    public function doctor(string $component = '', string $assetProfile = '', bool $allInstalled = false): string
+    #[MateTool('uxor_doctor', description: 'Check UXor recipe wiring, dependencies and local file differences. Use allInstalled and staticOnly for a compact CI report.')]
+    public function doctor(string $component = '', string $assetProfile = '', bool $allInstalled = false, bool $staticOnly = false): string
     {
         return $this->projectResult('doctor', [
             'component' => $component,
             'asset_profile' => $assetProfile,
             'all_installed' => $allInstalled,
+            'static_only' => $staticOnly,
         ]);
     }
 

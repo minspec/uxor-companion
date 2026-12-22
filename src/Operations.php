@@ -36,7 +36,11 @@ final class Operations
             $result['reference'] = ['package' => 'minspec/uxor-companion', 'version' => $version];
             $root = (string) ($arguments['project_root'] ?? '');
             $project = in_array($operation, ['inspect', 'plan', 'doctor', 'snapshot:import'], true)
-                ? $this->inspector->inspect($root, 'doctor' === $operation ? (string) ($arguments['asset_profile'] ?? '') : '')
+                ? $this->inspector->inspect(
+                    $root,
+                    'doctor' === $operation ? (string) ($arguments['asset_profile'] ?? '') : '',
+                    includeRuntimePackages: in_array($operation, ['plan', 'doctor'], true),
+                )
                 : null;
             $references = $this->references;
             $selection = null;
@@ -104,6 +108,8 @@ final class Operations
                     (string) ($arguments['component'] ?? ''),
                     (string) ($arguments['asset_profile'] ?? ''),
                     (bool) ($arguments['all_installed'] ?? false),
+                    (bool) ($arguments['static_only'] ?? false),
+                    null === $selection->mismatch,
                 ),
                 default => throw new \InvalidArgumentException('Unknown operation. Use catalog, component, reference, workflow, inspect, plan, or doctor.'),
             };
@@ -149,7 +155,7 @@ final class Operations
         return $this->planner->plan($project, $references, $list, $assetProfile, $selection);
     }
 
-    private function diagnose(ReferenceBundle $references, array $project, string $component, string $assetProfile, bool $allInstalled): array
+    private function diagnose(ReferenceBundle $references, array $project, string $component, string $assetProfile, bool $allInstalled, bool $staticOnly, bool $referenceMatches): array
     {
         $effectiveProfile = '' !== $assetProfile ? $assetProfile : ($project['config']['asset_profile'] ?? 'auto');
         if ('' !== $component && $allInstalled) {
@@ -167,21 +173,48 @@ final class Operations
                 $batch[] = $references->component($name);
             }
         }
+        $project['compare_recipe_files'] = $referenceMatches;
         $findings = $this->doctor->findings($project, $selected, $effectiveProfile, $batch, $allComponents);
+        $pending = [];
+        $differences = [];
+        foreach ($findings as $index => $finding) {
+            if ('runtime_pending' === ($finding['unknown_reason'] ?? null)) {
+                $pending[] = $finding['subject'];
+                if ($staticOnly) {
+                    unset($findings[$index]);
+                }
+            }
+            if ('different' === ($finding['evidence']['file_state'] ?? null)) {
+                $differences[] = $finding['subject'];
+            }
+        }
         $counts = array_count_values(array_column($findings, 'status'));
         $unknownCounts = array_count_values(array_column($findings, 'unknown_reason'));
-
+        $staticStatus = match (true) {
+            ($counts['fail'] ?? 0) > 0 => 'fail',
+            !$referenceMatches, ($counts['unknown'] ?? 0) > ($unknownCounts['runtime_pending'] ?? 0) => 'incomplete',
+            default => 'pass',
+        };
+        if ($staticOnly) {
+            $findings = array_values(array_filter($findings, static fn (array $finding): bool => 'pass' !== $finding['status']));
+        }
         $payload = [
-            'status' => ($counts['unknown'] ?? 0) > 0 ? 'incomplete' : 'completed',
+            'status' => 'pass' === $staticStatus && ($staticOnly || [] === $pending) ? 'completed' : 'incomplete',
+            'static_status' => $staticStatus,
+            'static_only' => $staticOnly,
+            'runtime_pending' => $pending,
+            'local_differences' => $differences,
             'summary' => sprintf(
-                '%d passed, %d failed, %d unknown (%d for prerequisite review, %d for manual review, %d not applicable, %d pending runtime verification).',
+                $staticOnly
+                    ? 'Static checks only. %d passed, %d failed, %d unknown (%d for prerequisite review, %d for manual review, %d not applicable). %d pending runtime verification.'
+                    : '%d passed, %d failed, %d unknown (%d for prerequisite review, %d for manual review, %d not applicable, %d pending runtime verification).',
                 $counts['pass'] ?? 0,
                 $counts['fail'] ?? 0,
                 $counts['unknown'] ?? 0,
                 $unknownCounts['prerequisite'] ?? 0,
                 $unknownCounts['manual_review'] ?? 0,
                 $unknownCounts['not_applicable'] ?? 0,
-                $unknownCounts['runtime_pending'] ?? 0,
+                count($pending),
             ),
             'project' => ['root' => $project['root'], 'php_binary' => $project['php_binary']],
             'selected_component' => '' === $component ? null : $component,

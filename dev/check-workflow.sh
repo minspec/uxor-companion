@@ -94,6 +94,20 @@ check_doctor
 check_doctor data-table
 check_doctor modal
 
+# A clean installation must pass the static gate while retaining the browser checklist.
+"$php_bin" "$app/vendor/bin/uxor" doctor --project-root="$app" --all-installed --static-only --format=json |
+    python3 -c '
+import json
+import sys
+
+result = json.load(sys.stdin)
+data = result["data"]
+if (data["static_status"] != "pass" or data["findings"] or data["local_differences"]
+        or not {"data-table", "modal", "toast", "form-theme", "theme"}.issubset(data["runtime_pending"])):
+    raise SystemExit(f"Unexpected static doctor result: {result}")
+print(result["summary"])
+'
+
 (cd "$dev" && npm run test:workflow)
 
 # With the Toolkit and development package removed, the installed recipe files must still render.

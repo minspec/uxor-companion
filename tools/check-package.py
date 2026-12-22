@@ -75,6 +75,7 @@ REQUIRED_FILES = (
     "bin/uxor",
     "config/services.php",
     "resources/uxor/index.json",
+    "resources/browser/diagnostics.mjs",
     "resources/workflows/customer-management.md",
 )
 PACKAGE_INSTRUCTIONS_HEADING = "Building with UXor"
@@ -629,6 +630,16 @@ def check_consumer(archive: Path, temporary: Path, version: str, mate_requiremen
         schema = json.loads(execute([*mate, "tools:inspect", tool_name, "--format=json"], consumer, capture=True).stdout)
         if schema.get("name") != tool_name or not isinstance(schema.get("input_schema"), dict):
             raise RuntimeError(f"Mate tools:inspect failed for {tool_name}")
+
+    static_args = ["doctor", "--project-root=.", "--component=modal", "--static-only", "--format=json"]
+    static = json.loads(execute([*uxor, *static_args], consumer, capture=True, allowed=(2,)).stdout)
+    mate_static = operation_result(
+        execute([*mate, "tools:call", "uxor_doctor", '--json={"component":"modal","staticOnly":true}', "--format=json"], consumer, capture=True).stdout,
+        "doctor",
+    )
+    if (not mate_static or mate_static["data"] != static["data"] or static["data"]["static_status"] != "fail"
+            or static["data"]["runtime_pending"] != ["modal"]):
+        raise RuntimeError("Packaged CLI and Mate must agree on missing modal wiring and pending runtime checks")
 
     mate_catalog = operation_result(
         execute([*mate, "tools:call", "uxor_catalog", "--query=kbd", "--limit=1", "--format=json"], consumer, capture=True).stdout,

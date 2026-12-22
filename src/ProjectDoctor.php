@@ -12,7 +12,7 @@ final class ProjectDoctor
 
     /**
      * @param list<array<string, mixed>>|null     $components    Detected component entries, or null if detection was not requested.
-     * @param array<string, array<string, mixed>> $allComponents Optional full recipe index used to verify missing shared-code dependencies.
+     * @param array<string, array<string, mixed>> $allComponents Full recipe index for transitive wiring and package checks.
      */
     public function findings(array $project, ?array $component = null, string $assetProfile = '', ?array $components = null, array $allComponents = []): array
     {
@@ -23,35 +23,28 @@ final class ProjectDoctor
             'app_stylesheet' => 'assets/styles/app.css',
             'console' => 'bin/console',
         ];
-        $findings = [];
-        foreach ([
-            'symfony/twig-bundle',
-            'symfony/ux-twig-component',
-            'symfony/ux-turbo',
-            'symfony/stimulus-bundle',
-            'symfony/asset-mapper',
-        ] as $name) {
-            $package = $project['packages'][$name];
-            $placement = $package['declared_in'];
-            $finding = [
-                'check' => 'runtime_dependency',
-                'subject' => $name,
-                'status' => 'require' === $placement ? 'pass' : ('require-dev' === $placement ? 'fail' : 'unknown'),
-                'evidence' => [
-                    'file' => 'composer.json',
-                    'declared_in' => $placement,
-                    'installed_version' => $package['installed_version'],
-                ],
-                'suggested_action' => 'require' === $placement ? null : ('require-dev' === $placement
-                    ? 'Declare this application runtime dependency in require, then verify a no-dev install.'
-                    : 'Check whether the selected UXor workflow uses this package or a supported alternative. Declare runtime dependencies explicitly.'),
-            ];
-            if ('unknown' === $finding['status']) {
-                $finding['unknown_reason'] = 'custom' === $effectiveProfile && 'symfony/asset-mapper' === $name
-                    ? 'manual_review' : 'prerequisite';
+        $targets = array_column($components ?? (null === $component ? [] : [$component]), null, 'name');
+        ksort($targets, SORT_STRING);
+        $allComponents = $targets + $allComponents;
+        $recipes = $targets;
+        $requiredBy = [];
+        $packageConsumers = [];
+        foreach ($targets as $name => $target) {
+            $family = [$target];
+            foreach (RecipeDependencies::recipes($name, $allComponents) as $dep) {
+                if (!isset($allComponents[$dep])) {
+                    continue;
+                }
+                $recipes[$dep] ??= ['name' => $dep] + $allComponents[$dep];
+                $requiredBy[$dep][] = $name;
+                $family[] = $recipes[$dep];
             }
-            $findings[] = $finding;
+            foreach (RecipeDependencies::composer($family) as $package => $_) {
+                $packageConsumers[$package][] = $name;
+            }
         }
+
+        $findings = $this->runtimeFindings($project, $effectiveProfile, $recipes, $packageConsumers);
         foreach (['bootstrap_js', 'controllers_json', 'app_stylesheet', 'console'] as $key) {
             $path = $paths[$key];
             if ('bootstrap_js' === $key && null === $path) {
@@ -85,50 +78,28 @@ final class ProjectDoctor
             $findings[] = $finding;
         }
 
-        $targets = $components ?: (null !== $component ? [$component] : []);
         if ([] !== $targets) {
-            $directKeys = [];
-            $sharedIndexByKey = [];
-            $componentFindings = [];
-            foreach ($targets as $target) {
-                foreach ($this->wiring->findings($project, $target, $effectiveProfile, $allComponents) as $finding) {
-                    if ('unknown' === $finding['status']) {
-                        $finding['unknown_reason'] = 'component_runtime_verification' === $finding['check']
-                            ? 'runtime_pending' : 'manual_review';
-                    }
-                    $key = $finding['check']."\0".$finding['subject'];
-                    $requiredBy = $finding['evidence']['required_by'] ?? null;
-                    if (is_string($requiredBy)) {
-                        if (isset($directKeys[$key])) {
-                            continue;
-                        }
-                        if (isset($sharedIndexByKey[$key])) {
-                            $idx = $sharedIndexByKey[$key];
-                            $existing = $componentFindings[$idx]['evidence']['required_by'] ?? [];
-                            $list = is_array($existing) ? $existing : [$existing];
-                            if (!in_array($requiredBy, $list, true)) {
-                                $list[] = $requiredBy;
-                                sort($list, SORT_STRING);
-                                $componentFindings[$idx]['evidence']['required_by'] = $list;
-                            }
-                            continue;
-                        }
-                        $finding['evidence']['required_by'] = [$requiredBy];
-                        $sharedIndexByKey[$key] = count($componentFindings);
-                        $componentFindings[] = $finding;
+            $checks = [];
+            foreach ($recipes as $name => $recipe) {
+                foreach ($this->wiring->findings($project, $recipe, $effectiveProfile) as $finding) {
+                    $runtime = 'component_runtime_verification' === $finding['check'];
+                    if ($runtime && !isset($targets[$name])) {
+                        // Only selected or detected recipes need a separate browser verification.
                         continue;
                     }
-                    if (isset($sharedIndexByKey[$key])) {
-                        $componentFindings[$sharedIndexByKey[$key]] = $finding;
-                        unset($sharedIndexByKey[$key]);
-                    } else {
-                        $componentFindings[] = $finding;
+                    if ('unknown' === $finding['status']) {
+                        $finding['unknown_reason'] = $runtime ? 'runtime_pending' : 'manual_review';
                     }
-                    $directKeys[$key] = true;
+                    $key = $finding['check']."\0".$finding['subject'];
+                    if (!$runtime && 'pass' !== $finding['status'] && isset($requiredBy[$name])) {
+                        $finding['evidence']['recipe'] = $name;
+                        $finding['evidence']['required_by'] = $requiredBy[$name];
+                    }
+                    $checks[$key] ??= $finding;
                 }
             }
 
-            return [...$findings, ...$componentFindings];
+            return [...$findings, ...array_values($checks)];
         }
 
         $findings[] = [
@@ -141,6 +112,76 @@ final class ProjectDoctor
                 ? 'Select a component with --component or pass --all-installed for static wiring checks.'
                 : 'No recipes detected. Install a recipe or select a known recipe with --component to check a custom layout.',
         ];
+
+        return $findings;
+    }
+
+    private function runtimeFindings(array $project, string $profile, array $recipes, array $packageConsumers): array
+    {
+        $base = array_fill_keys([
+            'symfony/twig-bundle',
+            'symfony/ux-twig-component',
+            'symfony/ux-turbo',
+            'symfony/stimulus-bundle',
+            'symfony/asset-mapper',
+        ], []);
+        $requirements = RecipeDependencies::composer($recipes);
+        $packages = ComposerRequirements::fromProject($project);
+        $findings = [];
+        foreach (array_replace($base, $requirements) as $name => $constraints) {
+            $package = $packages->package($name);
+            $placement = $package['declared_in'];
+            $lockedIn = $packages->lockedIn($name);
+            $required = isset($requirements[$name]);
+            $issues = $packages->issues($name, $constraints);
+            $evidence = ['file' => 'composer.json', ...$package, 'locked_in' => $lockedIn];
+            if ($required) {
+                $evidence['required_constraints'] = $constraints;
+            }
+
+            $status = 'pass';
+            $action = null;
+            $unknownReason = 'manual_review';
+            if ('require-dev' === $placement || ($required && 'packages-dev' === $lockedIn)) {
+                $status = 'fail';
+                $action = 'Declare this runtime dependency in require and verify a clean no-dev install.';
+            } elseif ([] !== $issues['incompatible']) {
+                $status = 'fail';
+                $action = $issues['incompatible'][0]['reason'].' Align the application dependency and lock file with the selected recipes.';
+            } elseif (null === $placement && (!$required || 'packages' !== $lockedIn)) {
+                if ($required && $packages->hasLock) {
+                    $status = 'fail';
+                    $action = 'The runtime dependency is absent from the production lock. Check the recipe requirements and add it to require.';
+                } else {
+                    $status = 'unknown';
+                    $unknownReason = 'custom' === $profile && 'symfony/asset-mapper' === $name ? 'manual_review' : 'prerequisite';
+                    $action = 'Check whether this runtime dependency is available in production. Declare it explicitly when needed.';
+                }
+            } elseif ($required && $packages->hasLock && null === $lockedIn) {
+                $status = 'unknown';
+                $action = 'The declared package is missing from the lock file. Check the application lock and verify a clean no-dev install.';
+            } elseif ($required && $packages->hasInstalledMetadata && null === $package['installed_version']) {
+                $status = 'unknown';
+                $action = 'The package is missing from installed metadata. Check the vendor directory and verify the runtime installation.';
+            } elseif ([] !== $issues['unverified']) {
+                $status = 'unknown';
+                $action = $issues['unverified'][0]['reason'];
+            }
+            if ($required && 'pass' !== $status) {
+                $evidence['required_by'] = $packageConsumers[$name];
+            }
+            $finding = [
+                'check' => 'runtime_dependency',
+                'subject' => $name,
+                'status' => $status,
+                'evidence' => $evidence,
+                'suggested_action' => $action,
+            ];
+            if ('unknown' === $status) {
+                $finding['unknown_reason'] = $unknownReason;
+            }
+            $findings[] = $finding;
+        }
 
         return $findings;
     }

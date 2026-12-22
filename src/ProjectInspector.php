@@ -21,27 +21,17 @@ final class ProjectInspector
         'minspec/symple',
     ];
 
-    public function inspect(string $directory, string $assetProfile = ''): array
+    public function inspect(string $directory, string $assetProfile = '', bool $includeRuntimePackages = false): array
     {
         $root = $this->root($directory);
-        $composer = $this->readJson($root.'/composer.json');
+        $composer = ComposerRequirements::readJson($root.'/composer.json');
         $config = Config::fromComposer($composer);
         $vendor = ProjectPath::composerDirectory($root, $composer['config']['vendor-dir'] ?? 'vendor');
         $bin = ProjectPath::composerDirectory($root, $composer['config']['bin-dir'] ?? $vendor.'/bin');
-        $installedPath = $root.'/'.$vendor.'/composer/installed.json';
-        $installed = is_file($installedPath) ? $this->readJson($installedPath) : null;
-        $installedPackages = null === $installed ? [] : ($installed['packages'] ?? $installed);
-        $locked = is_file($root.'/composer.lock') ? $this->readJson($root.'/composer.lock') : [];
-
+        $requirements = new ComposerRequirements($root, $vendor, $composer);
         $packages = [];
         foreach (self::PACKAGES as $name) {
-            $placement = isset($composer['require'][$name]) ? 'require' : (isset($composer['require-dev'][$name]) ? 'require-dev' : null);
-            $packages[$name] = [
-                'declared_in' => $placement,
-                'constraint' => null === $placement ? null : $composer[$placement][$name],
-                'installed_version' => $this->version($installedPackages, $name),
-                'locked_version' => $this->version(array_merge($locked['packages'] ?? [], $locked['packages-dev'] ?? []), $name),
-            ];
+            $packages[$name] = $requirements->package($name);
         }
 
         $profile = '' !== $assetProfile ? $assetProfile : $config->assetProfile;
@@ -77,6 +67,7 @@ final class ProjectInspector
         }
 
         return [
+            ...($includeRuntimePackages ? ['composer_requirements' => $requirements] : []),
             'root' => $root,
             'php_binary' => PHP_BINARY,
             'php_version' => PHP_VERSION,
@@ -84,7 +75,7 @@ final class ProjectInspector
             'bin_directory' => $bin,
             'config' => $settings,
             'packages' => $packages,
-            'installed_metadata_available' => null !== $installed,
+            'installed_metadata_available' => $requirements->hasInstalledMetadata,
             'configuration' => $configuration,
             'component_evidence' => [
                 'files' => array_slice($files, 0, 80),
@@ -104,7 +95,7 @@ final class ProjectInspector
     {
         $root = $this->root($directory);
 
-        return Config::fromComposer($this->readJson($root.'/composer.json'));
+        return Config::fromComposer(ComposerRequirements::readJson($root.'/composer.json'));
     }
 
     public function root(string $directory): string
@@ -115,34 +106,6 @@ final class ProjectInspector
         }
 
         return $root;
-    }
-
-    private function readJson(string $file): array
-    {
-        if (!is_readable($file) || filesize($file) > 16 * 1024 * 1024) {
-            throw new \RuntimeException('Project JSON file is unreadable or exceeds 16 MiB: '.$file);
-        }
-        try {
-            $value = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $e) {
-            throw new \RuntimeException('Invalid project JSON: '.$file, 0, $e);
-        }
-        if (!is_array($value)) {
-            throw new \RuntimeException('Expected JSON object or package list: '.$file);
-        }
-
-        return $value;
-    }
-
-    private function version(array $packages, string $name): ?string
-    {
-        foreach ($packages as $package) {
-            if (is_array($package) && ($package['name'] ?? null) === $name) {
-                return isset($package['version']) ? (string) $package['version'] : null;
-            }
-        }
-
-        return null;
     }
 
     private function collectFiles(string $root, string $relative, array &$files): void

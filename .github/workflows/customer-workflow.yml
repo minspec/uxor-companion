@@ -7,10 +7,8 @@ on:
       - dev/**
       - resources/workflows/**
       - resources/uxor/**
-      - src/ComponentWiring.php
-      - src/ProjectDoctor.php
-      - src/ProjectInspector.php
-      - src/Config.php
+      - resources/browser/**
+      - src/**
       - composer.json
       - .github/workflows/customer-workflow.yml
   pull_request:
@@ -18,10 +16,8 @@ on:
       - dev/**
       - resources/workflows/**
       - resources/uxor/**
-      - src/ComponentWiring.php
-      - src/ProjectDoctor.php
-      - src/ProjectInspector.php
-      - src/Config.php
+      - resources/browser/**
+      - src/**
       - composer.json
       - .github/workflows/customer-workflow.yml
   workflow_dispatch:

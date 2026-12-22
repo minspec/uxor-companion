@@ -11,10 +11,12 @@ Follow the consuming application's instructions and authorized task. Use its act
 
 1. **Identify scope and runtime:** locate the application root (`--project-root`), PHP runtime, served URL,
    and changed UXor components or user journeys.
-2. **Run static UXor wiring checks (`uxor_doctor`):** call `uxor_doctor` with `allInstalled: true` (or
-   `--component=<name>`) to catch misplaced `require-dev` runtime dependencies, missing Twig templates, missing
-   shared `assets/lib/` modules (such as `uxor-dialog.js` or `uxor-turbo.js`), and missing controllers, stylesheets,
-   or PHP classes.
+2. Run `uxor_doctor(allInstalled: true, staticOnly: true)` or
+   `vendor/bin/uxor doctor --all-installed --static-only --format=json`. Check expected recipes by
+   name with `--component` if all their files could be missing. Read `data.static_status`, then
+   `data.findings` for paths, dependency constraints, affected recipes and suggested actions.
+   Preserve `data.local_differences` and review `uxor_plan` results under `data.files_for_review`
+   before repairs. A static pass leaves `data.runtime_pending` unverified.
 3. **Run static PHP analysis (`minspec/symple` Mago) when available:** when `minspec/symple` is installed
    (bundled by default with `minspec/uxor-companion`), run Mago static analysis (`vendor/bin/symple-mago` with
    `--trust-project-code` when explicitly authorized for the checkout) and check Symfony wiring before browser
@@ -24,6 +26,11 @@ Follow the consuming application's instructions and authorized task. Use its act
      `vendor/bin/symple-browser URL` (using `--wait-for SELECTOR` as needed), inspect the captured artifact with
      `symple_browser_diagnostics`, and read the exact request's `X-Debug-Token` through
      `symfony-profiler://profile/<token>` (checking exceptions, request status, forms, database queries, and logs).
+   - In a Playwright or Symple bridge test, import `diagnoseUxor` from the installed
+     `minspec/uxor-companion/resources/browser/diagnostics.mjs` module. Call `await diagnoseUxor(page)`
+     after the relevant DOM change. Attach the JSON report to the test, assert the expected checks ran
+     and investigate each failed or unknown result. An empty report is incomplete. Keep the separate
+     Symple browser artifact for request and console evidence.
    - Exercise the complete user journey (via `symple` browser bridge / Playwright / application tests):
      - Validation states (HTTP 422, accessible errors, focus placement)
      - Submissions, Turbo Drive/Frames/Streams or Live Component updates (wait for observable final DOM state,

@@ -12,6 +12,7 @@ enforced by `tools/check-package.py`.
 | `dev/workflow-recipes.json` | UXor recipes installed into `dev/app/` (`theme`, `data-table`, `modal`, `toast`, `form-theme`). |
 | `dev/install-uxor.py` | Exports the pinned `minspec/uxor` kit ref from `resources/uxor/index.json` (or `--kit-source` / `UXOR_KIT_SOURCE`), installs recipes through Symfony UX Toolkit without `--force`, builds assets, and writes `dev/app/var/workflow-uxor.json`. |
 | `dev/e2e/customer-workflow.spec.mjs` | Playwright browser suite verifying strict CSP (`'strict-dynamic'`), Turbo Frame/Stream search, sort, pagination, Back/Forward history, HTTP 422 modal validation, focus restoration, and non-JS form fallback. |
+| `dev/e2e/diagnostics.spec.mjs` | Exercises the shipped Playwright helper against the customer list, invalid form and deliberately broken markup. |
 | `dev/check-workflow.sh` | Runs the complete end-to-end check: Composer install, recipe install, `vendor/bin/uxor inspect` and `doctor` static wiring checks, Playwright suite, `composer install --no-dev`, and production runtime verification. |
 | `dev/check-workflow-runtime.php` | Boots `App\Kernel('prod', false)` after `composer install --no-dev` and proves `/customers` renders with neither `minspec/uxor-companion`, `minspec/symple`, nor `symfony/ux-toolkit` installed. |
 

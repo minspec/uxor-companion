@@ -34,13 +34,13 @@ If UXor prerequisites or `theme` are missing, run `mate-uxor-setup` first.
    `importmap:require` and `ux:icons:lock` commands for missing dependencies and recipes.
    Never overwrite customized copies. Import `uxor.css` before dependent recipe stylesheets using the
    relative paths from the plan.
-2. Wire controllers, forms, validation, routing and templates. Use HTTP 303 after successful form submissions
-   and 422 for validation errors. Follow `uxor://reference/docs/GUIDE.md` for Turbo and Live transitions,
+2. Wire controllers, forms, validation, routing and templates. Verify HTTP 422 for invalid forms,
+   303 for a redirect after success and 200 for a successful Turbo Stream response. Follow `uxor://reference/docs/GUIDE.md` for Turbo and Live transitions,
    Stimulus cleanup, theme roles, Lucide icons and strict CSP.
 3. Use same-origin relative `path(...)` actions for forms with CSRF tokens and POST to `path('app_logout')`
    for sign-out. For one-time secrets use `data-controller="uxor-ephemeral"` and
    `<twig:CopyButton target="#..." />`. Pass inline `feedback` and one-time tokens as controller variables
    because `layouts/*` consumes `app.flashes`.
-4. Run `uxor_doctor(allInstalled: true)` for static wiring checks. Use `mate-symple-build` and Mago when
+4. Run `uxor_doctor(allInstalled: true, staticOnly: true)` for static wiring checks. Use `mate-symple-build` and Mago when
    `minspec/symple` is available, then `mate-uxor-verify` for the served interaction. Report delivered
    behavior, checks performed and any remaining unknowns.
